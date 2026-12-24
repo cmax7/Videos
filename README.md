@@ -16,3 +16,8 @@ node engine/render.mjs video 60 4
 python3 engine/audio.py out/audio.wav
 ffmpeg -i out/autos-01-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/autos-01.mp4
 ```
+
+## Subir a Drive
+
+`node engine/subir.mjs out/autos-01.mp4` sube archivos de cualquier tamaño a la carpeta "Videos Reto HD".
+Necesita `puente.local.json` en la raíz (contiene la clave: no se sube a git). Hay una copia en Drive, en "Videos Reto".
