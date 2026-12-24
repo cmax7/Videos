@@ -208,7 +208,7 @@ function drawHud(r, t, P) {
   const ev = t >= r.eventT && t < r.guessT, u0 = ev ? r.eventT : 0, lab = ev ? '¡ALERTA! TORMENTA' : 'NIVEL DIFÍCIL', tono = ev ? '#ff4438' : '#ffd23a'; h.font = '40px Russo'; const lw = h.measureText(lab).width + 64, lk = back((t - u0) / .25);
   h.save(); h.translate(W / 2, 212); h.scale(lk, lk); h.fillStyle = tono; rr(-lw / 2, -36, lw, 72, 36); h.fill(); h.fillStyle = ev ? '#fff' : '#0d0820'; h.textAlign = 'center'; h.textBaseline = 'middle'; h.fillText(lab, 0, 3); h.restore();
   h.fillStyle = 'rgba(255,255,255,.22)'; rr(270, 268, 540, 12, 6); h.fill(); h.fillStyle = tono; rr(270, 268, Math.max(12, 540 * cl(t / r.guessT)), 12, 6); h.fill();
-  if (t >= r.eventT && t < r.stopT) { const k = (.5 + .5 * Math.cos((t - r.eventT) * 9)) * Math.exp(-(t - r.eventT) * .55) * .75 + .1, q = h.createRadialGradient(W / 2, H / 2, 560, W / 2, H / 2, 1120); q.addColorStop(0, 'rgba(255,40,20,0)'); q.addColorStop(1, `rgba(255,40,20,${k})`); h.fillStyle = q; h.fillRect(0, 0, W, H); const z = rayoAt(t); if (z > .03) { h.fillStyle = `rgba(215,230,255,${z * .3})`; h.fillRect(0, 0, W, H); const n = rayos.filter(q => q <= t).length, R = rng(n * 31), dibuja = (x, y, fin, g) => { h.beginPath(); h.moveTo(x, y); while (y < fin) { x += (R() - .5) * 90; y += 24 + R() * 34; h.lineTo(x, y); if (g > 5 && R() < .16) { const X = x, Y = y; h.stroke(); dibuja(x, y, y + 150, 3); h.lineWidth = g; h.beginPath(); h.moveTo(X, Y); } } h.lineWidth = g; h.stroke(); }; if (z > .2) { h.save(); h.globalAlpha = Math.min(1, z * 1.3); h.strokeStyle = '#f2f6ff'; h.shadowColor = '#7fa8ff'; h.shadowBlur = 40; h.lineJoin = 'round'; h.lineWidth = 8; dibuja(n % 2 ? 170 : 900, -10, 560, 8); h.restore(); } } }
+  if (t >= r.eventT && t < r.stopT) { const k = (.5 + .5 * Math.cos((t - r.eventT) * 9)) * Math.exp(-(t - r.eventT) * .55) * .75 + .1, q = h.createRadialGradient(W / 2, H / 2, 560, W / 2, H / 2, 1120); q.addColorStop(0, 'rgba(255,40,20,0)'); q.addColorStop(1, `rgba(255,40,20,${k})`); h.fillStyle = q; h.fillRect(0, 0, W, H); const z = rayoAt(t); if (z > .03) { h.fillStyle = `rgba(215,230,255,${z * .16})`; h.fillRect(0, 0, W, H); const n = rayos.filter(q => q <= t).length, R = rng(n * 31), dibuja = (x, y, fin, g) => { h.beginPath(); h.moveTo(x, y); while (y < fin) { x += (R() - .5) * 90; y += 24 + R() * 34; h.lineTo(x, y); if (g > 5 && R() < .16) { const X = x, Y = y; h.stroke(); dibuja(x, y, y + 150, 3); h.lineWidth = g; h.beginPath(); h.moveTo(X, Y); } } h.lineWidth = g; h.stroke(); }; if (z > .2) { h.save(); h.globalAlpha = Math.min(1, z * 1.3); h.strokeStyle = '#f2f6ff'; h.shadowColor = '#7fa8ff'; h.shadowBlur = 40; h.lineJoin = 'round'; h.lineWidth = 8; dibuja(n % 2 ? 170 : 900, -10, 560, 8); h.restore(); } } }
   const bt = beatAt(plan, t), pulse = Math.sin((bt.b + bt.f) * Math.PI);
   for (const c of r.cues) { const o = pop(t, c.a, c.b); if (o) c.ve.forEach((l, i) => txt(l, W / 2, 372 + i * 96, c.z, '#fff', o)); }
   // anillo objetivo
@@ -225,7 +225,7 @@ function drawHud(r, t, P) {
     for (let i = 0; i < 90; i++) { const a = R() * 6.283, s = 300 + R() * 900, x = c[0] + Math.cos(a) * s * (1 - Math.exp(-2.5 * u)) * .7, y = c[1] + Math.sin(a) * s * (1 - Math.exp(-2.5 * u)) * .7 + 420 * u * u - 160 * u; h.save(); h.translate(x, y); h.rotate(a + u * 7 * (R() - .5)); h.globalAlpha = cl(2.4 - u); h.fillStyle = ['#ffd84a', '#ff4d85', '#3df5c6', '#7f9bff', '#fff'][i % 5]; h.fillRect(-11, -7 * Math.cos(u * 9 + i), 22, 14 * Math.cos(u * 9 + i)); h.restore(); }
   }
   // destello en los cortes
-  for (const [q, a] of [...r.segs.filter(m => m.fase === 'mix').map(m => [m.t, m.evento ? .8 : .4]), [r.revealT, .6]]) if (t >= q && t < q + .22) { h.fillStyle = `rgba(255,255,255,${a * (1 - (t - q) / .22)})`; h.fillRect(0, 0, W, H); }
+  for (const [q, a] of [...r.segs.filter(m => m.fase === 'mix').map(m => [m.t, m.evento ? .4 : .35]), [r.revealT, .6]]) if (t >= q && t < q + .22) { h.fillStyle = `rgba(255,255,255,${a * (1 - (t - q) / .22)})`; h.fillRect(0, 0, W, H); }
 }
 
 const col = new THREE.Color(), col2 = new THREE.Color();
@@ -241,7 +241,7 @@ function frame(t, solo) {
   w.road.material.uniforms.line.value = D - r.dist[Math.round((r.stopT + r.stopD * .62) * 120)] - 21.5;
   for (const q of w.streaks) { const u = q.userData, z = 14 - (((u.z - D * 1.5) % 160) + 160) % 160, o = pista(z); q.position.set(u.x + o[0], u.y + o[1], z); q.scale.y = .2 + vn * 1.1; q.material.opacity = .4 * cl(vn - .1); q.visible = vn > .1; }
   w.barreras.forEach((b, i) => { const q = r.obs[i], z = -13 + D - q.D; b.g.visible = z > -230 && z < 22; const o = pista(z), a = rumbo(z); b.g.position.set(q.x + o[0], o[1], z); b.g.rotation.set(Math.atan(a[1]), -Math.atan(a[0]), 0); b.hl.material.opacity = .35 + .45 * (Math.sin(t * 22) > 0 ? 1 : 0); });
-  w.luz.intensity = rayo * 5;
+  w.luz.intensity = rayo * 2.2;
   if (w.lluvia) { const { base } = w.lluvia.userData, a = w.lluvia.geometry.attributes.position; base.forEach(([x, y, z], i) => { const yy = ((y - t * 34) % 24 + 24) % 24, zz = 14 - (((z - D * .75) % 95) + 95) % 95, k = .045 * (.3 + v * .75) * .5; a.setXYZ(i * 2, x, yy, zz); a.setXYZ(i * 2 + 1, x + .12, yy + 1.5, zz - k); }); a.needsUpdate = true; }
   const vel = (i, t) => { const a = carAt(r, i, t - .04), b = carAt(r, i, t + .04); return [(b[0] - a[0]) / .08, (b[1] - a[1]) / .08]; };
   const P = r.T.map((_, i) => carAt(r, i, t)), k0 = sg.fase === 'mix' ? gi * 2 + Math.floor((t - sg.t + 1e-6) / (sg.beat * 8)) : 0, common = stop ? SAME[0] : CYCLE[(k0 + 4) % CYCLE.length === 0 || k0 < 3 ? 0 : k0 % CYCLE.length];
@@ -260,7 +260,7 @@ function frame(t, solo) {
     for (let k = 1; k <= 9; k++) { const m = w.humo[nh++], q = t - (k - 1 + (t * 28 % 1)) / 28, u = t - q, [hx] = q > 0 ? vel(i, q) : [0], lat = cl((Math.abs(hx) - 5) / 6) + (q > r.stopT && q < r.stopT + r.stopD * .6 ? .8 : 0); if (lat <= .02 || q <= 0) { m.visible = false; continue; } const b = carAt(r, i, q), z = b[1] + 1.7 + (D - distAt(r, q)) * .55, oo = pista(z); m.visible = z < 13; m.position.set(b[0] + oo[0] + Math.sin(k * 7 + i) * .3, .45 + u * 2 + oo[1], z); m.scale.setScalar(1.1 + u * 9); m.material.opacity = .34 * cl(lat) * cl(1 - u / .32); m.material.color.set(ev ? '#9fb6dd' : '#e9dcff'); }
   });
   if (solo) return cars.map((c, i) => { const q = pista(P[i][1]), f = [-1, 1].map(k => proj(P[i][0] + q[0] + k, .8 + q[1], P[i][1])); return [f[0][0], f[1][0], f[0][1]]; });
-  rp.scene = w.sc; bloom.strength = .42 + .14 * beat + rayo * .15; comp.render(1 / 60); drawHud(r, t, P);
+  rp.scene = w.sc; bloom.strength = .42 + .14 * beat ; comp.render(1 / 60); drawHud(r, t, P);
 }
 
 const out = document.createElement('canvas'); out.width = W; out.height = H; const oc = out.getContext('2d', { alpha: false });
