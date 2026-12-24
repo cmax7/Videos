@@ -1,0 +1,18 @@
+# Motor de videos-reto
+
+Videos verticales 1080x1920 hechos solo con código: 3D (three.js), coreografía verificada y música sintetizada.
+
+- `engine/plan.mjs`: guion, niveles y coreografía (cambia `VIDEO` y las `seed` para un video nuevo)
+- `engine/check.mjs`: comprueba que los autos no se solapan y que la respuesta es correcta
+- `engine/scene.mjs`: mundos, autos y textos
+- `engine/audio.py`: música y efectos sincronizados al compás (necesita numpy y scipy)
+- `engine/render.mjs`: render cuadro por cuadro (necesita Playwright y ffmpeg)
+
+```
+npm ci
+node engine/check.mjs
+node engine/render.mjs still 0.6 9.5
+node engine/render.mjs video 60 4
+python3 engine/audio.py out/audio.wav
+ffmpeg -i out/autos-01-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/autos-01.mp4
+```

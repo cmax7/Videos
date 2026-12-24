@@ -1,0 +1,23 @@
+// node engine/render.mjs still 1.0 5.5 ...   |   node engine/render.mjs video [fps] [workers]
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { spawn, execFileSync } from 'child_process'; import { createRequire } from 'module';
+import { build, VIDEO } from './plan.mjs';
+const require = createRequire(import.meta.url), { chromium } = require('playwright');
+const root = path.resolve(import.meta.dirname, '..'), out = path.join(root, 'out'); fs.mkdirSync(out, { recursive: true });
+const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.woff2': 'font/woff2' };
+const srv = http.createServer((q, s) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); });
+await new Promise(r => srv.listen(0, '127.0.0.1', r)); const url = `http://127.0.0.1:${srv.address().port}/engine/index.html`;
+async function open() { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage(); p.on('console', m => ['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver/.test(m.text()) && console.log(m.text())); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(url); await p.waitForFunction('window.ready', null, { timeout: 60000 }); const w = await p.evaluate(() => window.answers.join()), n = build().rounds.map(r => r.answer).join(); if (w !== n) throw new Error('plan distinto: ' + w + ' vs ' + n); return { b, p }; }
+const [mode, ...a] = process.argv.slice(2);
+if (mode === 'still') { const { b, p } = await open(); for (const t of a) { const s = Date.now(); fs.writeFileSync(path.join(out, `still_${t}.jpg`), Buffer.from(await p.evaluate(t => window.shot(t), +t), 'base64')); console.log(t, Date.now() - s, 'ms'); } await b.close(); }
+else {
+  const fps = +(a[0] || 60), N = +(a[1] || 4), total = Math.round(build().duration * fps), parts = []; let done = 0; const t0 = Date.now();
+  await Promise.all([...Array(N)].map(async (_, k) => {
+    const s = Math.floor(total * k / N), e = Math.floor(total * (k + 1) / N), f = path.join(out, `part${k}.mp4`); parts[k] = f; const { b, p } = await open();
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', fps, '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-threads', '1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', f], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let i = s; i < e; i++) { const j = Buffer.from(await p.evaluate(t => window.shot(t), i / fps), 'base64'); if (!ff.stdin.write(j)) await new Promise(r => ff.stdin.once('drain', r)); if (++done % 100 === 0) console.log(done, '/', total, ((Date.now() - t0) / done).toFixed(0), 'ms/f'); }
+    ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
+  }));
+  fs.writeFileSync(path.join(out, 'parts.txt'), parts.map(f => `file '${f}'`).join('\n'));
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(out, 'parts.txt'), '-c', 'copy', path.join(out, `${VIDEO.id}-mudo.mp4`)]); parts.forEach(f => fs.unlinkSync(f)); console.log('listo');
+}
+srv.close(); process.exit(0);
