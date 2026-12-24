@@ -28,3 +28,7 @@ Necesita `puente.local.json` en la raíz (contiene la clave: no se sube a git). 
 
     node engine/check.mjs            # choques, barreras y respuesta
     node engine/render.mjs encuadre  # ningun auto fuera de pantalla
+
+## Voz de Google
+
+`python3 engine/audio.py out/audio.wav Puck` (tambien Fenrir, Leda o cualquier voz de Gemini TTS). Pide todas las frases en una sola generacion, las recorta y guarda el resultado en `.voz/google/`, asi repetir no gasta cuota. La clave no va en el codigo: es un secreto de red del entorno `videos-reto` (encabezado `x-goog-api-key`).

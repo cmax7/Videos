@@ -29,7 +29,20 @@ def _st(texto, sid, vel):
     g = so.GenerationConfig(); g.sid = sid; g.num_steps = 20; g.speed = vel; g.extra['lang'] = 'es'; a = modelo_st().generate(texto, g); x = np.array(a.samples); assert a.sample_rate == 44100
     on = np.flatnonzero(np.abs(x) > .012); return x[max(0, on[0] - 700): on[-1] + 3500]
 
+@functools.cache
+def _google(voz):
+    import voz_google as g
+    F = g.frases(); sr, P, _, _ = g.cortar(g.pedir(voz, F), len(F)); assert sr == 24000; return dict(zip(F, P))
+
 def decir(texto, tope, voz='st5', vel=1.12):
+    if voz[0].isupper():  # voces de Google (Puck, Fenrir, Leda...)
+        import librosa
+        x = _google(voz)[texto].astype(float); r = len(x) / 24000 / tope
+        if r > 1.3: raise SystemExit(f'La frase no cabe ({len(x)/24000:.2f}s > {tope:.2f}s): {texto}')
+        if r > 1: x = librosa.effects.time_stretch(x, rate=r * 1.01)
+        x = sg.resample_poly(x, 147, 80); B = lambda f, k, o=2: sg.butter(o, f, k, fs=44100, output='sos'); x = sg.sosfilt(B(80, 'high'), x); x = x + .25 * sg.sosfilt(B([2500, 7500], 'band'), x)
+        e = np.sqrt(sg.sosfiltfilt(B(12, 'low', 1), x ** 2).clip(1e-9)); x = x / np.maximum(e, .03) ** .45; f = 350; x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+        return np.tanh(x / np.percentile(np.abs(x), 99.5) * .95) * .97
     if voz.startswith('st'):
         x = _st(texto, int(voz[2:]), vel)
         if len(x) / 44100 > tope: x = _st(texto, int(voz[2:]), min(1.5, vel * len(x) / 44100 / tope * 1.04))

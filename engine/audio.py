@@ -148,7 +148,7 @@ if VOZ != 'no':
 
 duck = np.ones(N); e = 1 - .62 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for k in kicks: i = int(k * SR); q = e[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
-va = np.abs(bus['voz']).max(1); va = sg.sosfiltfilt(sg.butter(1, 5, fs=SR, output='sos'), (va > .03).astype(float)).clip(0, 1); vd = (1 - .55 * va)[:, None]
+va = np.abs(bus['voz']).max(1); va = sg.sosfiltfilt(sg.butter(1, 5, fs=SR, output='sos'), (va > .03).astype(float)).clip(0, 1); vd = (1 - .62 * va)[:, None]
 ir = noise((int(1.2 * SR) * 2)).reshape(-1, 2) * np.exp(-tt(1.2) * 5)[:, None]; ir = filt(filt(ir, 7000), 400, 'high'); ir /= np.sqrt((ir ** 2).sum(0))
 tun = np.interp(np.arange(N) / SR, [T['tunel'][0] - .1, T['tunel'][0] + .5, T['tunel'][1] - .1, T['tunel'][1] + .4], [0, 1, 1, 0])[:, None]  # eco dentro del tunel
 wet = sg.oaconvolve(bus['lead'] + .8 * bus['pad'] + .5 * bus['fx'], ir, axes=0)[:N]
@@ -158,7 +158,7 @@ seg = {(s['fase'], i): s for i, s in enumerate(T['rounds'][0]['segs'])}; mz = [s
 px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['duration']]
 nivel = np.interp(ts, px, [.13, .24, .42, .54, .72, .8, .92, .92]); brillo = np.interp(ts, px, [0, .06, .22, .5, .92, 1, 1, 1])[:, None]
 mus = (filt(mus, 420, o=2) * (1 - brillo) * 1.15 + mus * brillo) * nivel[:, None]
-mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .55 * va)[:, None]
+mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .8 * va)[:, None]
 mx = filt(mus * vd + bus['voz'] * 1.0, 32, 'high'); mx = np.tanh(mx * .82)
 f = int(.012 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .87 / np.abs(mx).max()
 wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
