@@ -17,18 +17,13 @@ export const VIDEO = {
     { fase: 'stop', bars: 1, bpm: 120 }, { fase: 'guess', bars: 2, bpm: 120 }, { fase: 'reveal', bars: 4, bpm: 124 },
     { fase: 'bucle', bars: 2, bpm: 124, env: 'noche', v: 12 }, // la bolita vuelve saltando a su lugar: el ultimo cuadro es igual al primero
   ],
-  voz: [
+  voz: [ // el narrador habla poco: durante la mezcla solo avisa los tres sucesos. di: '' = solo texto en pantalla
     { s: 0, c: 0, di: '¿Puedes seguir la bolita hasta el final?', ve: [[['¿Puedes seguir']], [['la '], N_, ['?']]], z: 84, dura: 1.75 },
-    { s: 1, c: 0, di: '¡Empezamos!', ve: [[['¡YA!', '#5dff8f']]], z: 150, dura: .8 },
-    { s: 2, c: 0, di: '¡Todos los vasos son iguales!', ve: [[['Todos los vasos son '], ['iguales', Y_]]], z: 66, dura: 1.3 },
-    { s: 2, c: 1.6, di: 'No la pierdas de vista.', ve: [[['No la pierdas de vista']]], z: 72, dura: 1.2 },
+    { s: 1, c: 0, di: '', ve: [[['¡YA!', '#5dff8f']]], z: 150, dura: .8 },
     { s: 3, c: 0, di: '¡Llegan más vasos!', ve: [[['¡Llegan '], ['más vasos', Y_], ['!']]], z: 88, dura: 1.3 },
-    { s: 3, c: 2.2, di: 'Tranqui, tú puedes.', ve: [[['Tranqui, tú puedes']]], z: 76, dura: 1.3 },
     { s: 4, c: 0, di: '¡Cuidado, el tablero gira!', ve: [[['¡El tablero '], ['GIRA', Y_], ['!']]], z: 92, dura: 1.3 },
-    { s: 4, c: 2, di: 'Ya casi, concéntrate.', ve: [[['Ya casi, concéntrate']]], z: 76, dura: 1.4 },
     { s: 5, c: 0, di: '¡Oh, no! ¡Se cortó la luz!', ve: [[['¡APAGÓN!', E_]]], z: 112, dura: 1.6 },
-    { s: 5, c: 3, di: '¡No te rindas ahora!', ve: [[['¡No te rindas ahora!']]], z: 80, dura: 1.6 },
-    { s: 6, c: 0, di: '¡Alto! ¡Volvió la luz!', ve: [[['¡ALTO!', Y_]]], z: 140, dura: .9 },
+    { s: 6, c: 0, di: '', ve: [[['¡ALTO!', Y_]]], z: 140, dura: .9 },
     { s: 7, c: 0, di: '¿Dónde está? ¡Escribe tu número!', ve: [[['¿Dónde está la '], N_, ['?']], [['Escribe tu número ya', Y_]]], z: 68, dura: 2 },
     { s: 8, c: 0, di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: .76 },
     { s: 8, c: .78, ...cierre(ID).acierto, dura: 1.3 },

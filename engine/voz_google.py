@@ -39,7 +39,7 @@ def cortar(f, n):
             while not on[j]: j += 1
             hue.append((j - k, k, j)); k = j
         else: k += 1
-    c = sorted(sorted(hue, reverse=True)[:n - 1], key=lambda q: q[1]); menor = min(q[0] for q in c) / 100; otro = sorted(hue, reverse=True)[n - 1][0] / 100 if len(hue) >= n else 0
+    c = sorted(sorted(hue, reverse=True)[:n - 1], key=lambda q: q[1]); menor = min((q[0] for q in c), default=0) / 100; otro = sorted(hue, reverse=True)[n - 1][0] / 100 if len(hue) >= n else 0
     ini = [a] + [q[2] for q in c]; fin = [q[1] for q in c] + [b + 1]
     return sr, [x[max(0, i - 3) * h:(j + 7) * h] for i, j in zip(ini, fin)], menor, otro
 
