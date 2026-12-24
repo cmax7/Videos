@@ -4,7 +4,7 @@ export const CAR = { w: 1.56, l: 3.2, k: .76 }, HZ = 120, BAR_W = 2.6;
 const R_ = ['ROJO', '#ff5a48'], Y_ = '#ffd84a', E_ = '#ff6a5a';
 
 export const VIDEO = {
-  id: 'autos-04', cars: 8, cols: 4, seed: 1, seeds: 40,
+  id: 'autos-05', cars: 8, cols: 4, seed: 1, seeds: 40,
   // f: nervio de los autos. barreras: en que compas del tramo aparecen.
   fases: [
     { fase: 'intro', bars: 2, bpm: 120, env: 'costa', v: 58, f: .95 },
@@ -19,10 +19,10 @@ export const VIDEO = {
     { s: 0, c: 0, di: '¿Puedes seguir al auto rojo hasta el final?', ve: [[['¿Puedes seguir']], [['al auto '], R_, ['?']]], z: 84, dura: 1.75 },
     { s: 1, c: 0, di: '¡Arrancan!', ve: [[['¡YA!', '#5dff8f']]], z: 150, dura: .8 },
     { s: 2, c: 0, di: '¡Ahora todos son iguales!', ve: [[['Ahora todos son '], ['iguales', Y_]]], z: 72, dura: 1.5 },
-    { s: 2, c: 2, di: '¡Cuidado con la barrera!', ve: [[['¡Cuidado!', Y_]]], z: 100, dura: 1.2 },
-    { s: 3, c: 0, di: '¡Entran al túnel!', ve: [[['¡Al túnel!', Y_]]], z: 100, dura: 1.2 },
+    { s: 2, c: 1.9, di: '¡Cuidado con la barrera!', ve: [[['¡Cuidado!', Y_]]], z: 100, dura: 1.2 },
+    { s: 2, c: 3.25, di: '¡Se acerca un túnel!', ve: [[['¡Viene un '], ['TÚNEL', Y_], ['!']]], z: 88, dura: 1.3 },
     { s: 3, c: 2.5, di: 'No lo pierdas de vista.', ve: [[['No lo pierdas de vista']]], z: 72, dura: 1.3 },
-    { s: 4, c: 0, di: '¡Más rápido!', ve: [[['¡Más rápido!', Y_]]], z: 100, dura: 1.2 },
+    { s: 4, c: 0, di: '¡Salieron! ¡Más rápido!', ve: [[['¡Más rápido!', Y_]]], z: 100, dura: 1.2 },
     { s: 4, c: 2.2, di: 'Ya casi llegan a la meta.', ve: [[['Ya casi llegan...']]], z: 80, dura: 1.4 },
     { s: 5, c: 0, di: '¡Oh, no! ¡Tormenta!', ve: [[['¡TORMENTA!', E_]]], z: 130, dura: 1.8 },
     { s: 5, c: 3, di: '¡No lo sueltes ahora!', ve: [[['¡No lo sueltes ahora!']]], z: 80, dura: 1.6 },

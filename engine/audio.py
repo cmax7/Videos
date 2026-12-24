@@ -150,8 +150,9 @@ duck = np.ones(N); e = 1 - .62 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.
 for k in kicks: i = int(k * SR); q = e[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
 va = np.abs(bus['voz']).max(1); va = sg.sosfiltfilt(sg.butter(1, 5, fs=SR, output='sos'), (va > .03).astype(float)).clip(0, 1); vd = (1 - .55 * va)[:, None]
 ir = noise((int(1.2 * SR) * 2)).reshape(-1, 2) * np.exp(-tt(1.2) * 5)[:, None]; ir = filt(filt(ir, 7000), 400, 'high'); ir /= np.sqrt((ir ** 2).sum(0))
+tun = np.interp(np.arange(N) / SR, [T['tunel'][0] - .1, T['tunel'][0] + .5, T['tunel'][1] - .1, T['tunel'][1] + .4], [0, 1, 1, 0])[:, None]  # eco dentro del tunel
 wet = sg.oaconvolve(bus['lead'] + .8 * bus['pad'] + .5 * bus['fx'], ir, axes=0)[:N]
-mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * .8 + wet * .2) * duck[:, None]
+mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * .8 + wet * (.2 + .55 * tun)) * duck[:, None]
 # la musica empieza baja y apagada, y se abre poco a poco
 seg = {(s['fase'], i): s for i, s in enumerate(T['rounds'][0]['segs'])}; mz = [s for s in T['rounds'][0]['segs'] if s['fase'] == 'mix']; ts = np.arange(N) / SR
 px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['duration']]

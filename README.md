@@ -15,12 +15,12 @@ node engine/check.mjs
 node engine/render.mjs still 0.6 9.5
 node engine/render.mjs video 60 4
 python3 engine/audio.py out/audio.wav st5   # voces: st0..st9, alex, santa, dora, no
-ffmpeg -i out/autos-04-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/autos-04.mp4
+ffmpeg -i out/autos-05-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/autos-05.mp4
 ```
 
 ## Subir a Drive
 
-`node engine/subir.mjs out/autos-04.mp4` sube archivos de cualquier tamaño a la carpeta "Videos Reto HD".
+`node engine/subir.mjs out/autos-05.mp4` sube archivos de cualquier tamaño a la carpeta "Videos Reto HD".
 Necesita `puente.local.json` en la raíz (contiene la clave: no se sube a git). Hay una copia en Drive, en "Videos Reto".
 
 ## Simulacion (v3)
