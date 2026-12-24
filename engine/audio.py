@@ -59,11 +59,11 @@ kicks = []; UPS = [0, 2, 3]
 for b0 in [b for b in T['beats'] if b['b'] == 0]:
     t, B, fase, bar = b0['t'], b0['d'], b0['fase'], b0['bar']; r = T['rounds'][b0['r']]; lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
     k = next((i for i, s in enumerate(mixes) if abs(s['t'] - t) < 1e-6 or s['t'] < t < s['t'] + s['d'] - 1e-6), -1) if fase == 'mix' else -1
-    I = {'show': .35, 'mix': .55 + .15 * lv + .15 * max(k, 0), 'stop': 0, 'guess': 0, 'reveal': .6}[fase]     # intensidad
-    up = UPS[lv] + (k == len(mixes) - 1 and lv == 2); gd = GR[bar % 4]; root = nota(gd, -2) + up; ch = tuple(nota(gd + q) + up for q in (0, 2, 4)); ult = fase == 'mix' and bar == b0['bars'] - 1
+    I = {'show': .35, 'mix': .7 + .12 * max(k, 0), 'stop': 0, 'guess': 0, 'reveal': .6}[fase]     # intensidad
+    ev = b0['evento']; pre = fase == 'mix' and not ev and k == len(mixes) - 2 and bar == b0['bars'] - 1; up = UPS[lv] + 3 * (t >= T['event'] - 1e-6); gd = GR[bar % 4]; root = nota(gd, -2) + up; ch = tuple(nota(gd + q) + up for q in (0, 2, 4)); ult = fase == 'mix' and bar == b0['bars'] - 1
     s16 = B / 4
     if fase in ('show', 'mix', 'reveal'):
-        hueco = 14 if ult else 99                       # silencio justo antes de cada subida
+        hueco = 12 if pre else 14 if ult else 99                       # silencio justo antes de cada subida
         for q in range(16):
             if q >= hueco: continue
             x = t + q * s16
@@ -96,8 +96,19 @@ for r in T['rounds']:
     lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
     put('fx', impact(), r['t0'], .55)
     for s in mixes:
+        if s['evento']: put('fx', impact(), s['t'] + .02, .6)
         put('fx', impact(), s['t'], .85); d = min(4 * s['beat'], 2.); put('fx', sweep(d, 300, 9000, True), s['t'] - d, .5)
     for t, d, n, pan in r['passes']: put('fx', sweep(max(d * 1.05, .3), 380, 2400 + 400 * lv), t, .26 + .05 * n, float(np.clip(pan, -.8, .8)))
+    # barreras: zumbido que pasa con efecto doppler
+    for to, pan in T['obs']:
+        t = tt(.7); u = t / .7; f = 520 - 260 / (1 + np.exp(-(u - .55) * 22)); w = np.exp(-((u - .55) / .16) ** 2); put('fx', (np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + filt(noise(len(t)), [500, 3800], 'band') * .9) * w, to - .385, .55, float(np.clip(pan, -.8, .8)))
+        for q in range(3): put('fx', tone(1480, .09, 22), to - 1.5 + q * .17, .2)
+    # tormenta: sirena, truenos, viento y lluvia
+    e0 = T['event']; dur = r['stop'] - e0; t = tt(dur + 3); ll = filt(noise(len(t)), [900, 9000], 'band') * .5 + filt(noise(len(t)), [180, 700], 'band') * (.6 + .4 * np.sin(2 * np.pi * .23 * t)); put('fx', ll * np.minimum(t / .2, 1) * np.minimum((t[-1] - t) / 2, 1), e0, .17)
+    t = tt(2.4); put('fx', np.tanh(2 * np.sin(2 * np.pi * np.cumsum(620 + 230 * np.sign(np.sin(2 * np.pi * 2.73 * t))) / SR)) * np.exp(-t * .9), e0 + .02, .17)
+    bt_ = 60 / 164
+    for b in (0, 4, 9.5, 14, 17, 21.5, 26):
+        t = tt(1.9); tr = filt(noise(len(t)), 240) * 5 * np.exp(-t * 2.2) * (1 + .6 * filt(noise(len(t)), 14) * 12) + filt(noise(len(t)), [900, 7000], 'band') * np.exp(-t * 26) * 1.6; put('fx', np.tanh(tr), e0 + b * bt_, .8 if b == 0 else .42, float(rnd.uniform(-.5, .5)))
     # motor: sube de revoluciones y cambia de marcha cada 2 compases
     f = np.zeros(int((r['stop'] - r['t0']) * SR)); tm = np.arange(len(f)) / SR + r['t0']
     for s in r['segs']:
@@ -111,7 +122,7 @@ for r in T['rounds']:
     D = r['reveal'] - r['guess']
     for q, fr in ((3, 880), (2, 988), (1, 1175)): put('fx', tone(fr, .35, 9), r['reveal'] - q, .42)
     put('fx', sweep(2., 300, 10000, True), r['reveal'] - 2, .55); put('fx', impact(), r['reveal'], .9)
-    for k, m in enumerate([74, 78, 81, 86, 90]): put('fx', tone(hz(m + UPS[lv]), 1.1, 4), r['reveal'] + k * .11, .26, (k - 2) * .25)
+    for k, m in enumerate([74, 78, 81, 86, 90]): put('fx', tone(hz(m + UPS[lv] + 3), 1.1, 4), r['reveal'] + k * .11, .26, (k - 2) * .25)
 
 if VOZ != 'no':
     from voz import decir
@@ -120,6 +131,7 @@ if VOZ != 'no':
             sig = r['cues'][i + 1]['a'] if i + 1 < len(r['cues']) else r['t1']
             golpes = [r['reveal'], r['stop']] + [m['t'] for m in r['segs'] if m['fase'] == 'mix'] + ([r['t0']] if r['i'] else [])
             ini = .24 if min(abs(c['a'] - g) for g in golpes) < .01 else .06
+            if abs(c['a'] - T['event']) < .01: ini = .6  # deja pasar el trueno
             x = decir(c['di'], sig - c['a'] - ini - .06, VOZ); put('voz', x, c['a'] + ini, 1.15); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
 
 duck = np.ones(N); e = 1 - .62 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)

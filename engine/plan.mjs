@@ -1,146 +1,128 @@
-// Guion + coreografia. Todo cae sobre el compas, y el tempo sube por tramos. Sin DOM: lo usan el navegador y Node.
-export const CAR = { w: 2.0, l: 4.1 };
-const LX = 3.15, LZ = 7.6, R_ = ['ROJO', '#ff5a48'], Y_ = '#ffd84a';
+// Guion + simulacion de conduccion. Los autos no usan casillas: aceleran, frenan, adelantan y esquivan.
+// El resultado se guarda en out/plan.json (ver guion.mjs) para que navegador, audio y verificacion usen exactamente lo mismo.
+export const CAR = { w: 2.0, l: 4.1 }, HZ = 120, BAR_W = 2.6;
+const R_ = ['ROJO', '#ff5a48'], Y_ = '#ffd84a', E_ = '#ff6a5a';
 
-// show / mix / stop / guess / reveal: compases. Cada tramo de "mix" tiene su tempo, escenario y ritmo de cruces.
-// voz: lineas del narrador. { en: fase, c: compas dentro de la fase, di: lo que dice, ve: lo que se lee (lineas de [texto, color]) }
 export const VIDEO = {
-  id: 'autos-02',
-  rounds: [
-    { env: 'costa', name: 'FÁCIL', ui: '#3df5a6', cars: 4, cols: 2, rows: 2, gridRows: 2, seed: 5, speed: 50, show: [2, 112], reveal: 2,
-      mix: [{ bars: 3, bpm: 112, step: 2, movers: 1 }, { bars: 4, bpm: 122, step: 2, movers: 2 }],
-      voz: [
-        { en: 'show', c: 0, di: '¿Puedes seguir al auto rojo?', ve: [[['¿Puedes seguir']], [['al auto '], R_, ['?']]], z: 84, dura: 2 },
-        { en: 'mix', c: 0, di: '¡Ahora todos son iguales!', ve: [[['Ahora todos son '], ['iguales', Y_]]], z: 72, dura: 1.5 },
-        { en: 'mix', c: 3, di: '¡Se cruzan! No lo pierdas de vista.', ve: [[['¡No lo pierdas!', Y_]]], z: 88, dura: 1.6 },
-        { en: 'stop', c: 0, di: '¡Alto!', ve: [[['¡Alto!', Y_]]], z: 110, dura: .95 },
-        { en: 'guess', c: 0, di: '¿Dónde está el rojo?', ve: [[['¿Dónde está el '], R_, ['?']]], z: 76, dura: 2 },
-        { en: 'reveal', c: 0, di: '¡Era el {n}! Eso fue solo el calentamiento.', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 120, dura: 2 },
-      ] },
-    { env: 'ciudad', name: 'DIFÍCIL', ui: '#ffc531', cars: 6, cols: 3, rows: 2, gridRows: 3, seed: 29, speed: 66, show: [2, 128], reveal: 2,
-      mix: [{ bars: 5, bpm: 128, step: 2, movers: 2 }, { bars: 6, bpm: 138, step: 1.5, movers: 2, env: 'tunel' }],
-      voz: [
-        { en: 'show', c: 0, di: 'Nivel difícil. Ahora son seis.', ve: [[['Ahora son 6. Sigue al '], R_]], z: 72, dura: 2 },
-        { en: 'mix', c: 0, di: '¡Arrancan!', ve: [[['¡Arrancan!', Y_]]], z: 100, dura: 1 },
-        { en: 'mix', c: 5, di: '¡Entran al túnel! ¡Más rápido!', ve: [[['¡Más rápido!', Y_]]], z: 100, dura: 1.6 },
-        { en: 'mix', c: 8.5, di: '¡No parpadees!', ve: [[['¡No parpadees!']]], z: 84, dura: 1.2 },
-        { en: 'stop', c: 0, di: '¡Alto!', ve: [[['¡Alto!', Y_]]], z: 110, dura: .95 },
-        { en: 'guess', c: 0, di: '¿Cuál es el rojo?', ve: [[['¿Cuál es el '], R_, ['?']]], z: 80, dura: 2 },
-        { en: 'reveal', c: 0, di: '¡El {n}! ¿Lo tenías?', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 120, dura: 2 },
-      ] },
-    { env: 'espacio', name: 'EXTREMO', ui: '#ff3d6e', cars: 8, cols: 4, rows: 2, gridRows: 3, seed: 37, speed: 84, show: [2, 138], reveal: 4,
-      mix: [{ bars: 6, bpm: 140, step: 1.5, movers: 2 }, { bars: 6, bpm: 152, step: 1.5, movers: 3, env: 'volcan' }, { bars: 7, bpm: 164, step: 1, movers: 3, env: 'aurora' }],
-      voz: [
-        { en: 'show', c: 0, di: 'Nivel extremo. ¡Ocho autos!', ve: [[['8 autos. '], ['Sin piedad.', '#ff7a9c']]], z: 80, dura: 2 },
-        { en: 'mix', c: 0, di: '¡Vamos!', ve: [[['¡Vamos!', Y_]]], z: 110, dura: 1 },
-        { en: 'mix', c: 3, di: '¿Sigues ahí?', ve: [[['¿Sigues ahí?']]], z: 88, dura: 1.2 },
-        { en: 'mix', c: 6, di: '¡Aceleran otra vez!', ve: [[['¡Aceleran otra vez!', Y_]]], z: 84, dura: 1.5 },
-        { en: 'mix', c: 9.5, di: 'No lo sueltes.', ve: [[['No lo sueltes']]], z: 84, dura: 1.2 },
-        { en: 'mix', c: 12, di: '¡Velocidad máxima!', ve: [[['¡Velocidad máxima!', '#ff7a9c']]], z: 88, dura: 1.8 },
-        { en: 'mix', c: 16, di: '¡Ya casi!', ve: [[['¡Ya casi!', Y_]]], z: 100, dura: 1.4 },
-        { en: 'stop', c: 0, di: '¡Alto!', ve: [[['¡Alto!', Y_]]], z: 110, dura: .95 },
-        { en: 'guess', c: 0, di: '¿Dónde está? ¡Escribe tu número!', ve: [[['¿Dónde está el '], R_, ['?']], [['Escribe tu número ya', Y_]]], z: 68, dura: 2 },
-        { en: 'reveal', c: 0, di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 120, dura: 1.2 },
-        { en: 'reveal', c: 1.25, di: '¿Cuántos acertaste? Comenta, y reta a un amigo.', ve: [[['¿Cuántos acertaste?']], [['Comenta '], ['1, 2 o 3', Y_]]], z: 80, dura: 9 },
-      ] },
+  id: 'autos-03', cars: 8, cols: 4, seed: 1, seeds: 300,
+  // f: nervio de los autos. barreras: en que compas del tramo aparecen.
+  fases: [
+    { fase: 'show', bars: 2, bpm: 124, env: 'costa', v: 58, f: .8 },
+    { fase: 'mix', bars: 4, bpm: 124, env: 'costa', v: 64, f: 1.0, barreras: [2.5] },
+    { fase: 'mix', bars: 4, bpm: 130, env: 'tunel', v: 74, f: 1.15, barreras: [1.5, 3.25] },
+    { fase: 'mix', bars: 4, bpm: 138, env: 'ciudad', v: 84, f: 1.3, barreras: [1.25, 2.75] },
+    { fase: 'mix', bars: 7, bpm: 164, env: 'tormenta', v: 104, f: 1.85, barreras: [1.5, 3.25, 5], evento: true },
+    { fase: 'stop', bars: 2, bpm: 164 }, { fase: 'guess', bars: 2, bpm: 120 }, { fase: 'reveal', bars: 3, bpm: 124 },
+  ],
+  voz: [
+    { s: 0, c: 0, di: '¿Puedes seguir al auto rojo hasta el final?', ve: [[['¿Puedes seguir']], [['al auto '], R_, ['?']]], z: 84, dura: 2 },
+    { s: 1, c: 0, di: '¡Ahora todos son iguales!', ve: [[['Ahora todos son '], ['iguales', Y_]]], z: 72, dura: 1.5 },
+    { s: 1, c: 2, di: '¡Cuidado con la barrera!', ve: [[['¡Cuidado!', Y_]]], z: 100, dura: 1.2 },
+    { s: 2, c: 0, di: '¡Al túnel!', ve: [[['¡Al túnel!', Y_]]], z: 100, dura: 1.2 },
+    { s: 2, c: 2.5, di: 'No lo pierdas de vista.', ve: [[['No lo pierdas de vista']]], z: 72, dura: 1.3 },
+    { s: 3, c: 0, di: '¡Más rápido!', ve: [[['¡Más rápido!', Y_]]], z: 100, dura: 1.2 },
+    { s: 3, c: 2.2, di: 'Ya casi llegan.', ve: [[['Ya casi llegan...']]], z: 80, dura: 1.2 },
+    { s: 4, c: 0, di: '¡Oh, no! ¡Tormenta!', ve: [[['¡TORMENTA!', E_]]], z: 130, dura: 1.8 },
+    { s: 4, c: 3, di: '¡No lo sueltes ahora!', ve: [[['¡No lo sueltes ahora!']]], z: 80, dura: 1.6 },
+    { s: 5, c: 0, di: '¡Alto!', ve: [[['¡Alto!', Y_]]], z: 110, dura: 1.8 },
+    { s: 6, c: 0, di: '¿Dónde está? ¡Escribe tu número!', ve: [[['¿Dónde está el '], R_, ['?']], [['Escribe tu número ya', Y_]]], z: 68, dura: 2 },
+    { s: 7, c: 0, di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: .95 },
+    { s: 7, c: 1, di: '¿Lo lograste? Comenta, y reta a un amigo.', ve: [[['¿Lo lograste?']], [['Reta a un amigo', Y_]]], z: 88, dura: 9 },
   ],
 };
 const NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
-const STOP = 1, GUESS = [2, 120];
-
 export function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-// Fisher-Yates: mismo resultado en cualquier motor de JS (sort con azar no lo garantiza).
-const mix = (a, R) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const ease = u => u * u * (3 - 2 * u);
+const cl = (x, a, b) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u, 0, 1); return u * u * (3 - 2 * u); };
 
-// Trayecto de a->b: rodea por un lado para que dos autos se crucen sin tocarse.
-function along(a, b, u, side) {
-  const e = ease(u), dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
-  const horizontal = Math.abs(dx) / L;
-  const amp = side * Math.sin(Math.PI * e) * (1.35 + 1.45 * horizontal);
-  return [a[0] + dx * e - dz / L * amp, a[1] + dz * e + dx / L * amp];
-}
-const clash = (p, q) => Math.abs(p[0] - q[0]) < CAR.w + 0.12 && Math.abs(p[1] - q[1]) < CAR.l + 0.15;
-
-function safe(moves) {
-  for (let k = 0; k <= 24; k++) {
-    const P = moves.map(m => m.a === m.b ? m.a : along(m.a, m.b, k / 24, m.side));
-    for (let i = 0; i < P.length; i++) {
-      if (Math.abs(P[i][0]) > 5.7) return false;
-      for (let j = i + 1; j < P.length; j++) if (clash(P[i], P[j])) return false;
+const borde = (z, X) => X - Math.max(0, z + 6) * .22;
+function simulate(P, seed) {
+  const R = rng(seed), n = P.cars, sub = 2, dt = 1 / (HZ * sub), X = 5.35, Z0 = -27, Z1 = 3.2, total = Math.ceil(P.revealEnd * HZ) + 4;
+  const c = [...Array(n)].map((_, i) => ({ x: (i % 4 - 1.5) * 3 + (R() - .5), z: -3 - Math.floor(i / 4) * 11 - R() * 3 - (i % 2) * 4, vx: 0, vz: 0, gx: 0, gz: 0, until: 0 }));
+  const target = Math.floor(R() * n), T = c.map(() => []); let asign = null; const esq = [];
+  const nueva = (a, t, f) => { // decide a donde quiere ir: cruza la pista, ataca o se deja caer
+    let best = -1e9; for (let k = 0; k < 7; k++) { const z = Z0 + R() * (Z1 - Z0), x = (R() * 2 - 1) * (borde(z, X) - .2), viaje = Math.abs(x - a.x) + Math.abs(z - a.z) * .35; let hueco = 9; for (const b of c) if (b !== a) hueco = Math.min(hueco, Math.hypot((b.gx - x) * 1.6, (b.gz - z) * .8)); const q = Math.min(viaje, 9) * .8 + hueco * 1.3 + Math.abs(x - a.x) * .5; if (q > best) { best = q; a.gx = x; a.gz = z; } }
+    a.until = t + (.75 + R() * 1.0) / f;
+  };
+  let clash = 0;
+  for (let k = 0; k < total; k++) {
+    const t0 = k / HZ;
+    for (let s = 0; s < sub; s++) {
+      const t = t0 + s * dt, g = P.segAt(t), fin = t >= P.stopT, f = fin ? 1.6 : g.f + (P.segs[g.idx + 1]?.f > g.f && g.t + g.d - t < .4 ? .1 : 0), D = P.distAt(t);
+      if (fin && !asign) { // frenada: reparte las casillas numeradas por cercania
+        const F = P.finals, idx = c.map((_, i) => i); let best = 1e9;
+        const cost = q => q.reduce((a, j, i) => a + (F[j][0] - c[i].x) ** 2 * 1.6 + (F[j][1] - c[i].z) ** 2, 0);
+        for (let tr = 0; tr < 30; tr++) { const q = [...idx]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; } let co = cost(q), ok = true; while (ok) { ok = false; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { [q[i], q[j]] = [q[j], q[i]]; const d = cost(q); if (d < co - 1e-9) { co = d; ok = true; } else [q[i], q[j]] = [q[j], q[i]]; } } if (co < best) { best = co; asign = q; } }
+      }
+      P.obs.forEach((o, q) => { // a 1.6 s de la barrera cada auto elige lado y hueco
+        if (esq[q] || t < o.t - 1.6) return;
+        const col = o.x === 0 ? [-3.9, 3.9] : [o.x - Math.sign(o.x) * 2.75, o.x - Math.sign(o.x) * 5.9, o.x + Math.sign(o.x) * 2.75].map(x => cl(x, -5.1, 5.1)), cupo = o.x === 0 ? [4, 4] : [3, 3, 2], lleno = col.map(() => 0), plan = Array(n);
+        const pares = c.flatMap((a, i) => col.map((x, k) => [Math.abs(a.x - x) + R() * .8, i, k])).sort((u, v) => u[0] - v[0]);
+        for (const [, i, k] of pares) if (!plan[i] && lleno[k] < cupo[k]) { plan[i] = { x: col[k], k, z: c[i].z }; lleno[k]++; }
+        col.forEach((_, k) => { const g = plan.filter(e => e.k === k).sort((u, v) => v.z - u.z); for (let r = 0; r < 40; r++) { for (let i = 1; i < g.length; i++) { const f = 6.2 - (g[i - 1].z - g[i].z); if (f > 0) { g[i - 1].z += f / 2; g[i].z -= f / 2; } } if (g.length) { const hi = g[0].z - Z1, lo = Z0 - g.at(-1).z; if (hi > 0) g[0].z -= hi; if (lo > 0) g.at(-1).z += lo; } } });
+        esq[q] = plan;
+      });
+      const A = c.map((a, i) => {
+        let esquiva = false;
+        if (fin) { a.gx = P.finals[asign[i]][0]; a.gz = P.finals[asign[i]][1]; } else {
+          const q = P.obs.findIndex((o, q) => esq[q] && a.z - (-13 + D - o.D) > -3.6);
+          if (q >= 0) { a.gx = esq[q][i].x; a.gz = esq[q][i].z; a.until = t + R() * .25; esquiva = true; } else if (t >= a.until || Math.abs(a.gx - a.x) + Math.abs(a.gz - a.z) * .5 < 1.1) nueva(a, t, f);
+        }
+        const Vx = 6.6 * f, Vz = 9.5 * f;
+        let ax = cl((cl((a.gx - a.x) * (fin ? 3.2 : esquiva ? 4 : 2.6), -Vx, Vx) - a.vx) * 7, -34 * f, 34 * f), az = cl((cl((a.gz - a.z) * (fin ? 3.0 : esquiva ? 3.2 : 1.9), -Vz, Vz) - a.vz) * 5, -30 * f, 30 * f);
+        for (let j = 0; j < n; j++) if (j !== i) {
+          const b = c[j]; let m = 0, ux = 0, uz = 0;
+          for (const tau of [0, .16, .34]) { const dx = a.x - b.x + (a.vx - b.vx) * tau, dz = a.z - b.z + (a.vz - b.vz) * tau, W = fin ? 2.35 : 2.75, L = fin ? 4.9 : 5.7, d = Math.hypot(dx / W, dz / L) || .01; if (d < 1.12) { const w = (1.12 - d) * (tau ? 1 : 1.7); m += w; const sx = Math.abs(dx) < .25 ? (i < j ? -1 : 1) * .6 : dx / W / d; ux += w * sx; uz += w * dz / L / d; } }
+          ax += ux * 150 * Math.sqrt(f); az += uz * 120 * Math.sqrt(f);
+        }
+        if (a.x > X) ax -= (a.x - X) * 160; if (a.x < -X) ax -= (a.x + X) * 160; if (a.z > Z1) az -= (a.z - Z1) * 60; if (a.z < Z0) az -= (a.z - Z0) * 60;
+        return [ax, az];
+      });
+      c.forEach((a, i) => { a.vx = cl(a.vx + A[i][0] * dt, -11 * f, 11 * f); a.vz = cl(a.vz + A[i][1] * dt, -15 * f, 15 * f); });
+      // distancia de seguridad: la velocidad de acercamiento nunca supera lo que permite el hueco libre
+      for (let it = 0; it < 12; it++) {
+        for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+          const a = c[i], b = c[j], dx = a.x - b.x, dz = a.z - b.z, gx = Math.abs(dx) - 2.2, gz = Math.abs(dz) - 4.4;
+          if (gx > 3 || gz > 5) continue;
+          if (gx * 1.5 >= gz) { const s = Math.sign(dx) || 1, ex = -(a.vx - b.vx) * s - gx * 9; if (ex > 0) { a.vx += s * ex / 2; b.vx -= s * ex / 2; } }
+          else { const s = Math.sign(dz) || 1, ex = -(a.vz - b.vz) * s - gz * 7; if (ex > 0) { a.vz += s * ex / 2; b.vz -= s * ex / 2; } }
+        }
+        for (const a of c) { const Xb = borde(a.z, X) + .25; a.vx = cl(a.vx, -(a.x + Xb) * 9, (Xb - a.x) * 9); a.vz = cl(a.vz, -(a.z - Z0 + 1.5) * 7, (Z1 + 1 - a.z) * 7); }
+      }
+      c.forEach(a => { a.x += a.vx * dt; a.z += a.vz * dt; });
     }
+    if (asign) { const u = sm((t0 - P.stopT - P.stopD * .55) / (P.stopD * .3)); c.forEach((a, i) => { if (u > 0) { const F = P.finals[asign[i]]; a.x += (F[0] - a.x) * u * .12; a.z += (F[1] - a.z) * u * .12; if (u >= 1) { a.x = F[0]; a.z = F[1]; a.vx = a.vz = 0; } } }); }
+    c.forEach((a, i) => T[i].push([+a.x.toFixed(4), +a.z.toFixed(4)]));
+    for (let i = 0; i < n; i++) { for (let j = i + 1; j < n; j++) if (Math.abs(c[i].x - c[j].x) < CAR.w + .04 && Math.abs(c[i].z - c[j].z) < CAR.l + .05) clash++; const D = P.distAt(t0); for (const o of P.obs) if (Math.abs(c[i].x - o.x) < (CAR.w + BAR_W) / 2 && Math.abs(c[i].z - (-13 + D - o.D)) < 2.7) clash++; }
+    if (clash > 0) return { clash, k };
   }
-  return true;
+  // adelantamientos y cruces de carril reales (cerca uno del otro)
+  const ev = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = 1; k < P.stopT * HZ; k++) { const [a, b, p, q] = [T[i][k], T[j][k], T[i][k - 1], T[j][k - 1]]; const cx = (a[0] - b[0]) * (p[0] - q[0]) < 0 && Math.abs(a[1] - b[1]) < 9, cz = (a[1] - b[1]) * (p[1] - q[1]) < 0 && Math.abs(a[0] - b[0]) < 5; if (cx || cz) ev.push({ t: k / HZ, i, j, x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, tipo: cx ? 'cruce' : 'adelanta' }); }
+  const mix = ev.filter(e => e.t >= P.drain), mio = mix.filter(e => e.i === target || e.j === target);
+  return { clash: 0, target, T, ev, asign, cruces: mix.length, mios: mio.length, miosEv: mio.filter(e => e.t >= P.eventT).length };
 }
 
-function choreograph(r) {
-  const R = rng(r.seed), n = r.cars, slots = [];
-  const cols = Math.max(r.cols, 3) , wide = r.cols === 4 ? 4 : cols;
-  for (let z = 0; z < r.gridRows; z++) for (let x = 0; x < wide; x++) slots.push([(x - (wide - 1) / 2) * LX, -z * LZ]);
-  const finals = [];
-  for (let z = r.rows - 1; z >= 0; z--) for (let x = 0; x < r.cols; x++) finals.push([(x - (r.cols - 1) / 2) * LX * (r.cols === 2 ? 1.3 : 1), -z * LZ - 6]);
-  let pos = mix(slots, R).slice(0, n);
-  const target = Math.floor(R() * n), steps = [], todo = [];
-  for (const g of r.segs) { if (g.fase !== 'mix' && !(g.fase === 'show' && g.i === 1)) continue; const d = g.step * g.beat, c = Math.floor(g.d / d + 1e-6); for (let k = 0; k < c; k++) todo.push({ t: g.t + k * d, d, movers: g.movers }); }
-  let idle = 0;
-  for (const { t: at, d: dur, movers } of todo) {
-    let best = null;
-    for (let tr = 0; tr < 8000 && !best; tr++) {
-      const want = Math.max(1, movers - Math.floor(tr / 1200)) * 2, idx = mix(Array(n).keys(), R).slice(0, Math.min(n, want));
-      if (idle >= 1 && tr < 5000 && !idx.includes(target)) continue;
-      const free = slots.filter(q => !pos.includes(q)), pool = mix([...idx.map(i => pos[i]), ...free], R);
-      const nx = [...pos]; idx.forEach((i, k) => nx[i] = pool[k]);
-      if (idx.some(i => nx[i] === pos[i] || Math.hypot(nx[i][0] - pos[i][0], nx[i][1] - pos[i][1]) > 10.2)) continue;
-      const side = R() < .5 ? 1 : -1, mv = pos.map((a, i) => ({ a, b: nx[i], side }));
-      if (safe(mv)) best = { mv, nx };
-    }
-    if (!best) throw new Error('sin paso valido');
-    idle = best.nx[target] === pos[target] ? idle + 1 : 0;
-    steps.push({ t: at, d: dur * .95, mv: best.mv }); pos = best.nx;
-  }
-  // Frenada: cada auto a su casilla numerada, sin choques.
-  const { stopT, stopD } = r; let end = null, bestCost = 1e9;
-  for (let tr = 0; tr < 60000; tr++) {
-    const f = mix(finals, R).slice(0, n);
-    const cost = f.reduce((c, q, i) => c + (q[0] - pos[i][0]) ** 2 + (q[1] - pos[i][1]) ** 2, 0);
-    if (cost >= bestCost) continue;
-    for (const side of [0, .5, -.5, 1, -1]) { const mv = pos.map((a, i) => ({ a, b: f[i], side })); if (safe(mv)) { end = { mv, f }; bestCost = cost; break; } }
-  }
-  if (!end) throw new Error('sin final valido');
-  steps.push({ t: stopT, d: stopD * .8, mv: end.mv });
-  return { target, steps, finals, numberOf: end.f.map(q => finals.indexOf(q) + 1), answer: finals.indexOf(end.f[target]) + 1  };
-}
-
-// Si una semilla no tiene salida limpia, prueba la siguiente (siempre en el mismo orden).
-function solve(r) { for (let k = 0; k < 80; k++) { try { return choreograph({ ...r, seed: r.seed + k * 1000 }); } catch (e) { if (k === 79) throw e; } } }
-
-export function build(video = VIDEO) {
-  let t = 0; const beats = [];
-  const rounds = video.rounds.map((r, i) => {
-    const t0 = t, segs = [], last = r.mix.at(-1), first = r.mix[0];
-    const add = (fase, bars, bpm, x = {}) => { const beat = 60 / bpm, g = { fase, bars, bpm, beat, t, d: bars * 4 * beat, ...x }; for (let b = 0; b < bars * 4; b++) beats.push({ t: t + b * beat, d: beat, r: i, fase, seg: segs.length, bar: b >> 2, b: b & 3, bars, bpm }); segs.push(g); t += g.d; return g; };
-    // el objetivo se mueve ya coloreado en la segunda mitad de la presentacion
-    add('show', r.show[0] / 2, r.show[1], { i: 0 }); add('show', r.show[0] / 2, r.show[1], { i: 1, step: 2, movers: 1 });
-    r.mix.forEach((m, k) => add('mix', m.bars, m.bpm, { ...m, i: k, env: m.env || r.env }));
-    const st = add('stop', STOP, last.bpm), gu = add('guess', ...GUESS), re = add('reveal', r.reveal, 124);
-    const mix = segs.filter(g => g.fase === 'mix');
-    const o = { ...r, i, t0, segs, mixSegs: mix, drain: mix[0].t, stopT: st.t, stopD: st.d, guessT: gu.t, guessD: gu.d, revealT: re.t, t1: t };
-    Object.assign(o, solve(o)); return Object.assign(o, { cues: r.voz.map(v => {
-      const list = segs.filter(g => g.fase === v.en); let c = v.c, g = list[0]; for (const q of list) { g = q; if (c < q.bars) break; if (q !== list.at(-1)) c -= q.bars; }
-      const a = g.t + c * 4 * g.beat, fin = { show: o.drain, mix: o.stopT, stop: o.guessT, guess: o.revealT, reveal: o.t1 }[v.en];
-      return { a, b: Math.min(fin, a + v.dura * 4 * g.beat), di: v.di.replace('{n}', NUM[o.answer]), ve: v.ve.map(l => l.map(([x, k]) => [x.replace('{#}', o.answer), k])), z: v.z };
-    }) });
+export function build(video = VIDEO, log = () => {}) {
+  let t = 0; const beats = [], segs = video.fases.map((s, idx) => {
+    const beat = 60 / s.bpm, g = { ...s, idx, beat, t, d: s.bars * 4 * beat }; for (let b = 0; b < s.bars * 4; b++) beats.push({ t: t + b * beat, d: beat, fase: s.fase, seg: idx, bar: b >> 2, b: b & 3, bars: s.bars, bpm: s.bpm, evento: !!s.evento }); t += g.d; return g;
   });
-  return { rounds, beats, duration: t };
+  const by = f => segs.find(s => s.fase === f), st = by('stop'), mix = segs.filter(s => s.fase === 'mix'), ev = segs.find(s => s.evento);
+  const P = { id: video.id, cars: video.cars, segs, beats, duration: t, revealEnd: t, drain: mix[0].t, eventT: ev.t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t };
+  P.segAt = t => { let g = segs[0]; for (const q of segs) if (t >= q.t - 1e-6) g = q; return g; };
+  P.speedAt = t => { let v = segs[0].v; for (const m of mix) v += (m.v - segs[m.idx - 1].v) * sm((t - m.t) / .6); return t < st.t ? v : v * (1 - sm((t - st.t) / (st.d * .62))); };
+  P.dist = [0]; for (let k = 1; k <= t * HZ + 8; k++) P.dist.push(P.dist[k - 1] + (P.speedAt((k - 1) / HZ) + P.speedAt(k / HZ)) / 2 / HZ);
+  P.distAt = t => { const u = cl(t * HZ, 0, P.dist.length - 1.001), i = Math.floor(u); return P.dist[i] + (P.dist[i + 1] - P.dist[i]) * (u - i); };
+  const Q = rng(77); P.obs = segs.flatMap(s => (s.barreras || []).map((b, k) => { const to = s.t + b * 4 * s.beat; return { t: to, D: P.distAt(to), x: [0, -2.4, 2.4, 0, -1.6, 1.8][Math.floor(Q() * 6)] }; }));
+  P.finals = []; for (let r = 1; r >= 0; r--) for (let x = 0; x < video.cols; x++) P.finals.push([(x - (video.cols - 1) / 2) * 3.15, -r * 7.6 - 6]);
+  let best = null, ok = 0; for (let k = 0; k < video.seeds; k++) { const s = simulate(P, video.seed * 10000 + k); if (s.clash) continue; ok++; const nota = s.mios * 3 + s.miosEv * 3 + s.cruces * .6; if (!best || nota > best.nota) best = { ...s, nota, semilla: k }; }
+  if (!best) throw new Error('ninguna simulacion limpia'); log(`simulaciones limpias ${ok}/${video.seeds}, elegida ${best.semilla}`);
+  const answer = best.asign[best.target] + 1;
+  const cues = video.voz.map(v => { const g = segs[v.s], a = g.t + v.c * 4 * g.beat; return { a, b: Math.min(g.fase === 'mix' ? st.t : g.t + g.d, a + v.dura * 4 * g.beat), di: v.di.replace('{n}', NUM[answer]), ve: v.ve.map(l => l.map(([x, k]) => [x.replace('{#}', answer), k])), z: v.z }; });
+  const { segAt, speedAt, distAt, ...datos } = P; const speed = P.dist.map((_, k) => +P.speedAt(k / HZ).toFixed(3));
+  return { ...datos, speed, dist: P.dist.map(x => +x.toFixed(4)), target: best.target, answer, numberOf: best.asign.map(x => x + 1), T: best.T, ev: best.ev, cues, resumen: { cruces: best.cruces, mios: best.mios, miosEvento: best.miosEv } };
 }
-export function beatAt(plan, t) { let lo = 0, hi = plan.beats.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (plan.beats[m].t <= t + 1e-9) lo = m; else hi = m - 1; } const b = plan.beats[lo]; return { ...b, f: (t - b.t) / b.d }; }
-
-export function carAt(round, i, t) {
-  let p = round.steps[0].mv[i].a;
-  for (const s of round.steps) {
-    if (t < s.t) break;
-    const m = s.mv[i], u = Math.min(1, (t - s.t) / s.d);
-    p = m.a === m.b ? m.a : along(m.a, m.b, u, m.side);
-  }
-  return p;
-}
+// Lecturas puras sobre el plan ya calculado
+const muestra = (A, t) => { const u = cl(t * HZ, 0, A.length - 1.001), i = Math.floor(u), f = u - i; return A[i] + (A[i + 1] - A[i]) * f; };
+export const distAt = (p, t) => muestra(p.dist, t), speedAt = (p, t) => muestra(p.speed, t);
+export function carAt(p, i, t) { const A = p.T[i], u = cl(t * HZ, 0, A.length - 1.001), k = Math.floor(u), f = u - k; return [A[k][0] + (A[k + 1][0] - A[k][0]) * f, A[k][1] + (A[k + 1][1] - A[k][1]) * f]; }
+export const segAt = (p, t) => { let g = p.segs[0]; for (const q of p.segs) if (t >= q.t - 1e-6) g = q; return g; };
+export function beatAt(p, t) { let lo = 0, hi = p.beats.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (p.beats[m].t <= t + 1e-9) lo = m; else hi = m - 1; } const b = p.beats[lo]; return { ...b, f: (t - b.t) / b.d }; }
