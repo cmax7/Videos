@@ -4,7 +4,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { carAt, beatAt, distAt, speedAt, rng, BAR_W } from './plan.mjs';
+import { CAR, carAt, beatAt, distAt, speedAt, rng, BAR_W } from './plan.mjs';
 
 const W = 1080, H = 1920, plan = await (await fetch('/out/plan.json')).json();
 const lerp = (a, b, u) => a + (b - a) * u, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); };
@@ -175,8 +175,16 @@ function makeWorld(name) {
     for (const x of [-1, 1]) M(new THREE.SphereGeometry(.38, 10, 8), new THREE.MeshBasicMaterial({ color: '#ff7a10' }), x * .95, 2.45, 0); const hl = M(new THREE.PlaneGeometry(7.5, 9), add(glowTex, .6), 0, .07, 0); hl.rotation.x = -Math.PI / 2; hl.renderOrder = 3; hl.material.color.set('#ff8a1f'); g.visible = false; sc.add(g); return { g, hl }; });
   const humo = [...Array(72)].map(() => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, fog: false })); m.renderOrder = 4; sc.add(m); return m; });
   let lluvia = null; if (name === 'tormenta') { const n = 1500, pos = new Float32Array(n * 6), base = [...Array(n)].map(() => [R() * 44 - 22, R() * 24, R() * 95]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); lluvia = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#a9c8ff', transparent: true, opacity: .75, fog: false, depthWrite: false })); lluvia.frustumCulled = false; lluvia.renderOrder = 5; lluvia.userData.base = base; sc.add(lluvia); }
+  // portico de salida con semaforo de carrera
+  let salida = null; if (name === plan.segs[0].env) {
+    const g = new THREE.Group(), M = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; }, metal = new THREE.MeshLambertMaterial({ color: '#2a2440' });
+    for (const x of [-1, 1]) M(new THREE.BoxGeometry(.7, 8, .7), metal, x * 9.3, 4, 0); M(new THREE.BoxGeometry(19.3, .6, .8), metal, 0, 8, 0);
+    const cuadros = tex(512, 32, (x, w, h) => { for (let i = 0; i < 32; i++) for (let j = 0; j < 2; j++) { x.fillStyle = (i + j) % 2 ? '#fff' : '#111'; x.fillRect(i * 16, j * 16, 16, 16); } }); M(new THREE.BoxGeometry(19.3, .7, .3), new THREE.MeshBasicMaterial({ map: cuadros }), 0, 8.55, .4);
+    M(new THREE.BoxGeometry(12.6, 3.7, .7), new THREE.MeshLambertMaterial({ color: '#0c0a16' }), 0, 6.1, .2);
+    const focos = [-4, 0, 4].map(x => { const l = M(new THREE.CircleGeometry(1.35, 28), new THREE.MeshBasicMaterial({ color: '#200' }), x, 6.1, .6), a = M(new THREE.PlaneGeometry(9, 9), add(glowTex, 0), x, 6.1, .75), s = M(new THREE.PlaneGeometry(9, 20), add(glowTex, 0), x, .08, 6); s.rotation.x = -Math.PI / 2; a.renderOrder = 6; s.renderOrder = 3; return { l, a, s }; });
+    sc.add(g); salida = { g, focos }; }
   const luz = new THREE.DirectionalLight('#dfe9ff', 0); luz.position.set(5, 20, -20); sc.add(luz);
-  return { e, sc, items, real, mir, road, streaks, barreras, humo, lluvia, luz };
+  return { e, sc, items, real, mir, road, streaks, barreras, humo, lluvia, luz, salida };
 }
 const worlds = {}; const cars = [...Array(8)].map(makeCar), ghost = cars.map(() => 0);
 
@@ -206,15 +214,27 @@ function drawHud(r, t, P) {
   const g = h.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(5,2,20,.62)'); g.addColorStop(1, 'rgba(5,2,20,0)'); h.fillStyle = g; h.fillRect(0, 0, W, 640);
   const v = h.createRadialGradient(W / 2, H / 2, 700, W / 2, H / 2, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,10,.55)'); h.fillStyle = v; h.fillRect(0, 0, W, H);
   const ev = t >= r.eventT && t < r.guessT, u0 = ev ? r.eventT : 0, lab = ev ? '¡ALERTA! TORMENTA' : 'NIVEL DIFÍCIL', tono = ev ? '#ff4438' : '#ffd23a'; h.font = '40px Russo'; const lw = h.measureText(lab).width + 64, lk = back((t - u0) / .25);
-  h.save(); h.translate(W / 2, 212); h.scale(lk, lk); h.fillStyle = tono; rr(-lw / 2, -36, lw, 72, 36); h.fill(); h.fillStyle = ev ? '#fff' : '#0d0820'; h.textAlign = 'center'; h.textBaseline = 'middle'; h.fillText(lab, 0, 3); h.restore();
-  h.fillStyle = 'rgba(255,255,255,.22)'; rr(270, 268, 540, 12, 6); h.fill(); h.fillStyle = tono; rr(270, 268, Math.max(12, 540 * cl(t / r.guessT)), 12, 6); h.fill();
+  h.save(); h.translate(W / 2, 178); h.scale(lk, lk); h.fillStyle = tono; rr(-lw / 2, -36, lw, 72, 36); h.fill(); h.fillStyle = ev ? '#fff' : '#0d0820'; h.textAlign = 'center'; h.textBaseline = 'middle'; h.fillText(lab, 0, 3); h.restore();
+  { // progreso: un autito que avanza hasta la meta
+    const x0 = 150, x1 = 884, y = 268, p = cl((t - r.goT) / (r.stopT + r.stopD * .5 - r.goT)), x = x0 + (x1 - x0) * p, bot = Math.sin(t * 26) * 1.6 * (p > 0 && p < 1);
+    h.fillStyle = 'rgba(10,6,24,.6)'; rr(x0 - 6, y - 14, x1 - x0 + 12, 28, 14); h.fill(); h.fillStyle = 'rgba(255,255,255,.28)'; rr(x0, y - 8, x1 - x0, 16, 8); h.fill();
+    h.fillStyle = tono; rr(x0, y - 8, Math.max(16, x - x0), 16, 8); h.fill(); h.fillStyle = 'rgba(255,255,255,.85)'; for (let k = x0 + 20; k < x1 - 60; k += 46) if (k > x + 60) h.fillRect(k, y - 2, 20, 4);
+    // bandera de meta
+    const fx = 900, fy = y - 50, ll = p >= 1 ? 1 + .12 * Math.abs(Math.sin(t * 9)) : 1; h.save(); h.translate(fx, y + 18); h.scale(ll, ll); h.fillStyle = '#fff'; rr(-4, -76, 8, 78, 4); h.fill(); for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) { const wv = Math.sin(t * 7 - a * .9) * 3 * (a / 4); h.fillStyle = (a + b) % 2 ? '#fff' : '#14101f'; h.fillRect(4 + a * 13, -74 + b * 13 + wv, 13.6, 13.6); } h.restore();
+    // autito
+    h.save(); h.translate(x, y - 6 + bot); h.scale(1.12, 1.12); if (p > 0 && p < 1) { h.strokeStyle = 'rgba(255,255,255,.75)'; h.lineWidth = 4; h.lineCap = 'round'; for (let k = 0; k < 3; k++) { const l = 16 + 12 * Math.abs(Math.sin(t * 17 + k * 2)); h.beginPath(); h.moveTo(-50, -12 + k * 11); h.lineTo(-50 - l, -12 + k * 11); h.stroke(); } }
+    h.lineJoin = 'round'; h.fillStyle = '#ff2a2a'; h.strokeStyle = '#0a0618'; h.lineWidth = 7; h.beginPath(); h.moveTo(-43, 8); h.lineTo(-43, -9); h.lineTo(-27, -12); h.lineTo(-14, -28); h.lineTo(9, -28); h.lineTo(23, -11); h.lineTo(41, -6); h.lineTo(43, 8); h.closePath(); h.stroke(); h.fill();
+    h.fillStyle = '#bfe9ff'; h.beginPath(); h.moveTo(-18, -12); h.lineTo(-10, -23); h.lineTo(-1, -23); h.lineTo(-1, -12); h.fill(); h.beginPath(); h.moveTo(4, -12); h.lineTo(4, -23); h.lineTo(8, -23); h.lineTo(16, -12); h.fill(); h.fillStyle = '#ffd84a'; h.fillRect(36, -4, 7, 6);
+    for (const k of [-24, 24]) { h.fillStyle = '#0a0618'; h.beginPath(); h.arc(k, 9, 11, 0, 7); h.fill(); h.fillStyle = '#d8d8e6'; h.beginPath(); h.arc(k, 9, 5, 0, 7); h.fill(); } h.restore();
+  }
+  if (t < r.goT + .5) { const n = Math.min(3, Math.floor(t + 1e-6)), ya = t >= r.goT, u = ya ? 1 - (t - r.goT) / .5 : Math.exp(-(t - n) * 3) * (n > 0) * .6 + n * .13; h.fillStyle = `rgba(4,2,16,${ya ? .16 * u : .16})`; h.fillRect(0, 0, W, H); const q = h.createRadialGradient(W / 2, 600, 60, W / 2, 600, 1150), c = ya ? '60,255,130' : '255,30,40'; q.addColorStop(0, `rgba(${c},${.2 * u})`); q.addColorStop(1, `rgba(${c},0)`); h.globalCompositeOperation = 'lighter'; h.fillStyle = q; h.fillRect(0, 0, W, H); h.globalCompositeOperation = 'source-over'; }
   if (t >= r.eventT && t < r.stopT) { const k = (.5 + .5 * Math.cos((t - r.eventT) * 9)) * Math.exp(-(t - r.eventT) * .55) * .75 + .1, q = h.createRadialGradient(W / 2, H / 2, 560, W / 2, H / 2, 1120); q.addColorStop(0, 'rgba(255,40,20,0)'); q.addColorStop(1, `rgba(255,40,20,${k})`); h.fillStyle = q; h.fillRect(0, 0, W, H); const z = rayoAt(t); if (z > .03) { h.fillStyle = `rgba(215,230,255,${z * .16})`; h.fillRect(0, 0, W, H); const n = rayos.filter(q => q <= t).length, R = rng(n * 31), dibuja = (x, y, fin, g) => { h.beginPath(); h.moveTo(x, y); while (y < fin) { x += (R() - .5) * 90; y += 24 + R() * 34; h.lineTo(x, y); if (g > 5 && R() < .16) { const X = x, Y = y; h.stroke(); dibuja(x, y, y + 150, 3); h.lineWidth = g; h.beginPath(); h.moveTo(X, Y); } } h.lineWidth = g; h.stroke(); }; if (z > .2) { h.save(); h.globalAlpha = Math.min(1, z * 1.3); h.strokeStyle = '#f2f6ff'; h.shadowColor = '#7fa8ff'; h.shadowBlur = 40; h.lineJoin = 'round'; h.lineWidth = 8; dibuja(n % 2 ? 170 : 900, -10, 560, 8); h.restore(); } } }
   const bt = beatAt(plan, t), pulse = Math.sin((bt.b + bt.f) * Math.PI);
   for (const c of r.cues) { const o = pop(t, c.a, c.b); if (o) c.ve.forEach((l, i) => txt(l, W / 2, 372 + i * 96, c.z, '#fff', o)); }
   // anillo objetivo
-  if (t < r.drain) { const p = P[r.target], o = pista(p[1]), c = proj(p[0] + o[0], .8 + o[1], p[1]), e = proj(p[0] + o[0] + 1.95, .8 + o[1], p[1]), rad = (e[0] - c[0]) * (1.05 + .07 * pulse), a = cl((r.drain - t) / .25); h.globalAlpha = a; h.lineWidth = 9; h.strokeStyle = '#fff'; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.stroke(); const by = c[1] - rad - 24 - 12 * Math.abs(pulse); h.fillStyle = '#fff'; h.beginPath(); h.moveTo(c[0] - 26, by - 34); h.lineTo(c[0] + 26, by - 34); h.lineTo(c[0], by); h.fill(); h.globalAlpha = 1; }
+  if (t < r.drain) { const p = P[r.target], o = pista(p[1]), c = proj(p[0] + o[0], .8 + o[1], p[1]), e = proj(p[0] + o[0] + 1.6, .8 + o[1], p[1]), rad = (e[0] - c[0]) * (1.05 + .07 * pulse), a = cl((r.drain - t) / .25); h.globalAlpha = a; h.lineWidth = 9; h.strokeStyle = '#fff'; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.stroke(); const by = c[1] - rad - 24 - 12 * Math.abs(pulse); h.fillStyle = '#fff'; h.beginPath(); h.moveTo(c[0] - 26, by - 34); h.lineTo(c[0] + 26, by - 34); h.lineTo(c[0], by); h.fill(); h.globalAlpha = 1; }
   // numeros
-  const nt = r.stopT + r.stopD * .8; if (t > nt) P.forEach((p, i) => { const num = r.numberOf[i], k = back((t - nt - num * .035) / .2); if (t < nt + num * .035) return; const o = pista(p[1]), c = proj(p[0] + o[0], 1.3 + o[1], p[1] + .5), win = t >= r.revealT && i === r.target; const dim = t >= r.revealT && !win; txt(String(num), c[0], c[1] - (win ? 95 * sm((t - r.revealT) / .2) : 0), win ? 128 : 74, win ? '#ffd84a' : '#fff', { k: win ? back((t - r.revealT) / .25) : k, a: dim ? .4 : 1 }); });
+  const nt = r.stopT + r.stopD * .8; if (t > nt) P.forEach((p, i) => { const num = r.numberOf[i], k = back((t - nt - num * .035) / .2); if (t < nt + num * .035) return; const o = pista(p[1]), c = proj(p[0] + o[0], 1.3 + o[1], p[1] + .5), win = t >= r.revealT && i === r.target; const dim = t >= r.revealT && !win; txt(String(num), c[0], c[1] - (win ? 95 * sm((t - r.revealT) / .2) : 0), win ? 128 : 64, win ? '#ffd84a' : '#fff', { k: win ? back((t - r.revealT) / .25) : k, a: dim ? .4 : 1 }); });
   if (t >= r.guessT && t < r.revealT) {
     const q = r.revealT - t, left = Math.ceil(q), f = 1 - (q % 1 || 1), y = 1540, k = back((t - r.guessT) / .25);
     h.save(); h.translate(W / 2, y); h.scale(k, k); h.lineWidth = 20; h.strokeStyle = 'rgba(10,6,24,.8)'; h.fillStyle = 'rgba(10,6,24,.75)'; h.beginPath(); h.arc(0, 0, 104, 0, 7); h.fill(); h.stroke(); h.strokeStyle = '#ffd23a'; h.lineCap = 'round'; h.beginPath(); h.arc(0, 0, 104, -Math.PI / 2, -Math.PI / 2 + 6.283 * cl(q / r.guessD)); h.stroke(); h.restore();
@@ -238,10 +258,12 @@ function frame(t, solo) {
   cam.position.set(o17[0] * .8 + Math.sin(t * .6) * .5 + Math.sin(t * 37) * tv * vn, 14.2 + o17[1] * .9 + Math.sin(t * .45) * .5 + Math.sin(t * 43 + 1) * tv * vn, 17.2);
   cam.lookAt(mira[0] * .55, mira[1] * .55, -17.5); cam.rotation.z += cl(-curva * .42, -.13, .13) * cl(vn); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   for (const it of w.items) { const z = 26 - (((it.z0 - D) % it.L) + it.L) % it.L; it.o.position.z = z; if (it.m) it.m.position.z = z; }
-  w.road.material.uniforms.line.value = D - r.dist[Math.round((r.stopT + r.stopD * .62) * 120)] - 21.5;
+  w.road.material.uniforms.line.value = D < 90 ? D - 25 : D - r.dist[Math.round((r.stopT + r.stopD * .62) * 120)] - 2.2;
+  const previa = t < r.goT, luces = previa ? Math.min(3, Math.floor(t + 1e-6)) : 0;
+  if (w.salida) { const { g, focos } = w.salida, z = D - 28, o = pista(z), a = rumbo(z); g.visible = z < 12; g.position.set(o[0], o[1] + 26 * Math.max(0, t - r.goT - .45) ** 2, z); g.rotation.set(0, -Math.atan(a[0]), 0); focos.forEach((f, i) => { const on = !previa || i < luces, c = !on ? '#2a0508' : previa ? '#ff0812' : '#14f060', k = previa && i === luces - 1 ? 1 + .8 * Math.exp(-(t - luces) * 6) : 1; f.l.material.color.set(c).multiplyScalar(on ? 1.35 * k : 1); f.a.material.color.set(c); f.a.material.opacity = on ? .5 * k * cl(1 - (t - r.goT - .4) / .5) : 0; f.s.material.color.set(c); f.s.material.opacity = on ? .38 * k * cl(1 - (t - r.goT - .3) / .5) : 0; }); }
   for (const q of w.streaks) { const u = q.userData, z = 14 - (((u.z - D * 1.5) % 160) + 160) % 160, o = pista(z); q.position.set(u.x + o[0], u.y + o[1], z); q.scale.y = .2 + vn * 1.1; q.material.opacity = .4 * cl(vn - .1); q.visible = vn > .1; }
   w.barreras.forEach((b, i) => { const q = r.obs[i], z = -13 + D - q.D; b.g.visible = z > -230 && z < 22; const o = pista(z), a = rumbo(z); b.g.position.set(q.x + o[0], o[1], z); b.g.rotation.set(Math.atan(a[1]), -Math.atan(a[0]), 0); b.hl.material.opacity = .35 + .45 * (Math.sin(t * 22) > 0 ? 1 : 0); });
-  w.luz.intensity = rayo * 2.2;
+  w.luz.intensity = previa ? luces * .9 : ev ? rayo * 2.2 : t < r.goT + .8 ? 3 * (1 - (t - r.goT) / .8) : 0; w.luz.color.set(previa ? '#ff2030' : ev ? '#dfe9ff' : '#40ff90');
   if (w.lluvia) { const { base } = w.lluvia.userData, a = w.lluvia.geometry.attributes.position; base.forEach(([x, y, z], i) => { const yy = ((y - t * 34) % 24 + 24) % 24, zz = 14 - (((z - D * .75) % 95) + 95) % 95, k = .045 * (.3 + v * .75) * .5; a.setXYZ(i * 2, x, yy, zz); a.setXYZ(i * 2 + 1, x + .12, yy + 1.5, zz - k); }); a.needsUpdate = true; }
   const vel = (i, t) => { const a = carAt(r, i, t - .04), b = carAt(r, i, t + .04); return [(b[0] - a[0]) / .08, (b[1] - a[1]) / .08]; };
   const P = r.T.map((_, i) => carAt(r, i, t)), k0 = sg.fase === 'mix' ? gi * 2 + Math.floor((t - sg.t + 1e-6) / (sg.beat * 8)) : 0, common = stop ? SAME[0] : CYCLE[(k0 + 4) % CYCLE.length === 0 || k0 < 3 ? 0 : k0 % CYCLE.length];
@@ -249,15 +271,15 @@ function frame(t, solo) {
   cars.forEach((c, i) => {
     if (c.g.parent !== w.sc) w.sc.add(c.g);
     const p = P[i], [vx, vz] = vel(i, t), [px, pz] = vel(i, t - .12), az = (vz - pz) / .12, o = pista(p[1]), a = rumbo(p[1]), firme = 1 - sm((t - r.stopT - r.stopD * .5) / (r.stopD * .3));
-    c.g.position.set(p[0] + o[0], o[1], p[1]); c.g.rotation.set(Math.atan(a[1]), -Math.atan(a[0]), cl(curva * .05, -.05, .05), 'YXZ');
-    c.b.rotation.y = cl(-(vx * .036 + (vx - px) / .12 * .0035) * firme, -.62, .62); c.b.rotation.z = cl((vx - px) / .12 * .0032 + vx * .006, -.17, .17); c.b.rotation.x = cl(-az * .0016 - vz * .002, -.07, .07) - (stop ? .05 * firme * cl(vn) : 0); c.b.position.y = Math.abs(Math.sin(t * 23 + i * 2)) * .03 * vn;
+    c.g.scale.setScalar(CAR.k); c.g.position.set(p[0] + o[0], o[1], p[1]); c.g.rotation.set(Math.atan(a[1]), -Math.atan(a[0]), cl(curva * .05, -.05, .05), 'YXZ');
+    c.b.rotation.y = cl(-(vx * .036 + (vx - px) / .12 * .0035) * firme, -.62, .62); c.b.rotation.z = cl((vx - px) / .12 * .0032 + vx * .006, -.17, .17); c.b.rotation.x = cl(-az * .0016 - vz * .002, -.07, .07) - (stop ? .05 * firme * cl(vn) : 0); c.b.position.y = Math.abs(Math.sin(t * 23 + i * 2)) * .03 * vn + (previa ? Math.abs(Math.sin(t * 41 + i * 1.7)) * .035 : 0);
     const hot = i === r.target && (t < r.drain || t >= r.revealT), dim = t >= r.revealT && !hot; col.set(hot ? HOT : common); if (dim) col.multiplyScalar(.22);
-    const nitro = cl((-vz - 3) / 9), freno = stop ? 1 : cl((vz - 1.5) / 5);
+    const nitro = cl((-vz - 3) / 9), freno = stop || previa ? 1 : cl((vz - 1.5) / 5);
     c.paint.color.copy(col); c.paint.emissive.copy(col).multiplyScalar(dim ? .02 : hot ? .32 : ev ? .2 : .13); c.tail.material.color.set('#ff1830').multiplyScalar(.9 + 2.2 * freno);
     c.glow.material.color.copy(col2.copy(col)); c.glow.material.opacity = dim ? .05 : hot ? .8 : .3 + .16 * beat; c.jet.material.color.setRGB(1, .75, .45).multiplyScalar((.2 + 1.4 * cl(vn)) * (.5 + 1.8 * nitro));
     const len = (5.5 + 8 * nitro) * cl(vn, 0, 1.3) * (.92 + .08 * Math.sin(t * 60 + i)); c.trails.forEach(q => { q.visible = len > .3; q.scale.y = len; q.position.z = 2.1 + len / 2; q.position.y = .4; q.material.color.copy(col); q.material.opacity = .5 + .4 * nitro; }); c.beam.material.opacity = dim ? .03 : ev ? .55 : .3;
     // humo de derrape: cada bocanada nace donde el auto derrapo y se queda atras
-    for (let k = 1; k <= 9; k++) { const m = w.humo[nh++], q = t - (k - 1 + (t * 28 % 1)) / 28, u = t - q, [hx] = q > 0 ? vel(i, q) : [0], lat = cl((Math.abs(hx) - 5) / 6) + (q > r.stopT && q < r.stopT + r.stopD * .6 ? .8 : 0); if (lat <= .02 || q <= 0) { m.visible = false; continue; } const b = carAt(r, i, q), z = b[1] + 1.7 + (D - distAt(r, q)) * .55, oo = pista(z); m.visible = z < 13; m.position.set(b[0] + oo[0] + Math.sin(k * 7 + i) * .3, .45 + u * 2 + oo[1], z); m.scale.setScalar(1.1 + u * 9); m.material.opacity = .34 * cl(lat) * cl(1 - u / .32); m.material.color.set(ev ? '#9fb6dd' : '#e9dcff'); }
+    for (let k = 1; k <= 9; k++) { const m = w.humo[nh++], q = t - (k - 1 + (t * 28 % 1)) / 28, u = t - q, [hx] = q > 0 ? vel(i, q) : [0], lat = cl((Math.abs(hx) - 5) / 6) + (q > r.stopT && q < r.stopT + r.stopD * .6 ? .8 : 0) + (q > r.goT - .5 && q < r.goT + .8 ? .9 : 0); if (lat <= .02 || q <= 0) { m.visible = false; continue; } const b = carAt(r, i, q), z = b[1] + 1.3 + (D - distAt(r, q)) * .55, oo = pista(z); m.visible = z < 13; m.position.set(b[0] + oo[0] + Math.sin(k * 7 + i) * .3, .45 + u * 2 + oo[1], z); m.scale.setScalar(.9 + u * 7.5); m.material.opacity = .34 * cl(lat) * cl(1 - u / .32); m.material.color.set(ev ? '#9fb6dd' : '#e9dcff'); }
   });
   if (solo) return cars.map((c, i) => { const q = pista(P[i][1]), f = [-1, 1].map(k => proj(P[i][0] + q[0] + k, .8 + q[1], P[i][1])); return [f[0][0], f[1][0], f[0][1]]; });
   rp.scene = w.sc; bloom.strength = .42 + .14 * beat ; comp.render(1 / 60); drawHud(r, t, P);

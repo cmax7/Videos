@@ -3,7 +3,7 @@ import json, subprocess, sys, os, functools
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
 T = json.loads(subprocess.check_output(['node', os.path.join(here, 'timeline.mjs')]))
-SR = 44100; N = int(T['duration'] * SR); rnd = np.random.default_rng(7); VOZ = sys.argv[2] if len(sys.argv) > 2 else 'alex'
+SR = 44100; N = int(T['duration'] * SR); rnd = np.random.default_rng(7); VOZ = sys.argv[2] if len(sys.argv) > 2 else 'st5'
 bus = {k: np.zeros((N, 2)) for k in ('drum', 'bass', 'lead', 'pad', 'fx', 'voz')}
 hz = lambda m: 440 * 2 ** ((m - 69) / 12); tt = lambda d: np.arange(int(d * SR)) / SR
 def put(b, x, t, g=1., pan=0.):
@@ -59,7 +59,7 @@ kicks = []; UPS = [0, 2, 3]
 for b0 in [b for b in T['beats'] if b['b'] == 0]:
     t, B, fase, bar = b0['t'], b0['d'], b0['fase'], b0['bar']; r = T['rounds'][b0['r']]; lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
     k = next((i for i, s in enumerate(mixes) if abs(s['t'] - t) < 1e-6 or s['t'] < t < s['t'] + s['d'] - 1e-6), -1) if fase == 'mix' else -1
-    I = {'show': .35, 'mix': .7 + .12 * max(k, 0), 'stop': 0, 'guess': 0, 'reveal': .6}[fase]     # intensidad
+    I = {'intro': 0, 'show': .5, 'mix': .7 + .12 * max(k, 0), 'stop': 0, 'guess': 0, 'reveal': .6}[fase]     # intensidad
     ev = b0['evento']; pre = fase == 'mix' and not ev and k == len(mixes) - 2 and bar == b0['bars'] - 1; up = UPS[lv] + 3 * (t >= T['event'] - 1e-6); gd = GR[bar % 4]; root = nota(gd, -2) + up; ch = tuple(nota(gd + q) + up for q in (0, 2, 4)); ult = fase == 'mix' and bar == b0['bars'] - 1
     s16 = B / 4
     if fase in ('show', 'mix', 'reveal'):
@@ -87,6 +87,13 @@ for b0 in [b for b in T['beats'] if b['b'] == 0]:
                 if q < hueco: put('pad', stab(ch, round(s16 * 1.9, 4), int(2200 + 3800 * I)), t + q * s16, .34 + .16 * I)
         if ult:
             for q in range(8, 14): put('drum', C, t + q * s16, .2 + .05 * (q - 8)); put('drum', C, t + (q + .5) * s16, .12 + .04 * (q - 8))
+    if fase == 'intro':   # salida: latido, bajo lejano y melodia apenas insinuada
+        for q in range(4): put('drum', K, t + q * B, .55); put('drum', K, t + (q + .3) * B, .3)
+        for q, g in enumerate(RIFF[bar % 2]):
+            if g is not None: put('lead', bell(nota(g + gd) + up), t + q * s16, .3)
+        d = 4 * B; x = tt(d); put('pad', np.tanh(1.6 * filt(saw(hz(38 + up), x) + saw(hz(38 + up) * 1.006, x) + .6 * saw(hz(45 + up), x), 700)) * env(x, d, .05, .05), t, .4)
+        if bar == b0['bars'] - 1:
+            for q in range(8, 16): put('drum', C, t + q * s16, .1 + .05 * (q - 8))
     if fase == 'guess':
         for q in range(4): put('drum', K, t + q * B, .5); put('drum', K, t + (q + .3) * B, .3)
         for q in range(8): put('fx', tone(1900 if q % 2 else 2500, .05, 60), t + q * B / 2, .12)
@@ -94,7 +101,11 @@ for b0 in [b for b in T['beats'] if b['b'] == 0]:
 
 for r in T['rounds']:
     lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
-    put('fx', impact(), r['t0'], .55)
+    go = T['go']
+    for k in (1, 2, 3): put('fx', tone(740, .32, 7), go - 4 + k, .26); put('fx', tone(1480, .2, 12), go - 4 + k, .08)      # luces rojas
+    put('fx', tone(1480, .9, 3.2), go, .3); put('fx', tone(2220, .7, 4), go, .18); put('fx', impact(), go, .5); put('fx', sweep(1.6, 300, 9000, True), go - 1.6, .45)
+    t = tt(go + .05); rev = 62 + sum(95 * np.exp(-((t - c) / .2) ** 2) for c in (.55, 1.5, 2.5)) + 150 / (1 + np.exp(-(t - go + .55) * 9)); ph = np.cumsum(rev) / SR   # acelerones en la parrilla
+    mot = np.tanh(2 * ((ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1))) * (.35 + .65 * (rev - 62) / 150).clip(.35, 1); put('fx', filt(mot, [90, 1500], 'band') * np.minimum(t / .1, 1), 0, .11)
     for s in mixes:
         if s['evento']: put('fx', impact(), s['t'] + .02, .6)
         put('fx', impact(), s['t'], .85); d = min(4 * s['beat'], 2.); put('fx', sweep(d, 300, 9000, True), s['t'] - d, .5)
@@ -129,10 +140,11 @@ if VOZ != 'no':
     for r in T['rounds']:
         for i, c in enumerate(r['cues']):
             sig = r['cues'][i + 1]['a'] if i + 1 < len(r['cues']) else r['t1']
-            golpes = [r['reveal'], r['stop']] + [m['t'] for m in r['segs'] if m['fase'] == 'mix'] + ([r['t0']] if r['i'] else [])
+            golpes = [r['reveal'], r['stop']] + [T['go']] + [m['t'] for m in r['segs'] if m['fase'] == 'mix'] + ([r['t0']] if r['i'] else [])
             ini = .24 if min(abs(c['a'] - g) for g in golpes) < .01 else .06
             if abs(c['a'] - T['event']) < .01: ini = .6  # deja pasar el trueno
-            x = decir(c['di'], sig - c['a'] - ini - .06, VOZ); put('voz', x, c['a'] + ini, 1.15); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
+            if abs(c['a'] - T['go']) < .01 or abs(c['a'] - r['stop']) < .01: ini = .42
+            x = decir(c['di'], sig - c['a'] - ini - .06, VOZ); put('voz', x, c['a'] + ini, 1.0 if c['a'] > T['go'] else .72); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
 
 duck = np.ones(N); e = 1 - .62 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for k in kicks: i = int(k * SR); q = e[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
@@ -140,7 +152,12 @@ va = np.abs(bus['voz']).max(1); va = sg.sosfiltfilt(sg.butter(1, 5, fs=SR, outpu
 ir = noise((int(1.2 * SR) * 2)).reshape(-1, 2) * np.exp(-tt(1.2) * 5)[:, None]; ir = filt(filt(ir, 7000), 400, 'high'); ir /= np.sqrt((ir ** 2).sum(0))
 wet = sg.oaconvolve(bus['lead'] + .8 * bus['pad'] + .5 * bus['fx'], ir, axes=0)[:N]
 mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * .8 + wet * .2) * duck[:, None]
-mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .35 * va)[:, None]
-mx = filt(mus * vd + bus['voz'] * 1.0, 32, 'high'); mx = np.tanh(mx * 1.15)
+# la musica empieza baja y apagada, y se abre poco a poco
+seg = {(s['fase'], i): s for i, s in enumerate(T['rounds'][0]['segs'])}; mz = [s for s in T['rounds'][0]['segs'] if s['fase'] == 'mix']; ts = np.arange(N) / SR
+px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['duration']]
+nivel = np.interp(ts, px, [.13, .24, .42, .54, .72, .8, .92, .92]); brillo = np.interp(ts, px, [0, .06, .22, .5, .92, 1, 1, 1])[:, None]
+mus = (filt(mus, 420, o=2) * (1 - brillo) * 1.15 + mus * brillo) * nivel[:, None]
+mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .55 * va)[:, None]
+mx = filt(mus * vd + bus['voz'] * 1.0, 32, 'high'); mx = np.tanh(mx * .82)
 f = int(.012 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .87 / np.abs(mx).max()
 wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
