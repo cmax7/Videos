@@ -1,3 +1,5 @@
 node_modules/
 out/
 puente.local.json
+.voz/
+__pycache__/

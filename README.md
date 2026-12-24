@@ -5,7 +5,8 @@ Videos verticales 1080x1920 hechos solo con código: 3D (three.js), coreografía
 - `engine/plan.mjs`: guion, niveles y coreografía (cambia `VIDEO` y las `seed` para un video nuevo)
 - `engine/check.mjs`: comprueba que los autos no se solapan y que la respuesta es correcta
 - `engine/scene.mjs`: mundos, autos y textos
-- `engine/audio.py`: música y efectos sincronizados al compás (necesita numpy y scipy)
+- `engine/audio.py`: música y efectos sincronizados al compás (phonk que acelera por tramos)
+- `engine/voz.py`: narrador local y gratuito, Kokoro, Apache 2.0 (instalar con `sh engine/voz-instalar.sh`)
 - `engine/render.mjs`: render cuadro por cuadro (necesita Playwright y ffmpeg)
 
 ```
@@ -13,11 +14,11 @@ npm ci
 node engine/check.mjs
 node engine/render.mjs still 0.6 9.5
 node engine/render.mjs video 60 4
-python3 engine/audio.py out/audio.wav
-ffmpeg -i out/autos-01-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/autos-01.mp4
+python3 engine/audio.py out/audio.wav alex   # voces: alex, santa, dora, no
+ffmpeg -i out/autos-02-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/autos-02.mp4
 ```
 
 ## Subir a Drive
 
-`node engine/subir.mjs out/autos-01.mp4` sube archivos de cualquier tamaño a la carpeta "Videos Reto HD".
+`node engine/subir.mjs out/autos-02.mp4` sube archivos de cualquier tamaño a la carpeta "Videos Reto HD".
 Necesita `puente.local.json` en la raíz (contiene la clave: no se sube a git). Hay una copia en Drive, en "Videos Reto".
