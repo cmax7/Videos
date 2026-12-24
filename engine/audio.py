@@ -135,6 +135,7 @@ for r in T['rounds']:
     put('fx', sweep(2., 300, 10000, True), r['reveal'] - 2, .55); put('fx', impact(), r['reveal'], .9)
     for k, m in enumerate([74, 78, 81, 86, 90]): put('fx', tone(hz(m + UPS[lv] + 3), 1.1, 4), r['reveal'] + k * .11, .26, (k - 2) * .25)
 
+dicho = []
 if VOZ != 'no':
     from voz import decir
     for r in T['rounds']:
@@ -144,7 +145,7 @@ if VOZ != 'no':
             ini = .24 if min(abs(c['a'] - g) for g in golpes) < .01 else .06
             if abs(c['a'] - T['event']) < .01: ini = .6  # deja pasar el trueno
             if abs(c['a'] - T['go']) < .01 or abs(c['a'] - r['stop']) < .01: ini = .42
-            x = decir(c['di'], sig - c['a'] - ini - .06, VOZ); put('voz', x, c['a'] + ini, 1.0 if c['a'] > T['go'] else .72); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
+            x = decir(c['di'], sig - c['a'] - ini - .06, VOZ); x = x * min(1.6, .27 / np.sqrt((x[np.abs(x) > .05] ** 2).mean())); dicho.append((int((c['a'] + ini) * SR), int((c['a'] + ini) * SR) + len(x))); put('voz', x, c['a'] + ini, 1.0 if c['a'] > T['go'] else .72); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
 
 duck = np.ones(N); e = 1 - .62 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for k in kicks: i = int(k * SR); q = e[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
@@ -155,10 +156,20 @@ wet = sg.oaconvolve(bus['lead'] + .8 * bus['pad'] + .5 * bus['fx'], ir, axes=0)[
 mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * .8 + wet * (.2 + .55 * tun)) * duck[:, None]
 # la musica empieza baja y apagada, y se abre poco a poco
 seg = {(s['fase'], i): s for i, s in enumerate(T['rounds'][0]['segs'])}; mz = [s for s in T['rounds'][0]['segs'] if s['fase'] == 'mix']; ts = np.arange(N) / SR
-px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['duration']]
-nivel = np.interp(ts, px, [.13, .24, .42, .54, .72, .8, .92, .92]); brillo = np.interp(ts, px, [0, .06, .22, .5, .92, 1, 1, 1])[:, None]
+px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['rounds'][0]['reveal'] + 1.2, T['rounds'][0]['cues'][-1]['a'], T['duration']]
+nivel = np.interp(ts, px, [.13, .24, .42, .54, .72, .8, .92, .92, .5, .5]); brillo = np.interp(ts, px, [0, .06, .22, .5, .92, 1, 1, 1, .8, .8])[:, None]
 mus = (filt(mus, 420, o=2) * (1 - brillo) * 1.15 + mus * brillo) * nivel[:, None]
 mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .8 * va)[:, None]
+def sobre(m):  # dB de la voz sobre la musica, en la banda donde se entiende el habla
+    b = lambda x: filt(filt(x, 300, 'high'), 4000); V, M = b(bus['voz']).mean(1), b(m).mean(1); r = []
+    for i, j in dicho: r.append(20 * np.log10(np.sqrt((V[i:j] ** 2).mean()) / np.sqrt((M[i:j] ** 2).mean())))
+    return r
+if VOZ != 'no':  # cada frase baja la musica lo justo para entenderse; en el cierre, mas
+    C = [c for r in T['rounds'] for c in r['cues']]; antes = sobre(mus * vd)
+    for k, (c, d) in enumerate(zip(C, antes)):
+        falta = min(9, max(0, (11 if k == len(C) - 1 else 6) - d)); i, j = dicho[k]; m = np.zeros(N); m[max(0, i - int(.05 * SR)):j + int(.05 * SR)] = 1
+        vd = vd * (10 ** (-falta * sg.sosfiltfilt(sg.butter(1, 5, fs=SR, output='sos'), m).clip(0, 1) / 20))[:, None]
+    print('antes de ajustar:', ' '.join(f'{d:.1f}' for d in antes)); print('voz sobre musica (dB):', ' '.join(f"{c['di'][:12]}={d:.1f}" for c, d in zip([c for r in T['rounds'] for c in r['cues']], sobre(mus * vd))))
 mx = filt(mus * vd + bus['voz'] * 1.0, 32, 'high'); mx = np.tanh(mx * .82)
 f = int(.012 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .87 / np.abs(mx).max()
 wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))

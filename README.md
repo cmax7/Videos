@@ -14,7 +14,7 @@ npm ci
 node engine/check.mjs
 node engine/render.mjs still 0.6 9.5
 node engine/render.mjs video 60 4
-python3 engine/audio.py out/audio.wav st5   # voces: st0..st9, alex, santa, dora, no
+python3 engine/audio.py out/audio.wav Fenrir   # voz oficial (Google); locales: st0..st9, alex, santa, dora, no
 ffmpeg -i out/autos-05-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/autos-05.mp4
 ```
 
