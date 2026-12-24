@@ -1,16 +1,18 @@
+// JUEGO=vasos elige el juego (sin nada: autos).
 // node engine/render.mjs still 1.0 5.5 ...   |   node engine/render.mjs video [fps] [workers]
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { spawn, execFileSync } from 'child_process'; import { createRequire } from 'module';
-import { VIDEO } from './plan.mjs'; import { plan } from './guion.mjs'; const P = plan();
+const J = process.env.JUEGO && process.env.JUEGO !== 'autos' ? process.env.JUEGO + '/' : '', { VIDEO } = await import(`./${J}plan.mjs`), P = (await import(`./${J}guion.mjs`)).plan();
 const require = createRequire(import.meta.url), { chromium } = require('playwright');
 const root = path.resolve(import.meta.dirname, '..'), out = path.join(root, 'out'); fs.mkdirSync(out, { recursive: true });
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
 const srv = http.createServer((q, s) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); });
-await new Promise(r => srv.listen(0, '127.0.0.1', r)); const url = `http://127.0.0.1:${srv.address().port}/engine/index.html`;
+await new Promise(r => srv.listen(0, '127.0.0.1', r)); const url = `http://127.0.0.1:${srv.address().port}/engine/${J}index.html`;
 async function open() { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage(); p.on('console', m => ['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver/.test(m.text()) && console.log(m.text())); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(url); await p.waitForFunction('window.ready', null, { timeout: 60000 }); const w = await p.evaluate(() => window.answers.join()), n = String(P.answer); if (w !== n) throw new Error('plan distinto: ' + w + ' vs ' + n); return { b, p }; }
 const [mode, ...a] = process.argv.slice(2);
-if (mode === 'still') { const { b, p } = await open(); for (const t of a) { const s = Date.now(); fs.writeFileSync(path.join(out, `still_${t}.jpg`), Buffer.from(await p.evaluate(t => window.shot(t), +t), 'base64')); console.log(t, Date.now() - s, 'ms'); } await b.close(); }
+if (mode === 'still') { const { b, p } = await open(); for (const t of a) { const s = Date.now(); fs.writeFileSync(path.join(out, `still_${J ? J.slice(0, -1) + '_' : ''}${t}.jpg`), Buffer.from(await p.evaluate(t => window.shot(t), +t), 'base64')); console.log(t, Date.now() - s, 'ms'); } await b.close(); }
 else if (mode === 'encuadre') { // ningun auto debe salirse de la pantalla
-  const { b, p } = await open(), q = await p.evaluate(d => { const o = []; for (let t = 0; t < d; t += .05) o.push([t, encuadre(t)]); return o; }, P.duration); let fuera = 0, rojo = 0, mx = 0; for (const [t, c] of q) c.forEach((e, i) => { const x = Math.max(-e[0], e[1] - 1080, 0); if (x > 0) { fuera++; if (i === P.target) rojo++; mx = Math.max(mx, x); } });
+  const { b, p } = await open(), q = await p.evaluate(d => { const o = []; for (let t = 0; t < d; t += .05) o.push([t, encuadre(t)]); return o; }, P.duration); let fuera = 0, rojo = 0, mx = 0; for (const [t, c] of q) c.forEach((e, i) => { const x = Math.max(-e[0], e[1] - 1080, 0); if (x > 0 && !(e[4] < -.05)) { fuera++; if (i === P.target) rojo++; mx = Math.max(mx, x); } });
+  if (J) { const w = {}; for (const [t, c] of q) c.forEach((e, i) => { const x = Math.max(-e[0], e[1] - 1080, 0); if (x > 4 && !(e[4] < -.05)) { const k = Math.floor(t); w[k] = Math.max(w[k] || 0, Math.round(x)); } }); console.log('por segundo (px):', JSON.stringify(w)); console.log('alto max/min de vasos:', Math.min(...q.filter(([t]) => t < P.revealT).flatMap(([, c]) => c.map(e => e[2]))).toFixed(0), Math.max(...q.filter(([t]) => t < P.revealT).flatMap(([, c]) => c.filter(e => !(e[4] < -.05)).map(e => e[3]))).toFixed(0)); }
   console.log(`encuadre: ${q.length} instantes, autos cortados ${fuera}, objetivo cortado ${rojo}, exceso max ${mx.toFixed(0)} px`); await b.close(); }
 else {
   const fps = +(a[0] || 60), N = +(a[1] || 4), total = Math.round(P.duration * fps), parts = []; let done = 0; const t0 = Date.now();

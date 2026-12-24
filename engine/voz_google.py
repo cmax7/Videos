@@ -4,8 +4,8 @@ import base64, hashlib, warnings, json, os, subprocess, sys, urllib.request, url
 import numpy as np, scipy.io.wavfile as wf, scipy.signal as sg
 warnings.filterwarnings('ignore', category=wf.WavFileWarning)
 AQUI = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(AQUI, '..', '.voz', 'google'); BANCO = os.path.join(AQUI, '..', 'voces'); MODELO = 'gemini-3.8-flash-tts'
-BASE = 'Español latino neutro. Joven, cercano, espontáneo, ritmo rápido, comentarista de carreras. '
-ESTILOS = [  # direccion por frase (la primera palabra clave que aparezca en la frase)
+JUEGO = os.environ.get('JUEGO', 'autos'); BASE = 'Español latino neutro. Joven, cercano, espontáneo, ritmo rápido, ' + ('comentarista de carreras. ' if JUEGO == 'autos' else 'presentador de un juego. ')
+ESTILOS = [('Empezamos', 'Grito de salida, explosivo.'), ('Todos los vasos', 'Sorpresa divertida.'), ('No la pierdas', 'Cómplice, tenso, casi en voz baja.'), ('Llegan', 'Sorpresa y emoción.'), ('Tranqui', 'Relajado, cómplice, con una sonrisa.'), ('gira', 'Advertencia urgente y divertida.'), ('concéntrate', 'Tensión que sube.'), ('la luz!', 'Muy sorprendido, intenso.'), ('rindas', 'Animando con mucha urgencia.'),  # direccion por frase (la primera palabra clave que aparezca en la frase)
     ('Puedes', 'Desafiante y con picardía, como retando a un amigo.'), ('Arrancan', 'Grito de salida, explosivo.'), ('iguales', 'Sorpresa divertida.'),
     ('barrera', 'Advertencia urgente.'), ('túnel', 'Intriga y emoción creciente.'), ('pierdas', 'Cómplice, tenso, casi en voz baja.'), ('Salieron', 'Eufórico, acelerado.'),
     ('casi', 'Tensión que sube.'), ('Tormenta', 'Susto y alarma, muy intenso.'), ('sueltes', 'Animando con mucha urgencia.'), ('Alto', 'Clímax, casi gritando.'),
@@ -14,7 +14,7 @@ ESTILOS = [  # direccion por frase (la primera palabra clave que aparezca en la 
 estilo = lambda f: BASE + next((e for k, e in ESTILOS if k in f), 'Enérgico.')
 
 def frases():
-    T = json.loads(subprocess.check_output(['node', os.path.join(AQUI, 'timeline.mjs')])); return [c['di'] for r in T['rounds'] for c in r['cues']]
+    T = json.loads(subprocess.check_output(['node', os.path.join(AQUI, '' if JUEGO == 'autos' else JUEGO, 'timeline.mjs')])); return [c['di'] for r in T['rounds'] for c in r['cues']]
 
 def pedir(voz, F):
     partes = [{'text': f + (' <long pause>' if i < len(F) - 1 else ''), 'speechMetadata': {'style': estilo(f)}} for i, f in enumerate(F)]; txt = json.dumps(partes, ensure_ascii=False); f = os.path.join(CACHE, f"{voz}-{hashlib.md5((MODELO + txt).encode()).hexdigest()[:8]}.wav")

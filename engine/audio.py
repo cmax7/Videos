@@ -2,7 +2,8 @@
 import json, subprocess, sys, os, functools
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
-T = json.loads(subprocess.check_output(['node', os.path.join(here, 'timeline.mjs')]))
+JUEGO = os.environ.get('JUEGO', 'autos'); AUTOS = JUEGO == 'autos'
+T = json.loads(subprocess.check_output(['node', os.path.join(here, '' if AUTOS else JUEGO, 'timeline.mjs')]))
 SR = 44100; N = int(T['duration'] * SR); rnd = np.random.default_rng(7); VOZ = sys.argv[2] if len(sys.argv) > 2 else 'st5'
 bus = {k: np.zeros((N, 2)) for k in ('drum', 'bass', 'lead', 'pad', 'fx', 'voz')}
 hz = lambda m: 440 * 2 ** ((m - 69) / 12); tt = lambda d: np.arange(int(d * SR)) / SR
@@ -52,9 +53,11 @@ def sweep(d, lo, hi, up=False):
 def tone(f, d, dec=8): t = tt(d); return (np.sin(2 * np.pi * f * t) + .35 * np.sin(4 * np.pi * f * t)) * np.exp(-t * dec) * np.minimum(t / .003, 1)
 def impact(): t = tt(1.5); return np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(42 + 130 * np.exp(-t * 12)) / SR) * np.exp(-t * 3.2)) + .5 * filt(noise(len(t)), [200, 6000], 'band') * np.exp(-t * 6)
 
-SC = [0, 2, 3, 5, 7, 8, 10]; nota = lambda g, o=0: 62 + 12 * (g // 7 + o) + SC[g % 7]   # re menor
+KB = 0 if AUTOS else 2   # cada juego tiene su tono y su melodia
+SC = [0, 2, 3, 5, 7, 8, 10]; nota = lambda g, o=0: 62 + KB + 12 * (g // 7 + o) + SC[g % 7]   # menor
 GR = [0, 0, -2, -1]                                                                     # Rem Rem Sib Do
 RIFF = [[0, None, 0, 7, None, 6, None, 4, None, 4, 5, 4, None, 3, 2, None], [0, None, 0, 7, None, 6, None, 4, 8, None, 7, None, 6, 4, 5, 6]]
+if not AUTOS: GR = [0, -1, -2, -1]; RIFF = [[0, None, 4, None, 7, None, 4, 6, None, 5, None, 4, 2, None, 4, None], [0, None, 4, None, 7, None, 9, 8, None, 7, None, 6, 4, None, 2, 4]]
 kicks = []; UPS = [0, 2, 3]
 for b0 in [b for b in T['beats'] if b['b'] == 0]:
     t, B, fase, bar = b0['t'], b0['d'], b0['fase'], b0['bar']; r = T['rounds'][b0['r']]; lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
@@ -93,49 +96,55 @@ for b0 in [b for b in T['beats'] if b['b'] == 0]:
         for q in range(4): put('drum', K, t + q * B, .55); put('drum', K, t + (q + .3) * B, .3)
         for q, g in enumerate(RIFF[bar % 2]):
             if g is not None: put('lead', bell(nota(g + gd) + up), t + q * s16, .3)
-        d = 4 * B; x = tt(d); put('pad', np.tanh(1.6 * filt(saw(hz(38 + up), x) + saw(hz(38 + up) * 1.006, x) + .6 * saw(hz(45 + up), x), 700)) * env(x, d, .05, .05), t, .4)
+        d = 4 * B; x = tt(d); put('pad', np.tanh(1.6 * filt(saw(hz(38 + KB + up), x) + saw(hz(38 + KB + up) * 1.006, x) + .6 * saw(hz(45 + KB + up), x), 700)) * env(x, d, .05, .05), t, .4)
         if bar == b0['bars'] - 1 and not bucle:
             for q in range(8, 16): put('drum', C, t + q * s16, .1 + .05 * (q - 8))
     if fase == 'guess':
         for q in range(4): put('drum', K, t + q * B, .5); put('drum', K, t + (q + .3) * B, .3)
         for q in range(8): put('fx', tone(1900 if q % 2 else 2500, .05, 60), t + q * B / 2, .12)
-        d = 4 * B; x = tt(d); dron = np.tanh(2 * filt(saw(hz(38 + up), x) + saw(hz(38 + up) * 1.007, x) + .7 * saw(hz(45 + up), x), 500 + 500 * bar)) * env(x, d, .05, .05); put('pad', dron, t, .3)
+        d = 4 * B; x = tt(d); dron = np.tanh(2 * filt(saw(hz(38 + KB + up), x) + saw(hz(38 + KB + up) * 1.007, x) + .7 * saw(hz(45 + KB + up), x), 500 + 500 * bar)) * env(x, d, .05, .05); put('pad', dron, t, .3)
 
 for r in T['rounds']:
     lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
     go = T['go']
-    for k in (1, 2, 3): put('fx', tone(740, .32, 7), go - 4 + k, .26); put('fx', tone(1480, .2, 12), go - 4 + k, .08)      # luces rojas
+    if AUTOS:
+     for k in (1, 2, 3): put('fx', tone(740, .32, 7), go - 4 + k, .26); put('fx', tone(1480, .2, 12), go - 4 + k, .08)      # luces rojas
     put('fx', tone(1480, .9, 3.2), go, .3); put('fx', tone(2220, .7, 4), go, .18); put('fx', impact(), go, .5); put('fx', sweep(1.6, 300, 9000, True), go - 1.6, .45)
-    t = tt(go + .05); rev = 62 + sum(95 * np.exp(-((t - c) / .2) ** 2) for c in (.55, 1.5, 2.5)) + 150 / (1 + np.exp(-(t - go + .55) * 9)); ph = np.cumsum(rev) / SR   # acelerones en la parrilla
-    mot = np.tanh(2 * ((ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1))) * (.35 + .65 * (rev - 62) / 150).clip(.35, 1); put('fx', filt(mot, [90, 1500], 'band') * np.minimum(t / .1, 1), 0, .11)
+    if AUTOS:
+     t = tt(go + .05); rev = 62 + sum(95 * np.exp(-((t - c) / .2) ** 2) for c in (.55, 1.5, 2.5)) + 150 / (1 + np.exp(-(t - go + .55) * 9)); ph = np.cumsum(rev) / SR   # acelerones en la parrilla
+     mot = np.tanh(2 * ((ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1))) * (.35 + .65 * (rev - 62) / 150).clip(.35, 1); put('fx', filt(mot, [90, 1500], 'band') * np.minimum(t / .1, 1), 0, .11)
     for s in mixes:
         if s['evento']: put('fx', impact(), s['t'] + .02, .6)
         put('fx', impact(), s['t'], .85); d = min(4 * s['beat'], 2.); put('fx', sweep(d, 300, 9000, True), s['t'] - d, .5)
     for t, d, n, pan in r['passes']: put('fx', sweep(max(d * 1.05, .3), 380, 2400 + 400 * lv), t, .26 + .05 * n, float(np.clip(pan, -.8, .8)))
+    if not AUTOS: exec(open(os.path.join(here, JUEGO, 'efectos.py')).read())
     # barreras: zumbido que pasa con efecto doppler
     for to, pan in T['obs']:
         t = tt(.7); u = t / .7; f = 520 - 260 / (1 + np.exp(-(u - .55) * 22)); w = np.exp(-((u - .55) / .16) ** 2); put('fx', (np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + filt(noise(len(t)), [500, 3800], 'band') * .9) * w, to - .385, .55, float(np.clip(pan, -.8, .8)))
         for q in range(3): put('fx', tone(1480, .09, 22), to - 1.5 + q * .17, .2)
     # tormenta: sirena, truenos, viento y lluvia
-    e0 = T['event']; dur = r['stop'] - e0; t = tt(dur + 3); ll = filt(noise(len(t)), [900, 9000], 'band') * .5 + filt(noise(len(t)), [180, 700], 'band') * (.6 + .4 * np.sin(2 * np.pi * .23 * t)); put('fx', ll * np.minimum(t / .2, 1) * np.minimum((t[-1] - t) / 2, 1), e0, .17)
-    t = tt(2.4); put('fx', np.tanh(2 * np.sin(2 * np.pi * np.cumsum(620 + 230 * np.sign(np.sin(2 * np.pi * 2.73 * t))) / SR)) * np.exp(-t * .9), e0 + .02, .17)
-    bt_ = 60 / 164
-    for b in (0, 4, 9.5, 14, 17, 21.5, 26):
-        t = tt(1.9); tr = filt(noise(len(t)), 240) * 5 * np.exp(-t * 2.2) * (1 + .6 * filt(noise(len(t)), 14) * 12) + filt(noise(len(t)), [900, 7000], 'band') * np.exp(-t * 26) * 1.6; put('fx', np.tanh(tr), e0 + b * bt_, .8 if b == 0 else .42, float(rnd.uniform(-.5, .5)))
+    if AUTOS:
+     e0 = T['event']; dur = r['stop'] - e0; t = tt(dur + 3); ll = filt(noise(len(t)), [900, 9000], 'band') * .5 + filt(noise(len(t)), [180, 700], 'band') * (.6 + .4 * np.sin(2 * np.pi * .23 * t)); put('fx', ll * np.minimum(t / .2, 1) * np.minimum((t[-1] - t) / 2, 1), e0, .17)
+     t = tt(2.4); put('fx', np.tanh(2 * np.sin(2 * np.pi * np.cumsum(620 + 230 * np.sign(np.sin(2 * np.pi * 2.73 * t))) / SR)) * np.exp(-t * .9), e0 + .02, .17)
+     bt_ = 60 / 164
+     for b in (0, 4, 9.5, 14, 17, 21.5, 26):
+         t = tt(1.9); tr = filt(noise(len(t)), 240) * 5 * np.exp(-t * 2.2) * (1 + .6 * filt(noise(len(t)), 14) * 12) + filt(noise(len(t)), [900, 7000], 'band') * np.exp(-t * 26) * 1.6; put('fx', np.tanh(tr), e0 + b * bt_, .8 if b == 0 else .42, float(rnd.uniform(-.5, .5)))
     # motor: sube de revoluciones y cambia de marcha cada 2 compases
-    f = np.zeros(int((r['stop'] - r['t0']) * SR)); tm = np.arange(len(f)) / SR + r['t0']
-    for s in r['segs']:
+    if AUTOS:
+     f = np.zeros(int((r['stop'] - r['t0']) * SR)); tm = np.arange(len(f)) / SR + r['t0']
+     for s in r['segs']:
         if s['fase'] in ('show', 'mix'):
             a = (tm >= s['t']) & (tm < s['t'] + s['d']); u = ((tm[a] - s['t']) / (8 * s['beat'])) % 1; f[a] = (78 + .35 * s['bpm']) * (.72 + .5 * u ** .7)
-    f = sg.sosfiltfilt(sg.butter(1, 9, fs=SR, output='sos'), f); ph = np.cumsum(f) / SR; x = (ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1) + .5 * ((ph * 1.5) % 1 * 2 - 1)
-    x = np.tanh(1.8 * x) * (1 + .25 * filt(noise(len(x)), 60)); put('fx', filt(x, [160, 1300], 'band') * np.minimum((tm[-1] - tm) / .1, 1), r['t0'], .085)
+     f = sg.sosfiltfilt(sg.butter(1, 9, fs=SR, output='sos'), f); ph = np.cumsum(f) / SR; x = (ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1) + .5 * ((ph * 1.5) % 1 * 2 - 1)
+     x = np.tanh(1.8 * x) * (1 + .25 * filt(noise(len(x)), 60)); put('fx', filt(x, [160, 1300], 'band') * np.minimum((tm[-1] - tm) / .1, 1), r['t0'], .085)
     # frenada
-    t = tt(r['stopD'] * .8); u = t / t[-1]; sq = sum(np.sin(2 * np.pi * np.cumsum(fr * (1 - .28 * u) + 30 * np.sin(2 * np.pi * v * t)) / SR) for fr, v in ((1080, 31), (1370, 27))) * .22 + filt(noise(len(t)), [700, 3000], 'band') * .7
-    put('fx', sq * np.minimum(t / .02, 1) * (1 - u) ** 1.1, r['stop'], .42); put('fx', impact(), r['stop'], .5)
+     t = tt(r['stopD'] * .8); u = t / t[-1]; sq = sum(np.sin(2 * np.pi * np.cumsum(fr * (1 - .28 * u) + 30 * np.sin(2 * np.pi * v * t)) / SR) for fr, v in ((1080, 31), (1370, 27))) * .22 + filt(noise(len(t)), [700, 3000], 'band') * .7
+     put('fx', sq * np.minimum(t / .02, 1) * (1 - u) ** 1.1, r['stop'], .42)
+    put('fx', impact(), r['stop'], .5)
     D = r['reveal'] - r['guess']
     for q, fr in ((3, 880), (2, 988), (1, 1175)): put('fx', tone(fr, .35, 9), r['reveal'] - q, .42)
     put('fx', sweep(2., 300, 10000, True), r['reveal'] - 2, .55); put('fx', impact(), r['reveal'], .9)
-    for k, m in enumerate([74, 78, 81, 86, 90]): put('fx', tone(hz(m + UPS[lv] + 3), 1.1, 4), r['reveal'] + k * .11, .26, (k - 2) * .25)
+    for k, m in enumerate([74, 78, 81, 86, 90]): put('fx', tone(hz(m + KB + UPS[lv] + 3), 1.1, 4), r['reveal'] + k * .11, .26, (k - 2) * .25)
 
     # llamados a la accion: burbuja al aparecer, clic y campanita al seguir
     for c in r['cues']:
@@ -147,9 +156,10 @@ for r in T['rounds']:
             for k, m in enumerate((86, 90, 93)): put('fx', tone(hz(m), .8, 5), c['a'] + .92 + k * .07, .2, .2 * (k - 1))
     # bucle: arrancan otra vez, corren y frenan en la parrilla
     b = T['bucle']; d = T['duration'] - b; put('fx', impact(), b + .1, .5); put('fx', sweep(1.5, 300, 7000), b + .1, .5); put('fx', sweep(1.6, 300, 8000, True), b - 1.5, .35)
-    t = tt(d); s = lambda u: np.clip(u, 0, 1) ** 2 * (3 - 2 * np.clip(u, 0, 1)); vel = s((t - .1) / 1.4) * s((d - .12 - t) / 1.35); rev = 62 + 105 * vel * (.75 + .35 * ((t * 1.1) % 1)); ph = np.cumsum(rev) / SR
-    x = np.tanh(2 * ((ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1))) * (.35 + .65 * vel); put('fx', filt(x, [90, 1500], 'band') * np.minimum(t / .1, 1), b, .11)
-    t = tt(1.05); u = t / t[-1]; put('fx', (np.sin(2 * np.pi * np.cumsum(1080 * (1 - .28 * u) + 30 * np.sin(2 * np.pi * 31 * t)) / SR) * .2 + filt(noise(len(t)), [700, 3000], 'band') * .7) * np.minimum(t / .05, 1) * (1 - u) ** 1.1, T['duration'] - 1.5, .2)
+    if AUTOS:
+     t = tt(d); s = lambda u: np.clip(u, 0, 1) ** 2 * (3 - 2 * np.clip(u, 0, 1)); vel = s((t - .1) / 1.4) * s((d - .12 - t) / 1.35); rev = 62 + 105 * vel * (.75 + .35 * ((t * 1.1) % 1)); ph = np.cumsum(rev) / SR
+     x = np.tanh(2 * ((ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1))) * (.35 + .65 * vel); put('fx', filt(x, [90, 1500], 'band') * np.minimum(t / .1, 1), b, .11)
+     t = tt(1.05); u = t / t[-1]; put('fx', (np.sin(2 * np.pi * np.cumsum(1080 * (1 - .28 * u) + 30 * np.sin(2 * np.pi * 31 * t)) / SR) * .2 + filt(noise(len(t)), [700, 3000], 'band') * .7) * np.minimum(t / .05, 1) * (1 - u) ** 1.1, T['duration'] - 1.5, .2)
 
 dicho = []
 if VOZ != 'no':
@@ -167,7 +177,7 @@ duck = np.ones(N); e = 1 - .62 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.
 for k in kicks: i = int(k * SR); q = e[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
 va = np.abs(bus['voz']).max(1); va = sg.sosfiltfilt(sg.butter(1, 5, fs=SR, output='sos'), (va > .03).astype(float)).clip(0, 1); vd = (1 - .62 * va)[:, None]
 ir = noise((int(1.2 * SR) * 2)).reshape(-1, 2) * np.exp(-tt(1.2) * 5)[:, None]; ir = filt(filt(ir, 7000), 400, 'high'); ir /= np.sqrt((ir ** 2).sum(0))
-tun = np.interp(np.arange(N) / SR, [T['tunel'][0] - .1, T['tunel'][0] + .5, T['tunel'][1] - .1, T['tunel'][1] + .4], [0, 1, 1, 0])[:, None]  # eco dentro del tunel
+tun = np.zeros((N, 1)) if not AUTOS else np.interp(np.arange(N) / SR, [T['tunel'][0] - .1, T['tunel'][0] + .5, T['tunel'][1] - .1, T['tunel'][1] + .4], [0, 1, 1, 0])[:, None]  # eco dentro del tunel
 wet = sg.oaconvolve(bus['lead'] + .8 * bus['pad'] + .5 * bus['fx'], ir, axes=0)[:N]
 mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * .8 + wet * (.2 + .55 * tun)) * duck[:, None]
 # la musica empieza baja y apagada, y se abre poco a poco

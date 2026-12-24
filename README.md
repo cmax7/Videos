@@ -32,3 +32,14 @@ Necesita `puente.local.json` en la raíz (contiene la clave: no se sube a git). 
 ## Voz de Google
 
 `python3 engine/audio.py out/audio.wav Puck` (tambien Fenrir, Leda o cualquier voz de Gemini TTS). Pide en una sola generacion las frases que falten, las recorta y las guarda en `voces/<voz>/`, asi repetir no gasta cuota. La clave no va en el codigo: es un secreto de red del entorno `videos-reto` (encabezado `x-goog-api-key`).
+
+## Juegos
+
+Cada juego tiene su carpeta. La variable `JUEGO` elige cual usar (sin ella: autos).
+
+- `engine/` autos; `engine/vasos/` la bolita: `plan.mjs` (guion y coreografia), `check.mjs` (los vasos no se tocan ni se levantan, la respuesta es real y el bucle cierra), `scene.mjs`, `hud.mjs` (textos y logo animado), `efectos.py`.
+
+    node engine/vasos/check.mjs
+    JUEGO=vasos node engine/render.mjs encuadre
+    JUEGO=vasos node engine/render.mjs video 60 4
+    JUEGO=vasos python3 engine/audio.py out/audio-v1.wav Fenrir
