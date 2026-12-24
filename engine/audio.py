@@ -113,14 +113,14 @@ for r in T['rounds']:
     put('fx', sweep(2., 300, 10000, True), r['reveal'] - 2, .55); put('fx', impact(), r['reveal'], .9)
     for k, m in enumerate([74, 78, 81, 86, 90]): put('fx', tone(hz(m + UPS[lv]), 1.1, 4), r['reveal'] + k * .11, .26, (k - 2) * .25)
 
-lv_ = lambda r: r['i']
 if VOZ != 'no':
     from voz import decir
     for r in T['rounds']:
         for i, c in enumerate(r['cues']):
             sig = r['cues'][i + 1]['a'] if i + 1 < len(r['cues']) else r['t1']
-            ini = .22 if min(abs(c['a'] - r['reveal']), abs(c['a'] - r['t0']) if lv_(r) else 9) < .01 else .06
-            x = decir(c['di'], sig - c['a'] - ini - .06, VOZ); put('voz', x, c['a'] + ini, 1.05); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
+            golpes = [r['reveal'], r['stop']] + [m['t'] for m in r['segs'] if m['fase'] == 'mix'] + ([r['t0']] if r['i'] else [])
+            ini = .24 if min(abs(c['a'] - g) for g in golpes) < .01 else .06
+            x = decir(c['di'], sig - c['a'] - ini - .06, VOZ); put('voz', x, c['a'] + ini, 1.15); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
 
 duck = np.ones(N); e = 1 - .62 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for k in kicks: i = int(k * SR); q = e[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
@@ -128,7 +128,7 @@ va = np.abs(bus['voz']).max(1); va = sg.sosfiltfilt(sg.butter(1, 5, fs=SR, outpu
 ir = noise((int(1.2 * SR) * 2)).reshape(-1, 2) * np.exp(-tt(1.2) * 5)[:, None]; ir = filt(filt(ir, 7000), 400, 'high'); ir /= np.sqrt((ir ** 2).sum(0))
 wet = sg.oaconvolve(bus['lead'] + .8 * bus['pad'] + .5 * bus['fx'], ir, axes=0)[:N]
 mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * .8 + wet * .2) * duck[:, None]
-mus = np.tanh(mus * 1.05) + bus['fx'] * .62
+mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .35 * va)[:, None]
 mx = filt(mus * vd + bus['voz'] * 1.0, 32, 'high'); mx = np.tanh(mx * 1.15)
 f = int(.012 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .87 / np.abs(mx).max()
 wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
