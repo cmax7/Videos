@@ -1,5 +1,5 @@
 // JUEGO=vasos elige el juego (sin nada: autos).
-// node engine/render.mjs still 1.0 5.5 ...   |   node engine/render.mjs video [fps] [workers]
+// node engine/render.mjs still 1.0 5.5 ...   |   node engine/render.mjs video [fps] [workers] [desde]   (desde: conserva los primeros cuadros del video anterior; usar un inicio de parte)
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { spawn, execFileSync } from 'child_process'; import { createRequire } from 'module';
 const J = process.env.JUEGO && process.env.JUEGO !== 'autos' ? process.env.JUEGO + '/' : '', { VIDEO } = await import(`./${J}plan.mjs`), P = (await import(`./${J}guion.mjs`)).plan();
 const require = createRequire(import.meta.url), { chromium } = require('playwright');
@@ -15,14 +15,15 @@ else if (mode === 'encuadre') { // ningun auto debe salirse de la pantalla
   if (J) { const w = {}; for (const [t, c] of q) c.forEach((e, i) => { const x = Math.max(-e[0], e[1] - 1080, 0); if (x > 4 && !(e[4] < -.05)) { const k = Math.floor(t); w[k] = Math.max(w[k] || 0, Math.round(x)); } }); console.log('por segundo (px):', JSON.stringify(w)); console.log('alto max/min de vasos:', Math.min(...q.filter(([t]) => t < P.revealT).flatMap(([, c]) => c.map(e => e[2]))).toFixed(0), Math.max(...q.filter(([t]) => t < P.revealT).flatMap(([, c]) => c.filter(e => !(e[4] < -.05)).map(e => e[3]))).toFixed(0)); }
   console.log(`encuadre: ${q.length} instantes, autos cortados ${fuera}, objetivo cortado ${rojo}, exceso max ${mx.toFixed(0)} px`); await b.close(); }
 else {
-  const fps = +(a[0] || 60), N = +(a[1] || 4), total = Math.round(P.duration * fps), parts = []; let done = 0; const t0 = Date.now();
+  const fps = +(a[0] || 60), N = +(a[1] || 4), S = +(a[2] || 0), mudo = path.join(out, `${VIDEO.id}-mudo.mp4`), total = Math.round(P.duration * fps), parts = []; let done = 0; const t0 = Date.now();
   await Promise.all([...Array(N)].map(async (_, k) => {
-    const s = Math.floor(total * k / N), e = Math.floor(total * (k + 1) / N), f = path.join(out, `part${k}.mp4`); parts[k] = f; const { b, p } = await open();
+    const s = Math.floor((total - S) * k / N) + S, e = Math.floor((total - S) * (k + 1) / N) + S, f = path.join(out, `part${k}.mp4`); parts[k] = f; const { b, p } = await open();
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', fps, '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-threads', '1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', f], { stdio: ['pipe', 'inherit', 'inherit'] });
-    for (let i = s; i < e; i++) { const j = Buffer.from(await p.evaluate(t => window.shot(t), i / fps), 'base64'); if (!ff.stdin.write(j)) await new Promise(r => ff.stdin.once('drain', r)); if (++done % 100 === 0) console.log(done, '/', total, ((Date.now() - t0) / done).toFixed(0), 'ms/f'); }
+    for (let i = s; i < e; i++) { const j = Buffer.from(await p.evaluate(t => window.shot(t), i / fps), 'base64'); if (!ff.stdin.write(j)) await new Promise(r => ff.stdin.once('drain', r)); if (++done % 100 === 0) console.log(done, '/', total - S, ((Date.now() - t0) / done).toFixed(0), 'ms/f'); }
     ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
   }));
+  if (S) { const f = path.join(out, 'part-previa.mp4'); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', mudo, '-an', '-frames:v', S, '-c', 'copy', f]); parts.unshift(f); }
   fs.writeFileSync(path.join(out, 'parts.txt'), parts.map(f => `file '${f}'`).join('\n'));
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(out, 'parts.txt'), '-c', 'copy', path.join(out, `${VIDEO.id}-mudo.mp4`)]); parts.forEach(f => fs.unlinkSync(f)); console.log('listo');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(out, 'parts.txt'), '-c', 'copy', mudo]); parts.forEach(f => fs.unlinkSync(f)); console.log('listo');
 }
 srv.close(); process.exit(0);

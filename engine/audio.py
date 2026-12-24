@@ -172,6 +172,7 @@ if VOZ != 'no':
             if abs(c['a'] - T['event']) < .01: ini = .6  # deja pasar el trueno
             if abs(c['a'] - T['go']) < .01 or abs(c['a'] - r['stop']) < .01: ini = .42
             x = decir(c['di'], sig - c['a'] - ini - .06, VOZ); x = x * min(1.6, .27 / np.sqrt((x[np.abs(x) > .05] ** 2).mean())); dicho.append((int((c['a'] + ini) * SR), int((c['a'] + ini) * SR) + len(x))); put('voz', x, c['a'] + ini, 1.0 if c['a'] > T['go'] else .72); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
+    for (_, j), (i, _) in zip(dicho, dicho[1:]): assert j <= i, 'dos frases se pisan'
 
 duck = np.ones(N); e = 1 - .62 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for k in kicks: i = int(k * SR); q = e[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)

@@ -1,10 +1,11 @@
 // Guion + simulacion de conduccion. Los autos no usan casillas: aceleran, frenan, adelantan y esquivan.
 // El resultado se guarda en out/plan.json (ver guion.mjs) para que navegador, audio y verificacion usen exactamente lo mismo.
+import { cierre } from './frases.mjs'; const ID = 'autos-07';
 export const CAR = { w: 1.56, l: 3.2, k: .76 }, HZ = 120, BAR_W = 2.6;
 const R_ = ['ROJO', '#ff5a48'], Y_ = '#ffd84a', E_ = '#ff6a5a';
 
 export const VIDEO = {
-  id: 'autos-07', cars: 8, cols: 4, seed: 1, seeds: 40,
+  id: ID, cars: 8, cols: 4, seed: 1, seeds: 40,
   // f: nervio de los autos. barreras: en que compas del tramo aparecen.
   fases: [
     { fase: 'intro', bars: 2, bpm: 120, env: 'costa', v: 58, f: .95 },
@@ -30,10 +31,10 @@ export const VIDEO = {
     { s: 6, c: 0, di: '¡Alto! ¡Llegaron a la meta!', ve: [[['¡Meta!', Y_]]], z: 120, dura: 1.8 },
     { s: 7, c: 0, di: '¿Dónde está? ¡Escribe tu número!', ve: [[['¿Dónde está el '], R_, ['?']], [['Escribe tu número ya', Y_]]], z: 68, dura: 2 },
     { s: 8, c: 0, di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: .76 },
-    { s: 8, c: .78, di: 'Si acertaste, ¡tienes ojos de campeón!', ve: [[['Si acertaste, ¡tienes']], [['ojos de campeón', Y_], ['!']]], z: 76, dura: 1.3 },
-    { s: 8, c: 2.14, di: 'Reta a un amigo a superarte.', ve: [[['Reta', Y_], [' a un amigo']], [['a superarte']]], z: 80, dura: .94, vis: 'compartir' },
-    { s: 8, c: 3.1, di: 'Síguenos para el próximo reto.', ve: [[['Síguenos', Y_], [' para']], [['el próximo reto']]], z: 80, dura: 9, vis: 'seguir' },
-    { s: 9, c: 1.1, di: 'Y otra vez...', ve: [[['Y otra vez...']]], z: 96, dura: 9 },
+    { s: 8, c: .78, ...cierre(ID).acierto, dura: 1.3 },
+    { s: 8, c: 2.14, ...cierre(ID).reta, dura: .94, vis: 'compartir' },
+    { s: 8, c: 3.1, ...cierre(ID).sigue, dura: 9, vis: 'seguir' },
+    { s: 9, c: 1.1, ...cierre(ID).bucle, dura: 9 },
   ],
 };
 const NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];

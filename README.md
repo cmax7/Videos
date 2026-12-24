@@ -43,3 +43,5 @@ Cada juego tiene su carpeta. La variable `JUEGO` elige cual usar (sin ella: auto
     JUEGO=vasos node engine/render.mjs encuadre
     JUEGO=vasos node engine/render.mjs video 60 4
     JUEGO=vasos python3 engine/audio.py out/audio-v1.wav Fenrir
+
+Los cierres (felicitar, desafiar, seguir, repetir) estan en `engine/frases.mjs`: cada video usa uno distinto y ninguna frase se repite. La voz nunca se comprime para que quepa, porque se oye doblada: si una frase no cabe, el programa avisa.

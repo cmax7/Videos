@@ -1,10 +1,11 @@
 // Guion + coreografia de "la bolita": 6 vasos que terminan siendo 12, sobre un tablero de bloques que viaja por la pista.
 // Los vasos solo se deslizan (nunca se levantan durante la mezcla): lo que se ve es exactamente lo que pasa.
+import { cierre } from '../frases.mjs'; const ID = 'vasos-01';
 export const HZ = 120, S = 2.2, VASO = { r: .7, h: 1.5 }, BOLA = .46, ALTO = 2.45, L = 180, HOME = [1, 1]; // HOME: columna, fila de la bolita al empezar
 const Y_ = '#ffd84a', N_ = ['BOLITA', '#ff7a4d'], E_ = '#ff6a5a';
 
 export const VIDEO = {
-  id: 'vasos-01', seed: 1, seeds: 1000,
+  id: ID, seed: 1, seeds: 1000,
   // paso: duracion de cada cambio en compases/4 (beats). fila: llega una fila nueva entre esos beats. giro: medio giro del tablero.
   fases: [
     { fase: 'intro', bars: 2, bpm: 132, env: 'noche', v: 12 },
@@ -30,10 +31,10 @@ export const VIDEO = {
     { s: 6, c: 0, di: '¡Alto! ¡Volvió la luz!', ve: [[['¡ALTO!', Y_]]], z: 140, dura: .9 },
     { s: 7, c: 0, di: '¿Dónde está? ¡Escribe tu número!', ve: [[['¿Dónde está la '], N_, ['?']], [['Escribe tu número ya', Y_]]], z: 68, dura: 2 },
     { s: 8, c: 0, di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: .76 },
-    { s: 8, c: .78, di: 'Si acertaste, ¡tienes ojos de campeón!', ve: [[['Si acertaste, ¡tienes']], [['ojos de campeón', Y_], ['!']]], z: 76, dura: 1.3 },
-    { s: 8, c: 2.14, di: 'Reta a un amigo a superarte.', ve: [[['Reta', Y_], [' a un amigo']], [['a superarte']]], z: 80, dura: .94, vis: 'compartir' },
-    { s: 8, c: 3.1, di: 'Síguenos para el próximo reto.', ve: [[['Síguenos', Y_], [' para']], [['el próximo reto']]], z: 80, dura: 9, vis: 'seguir' },
-    { s: 9, c: 1.0, di: 'Y otra vez...', ve: [[['Y otra vez...']]], z: 96, dura: 9 },
+    { s: 8, c: .78, ...cierre(ID).acierto, dura: 1.3 },
+    { s: 8, c: 2.14, ...cierre(ID).reta, dura: .94, vis: 'compartir' },
+    { s: 8, c: 3.1, ...cierre(ID).sigue, dura: 9, vis: 'seguir' },
+    { s: 9, c: 1.0, ...cierre(ID).bucle, dura: 9 },
   ],
 };
 const NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
