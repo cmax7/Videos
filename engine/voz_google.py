@@ -3,13 +3,14 @@ La clave no esta en el codigo: la agrega el proxy del entorno. Uso: python3 engi
 import base64, hashlib, warnings, json, os, subprocess, sys, urllib.request, urllib.error
 import numpy as np, scipy.io.wavfile as wf, scipy.signal as sg
 warnings.filterwarnings('ignore', category=wf.WavFileWarning)
-AQUI = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(AQUI, '..', '.voz', 'google'); MODELO = 'gemini-3.8-flash-tts'
+AQUI = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(AQUI, '..', '.voz', 'google'); BANCO = os.path.join(AQUI, '..', 'voces'); MODELO = 'gemini-3.8-flash-tts'
 BASE = 'Español latino neutro. Joven, cercano, espontáneo, ritmo rápido, comentarista de carreras. '
 ESTILOS = [  # direccion por frase (la primera palabra clave que aparezca en la frase)
     ('Puedes', 'Desafiante y con picardía, como retando a un amigo.'), ('Arrancan', 'Grito de salida, explosivo.'), ('iguales', 'Sorpresa divertida.'),
     ('barrera', 'Advertencia urgente.'), ('túnel', 'Intriga y emoción creciente.'), ('pierdas', 'Cómplice, tenso, casi en voz baja.'), ('Salieron', 'Eufórico, acelerado.'),
     ('casi', 'Tensión que sube.'), ('Tormenta', 'Susto y alarma, muy intenso.'), ('sueltes', 'Animando con mucha urgencia.'), ('Alto', 'Clímax, casi gritando.'),
-    ('Dónde', 'Suspenso y luego apuro.'), ('Era', 'Revelación alegre, triunfal.'), ('lograste', 'Sonriente, cálido, retador.')]
+    ('Dónde', 'Suspenso y luego apuro.'), ('Era', 'Revelación alegre, triunfal.'), ('lograste', 'Sonriente, cálido, retador.'),
+    ('acertaste', 'Admirado y divertido, felicitando de corazón.'), ('Reta a', 'Retador, con una sonrisa pícara.'), ('Síguenos', 'Cercano y entusiasta, invitando.'), ('otra vez', 'Travieso, dejando la frase en suspenso, como si continuara.')]
 estilo = lambda f: BASE + next((e for k, e in ESTILOS if k in f), 'Enérgico.')
 
 def frases():
@@ -42,7 +43,16 @@ def cortar(f, n):
     ini = [a] + [q[2] for q in c]; fin = [q[1] for q in c] + [b + 1]
     return sr, [x[max(0, i - 3) * h:(j + 7) * h] for i, j in zip(ini, fin)], menor, otro
 
+def banco(voz, F):
+    """Frases ya grabadas en voces/<voz>/ (se guardan en el repositorio); solo pide a Google las que falten."""
+    d = os.path.join(BANCO, voz); ruta = lambda f: os.path.join(d, hashlib.md5(f.encode()).hexdigest()[:10] + '.wav'); faltan = [f for f in dict.fromkeys(F) if not os.path.exists(ruta(f))]
+    if faltan: guardar(voz, faltan, pedir(voz, faltan))
+    return {f: wf.read(ruta(f))[1].astype(np.float32) / 32768 for f in F}
+def guardar(voz, F, archivo):
+    d = os.path.join(BANCO, voz); os.makedirs(d, exist_ok=True); sr, P, m, o = cortar(archivo, len(F)); assert sr == 24000; ind = os.path.join(d, 'indice.json'); I = json.load(open(ind)) if os.path.exists(ind) else {}
+    for f, p in zip(F, P): n = hashlib.md5(f.encode()).hexdigest()[:10] + '.wav'; wf.write(os.path.join(d, n), sr, (p * 32767).clip(-32768, 32767).astype(np.int16)); I[n] = f
+    json.dump(I, open(ind, 'w'), ensure_ascii=False, indent=1); print('silencio menor usado %.2fs, siguiente %.2fs' % (m, o))
+
 if __name__ == '__main__':
     F = frases()
-    for v in sys.argv[1:]:
-        f = pedir(v, F); sr, P, m, o = cortar(f, len(F)); print(v, f, sr, 'Hz, silencio menor usado %.2fs, siguiente %.2fs' % (m, o)); print('  ', [round(len(p) / sr, 2) for p in P])
+    for v in sys.argv[1:]: print(v, {f: round(len(x) / 24000, 2) for f, x in banco(v, F).items()})

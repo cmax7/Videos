@@ -32,7 +32,7 @@ def _st(texto, sid, vel):
 @functools.cache
 def _google(voz):
     import voz_google as g
-    F = g.frases(); sr, P, _, _ = g.cortar(g.pedir(voz, F), len(F)); assert sr == 24000; return dict(zip(F, P))
+    return g.banco(voz, g.frases())
 
 def decir(texto, tope, voz='st5', vel=1.12):
     if voz[0].isupper():  # voces de Google (Puck, Fenrir, Leda...)

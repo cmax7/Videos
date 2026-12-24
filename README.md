@@ -15,12 +15,12 @@ node engine/check.mjs
 node engine/render.mjs still 0.6 9.5
 node engine/render.mjs video 60 4
 python3 engine/audio.py out/audio.wav Fenrir   # voz oficial (Google); locales: st0..st9, alex, santa, dora, no
-ffmpeg -i out/autos-05-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/autos-05.mp4
+ffmpeg -i out/autos-06-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/autos-06.mp4
 ```
 
 ## Subir a Drive
 
-`node engine/subir.mjs out/autos-05.mp4` sube archivos de cualquier tamaño a la carpeta "Videos Reto HD".
+`node engine/subir.mjs out/autos-06.mp4` sube archivos de cualquier tamaño a la carpeta "Videos Reto HD".
 Necesita `puente.local.json` en la raíz (contiene la clave: no se sube a git). Hay una copia en Drive, en "Videos Reto".
 
 ## Simulacion (v3)
@@ -31,4 +31,4 @@ Necesita `puente.local.json` en la raíz (contiene la clave: no se sube a git). 
 
 ## Voz de Google
 
-`python3 engine/audio.py out/audio.wav Puck` (tambien Fenrir, Leda o cualquier voz de Gemini TTS). Pide todas las frases en una sola generacion, las recorta y guarda el resultado en `.voz/google/`, asi repetir no gasta cuota. La clave no va en el codigo: es un secreto de red del entorno `videos-reto` (encabezado `x-goog-api-key`).
+`python3 engine/audio.py out/audio.wav Puck` (tambien Fenrir, Leda o cualquier voz de Gemini TTS). Pide en una sola generacion las frases que falten, las recorta y las guarda en `voces/<voz>/`, asi repetir no gasta cuota. La clave no va en el codigo: es un secreto de red del entorno `videos-reto` (encabezado `x-goog-api-key`).
