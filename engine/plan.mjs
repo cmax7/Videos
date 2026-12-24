@@ -4,7 +4,7 @@ export const CAR = { w: 1.56, l: 3.2, k: .76 }, HZ = 120, BAR_W = 2.6;
 const R_ = ['ROJO', '#ff5a48'], Y_ = '#ffd84a', E_ = '#ff6a5a';
 
 export const VIDEO = {
-  id: 'autos-06', cars: 8, cols: 4, seed: 1, seeds: 40,
+  id: 'autos-07', cars: 8, cols: 4, seed: 1, seeds: 40,
   // f: nervio de los autos. barreras: en que compas del tramo aparecen.
   fases: [
     { fase: 'intro', bars: 2, bpm: 120, env: 'costa', v: 58, f: .95 },

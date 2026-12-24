@@ -106,7 +106,7 @@ function roadMat(e, mirrorAlpha) {
       float ln=smoothstep(.09+aa,.05,lx)*dash*step(ax,7.); c=mix(c,vec3(.95),ln*.85); a=max(a,ln);
       float ed=smoothstep(.16+aa,.08,abs(ax-7.35)); c+=c1*ed*2.2; a=max(a,ed);
       float curb=step(7.6,ax); vec3 cc=mix(c1,vec3(.95),step(.5,fract(s/5.))); c=mix(c,cc*.55,curb); a=max(a,curb);
-      float ch=mod(s,150.); float v=mod(ch+ax*.9,5.); float chev=step(ch,22.)*step(2.4,v)*step(ax,6.6); c+=c2*chev*(.35+.35*beat); a=max(a,chev*.85);
+      float ch=mod(s,150.)-ax*.9; float v=mod(ch,5.); float chev=step(0.,ch)*step(ch,20.5)*step(2.4,v)*step(ax,6.6); c+=c2*chev*(.35+.35*beat); a=max(a,chev*.85);
       float lz=w.z-line; if(lz>0.&&lz<3.2&&ax<7.3){ float k=mod(floor(w.x/.8)+floor(lz/.8),2.); c=mix(vec3(.03),vec3(1.),k); a=1.; }
       float f=1.-exp(-pow(max(0.,dep-40.)*.0085,1.6)); c=mix(c,fogc,f); gl_FragColor=vec4(c,mix(a,1.,f)); 
       #include <colorspace_fragment>
