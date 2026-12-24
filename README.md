@@ -38,6 +38,7 @@ Necesita `puente.local.json` en la raíz (contiene la clave: no se sube a git). 
 Cada juego tiene su carpeta. La variable `JUEGO` elige cual usar (sin ella: autos).
 
 - `engine/` autos; `engine/vasos/` la bolita: `plan.mjs` (guion y coreografia), `check.mjs` (los vasos no se tocan ni se levantan, la respuesta es real y el bucle cierra), `scene.mjs`, `hud.mjs` (textos y logo animado), `efectos.py`.
+- Vasos, estructura: arranca con los vasos y la bolita (a la vista) ya moviendose mientras suena la pregunta; se tapa antes del "¡YA!". Niveles normal (~10 s), dificil y extremo (apagon): solo en pantalla, sin voz (`nivel` en cada fase).
 
     node engine/vasos/check.mjs
     JUEGO=vasos node engine/render.mjs encuadre

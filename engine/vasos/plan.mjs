@@ -5,17 +5,18 @@ export const HZ = 120, S = 2.2, VASO = { r: .7, h: 1.5 }, BOLA = .46, ALTO = 2.4
 const Y_ = '#ffd84a', N_ = ['BOLITA', '#ff7a4d'], E_ = '#ff6a5a';
 
 export const VIDEO = {
-  id: ID, seed: 1, seeds: 1000,
+  id: ID, seed: 1, seeds: 4000, respuestas: [9], // respuestas: numeros que el narrador ya tiene grabados
+  // nivel: 1 normal, 2 dificil, 3 extremo (solo en pantalla). hasta: la presentacion mezcla a la vista esos beats y despues se tapa la bolita.
   // paso: duracion de cada cambio en compases/4 (beats). fila: llega una fila nueva entre esos beats. giro: medio giro del tablero.
   fases: [
-    { fase: 'intro', bars: 2, bpm: 132, env: 'noche', v: 12 },
+    { fase: 'intro', bars: 2, bpm: 132, env: 'noche', v: 12, nivel: 1, paso: 1, n: 2, hasta: 5 },
     { fase: 'show', bars: 1, bpm: 124, env: 'noche', v: 14, paso: 1.33, n: 1 },
-    { fase: 'mix', bars: 3, bpm: 124, env: 'noche', v: 16, paso: 1, n: 2 },
-    { fase: 'mix', bars: 4, bpm: 130, env: 'tarde', v: 19, paso: 1, n: 3, fila: [3, .2, 3.6] },
-    { fase: 'mix', bars: 4, bpm: 138, env: 'dia', v: 22, paso: 1, n: 3, giro: [[.5, 4]] },
-    { fase: 'mix', bars: 6, bpm: 160, env: 'apagon', v: 30, paso: 1, n: 5, fila: [0, .2, 3.6], giro: [[13, 16]], evento: true },
+    { fase: 'mix', bars: 4, bpm: 124, env: 'noche', v: 16, paso: 1, n: 2 },
+    { fase: 'mix', bars: 4, bpm: 138, env: 'tarde', v: 20, nivel: 2, paso: 1, n: 3, fila: [3, .2, 3.6] },
+    { fase: 'mix', bars: 4, bpm: 146, env: 'dia', v: 23, paso: 1, n: 4, giro: [[.5, 4]] },
+    { fase: 'mix', bars: 6, bpm: 170, env: 'apagon', v: 32, nivel: 3, paso: 1, n: 6, fila: [0, .2, 3.6], giro: [[13, 16]], evento: true },
     { fase: 'stop', bars: 1, bpm: 120 }, { fase: 'guess', bars: 2, bpm: 120 }, { fase: 'reveal', bars: 4, bpm: 124 },
-    { fase: 'bucle', bars: 2, bpm: 124, env: 'noche', v: 12 }, // la bolita vuelve saltando a su lugar: el ultimo cuadro es igual al primero
+    { fase: 'bucle', bars: 2, bpm: 124, env: 'noche', v: 12, nivel: 1 }, // la bolita vuelve saltando a su lugar: el ultimo cuadro es igual al primero
   ],
   voz: [ // el narrador habla poco: durante la mezcla solo avisa los tres sucesos. di: '' = solo texto en pantalla
     { s: 0, c: 0, di: '¿Puedes seguir la bolita hasta el final?', ve: [[['¿Puedes seguir']], [['la '], N_, ['?']]], z: 84, dura: 1.75 },
@@ -43,11 +44,12 @@ const cambio = (at, a, b, dir) => { const A = celda(...a), B = celda(...b), m = 
 const rueda = (at, c, k, dir) => { const q = [[c, k], [c + 1, k], [c + 1, k + 1], [c, k + 1]], m = [celda(c, k)[0] + S / 2, celda(c, k)[1] + S / 2]; return q.map((e, i) => { const A = celda(...e), x = A[0] - m[0], z = A[1] - m[1]; return [at[e[1]][e[0]], u => { const w = dir * Math.PI / 2 * u; return [m[0] + x * Math.cos(w) - z * Math.sin(w), m[1] + x * Math.sin(w) + z * Math.cos(w)]; }, q[(i + dir + 4) % 4]]; }); };
 const anillo = (at, k0, k1, dir) => { const q = [[0, k0], [1, k0], [2, k0]]; for (let k = k0 + 1; k <= k1; k++) q.push([2, k]); q.push([1, k1], [0, k1]); for (let k = k1 - 1; k > k0; k--) q.push([0, k]); const n = q.length; return q.map((e, i) => { const f = q[(i + dir + n) % n], A = celda(...e), B = celda(...f); return [at[e[1]][e[0]], u => [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u], f]; }); };
 
+const paseoOk = m => m && [.15, .3, .5, .7, .85].every(u => { const [x, z] = m[1](u); return Math.abs(x) < S + .5 && z > celda(0, 1)[1] - .1; });
 function simular(P, seed, completo) {
-  const R = rng(seed), at = [null, [0, 1, 2], [3, 4, 5], null], target = at[HOME[1]][HOME[0]], pasos = []; let k0 = 1, k1 = 2, mios = 0, miosEv = 0, ultimo = '', quieto = 0, peor = 0; const visitas = new Set();
+  const R = rng(seed), at = [null, [0, 1, 2], [3, 4, 5], null], target = at[HOME[1]][HOME[0]], pasos = []; let k0 = 1, k1 = 2, mios = 0, miosEv = 0, ultimo = '', quieto = 0, peor = 0; const visitas = new Set(), paseo = new Set();
   const nueva = { 3: [6, 7, 8], 0: [9, 10, 11] };
   for (const g of P.segs) {
-    if (!g.paso) continue; const fin = g.t + g.d, B = g.beat, giros = (g.giro || []).map(q => ({ a: g.t + q[0] * B, b: g.t + q[1] * B })); let t = g.t, llega = g.fila && g.t + 4 * B;
+    if (!g.paso) continue; const demo = !!g.hasta, fin = g.t + (g.hasta ? g.hasta * g.beat : g.d), B = g.beat, giros = (g.giro || []).map(q => ({ a: g.t + q[0] * B, b: g.t + q[1] * B })); let t = g.t, llega = g.fila && g.t + 4 * B;
     while (t < fin - .3 * B) {
       if (llega && t >= llega - 1e-6) { at[g.fila[0]] = nueva[g.fila[0]]; k0 = Math.min(k0, g.fila[0]); k1 = Math.max(k1, g.fila[0]); llega = 0; }
       const giro = giros.find(q => t >= q.a - .51 * B && t < q.b - 1e-6);
@@ -61,16 +63,16 @@ function simular(P, seed, completo) {
           else { const h = R() < .55, c = Math.floor(R() * (h ? 2 : 3)), k = k0 + Math.floor(R() * (k1 - k0 + (h ? 1 : 0))), b = h ? [c + 1, k] : [c, k + 1]; if (usa([[c, k], b])) mv.push(cambio(at, [c, k], b, R() < .5 ? 1 : -1)); }
         }
         const M = mv.flat(), mov = new Set(M.map(m => m[0])), fijos = []; for (let k = k0; k <= k1; k++) at[k].forEach((v, c) => { if (!mov.has(v)) fijos.push(celda(c, k)); });
-        const firma = M.map(m => m[0]).sort().join(); if (firma === ultimo) continue;
+        const firma = M.map(m => m[0]).sort().join(); if (firma === ultimo || demo && !paseoOk(M.find(m => m[0] === target))) continue; // en la presentacion la bolita viaja siempre y por dentro del tablero
         let bien = true; for (let u = .05; u < 1 && bien; u += .05) { const p = M.map(m => m[1](u)); for (let i = 0; i < p.length && bien; i++) { for (const f of fijos) if (Math.hypot(p[i][0] - f[0], p[i][1] - f[1]) < 2 * VASO.r + .05) bien = false; for (let j = i + 1; j < p.length; j++) if (Math.hypot(p[i][0] - p[j][0], p[i][1] - p[j][1]) < 2 * VASO.r + .05) bien = false; } }
         if (bien) ok = { M, firma };
       }
-      if (!ok) return null; ultimo = ok.firma; const mio = ok.M.find(m => m[0] === target); if (mio) { mios++; if (g.evento) miosEv++; quieto = 0; visitas.add(mio[2] + ''); } else { quieto++; peor = Math.max(peor, quieto); }
+      if (!ok) return null; ultimo = ok.firma; const mio = ok.M.find(m => m[0] === target); if (demo) { if (mio) paseo.add(mio[2] + ''); } else if (mio) { mios++; if (g.evento) miosEv++; quieto = 0; visitas.add(mio[2] + ''); } else { quieto++; peor = Math.max(peor, quieto); }
       pasos.push({ tipo: 'mezcla', a: t, b: t + d, m: ok.M, mio: !!mio }); for (const [v, , e] of ok.M) at[e[1]][e[0]] = v; t += d;
     }
   }
   let fin; at.forEach((f, k) => f.forEach((v, c) => { if (v === target) fin = [c, k]; })); const answer = fin[1] * 3 + fin[0] + 1, total = pasos.filter(p => p.tipo === 'mezcla').length;
-  const r = { target, fin, answer, mios, miosEv, total, peor, visitas: visitas.size, nota: mios * 3 + miosEv * 2 + visitas.size * 4 - peor * 9 };
+  const r = { target, fin, answer, mios, miosEv, total, peor, visitas: visitas.size, paseo: paseo.size, nota: paseo.size * 6 + mios * 3 + miosEv * 2 + visitas.size * 4 - peor * 9 };
   if (!completo) return r;
   // trayectorias muestreadas [x, z, y]
   const n = 12, T = [...Array(n)].map(() => []), pos = [...Array(n)], N = Math.ceil(P.duration * HZ) + 8; [0, 1, 2].forEach(c => { pos[c] = [c, 1]; pos[c + 3] = [c, 2]; pos[c + 6] = [c, 3]; pos[c + 9] = [c, 0]; }); let ip = 0;
@@ -87,11 +89,11 @@ export function build(video = VIDEO, log = () => {}) {
   let t = 0; const beats = [], segs = video.fases.map((s, idx) => { const beat = 60 / s.bpm, g = { ...s, idx, beat, t, d: s.bars * 4 * beat }; for (let b = 0; b < s.bars * 4; b++) beats.push({ t: t + b * beat, d: beat, fase: s.fase, seg: idx, bar: b >> 2, b: b & 3, bars: s.bars, bpm: s.bpm, evento: !!s.evento }); t += g.d; return g; });
   const by = f => segs.find(s => s.fase === f), mix = segs.filter(s => s.fase === 'mix'), st = by('stop'), ev = segs.find(s => s.evento), bu = by('bucle');
   const filas = segs.filter(s => s.fila).map(s => ({ k: s.fila[0], a: s.t + s.fila[1] * s.beat, b: s.t + s.fila[2] * s.beat }));
-  const P = { id: video.id, segs, beats, duration: t, revealEnd: bu.t, bucleT: bu.t, goT: segs[1].t, drain: mix[0].t, eventT: ev.t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t, filas };
+  const P = { id: video.id, segs, beats, duration: t, revealEnd: bu.t, bucleT: bu.t, goT: segs[1].t, tapaT: segs[0].hasta * segs[0].beat, niveles: segs.filter(s => s.nivel).map(s => [s.t, s.nivel]), drain: mix[0].t, eventT: ev.t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t, filas };
   P.filaOff = (k, t) => filaOff(P, k, t);
   // velocidad del viaje: vuelve a la inicial y recorre un numero entero de vueltas del decorado
   const V = segs.map((s, i) => s.v ?? (s.fase === 'reveal' ? 13 : 10)), vel = t => { let v = V[0]; segs.forEach((s, i) => { if (i) v += (V[i] - V[i - 1]) * sm((t - s.t) / 1.2); }); return v; }; let D = 0; const dist = [0], N = Math.round(t * HZ); for (let k = 1; k <= N; k++) { D += (vel((k - 1) / HZ) + vel(k / HZ)) / 2 / HZ; dist.push(D); } const vueltas = Math.round(D / L), e = vueltas * L / D; dist.forEach((x, i) => dist[i] = +(x * e).toFixed(4)); for (let k = 1; k <= 8; k++) dist.push(vueltas * L + dist[k]);
-  let best = null, ok = 0; for (let k = 0; k < video.seeds; k++) { const s = simular(P, video.seed * 10000 + k); if (!s) continue; ok++; if ([1, 3].includes(s.answer) || s.fin + '' === HOME + '' || s.peor > 2 || Math.abs(s.fin[0] - HOME[0]) + (s.fin[1] === 0 || s.fin[1] === 3 ? 1 : 0) + ([2, 3].includes(s.fin[1]) ? 1 : 0) < 2) continue; // la vuelta merece al menos dos saltos
+  let best = null, ok = 0; for (let k = 0; k < video.seeds; k++) { const s = simular(P, video.seed * 10000 + k); if (!s) continue; ok++; if (video.respuestas && !video.respuestas.includes(s.answer) || s.paseo < 4 || [1, 3].includes(s.answer) || s.fin + '' === HOME + '' || s.peor > 2 || Math.abs(s.fin[0] - HOME[0]) + (s.fin[1] === 0 || s.fin[1] === 3 ? 1 : 0) + ([2, 3].includes(s.fin[1]) ? 1 : 0) < 2) continue; // la vuelta merece al menos dos saltos
     if (!best || s.nota > best.nota) best = { ...s, semilla: k }; }
   if (!best) throw new Error('ninguna coreografia limpia'); log(`coreografias limpias ${ok}/${video.seeds}, elegida ${best.semilla}`); const F = simular(P, video.seed * 10000 + best.semilla, true);
   // regreso de la bolita: salta de vaso en vaso hasta su lugar
@@ -113,13 +115,13 @@ export const homeCup = p => p.pos.findIndex(e => e[0] === HOME[0] && e[1] === HO
 const cae = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
 export function alzaAt(p, i, t) { // cuanto se levanta cada vaso
   const b = p.segs[0].beat, flota = .1 * Math.sin((t >= p.bucleT ? t - p.duration : t) * 2 * Math.PI / (4 * b)); let y = 0;
-  if (t < p.bucleT) { if (i === p.target) { y = (ALTO + flota) * (1 - cae((t - 4.75 * b) / (.75 * b))); if (t >= p.revealT) { const u = (t - p.revealT) / .42; y = ALTO * (u >= 1 ? 1 : 1 + 2.7 * (cl(u) - 1) ** 3 + 1.7 * (cl(u) - 1) ** 2) + .1 * Math.sin((t - p.revealT) * 2.6) * cl(u - 1); } } }
+  if (t < p.bucleT) { if (i === p.target) { y = (ALTO + flota + .55 * sm(t / .35)) * (1 - cae((t - p.tapaT - .05 * b) / (.75 * b))); if (t >= p.revealT) { const u = (t - p.revealT) / .42; y = ALTO * (u >= 1 ? 1 : 1 + 2.7 * (cl(u) - 1) ** 3 + 1.7 * (cl(u) - 1) ** 2) + .1 * Math.sin((t - p.revealT) * 2.6) * cl(u - 1); } } }
   else { const s = p.salto; if (i === p.target) y = (ALTO + .1 * Math.sin((t - p.revealT) * 2.6)) * (1 - cae((t - s.a - .62) / .4)) + .8 * Math.sin(Math.PI * cl((t - s.a + .15) / .8)); if (i === homeCup(p)) y = (ALTO + flota) * cae((t - s.b + .95) / .5) + .9 * Math.sin(Math.PI * cl((t - s.b + .8) / 1.1)); }
   return y;
 }
 export function bolaAt(p, t) { // [x, y, z, aplastado]; y = altura sobre el tablero
   const b = p.segs[0].beat, bote = (u, A) => { const f = Math.abs(Math.sin(Math.PI * u)); return [A * f, f < .22 ? 1 - f / .22 : 0]; };
-  if (t < p.bucleT) { const v = vasoAt(p, p.target, t); let y = 0, q = 0; if (t < 5 * b) [y, q] = bote(t / b, t < 4 * b ? 1.05 : .5); else if (t > p.revealT + .2) [y, q] = bote((t - p.revealT - .2) / .42, 1.05 * cl((t - p.revealT) * 1.5)); return [v[0], y + v[2], v[1], q]; }
+  if (t < p.bucleT) { const v = vasoAt(p, p.target, t); let y = 0, q = 0; if (t < 5 * b) [y, q] = bote(t / b, t < 4 * b ? .55 : .35); else if (t > p.revealT + .2) [y, q] = bote((t - p.revealT - .2) / .42, 1.05 * cl((t - p.revealT) * 1.5)); return [v[0], y + v[2], v[1], q]; }
   const s = p.salto, H = celda(...HOME); if (t >= s.b) { const [y, q] = bote((t - p.duration) / b, 1.05); return [H[0], y, H[1], q]; }
   const n = s.ruta.length - 1, A0 = celda(...s.ruta[0]); if (t < s.a) { const u = (s.a - t) / .42; const [y, q] = bote(u, 1.05 * Math.min(1, u)); return [A0[0], y, A0[1], q]; }
   const u = (t - s.a) / (s.b - s.a) * n, i = Math.min(n - 1, Math.floor(u)), f = u - i, A = celda(...s.ruta[i]), B = celda(...s.ruta[i + 1]), h0 = i ? VASO.h : 0, h1 = i < n - 1 ? VASO.h : 0, g = i === n - 1 && n > 1 ? .9 : i ? 1.5 : 1.0;

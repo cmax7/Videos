@@ -12,11 +12,13 @@ for a, b in T['giros']: put('fx', sweep(b - a, 180, 1700), a, .8); put('fx', swe
 e0 = T['event']; t = tt(1.5); put('fx', np.tanh(2 * saw(1, np.cumsum(520 * np.exp(-t * 2.6) + 28) / SR * 1.0)) * np.exp(-t * 1.7), e0 + .02, .34)
 for d in (0, .07, .13, .24, .3): t = tt(.09); put('fx', filt(noise(len(t)), [1500, 9000], 'band') * np.exp(-t * 60), e0 + d, .9, float(rnd.uniform(-.5, .5)))
 dz = r['stop'] - e0; t = tt(dz); put('fx', np.tanh(3 * (np.sin(2 * np.pi * 100 * t) + .5 * np.sin(2 * np.pi * 200 * t) + .3 * saw(100, t))) * (.6 + .4 * np.sin(2 * np.pi * 8.3 * t)) * np.minimum(t / .5, 1) * np.minimum((dz - t) / .05, 1), e0, .045)
-be = 60 / 160
+be = next(s['beat'] for s in r['segs'] if s['evento'])
 for b in (8, 11.5, 19):
     for d in (0, .05, .1): t = tt(.07); put('fx', filt(noise(len(t)), [2000, 9500], 'band') * np.exp(-t * 70), e0 + b * be + d, .5, float(rnd.uniform(-.7, .7)))
 t = tt(.5); put('fx', np.tanh(2 * saw(1, np.cumsum(60 + 900 * (t / .5) ** 2) / SR)) * (t / .5) * np.minimum((.5 - t) / .03, 1), r['stop'] - .42, .2); put('fx', toque(300), r['stop'] + .1, 1.)
 for k in range(12): put('fx', tone(880 * 2 ** (k / 12), .1, 26), r['stop'] + .55 + k * .045, .12, (k % 3 - 1) * .4)   # aparecen los numeros
+for q, x in enumerate(T['niveles']):   # sube el nivel: arpegio de videojuego, mas alto cada vez
+    for k, m in enumerate((74, 78, 81, 86)): put('fx', tone(hz(m + KB + 3 * q), .5, 9), x + .1 + k * .07, .3, .25 * (-1) ** k)
 # vuelta: la bolita salta de vaso en vaso y las filas se van
 for k, x in enumerate(T['saltos']): put('fx', boing(330 * 2 ** (min(k, len(T['saltos']) - 4) * 3 / 12) if k < len(T['saltos']) - 3 else 330), x, .5 if k < len(T['saltos']) - 3 else .42)
 put('fx', sweep(1.1, 3600, 300), T['bucle'] + 1.35, .4); put('fx', toque(420), T['bucle'] + 1.4, .7)
