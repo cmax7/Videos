@@ -1,6 +1,6 @@
 // Revision de choques: ninguna carta, ficha ni pieza de la mesa puede atravesar a otra, 60 veces por segundo.
-import * as THREE from 'three'; import * as B from './boceto-plan.mjs';
-const P = B.plan(), V = (...a) => new THREE.Vector3(...a), E = [];
+import * as THREE from 'three'; import * as B from './plan.mjs'; import { plan } from './guion.mjs';
+const P = plan(); P.dur = P.duration; const V = (...a) => new THREE.Vector3(...a), E = [];
 const caja = (c, h, q) => ({ c, h, e: [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)].map(v => v.applyQuaternion(q)) });
 const sep = (a, b) => { const d = b.c.clone().sub(a.c); let m = -9; const L = [...a.e, ...b.e]; for (const x of a.e) for (const y of b.e) { const c = V().crossVectors(x, y); if (c.lengthSq() > 1e-5) L.push(c.normalize()); } for (const l of L) { const s = Math.abs(d.dot(l)) - a.e.reduce((q, e, i) => q + a.h[i] * Math.abs(e.dot(l)), 0) - b.e.reduce((q, e, i) => q + b.h[i] * Math.abs(e.dot(l)), 0); m = Math.max(m, s); } return m; };
 export const quat = o => new THREE.Quaternion().setFromEuler(new THREE.Euler(o.ix, 0, o.iz)).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI * o.flip));
@@ -12,4 +12,10 @@ for (let k = 0; k <= P.dur * 60; k++) { const t = k / 60, K = [...Array(8)].map(
   F.forEach((f, i) => { for (let j = 0; j < i; j++) if (f.c.distanceTo(F[j].c) < 1.6) men(mFF, sep(f, F[j]), `ficha ${j}-${i}`); const d = sdf(f.c.x, f.c.z, B.FELT); if (d > -B.RF && d < B.BORDE + B.RF) men(mCM, f.c.y - (d > -.45 ? .62 + .3 : .06), `ficha ${i} y borde`); }); ant = K; }
 for (const [n, m] of [['carta-carta', mCC], ['carta/ficha-mesa', mCM], ['carta-ficha', mCF], ['ficha-ficha', mFF]]) console.log(m[0] > 0 ? 'OK  ' : 'CHOCA', n, m[0].toFixed(3), m[1]); console.log('mayor avance por cuadro', salto[0].toFixed(2), salto[1], '| respuesta', P.num, '| cambios', P.C.length, 'del as', P.C.filter(c => c.mio).length);
 for (const e of E.slice(0, 25)) console.log('  ', e[0], e[1].toFixed(2), '->', e[2].toFixed(2), e[3].toFixed(3));
-process.exit([mCC, mCM, mCF, mFF].some(m => m[0] <= 0) ? 1 : 0);
+let mal = [mCC, mCM, mCF, mFF].filter(m => m[0] <= 0).length; const err = m => { mal++; console.log('ERROR', m); };
+// la respuesta es real, solo el as muestra la cara durante la mezcla y el ultimo instante es igual al primero
+{ const o = B.pose(P, B.AS, P.pregunta), q = B.lugar(P, P.answer - 1, P.pregunta); if (Math.hypot(...o.p.map((x, j) => x - q[j])) > .01) err('respuesta'); }
+for (let t = P.ya; t < P.respuesta; t += 1 / 60) for (let i = 0; i < 8; i++) if (B.pose(P, i, t).flip !== 1) { err(`carta ${i} destapada en ${t.toFixed(2)}`); break; }
+{ const foto = t => [...Array(8)].map((_, i) => ({ i, ...B.pose(P, i, t) })).filter(o => o.ver), a = foto(0), b = foto(P.duration), dif = Math.max(...a.map(x => Math.min(...b.filter(y => (y.i === B.AS) === (x.i === B.AS)).map(y => Math.hypot(...x.p.map((v, j) => v - y.p[j]), x.flip - y.flip, x.ix - y.ix, x.iz - y.iz))))), fi = Math.max(...B.FICHAS.map(f => { const x = B.ficha(P, f, 0), y = B.ficha(P, f, P.duration); return Math.hypot(...x.p.map((v, j) => v - y.p[j]), x.rx - y.rx, x.rz - y.rz); })); if (a.length !== b.length || dif > .001 || fi > .001) err('el final no empalma con el comienzo'); console.log(`bucle: cartas ${a.length}=${b.length}, diferencia ${dif.toFixed(4)}, fichas ${fi.toFixed(4)}`); }
+console.log(`duracion ${P.duration.toFixed(2)} s | respuesta ${P.answer} | cambios ${P.resumen.total}, del as ${P.resumen.mios}, lugares visitados ${P.resumen.vis}, quieto max ${P.resumen.peor}, repetidos ${P.resumen.repes} | vueltas ${P.vueltas} | errores ${mal}`);
+for (const g of P.segs) console.log(' ', g.fase.padEnd(7), g.t.toFixed(2), '-', (g.t + g.d).toFixed(2)); process.exit(mal ? 1 : 0);

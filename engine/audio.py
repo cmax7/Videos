@@ -60,6 +60,10 @@ RIFF = [[0, None, 0, 7, None, 6, None, 4, None, 4, 5, 4, None, 3, 2, None], [0, 
 if AUTOS and T.get('musica') == 1: KB = -2; GR = [0, -2, -4, -1]; RIFF = [[7, None, 4, 7, None, 4, 8, None, 7, None, 4, None, 5, 4, None, 2], [7, None, 4, 7, None, 4, 9, None, 8, None, 7, 6, None, 4, 5, None]]   # segunda carrera: mas saltarina
 MARCHA = AUTOS and T.get('marcha'); LAVA = AUTOS and T.get('erupcion')
 if not AUTOS: GR = [0, -1, -2, -1]; RIFF = [[0, None, 4, None, 7, None, 4, 6, None, 5, None, 4, 2, None, 4, None], [0, None, 4, None, 7, None, 9, 8, None, 7, None, 6, 4, None, 2, 4]]
+if JUEGO == 'cartas':   # electronica nocturna: arpegio de sintetizador en vez de cencerro
+    KB = 0; GR = [0, -2, 2, -1]; RIFF = [[0, 4, 7, 4, 9, 7, 4, 7, 0, 4, 7, 4, 11, 9, 7, 4], [0, 4, 7, 4, 9, 7, 4, 7, 14, None, 11, 9, 11, 9, 7, 4]]
+    @functools.cache
+    def bell(m): t = tt(.36); f = hz(m); x = saw(f, t) * .6 + saw(f * 1.004, t, .3) * .6 + .5 * sqr(f / 2, t); return np.tanh(1.3 * (filt(x, 700) * .7 + filt(x, 4200) * np.exp(-t * 20))) * np.exp(-t * 8) * env(t, .36) * .95
 kicks = []; UPS = [0, 2, 3]
 for b0 in [b for b in T['beats'] if b['b'] == 0]:
     t, B, fase, bar = b0['t'], b0['d'], b0['fase'], b0['bar']; r = T['rounds'][b0['r']]; lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
