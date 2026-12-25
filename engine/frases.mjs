@@ -5,6 +5,8 @@
 // El bucle es igual en todos: "Comenta si acertaste, y si no..." y se completa con la pregunta del comienzo del video.
 // Tiempo disponible: acierto 2.5 s, reta 1.7 s, sigue 3.5 s, bucle 1.6 s.
 const Y = '#ffd84a';
+// En los juegos de habilidad (sin una respuesta que acertar) el bucle es BUCLE_HABIL, aprobado para el de los pies.
+const BUCLE_HABIL = ['Comenta si lo lograste, y si no...', [[['Comenta', Y], [' si lo lograste,']]], 80];
 const BUCLE = ['Comenta si acertaste, y si no...', [[['Comenta', Y], [' si acertaste,']]], 80];
 export const CIERRES = {
   'autos-07': { acierto: ['Si acertaste, ¡tienes ojos de campeón!', [[['Si acertaste, ¡tienes']], [['ojos de campeón', Y], ['!']]], 76], reta: ['Reta a un amigo a superarte.', [[['Reta', Y], [' a un amigo']], [['a superarte']]], 80], sigue: ['Síguenos para el próximo reto.', [[['Síguenos', Y], [' para']], [['el próximo reto']]], 80], bucle: ['Y otra vez...', [[['Y otra vez...']]], 96] },
@@ -12,19 +14,20 @@ export const CIERRES = {
   'autos-08': { acierto: ['Si lo lograste, ¡qué reflejos tienes!', [[['Si lo lograste,']], [['¡qué reflejos!', Y]]], 80], reta: ['¿Quién más podría lograrlo?', [[['¿Quién más']], [['podría lograrlo', Y], ['?']]], 80], sigue: ['Ya viene el próximo. ¡No te lo pierdas!', [[['Viene otro reto']], [['¡No te lo pierdas!', Y]]], 76], bucle: ['¿Una más?', [[['¿Una más?']]], 96] },
   'cartas-01': { reta: ['Mándaselo a ese amigo con quien siempre compites.', [[['Mándaselo a '], ['ese amigo', Y]], [['con quien siempre compites']]], 68], sigue: ['Sígueme, que esto recién empieza.', [[['Sígueme', Y], [', que esto']], [['recién empieza']]], 80], bucle: BUCLE },
   'pinguinos-01': { reta: ['Pásaselo a tu hermano, a ver si te gana.', [[['Pásaselo a '], ['tu hermano', Y], [',']], [['a ver si te gana']]], 76], sigue: ['Sígueme y no te pierdas el próximo.', [[['Sígueme', Y], [' y no te']], [['pierdas el próximo']]], 80], bucle: BUCLE },
+  'pies-01': { nivel: ['¿Hasta qué nivel llegaste? ¡Rápido, comenta!', [[['¿Hasta qué '], ['nivel', Y], [' llegaste?']], [['¡Rápido, '], ['comenta', Y], ['!']]], 72], reta: ['Reta a tu pareja: el que pierde, paga.', [[['Reta a '], ['tu pareja', Y], [':']], [['el que pierde, paga']]], 76], sigue: ['Sígueme, que se viene otro reto.', [[['Sígueme', Y], [', que se']], [['viene otro reto']]], 80], bucle: BUCLE_HABIL },
 };
 // Ideas sin usar para "reta" (1.2 a 1.5 s de voz). Al usar una, borrarla de aqui.
 export const RETAS = [
   'Que lo intente tu familia.',   'Envíaselo al que nunca acepta perder.', 'Mándaselo al más distraído de tu grupo.',
-  'Reta a tu pareja: el que pierde, paga.', 'Envíaselo al amigo que dice que todo es fácil.', 'Que lo intente tu mamá, te va a sorprender.', 'Compártelo con quien siempre te gana en todo.',
+  'Envíaselo al amigo que dice que todo es fácil.', 'Que lo intente tu mamá, te va a sorprender.', 'Compártelo con quien siempre te gana en todo.',
 ];
 const A_QUIEN = /\b(tus?|ese|esa|al|a la|quien|con)\b/i;
 const YA_SUBIDOS = ['autos-07', 'vasos-01', 'autos-08'];   // hechos antes de esa regla
 export function cierre(id) {
   const c = CIERRES[id]; if (!c) throw new Error('Falta escribir el cierre de ' + id + ' en engine/frases.mjs');
-  const n = {}; for (const [v, q] of Object.entries(CIERRES)) for (const [f] of Object.values(q)) { if (f === BUCLE[0]) continue; if (n[f]) throw new Error(`Frase de cierre repetida en ${n[f]} y ${v}: ${f}`); n[f] = v; }
+  const n = {}; for (const [v, q] of Object.entries(CIERRES)) for (const [f] of Object.values(q)) { if (f === BUCLE[0] || f === BUCLE_HABIL[0]) continue; if (n[f]) throw new Error(`Frase de cierre repetida en ${n[f]} y ${v}: ${f}`); n[f] = v; }
   for (const [v, q] of Object.entries(CIERRES)) if (q.acierto && !q.acierto[0].startsWith('Si ')) throw new Error('La felicitacion debe ser condicional: ' + v);
   if (!YA_SUBIDOS.includes(id) && !A_QUIEN.test(c.reta[0])) throw new Error('El reto debe decir a quien compartirselo: ' + id);
-  if (!YA_SUBIDOS.includes(id) && (!c.sigue[0].startsWith('Sígueme') || c.bucle !== BUCLE)) throw new Error('El cierre debe decir "Sígueme" y terminar en "Comenta si acertaste, y si no...": ' + id);
+  if (!YA_SUBIDOS.includes(id) && (!c.sigue[0].startsWith('Sígueme') || ![BUCLE, BUCLE_HABIL].includes(c.bucle))) throw new Error('El cierre debe decir "Sígueme" y terminar en "Comenta si acertaste, y si no...": ' + id);
   return Object.fromEntries(Object.entries(c).map(([k, [di, ve, z]]) => [k, { di, ve, z }]));
 }
