@@ -76,4 +76,5 @@ La voz usa `gemini-3.8-flash-tts`; si se acaba su cupo diario sigue sola con `ge
 - Al preguntar: "¡Rápido, comenta tu número!" con la burbuja de tres puntos (`vis: 'escribir'`).
 - El bucle dice siempre "Comenta si acertaste, y si no..." y se completa con la pregunta del comienzo ("¿Puedes seguir al auto verde hasta el final?"): el final y el inicio son una sola frase.
 - Cierre corto: respuesta, retar, "Sígueme", bucle (sin felicitacion).
+- El reto dice siempre a quien enviarlo y toca un vinculo (rivalidad, orgullo, carino): "Mándaselo a ese amigo con quien siempre compites". Ideas en `RETAS` de `engine/frases.mjs`.
 - Solo se pide comentar al final, nunca durante el reto.
