@@ -23,4 +23,8 @@ t = tt(1.4); put(n, np.tanh(2 * np.sin(2 * np.pi * np.cumsum(40 + 110 * np.exp(-
 for x in np.arange(P['pregunta'], P['respuesta'] - .1, .55): put(n, camp(86, .1), x, .2); put(m, bombo(), x, .4)
 t = tt(1.2); put(n, F(rnd.normal(size=len(t)), 5000, 'low') * (t / 1.2) ** 2, P['respuesta'] - 1.2, .15); [put(n, camp(q, 1.6), P['respuesta'] + .1 + i * .08, .3) for i, q in enumerate((69, 74, 78, 81, 86))]; put(n, bombo(), P['respuesta'], .8)
 for i in range(5): put(n, golpe(), P['respuesta'] + 1 + i * .07, .3)
+def burbuja(f): t = tt(.11); return np.sin(2 * np.pi * np.cumsum(f * (1 + 9 * t)) / SR) * np.exp(-t * 32) * np.minimum(t / .004, 1)
+for x in np.arange(.2, P['dur'] - .5, .37): put(n, burbuja(rnd.uniform(320, 900)), x + rnd.uniform(0, .25), .13)
+for c in P['C']: put(n, burbuja(420 + 60 * c['a']), c['t'], .3)
+for i in range(14): put(n, burbuja(300 + 60 * i), P['evento'] + i * .06, .25)
 x = np.tanh(m * .8 + n); x[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR)); wf.write(d + 'cartas.wav', SR, (x / np.abs(x).max() * .85 * 32767).astype(np.int16))
