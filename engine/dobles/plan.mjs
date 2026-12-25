@@ -3,7 +3,7 @@
 import { cierre } from '../frases.mjs'; const ID = 'vasos-02', Y_ = '#ffd84a', E_ = '#ff6a5a';
 export const HZ = 120, SX = 2.1, SZ = 1.95, VASO = { r: .665, h: 1.43 }, BOLA = .46, ALTO = 2.3, L = 180, HOME = [1, 1], DZ = 3.42, COL = ['#ff4a1f', '#08c7b4'];
 export const VIDEO = {
-  id: ID, seed: 1, seeds: 1500,
+  id: ID, seed: 1, seeds: 4000,
   // hasta: esos primeros beats se mezcla a la vista. n: cambios a la vez en cada tablero. giro: los dos tableros giran. cambio: los tableros cambian de lugar.
   fases: [
     { fase: 'intro', bars: 2, bpm: 132, env: 0, v: 14, nivel: 1, n: 1, hasta: 5 },
@@ -23,9 +23,9 @@ export const VIDEO = {
     { s: 5, c: 0, di: '¡Oh, no! ¡Cambian de lugar!', ve: [[['¡Cambian de '], ['LUGAR', E_], ['!']]], z: 84, dura: 1.8 },
     { s: 6, c: 0, di: '', ve: [[['¡ALTO!', Y_]]], z: 130, dura: .9 },
     { s: 7, c: 0, di: '¿Dónde están? ¡Comenta los dos números!', ve: [[['¿Dónde están las bolitas?']], [['Comenta', Y_], [' los dos números']]], z: 64, dura: 2 },
-    { s: 8, c: 0, di: '¡El {a} y el {b}!', ve: [[['¡El '], ['{#a}', '#ff7a4d'], [' y el '], ['{#b}', '#2fe3d0'], ['!']]], z: 104, dura: .9 },
-    { s: 8, c: .98, ...cierre(ID).reta, dura: 1.42, vis: 'compartir' },
-    { s: 8, c: 2.5, ...cierre(ID).sigue, dura: 9, vis: 'seguir' },
+    { s: 8, c: 0, di: '¡El {a} y el {b}!', ve: [[['¡El '], ['{#a}', '#ff7a4d'], [' y el '], ['{#b}', '#2fe3d0'], ['!']]], z: 104, dura: 1.56 },
+    { s: 8, c: 1.6, ...cierre(ID).reta, dura: 1.3, vis: 'compartir' },
+    { s: 8, c: 2.92, ...cierre(ID).sigue, dura: 9, vis: 'seguir' },
     { s: 9, c: .56, ...cierre(ID).bucle, dura: 9 },
   ],
 };
@@ -38,7 +38,8 @@ const minima = (at, mv) => { let m = 9; for (let u = .05; u < 1; u += .05) { con
 function simular(tiempos, sem) { // un tablero: mezcla sus 9 vasos; la bolita empieza en el centro
   const R = rng(sem), at = [...Array(9).keys()], target = 4, pasos = []; let antes = '', mios = 0, ev = 0, quieto = 0, peor = 0; const vis = new Set();
   for (const T of tiempos) { let ok; for (let q = 0; q < 60 && !ok; q++) { const us = new Set(), mv = []; for (let j = 0; j < 20 && mv.length < T.n; j++) { const h = R() < .55, c = Math.floor(R() * (h ? 2 : 3)), k = Math.floor(R() * (h ? 3 : 2)), a = k * 3 + c, b = h ? a + 1 : a + 3; if (us.has(a) || us.has(b)) continue; us.add(a); us.add(b); mv.push([a, b, R() < .5 ? 1 : -1]); }
-      const f = mv.map(m => m[0] + '-' + m[1]).sort().join(), mio = us.has(at.indexOf(target)); if (f === antes || mv.length < T.n || (T.demo || quieto >= 2) && !mio) continue; if (minima(at, mv) > 1.4) ok = { mv, f, mio }; }
+      const f = mv.map(m => m[0] + '-' + m[1]).sort().join(), mio = us.has(at.indexOf(target)); if (f === antes || mv.length < T.n || (T.demo || quieto >= 2) && !mio) continue; if (T.demo) { const c = at.indexOf(target), m = mv.find(m => m[0] === c || m[1] === c), f2 = de(m[0] === c ? m[1] : m[0])[1]; if (f2 === 0) continue; } // a la vista, ni el texto ni el vaso levantado de abajo tapan la bolita roja
+ if (minima(at, mv) > 1.4) ok = { mv, f, mio }; }
     if (!ok) return null; antes = ok.f; if (ok.mio) { quieto = 0; mios += !T.demo; ev += !!T.ev; } else if (!T.demo) peor = Math.max(peor, ++quieto); pasos.push({ a: T.a, b: T.b, at: [...at], mv: ok.mv, mio: ok.mio, demo: T.demo }); for (const [a, b] of ok.mv) [at[a], at[b]] = [at[b], at[a]]; if (!T.demo) vis.add(at.indexOf(target)); }
   return { target, pasos, at, fin: de(at.indexOf(target)), mios, ev, peor, vis: vis.size, nota: mios * 3 + ev * 3 + vis.size * 4 - peor * 8 };
 }
@@ -49,7 +50,7 @@ export function build(video = VIDEO, log = () => {}) {
   const P = { id: video.id, segs, beats, duration: t, bucleT: bu.t, revealEnd: bu.t, goT: segs[1].t, tapaT: segs[0].hasta * segs[0].beat, niveles: segs.filter(s => s.nivel).map(s => [s.t, s.nivel]), eventT: ev.t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t, giros, cambios };
   const V = []; segs.forEach((s, i) => V.push(s.v ?? (s.fase === 'reveal' ? 13 : 10))); const vel = t => { let v = V[0]; segs.forEach((s, i) => { if (i) v += (V[i] - V[i - 1]) * sm((t - s.t) / 1.2); }); return v; }; let D = 0; const dist = [0], N = Math.round(t * HZ); for (let k = 1; k <= N; k++) { D += (vel((k - 1) / HZ) + vel(k / HZ)) / 2 / HZ; dist.push(D); } const vueltas = Math.round(D / L), e = vueltas * L / D; dist.forEach((x, i) => dist[i] = +(x * e).toFixed(4)); for (let k = 1; k <= 8; k++) dist.push(vueltas * L + dist[k]); P.dist = dist; P.vueltas = vueltas;
   const pi = giros.length % 2, num = (b, [c, k]) => (pi ? (2 - k) * 3 + 2 - c : k * 3 + c) + 1 + 9 * b, usadas = []; // despues de un numero impar de medios giros la casilla queda opuesta
-  P.tab = [0, 1].map(b => { let best; for (let k = 0; k < video.seeds; k++) { const s = simular(tiempos, video.seed * 10000 + b * 5000 + k); if (!s || s.fin + '' === '1,1' || s.peor > 2 || usadas.includes(num(0, s.fin)) || num(0, s.fin) === 1 || s.fin[0] === 1 || s.fin[1] === 1) continue; if (!best || s.nota > best.nota) best = s; } if (!best) throw new Error('ninguna coreografia'); usadas.push(num(0, best.fin)); const ruta = [best.fin]; { let [c, k] = best.fin; while (c !== 1 || k !== 1) { if (c !== 1) c = 1; else k = 1; ruta.push([c, k]); } } const s0 = P.bucleT + .4 + b * .12, cola = 4 * segs[0].beat; return { ...best, numero: Array.from({ length: 9 }, (_, v) => num(b, de(best.at.indexOf(v)))), salto: { a: s0, b: t - cola, ruta } }; });
+  P.tab = [0, 1].map(b => { let best; for (let k = 0; k < video.seeds; k++) { const s = simular(tiempos, video.seed * 10000 + b * 5000 + k); if (!s || s.fin + '' === '1,1' || s.peor > 2 || usadas.includes(num(0, s.fin)) || num(0, s.fin) === 1 || s.fin[0] !== (b ? 0 : 2) || s.fin[1] !== 2) continue; if (!best || s.nota > best.nota) best = s; } if (!best) throw new Error('ninguna coreografia'); usadas.push(num(0, best.fin)); const ruta = [best.fin]; { let [c, k] = best.fin; while (c !== 1 || k !== 1) { if (c !== 1) c = 1; else k = 1; ruta.push([c, k]); } } const s0 = P.bucleT + .4 + b * .12, cola = 4 * segs[0].beat; return { ...best, numero: Array.from({ length: 9 }, (_, v) => num(b, de(best.at.indexOf(v)))), salto: { a: s0, b: t - cola, ruta } }; });
   P.answer = P.tab.map((q, b) => num(b, q.fin)).join('-'); const [A, B] = P.answer.split('-'); log(`respuesta ${P.answer}`);
   P.cues = video.voz.map(v => { const g = segs[v.s], a = g.t + v.c * 4 * g.beat, f = x => x.replace('{#a}', A).replace('{#b}', B); return { a, b: Math.min(g.fase === 'mix' ? st.t : g.t + g.d, a + v.dura * 4 * g.beat), di: v.di.replace('{a}', NUM[A]).replace('{b}', NUM[B]), ve: v.ve.map(l => l.map(([x, k]) => [f(x), k])), z: v.z, vis: v.vis }; }); for (let i = 1; i < P.cues.length; i++) P.cues[i - 1].b = Math.min(P.cues[i - 1].b, P.cues[i].a - .02);
   return P;
