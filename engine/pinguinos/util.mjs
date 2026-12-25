@@ -1,5 +1,5 @@
 // Base comun: ruido, recorrido curvo, materiales y piezas combinadas.
-import * as THREE from 'three'; import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'; import { LAR, cl, sm, lerp } from './boceto-plan.mjs';
+import * as THREE from 'three'; import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'; import { CUR, LAR, cl, sm, lerp } from './boceto-plan.mjs';
 export const V = (...a) => new THREE.Vector3(...a), K = c => new THREE.Color(c);
 export const azar = s => { let q = s; const f = (a = 1, b) => { q = q * 16807 % 2147483647; const u = q / 2147483647; return b === undefined ? u * a : a + (b - a) * u; }; f(); return f; };
 const hs = (a, b, c = 0) => { let n = Math.imul(a, 374761393) ^ Math.imul(b, 668265263) ^ Math.imul(c, 1274126177); n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; }, md = (a, m) => ((a % m) + m) % m;
@@ -7,10 +7,11 @@ export const vn = (x, y, py = 1e9, k = 0) => { const i = Math.floor(x), j = Math
 export const vn3 = (x, y, z, k = 0) => { const q = Math.floor(z), f = z - q, a = f * f * (3 - 2 * f); return lerp(vn(x, y, 1e9, q * 57 + k), vn(x, y, 1e9, q * 57 + 57 + k), a); };
 
 /* recorrido: la misma curva para todo el mundo */
-export const U = { dist: { value: 0 }, t: { value: 0 }, noche: { value: 0 } }; const w1 = 4 * Math.PI / LAR, w2 = 6 * Math.PI / LAR, KY = .0026, A1 = 4.0, A2 = 1.5;
+export { GC };
+export const U = { dist: { value: 0 }, t: { value: 0 }, noche: { value: 0 } }; const { A1, A2, w1, w2, KY } = CUR;
 const TX = s => A1 * Math.sin(s * w1) + A2 * Math.sin(s * w2 + 1); export const DX = s => A1 * w1 * Math.cos(s * w1) + A2 * w2 * Math.cos(s * w2 + 1), curva = z => { const d = U.dist.value; return [TX(d + z) - TX(d) - DX(d) * z, z < 0 ? KY * z * z : 0]; };
-const F = x => x.toFixed(8), GL = `uniform float dist; float TX_(float s){return ${F(A1)}*sin(s*${F(w1)})+${F(A2)}*sin(s*${F(w2)}+1.);} float DX_(float s){return ${F(A1 * w1)}*cos(s*${F(w1)})+${F(A2 * w2)}*cos(s*${F(w2)}+1.);} vec3 curva(float z){return vec3(TX_(dist+z)-TX_(dist)-DX_(dist)*z, z<0.?${F(KY)}*z*z:0., 0.);}\n`, ZW = `vec4 q_=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nq_=instanceMatrix*q_;\n#endif\nvec3 cu_=curva((modelMatrix*q_).z);\n`;
-export const curvo = (m, extra, clave = '') => { m.onBeforeCompile = s => { s.uniforms.dist = U.dist; s.uniforms.uT = U.t; s.uniforms.noche = U.noche; s.vertexShader = GL + s.vertexShader.replace('#include <project_vertex>', ZW + '#include <project_vertex>\nmvPosition.xyz+=mat3(viewMatrix)*cu_; gl_Position=projectionMatrix*mvPosition;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n#if defined(USE_ENVMAP)||defined(USE_SHADOWMAP)\nworldPosition.xyz+=cu_;\n#endif'); extra?.(s); }; m.customProgramCacheKey = () => 'curvo' + m.type + clave; return m; };
+const F = x => x.toFixed(8), GL = `uniform float dist; `, GC = ` float TX_(float s){return ${F(A1)}*sin(s*${F(w1)})+${F(A2)}*sin(s*${F(w2)}+1.);} float DX_(float s){return ${F(A1 * w1)}*cos(s*${F(w1)})+${F(A2 * w2)}*cos(s*${F(w2)}+1.);} vec3 curva(float z,float d){return vec3(TX_(d+z)-TX_(d)-DX_(d)*z, z<0.?${F(KY)}*z*z:0., 0.);}\n`, ZW = `vec4 q_=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nq_=instanceMatrix*q_;\n#endif\nvec3 cu_=curva((modelMatrix*q_).z,dist);\n`;
+export const curvo = (m, extra, clave = '') => { m.onBeforeCompile = s => { s.uniforms.dist = U.dist; s.uniforms.uT = U.t; s.uniforms.noche = U.noche; s.vertexShader = 'uniform float uT;\n' + GL + GC + s.vertexShader.replace('#include <project_vertex>', ZW + '#include <project_vertex>\nmvPosition.xyz+=mat3(viewMatrix)*cu_; gl_Position=projectionMatrix*mvPosition;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n#if defined(USE_ENVMAP)||defined(USE_SHADOWMAP)\nworldPosition.xyz+=cu_;\n#endif'); extra?.(s); if (m.userData.msk !== undefined) s.fragmentShader = s.fragmentShader.replace(/}\s*$/, `gl_FragColor.a=${m.userData.msk};}`); }; m.customProgramCacheKey = () => 'curvo' + m.type + clave + (m.userData.msk ?? ''); return m; };
 export const prof = curvo(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }));
 export const mat = (c, o = {}, e, k) => curvo(new THREE.MeshStandardMaterial({ color: c, roughness: .6, ...o }), e, k), luz = c => curvo(new THREE.MeshBasicMaterial({ color: c }));
 export const M = (g, m, p, padre, so = 1) => { const x = new THREE.Mesh(g, m); if (p) x.position.set(...p); x.castShadow = so === 1; x.receiveShadow = !!so; x.frustumCulled = false; x.customDepthMaterial = prof; padre.add(x); return x; };
@@ -30,3 +31,8 @@ export function esculpe(f, a, b, h) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(X); return g;
 }
 export const elip = (x, y, z, c, r) => { const a = (x - c[0]) / r[0], b = (y - c[1]) / r[1], d = (z - c[2]) / r[2], k = Math.hypot(a, b, d), q = Math.hypot(a / r[0], b / r[1], d / r[2]); return q < 1e-6 ? -Math.min(...r) : k * (k - 1) / q; }, une = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; };
+
+// marca para el acabado: '0.' no se desenfoca (pinguinos), '.625' refleja (hielo). Los transparentes no tocan la marca
+export const marca = (v, ...L) => L.forEach(m => m.userData.msk = v), transp = m => { m.transparent = true; m.depthWrite = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; return m; };
+// las sombras se desvanecen hacia el borde de su zona en vez de cortarse
+THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/return mix\( 1\.0, shadow, shadowIntensity \);/g, 'vec2 bs_=min(shadowCoord.xy,1.-shadowCoord.xy); return mix(1.,shadow,shadowIntensity*smoothstep(0.,.14,min(bs_.x,bs_.y*1.6)));');
