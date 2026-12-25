@@ -73,4 +73,4 @@ def sobre(m):
 for k, d in enumerate(sobre(mus * vd)):
     falta = min(10, max(0, (11 if k else 7) - d)); i, j = dicho[k]; m = np.zeros(N); m[max(0, i - int(.05 * SR)):j + int(.05 * SR)] = 1; vd = vd * (10 ** (-falta * sg.sosfiltfilt(sg.butter(1, 5, fs=SR, output='sos'), m).clip(0, 1) / 20))[:, None]
 print('voz sobre musica (dB):', ' '.join(f'{d:.1f}' for d in sobre(mus * vd)))
-mx = filt(mus * vd + bus['voz'], 32, 'high'); mx = np.tanh(mx * .86); f = int(.012 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .84 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16)); print('listo', round(D, 2))
+mx = filt(mus * vd + bus['voz'], 32, 'high'); mx = np.tanh(mx * .86); f = int(.012 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .68 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16)); print('listo', round(D, 2))
