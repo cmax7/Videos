@@ -1,12 +1,12 @@
 // Muestra corta: pinguinos de panza por un tobogan de hielo. El de la bufanda la pierde y quedan todos iguales.
-export const RB = 8.2, SX = 4.6, AW = 2.5, AL = 3.0, LAR = 150, HZ = 120; // radio del tobogan, medio ancho util, separacion minima (ancho y largo), tramo que se repite
+export const RB = 8.2, SX = 4.25, AW = 2.5, AL = 3.0, LAR = 150, HZ = 120; // radio del tobogan, medio ancho util, separacion minima (ancho y largo), tramo que se repite
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, lerp = (a, b, u) => a + (b - a) * u;
-export const Z0 = -16, Z1 = 1.6, N = 8;
+export const Z0 = -18.5, Z1 = -.9, N = 8;
 export function plan() {
   const P = { dur: 11.5, tapa: 2.35, ya: 3.1, evento: 7.2, target: 1 }; let sem = 11; const R = () => (sem = sem * 16807 % 2147483647) / 2147483647; R();
   const vel = t => 17 + 5 * sm((t - P.ya) / .8) + 9 * sm((t - P.evento) / .9), f = t => t < P.ya - .3 ? .55 : t < P.evento ? 1.05 : 1.55;
   P.dist = [40]; for (let k = 1; k <= P.dur * HZ + 8; k++) P.dist.push(P.dist[k - 1] + vel(k / HZ) / HZ);
-  const c = [...Array(N)].map((_, i) => ({ x: (i % 4 - 1.5) * 2.75, z: i < 4 ? -1.2 - (i % 2) * 1.7 : -7.6 - (i % 2) * 1.7, vx: 0, vz: 0, gx: 0, gz: 0, u: 0 })), T = c.map(() => []);
+  const c = [...Array(N)].map((_, i) => ({ x: (i % 4 - 1.5) * 2.75, z: i < 4 ? -3.4 - (i % 2) * 1.7 : -9.8 - (i % 2) * 1.7, vx: 0, vz: 0, gx: 0, gz: 0, u: 0 })), T = c.map(() => []);
   const dt = 1 / HZ; for (let k = 0; k <= P.dur * HZ + 8; k++) { const t = k * dt, g = f(t);
     c.forEach((a, i) => { if (t >= a.u || Math.hypot(a.gx - a.x, a.gz - a.z) < .9) { let b = -1e9; for (let q = 0; q < 8; q++) { const z = Z0 + R() * (Z1 - Z0), x = (R() * 2 - 1) * SX; let h = 9; c.forEach(o => { if (o !== a) h = Math.min(h, Math.hypot(o.gx - x, (o.gz - z) * .7)); }); const n = Math.min(9, Math.abs(x - a.x) * 1.3 + Math.abs(z - a.z) * .5) + h * 1.6 + R(); if (n > b) { b = n; a.gx = x; a.gz = z; } } a.u = t + (.9 + R() * .8) / g; } });
     const F = c.map((a, i) => { let ax = (cl((a.gx - a.x) * 2, -6.2 * g, 6.2 * g) - a.vx) * 4.5, az = (cl((a.gz - a.z) * 1.6, -7.5 * g, 7.5 * g) - a.vz) * 3.6; c.forEach((b, j) => { if (j === i) return; for (const q of [0, .2, .4]) { const dx = (a.x - b.x + (a.vx - b.vx) * q) / AW, dz = (a.z - b.z + (a.vz - b.vz) * q) / AL, d = Math.hypot(dx, dz) || .01; if (d < 1.4) { const w = (1.4 - d) * 46 * g; ax += w * (Math.abs(dx) < .12 ? (i < j ? -1 : 1) * .5 : dx / d); az += w * dz / d; } } }); return [ax, az]; });
