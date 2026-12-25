@@ -1,0 +1,3 @@
+{"dur":16.5,"rondas":[
+ {"nivel":1,"t":0,"orden":[5,2,9],"luces":[0.9,1.6,2.3],"d":0.55,"pregunta":3.1,"respuesta":5.1,"paso":0.4,"giro":null},
+ {"nivel":3,"t":6.9,"orden":[6,2,9,4,1,7,3],"luces":[7.9,8.4,8.9,9.4,9.9,10.4,10.9],"d":0.42,"pregunta":11.5,"respuesta":13.6,"paso":0.24,"giro":[7.7,11.4]}]}
