@@ -63,7 +63,7 @@ if not AUTOS: GR = [0, -1, -2, -1]; RIFF = [[0, None, 4, None, 7, None, 4, 6, No
 if JUEGO == 'cartas':   # electronica nocturna: arpegio de sintetizador en vez de cencerro
     KB = 0; GR = [0, -2, 2, -1]; RIFF = [[0, 4, 7, 4, 9, 7, 4, 7, 0, 4, 7, 4, 11, 9, 7, 4], [0, 4, 7, 4, 9, 7, 4, 7, 14, None, 11, 9, 11, 9, 7, 4]]
     @functools.cache
-    def bell(m): t = tt(.36); f = hz(m); x = saw(f, t) * .6 + saw(f * 1.004, t, .3) * .6 + .5 * sqr(f / 2, t); return np.tanh(1.3 * (filt(x, 700) * .7 + filt(x, 4200) * np.exp(-t * 20))) * np.exp(-t * 8) * env(t, .36) * .95
+    def bell(m): t = tt(.36); f = hz(m); x = saw(f, t) * .6 + saw(f * 1.004, t, .3) * .6 + .5 * sqr(f / 2, t); return np.tanh(1.3 * (filt(x, [300, 2600], "band") * 1.1 + filt(x, [700, 6000], "band") * np.exp(-t * 16))) * np.exp(-t * 7) * env(t, .36) * 1.25
 kicks = []; UPS = [0, 2, 3]
 for b0 in [b for b in T['beats'] if b['b'] == 0]:
     t, B, fase, bar = b0['t'], b0['d'], b0['fase'], b0['bar']; r = T['rounds'][b0['r']]; lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
