@@ -1,7 +1,7 @@
 // Muestra corta: pinguinos de panza por un tobogan de hielo. El de la bufanda la pierde y quedan todos iguales.
-export const RB = 8.2, ESC = .7, AW = 1.8, AL = 2.25, LAR = 150, HZ = 120, PRE = 2, LR = 5.2, HR = 1.05; // radio del tobogan, tamano, separacion minima (ancho y largo), tramo que se repite, pasos por segundo, segundos previos, rampa (largo y alto)
+export const RB = 8.2, ESC = .7, AW = 1.95, AL = 2.6, LAR = 150, HZ = 120, PRE = 2, LR = 5.2, HR = 1.05; // radio del tobogan, tamano, separacion minima (ancho y largo), tramo que se repite, pasos por segundo, segundos previos, rampa (largo y alto)
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, lerp = (a, b, u) => a + (b - a) * u;
-export const Z0 = -17.5, Z1 = -.5, N = 8; const w1 = 4 * Math.PI / LAR, w2 = 6 * Math.PI / LAR; export const CUR = { A1: 4.6, A2: 1.7, w1, w2, KY: .00125 };
+export const Z0 = -18.5, Z1 = -.5, N = 8; const w1 = 4 * Math.PI / LAR, w2 = 6 * Math.PI / LAR; export const CUR = { A1: 4.6, A2: 1.7, w1, w2, KY: .00125 };
 const SX = z => lerp(4.5, 3.3, cl((z - Z0) / (Z1 - Z0))), curvatura = s => -(CUR.A1 * w1 * w1 * Math.sin(s * w1) + CUR.A2 * w2 * w2 * Math.sin(s * w2 + 1)); // en las curvas suben por la pared de afuera
 export function plan() {
   const BT = .4, P = { bt: BT, dur: 32 * BT, viento: 1.7, tapa: 2.55, ya: 8 * BT, evento: 20 * BT, target: 1 }; let sem = 23; const R = () => (sem = sem * 16807 % 2147483647) / 2147483647; R();
@@ -16,7 +16,9 @@ export function plan() {
     c.forEach((a, i) => { a.vx = (a.x - antes[i][0]) / dt; a.vz = (a.z - antes[i][1]) / dt; T[i].push([a.x, a.z]); }); }
   const G = 11; P.T = T.map(A => A.map((_, k) => { let x = 0, z = 0, w = 0; for (let q = -G; q <= G; q++) { const p = A[cl(k + q, 0, A.length - 1)], e = Math.exp(-q * q / 44); x += p[0] * e; z += p[1] * e; w += e; } z /= w; const s = P.dist[k] + z; return [+(x / w + cl(curvatura(s) / .045, -1, 1) * -1.25 * vel(k / HZ - PRE) / 30).toFixed(4), +z.toFixed(4)]; }));
   let m = 9; for (let k = PRE * HZ; k < P.T[0].length; k++) for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) m = Math.min(m, Math.hypot((P.T[i][k][0] - P.T[j][k][0]) / AW, (P.T[i][k][1] - P.T[j][k][1]) / AL)); P.sep = m; P.lat = Math.max(...P.T.flat().map(p => Math.abs(p[0])));
-  P.ramp = [13.4 * BT, 26.6 * BT].map(t => { const v = vel(t); return { s: +(distAt(P, t) - 8.5).toFixed(3), a: +(v * .60).toFixed(3) }; }); return P;
+  P.ramp = [13.4 * BT, 26.6 * BT].map(t => { const v = vel(t); return { s: +(distAt(P, t) - 8.5).toFixed(3), a: +(v * .60).toFixed(3) }; });
+  // giros en el aire: solo quien tiene espacio libre alrededor durante todo el vuelo
+  P.giro = P.ramp.map(r => { let n = 0; return P.T.map((_, i) => { let m = 9; for (let t = -1; t < P.dur; t += 1 / 60) { const d = distAt(P, t), [x, z] = pinAt(P, i, t), S = d + z; if (S < r.s || S > r.s + r.a) continue; const y = salto(P, S).y; for (let j = 0; j < N; j++) if (j !== i) { const [X, Z] = pinAt(P, j, t); m = Math.min(m, Math.hypot((X - x) / 2.35, (Z - z) / 2.75, (salto(P, d + Z).y - y) / 1.7)); } } return m > 1 && m < 9 ? 1 + n++ % 2 : 0; }); }); return P;
 }
 const lee = (A, t) => { const u = cl((t + PRE) * HZ, 0, A.length - 1.001), i = Math.floor(u); return [i, u - i]; };
 export const distAt = (P, t) => { const [i, f] = lee(P.dist, t); return lerp(P.dist[i], P.dist[i + 1], f); }, pinAt = (P, n, t) => { const A = P.T[n], [i, f] = lee(A, t); return [lerp(A[i][0], A[i + 1][0], f), lerp(A[i][1], A[i + 1][1], f)]; };
