@@ -48,3 +48,12 @@ Cada juego tiene su carpeta. La variable `JUEGO` elige cual usar (sin ella: auto
 Los cierres (felicitar, desafiar, seguir, repetir) estan en `engine/frases.mjs`: cada video usa uno distinto y ninguna frase se repite. La voz nunca se comprime para que quepa, porque se oye doblada: si una frase no cabe, el programa avisa.
 
 El narrador habla poco: unas 10 frases por video y, durante la mezcla, solo cuando pasa algo. La felicitacion es siempre condicional ("Si acertaste...").
+
+## Varios videos con el mismo juego
+
+`VIDEO=autos-08` elige cual carrera usar (sin nada: `autos-07`). Cada una es un bloque en `engine/plan.mjs` (fases, niveles, color del auto, frases);
+los escenarios nuevos estan en `engine/temas.mjs` y sus sonidos en `engine/lava.py`.
+
+    VIDEO=autos-08 node engine/check.mjs
+    VIDEO=autos-08 node engine/render.mjs video 60 4
+    VIDEO=autos-08 python3 engine/audio.py out/audio-autos-08.wav Fenrir

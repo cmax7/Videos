@@ -1,11 +1,12 @@
 // Guion + simulacion de conduccion. Los autos no usan casillas: aceleran, frenan, adelantan y esquivan.
 // El resultado se guarda en out/plan.json (ver guion.mjs) para que navegador, audio y verificacion usen exactamente lo mismo.
-import { cierre } from './frases.mjs'; const ID = 'autos-07';
+// Un solo motor, varios videos: VIDEO=autos-08 elige cual (sin nada: autos-07).
+import { cierre } from './frases.mjs';
 export const CAR = { w: 1.56, l: 3.2, k: .76 }, HZ = 120, BAR_W = 2.6;
 const R_ = ['ROJO', '#ff5a48'], Y_ = '#ffd84a', E_ = '#ff6a5a';
 
-export const VIDEO = {
-  id: ID, cars: 8, cols: 4, seed: 1, seeds: 40,
+const A7 = {
+  id: 'autos-07', cars: 8, cols: 4, seed: 1, seeds: 40,
   // f: nervio de los autos. barreras: en que compas del tramo aparecen.
   fases: [
     { fase: 'intro', bars: 2, bpm: 120, env: 'costa', v: 58, f: .95 },
@@ -31,12 +32,41 @@ export const VIDEO = {
     { s: 6, c: 0, di: '¡Alto! ¡Llegaron a la meta!', ve: [[['¡Meta!', Y_]]], z: 120, dura: 1.8 },
     { s: 7, c: 0, di: '¿Dónde está? ¡Escribe tu número!', ve: [[['¿Dónde está el '], R_, ['?']], [['Escribe tu número ya', Y_]]], z: 68, dura: 2 },
     { s: 8, c: 0, di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: .76 },
-    { s: 8, c: .78, ...cierre(ID).acierto, dura: 1.3 },
-    { s: 8, c: 2.14, ...cierre(ID).reta, dura: .94, vis: 'compartir' },
-    { s: 8, c: 3.1, ...cierre(ID).sigue, dura: 9, vis: 'seguir' },
-    { s: 9, c: 1.1, ...cierre(ID).bucle, dura: 9 },
+    { s: 8, c: .78, ...cierre('autos-07').acierto, dura: 1.3 },
+    { s: 8, c: 2.14, ...cierre('autos-07').reta, dura: .94, vis: 'compartir' },
+    { s: 8, c: 3.1, ...cierre('autos-07').sigue, dura: 9, vis: 'seguir' },
+    { s: 9, c: 1.1, ...cierre('autos-07').bucle, dura: 9 },
   ],
 };
+// Hielo, tunel y volcan. Arranca en marcha (marcha: true): el auto se ve desde el primer cuadro mientras suena la pregunta y a la mitad pierde el color.
+const AM = ['AMARILLO', '#ffd21f'], A8 = {
+  id: 'autos-08', cars: 8, cols: 4, seed: 8, seeds: 40, marcha: true, auto: { hex: '#ffbe00', comunes: ['#c3cfe6', '#39f0d0', '#ff6fd0', '#9d7bff', '#ff7a5a', '#7dff6a'] }, musica: 1,
+  fases: [
+    { fase: 'intro', bars: 2, bpm: 124, env: 'artico', v: 62, f: 1.0, nivel: 1 },
+    { fase: 'show', bars: 1, bpm: 124, env: 'artico', v: 62, f: 1.0 },
+    { fase: 'mix', bars: 4, bpm: 124, env: 'artico', v: 66, f: 1.12, barreras: [2.4] },
+    { fase: 'mix', bars: 4, bpm: 134, env: 'cueva', v: 78, f: 1.45, barreras: [2.6], nivel: 2 },
+    { fase: 'mix', bars: 4, bpm: 144, env: 'volcan', v: 88, f: 1.6, barreras: [2.2] },
+    { fase: 'mix', bars: 6, bpm: 168, env: 'erupcion', v: 108, f: 2.05, barreras: [1.6, 4.2], evento: true, nivel: 3 },
+    { fase: 'stop', bars: 2, bpm: 168 }, { fase: 'guess', bars: 2, bpm: 120 }, { fase: 'reveal', bars: 4, bpm: 124 },
+    { fase: 'bucle', bars: 2, bpm: 124, env: 'artico', v: 112, nivel: 1 },
+  ],
+  voz: [
+    { s: 0, c: 0, di: '¿Puedes seguir al auto amarillo hasta el final?', ve: [[['¿Puedes seguir']], [['al auto '], AM, ['?']]], z: 84, dura: 1.6 },
+    { s: 1, c: 0, di: '', ve: [[['¡YA!', '#5dff8f']]], z: 150, dura: .8 },
+    { s: 2, c: 1.75, di: '¡Cuidado con las rocas!', ve: [[['¡Cuidado con las '], ['ROCAS', Y_], ['!']]], z: 84, dura: 1.2 },
+    { s: 4, c: 0, di: '¡Entramos al volcán!', ve: [[['¡Entramos al '], ['VOLCÁN', '#ff8a3a'], ['!']]], z: 88, dura: 1.4 },
+    { s: 5, c: 0, di: '¡Oh, no! ¡El volcán explotó!', ve: [[['¡ERUPCIÓN!', E_]]], z: 124, dura: 1.8 },
+    { s: 6, c: 0, di: '', ve: [[['¡Meta!', Y_]]], z: 120, dura: 1.5 },
+    { s: 7, c: 0, di: '¿Dónde está? ¡Escribe tu número!', ve: [[['¿Dónde está el '], AM, ['?']], [['Escribe tu número ya', Y_]]], z: 68, dura: 2 },
+    { s: 8, c: 0, di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: .74 },
+    { s: 8, c: .76, ...cierre('autos-08').acierto, dura: 1.2 },
+    { s: 8, c: 1.98, ...cierre('autos-08').reta, dura: .72, vis: 'compartir' },
+    { s: 8, c: 2.72, ...cierre('autos-08').sigue, dura: 9, vis: 'seguir' },
+    { s: 9, c: 1.0, ...cierre('autos-08').bucle, dura: 9 },
+  ],
+};
+export const VIDEOS = Object.fromEntries([A7, A8].map(v => [v.id, v])), VIDEO = VIDEOS[globalThis.process?.env?.VIDEO || 'autos-07']; if (!VIDEO) throw new Error('No existe ese video');
 const NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
 export function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const cl = (x, a, b) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u, 0, 1); return u * u * (3 - 2 * u); };
@@ -54,7 +84,7 @@ function simulate(P, seed) {
   let clash = 0;
   for (let k = 0; k < total; k++) {
     const t0 = k / HZ; if (k % 24 === 0 && fotos.length === k / 24) fotos.push({ c: c.map(a => ({ ...a })), esq: [...esq], asign, lento });
-    if (t0 >= P.segs[1].t) for (let s = 0; s < sub; s++) {
+    if (t0 >= P.partida) for (let s = 0; s < sub; s++) {
       const t = t0 + s * dt, g = P.segAt(t), fin = t >= P.stopT, f = fin ? 1.6 : g.f + (P.segs[g.idx + 1]?.f > g.f && g.t + g.d - t < .4 ? .1 : 0), D = P.distAt(t);
       if (fin && !asign) { // frenada: reparte las casillas numeradas por cercania
         const F = P.finals, idx = c.map((_, i) => i); let best = 1e9;
@@ -120,7 +150,7 @@ const e = esq[q][i]; a.gx = e.x + Math.sin(t * 5 + i * 2) * .5; a.gz = e.z + (e.
 // Regreso a la parrilla: el rojo vuelve a su sitio y los demas (que se ven iguales) ocupan los otros lugares sin tocarse
 function regreso(P, best) {
   const n = P.cars, F = P.finals.map((_, j) => best.asign.indexOf(j)), ini = best.asign.map(j => P.finals[j]), D = P.duration - P.bucleT, R = rng(2024), otros = [...Array(n).keys()].filter(i => i !== best.target); let top = null;
-  const pos = (m, i, u) => { const s = sm((u - .15) / (D - 1.05)), b = Math.sin(Math.PI * s), q = parrilla(m.d[i]); return [ini[i][0] + (q[0] - ini[i][0]) * s + m.ax[i] * b, ini[i][1] + (q[1] - ini[i][1]) * s + m.az[i] * b]; };
+  const pos = (m, i, u) => { const s = sm((u - .15) / (D - (P.marcha ? .45 : 1.05))), b = Math.sin(Math.PI * s), q = parrilla(m.d[i]); return [ini[i][0] + (q[0] - ini[i][0]) * s + m.ax[i] * b, ini[i][1] + (q[1] - ini[i][1]) * s + m.az[i] * b]; };
   for (let k = 0; k < 30000; k++) {
     const libres = [...otros], d = Array(n); d[best.target] = best.target; const orden = otros.map(i => [R(), i]).sort((a, b) => a[0] - b[0]); for (const [, i] of orden) { let b = 0, bc = 1e9; libres.forEach((l, q) => { const g = parrilla(l), c = Math.abs(g[0] - ini[i][0]) + Math.abs(g[1] - ini[i][1]) * .4 + R() * 5; if (c < bc) { bc = c; b = q; } }); d[i] = libres.splice(b, 1)[0]; }
     const m = { d, ax: d.map(() => (R() * 2 - 1) * 1.8), az: d.map(() => -R() * 12 + 2) }; let gap = 9, mov = 0;
@@ -136,14 +166,14 @@ export function build(video = VIDEO, log = () => {}) {
     const beat = 60 / s.bpm, g = { ...s, idx, beat, t, d: s.bars * 4 * beat }; for (let b = 0; b < s.bars * 4; b++) beats.push({ t: t + b * beat, d: beat, fase: s.fase, seg: idx, bar: b >> 2, b: b & 3, bars: s.bars, bpm: s.bpm, evento: !!s.evento }); t += g.d; return g;
   });
   const by = f => segs.find(s => s.fase === f), st = by('stop'), mix = segs.filter(s => s.fase === 'mix'), ev = segs.find(s => s.evento);
-  const P = { id: video.id, cars: video.cars, segs, beats, duration: t, revealEnd: by('bucle').t, bucleT: by('bucle').t, goT: segs[1].t, drain: mix[0].t, eventT: ev.t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t };
+  const P = { id: video.id, marcha: !!video.marcha, auto: video.auto, musica: video.musica || 0, ruta: [...new Set(video.fases.map(s => s.env).filter(Boolean))], niveles: segs.filter(s => s.nivel).map(s => [s.t, s.nivel]), partida: video.marcha ? 0 : segs[1].t, cars: video.cars, segs, beats, duration: t, revealEnd: by('bucle').t, bucleT: by('bucle').t, goT: segs[1].t, drain: video.marcha ? segs[1].t - .45 : mix[0].t, eventT: ev.t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t };
   const t0fin = t - .12; P.segAt = t => { let g = segs[0]; for (const q of segs) if (t >= q.t - 1e-6) g = q; return g; };
-  const vb = by('bucle').v, db = by('bucle').d; P.speedAt = t => { if (t >= P.bucleT) return vb * sm((t - P.bucleT - .1) / 1.4) * sm((t0fin - t) / 1.35); let v = segs[0].v; for (const m of mix) v += (m.v - segs[m.idx - 1].v) * sm((t - m.t) / .6); v *= sm((t - segs[1].t) / 1.7) * .999; return t < st.t ? v : v * (1 - sm((t - st.t) / (st.d * .62))); };
+  const vb = by('bucle').v, db = by('bucle').d; P.speedAt = t => { if (t >= P.bucleT) { const s = sm((t - P.bucleT - .1) / 1.4), q = sm((t0fin - t) / 1.35); return P.marcha ? s * (segs[0].v + (vb - segs[0].v) * q) : vb * s * q; } let v = segs[0].v; for (const m of mix) v += (m.v - segs[m.idx - 1].v) * sm((t - m.t) / .6); if (!P.marcha) v *= sm((t - segs[1].t) / 1.7) * .999; return t < st.t ? v : v * (1 - sm((t - st.t) / (st.d * .62))); };
   P.dist = [0]; for (let k = 1; k <= t * HZ + 8; k++) P.dist.push(P.dist[k - 1] + (P.speedAt((k - 1) / HZ) + P.speedAt(k / HZ)) / 2 / HZ);
   P.distAt = t => { const u = cl(t * HZ, 0, P.dist.length - 1.001), i = Math.floor(u); return P.dist[i] + (P.dist[i + 1] - P.dist[i]) * (u - i); };
   const Q = rng(77); P.obs = segs.flatMap(s => (s.barreras || []).map((b, k) => { const to = s.t + b * 4 * s.beat; return { t: to, D: P.distAt(to), x: (Q() < .5 ? -1 : 1) * (3.0 + Q() * .6) }; }));
   P.finals = []; for (let r = 1; r >= 0; r--) for (let x = 0; x < video.cols; x++) P.finals.push([(x - (video.cols - 1) / 2) * 3.15, -r * 6.8 - 6.5]);
-  let best = null, ok = 0; for (let k = 0; k < video.seeds; k++) { const s = simulate(P, video.seed * 10000 + k); if (s.clash) continue; ok++; const nota = s.mios * 3 + s.miosEv * 3 + s.cruces * .6 - s.muertos * 40 - s.peor * 60 + s.aire * 60; if (!best || nota > best.nota) best = { ...s, nota, semilla: k }; }
+  let best = null, ok = 0; for (let k = 0; k < video.seeds; k++) { const s = simulate(P, video.seed * 10000 + k); if (s.clash) continue; ok++; if (video.respuestas && !video.respuestas.includes(s.asign[s.target] + 1)) continue; const nota = s.mios * 3 + s.miosEv * 3 + s.cruces * .6 - s.muertos * 40 - s.peor * 60 + s.aire * 60; if (!best || nota > best.nota) best = { ...s, nota, semilla: k }; }
   if (!best) throw new Error('ninguna simulacion limpia'); const vuelta = regreso(P, best); log(`regreso a la parrilla con ${vuelta.gap.toFixed(2)} m libres`); log(`simulaciones limpias ${ok}/${video.seeds}, elegida ${best.semilla}`);
   const answer = best.asign[best.target] + 1;
   const cues = video.voz.map(v => { const g = segs[v.s], a = g.t + v.c * 4 * g.beat; return { a, b: Math.min(g.fase === 'mix' ? st.t : g.t + g.d, a + v.dura * 4 * g.beat), di: v.di.replace('{n}', NUM[answer]), ve: v.ve.map(l => l.map(([x, k]) => [x.replace('{#}', answer), k])), z: v.z, vis: v.vis }; });

@@ -57,6 +57,8 @@ KB = 0 if AUTOS else 2   # cada juego tiene su tono y su melodia
 SC = [0, 2, 3, 5, 7, 8, 10]; nota = lambda g, o=0: 62 + KB + 12 * (g // 7 + o) + SC[g % 7]   # menor
 GR = [0, 0, -2, -1]                                                                     # Rem Rem Sib Do
 RIFF = [[0, None, 0, 7, None, 6, None, 4, None, 4, 5, 4, None, 3, 2, None], [0, None, 0, 7, None, 6, None, 4, 8, None, 7, None, 6, 4, 5, 6]]
+if AUTOS and T.get('musica') == 1: KB = -2; GR = [0, -2, -4, -1]; RIFF = [[7, None, 4, 7, None, 4, 8, None, 7, None, 4, None, 5, 4, None, 2], [7, None, 4, 7, None, 4, 9, None, 8, None, 7, 6, None, 4, 5, None]]   # segunda carrera: mas saltarina
+MARCHA = AUTOS and T.get('marcha'); LAVA = AUTOS and T.get('erupcion')
 if not AUTOS: GR = [0, -1, -2, -1]; RIFF = [[0, None, 4, None, 7, None, 4, 6, None, 5, None, 4, 2, None, 4, None], [0, None, 4, None, 7, None, 9, 8, None, 7, None, 6, 4, None, 2, 4]]
 kicks = []; UPS = [0, 2, 3]
 for b0 in [b for b in T['beats'] if b['b'] == 0]:
@@ -107,10 +109,10 @@ for b0 in [b for b in T['beats'] if b['b'] == 0]:
 for r in T['rounds']:
     lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
     go = T['go']
-    if AUTOS:
+    if AUTOS and not MARCHA:
      for k in (1, 2, 3): put('fx', tone(740, .32, 7), go - 4 + k, .26); put('fx', tone(1480, .2, 12), go - 4 + k, .08)      # luces rojas
     put('fx', tone(1480, .9, 3.2), go, .3); put('fx', tone(2220, .7, 4), go, .18); put('fx', impact(), go, .5); put('fx', sweep(1.6, 300, 9000, True), go - 1.6, .45)
-    if AUTOS:
+    if AUTOS and not MARCHA:
      t = tt(go + .05); rev = 62 + sum(95 * np.exp(-((t - c) / .2) ** 2) for c in (.55, 1.5, 2.5)) + 150 / (1 + np.exp(-(t - go + .55) * 9)); ph = np.cumsum(rev) / SR   # acelerones en la parrilla
      mot = np.tanh(2 * ((ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1))) * (.35 + .65 * (rev - 62) / 150).clip(.35, 1); put('fx', filt(mot, [90, 1500], 'band') * np.minimum(t / .1, 1), 0, .11)
     for s in mixes:
@@ -123,7 +125,8 @@ for r in T['rounds']:
         t = tt(.7); u = t / .7; f = 520 - 260 / (1 + np.exp(-(u - .55) * 22)); w = np.exp(-((u - .55) / .16) ** 2); put('fx', (np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + filt(noise(len(t)), [500, 3800], 'band') * .9) * w, to - .385, .55, float(np.clip(pan, -.8, .8)))
         for q in range(3): put('fx', tone(1480, .09, 22), to - 1.5 + q * .17, .2)
     # tormenta: sirena, truenos, viento y lluvia
-    if AUTOS:
+    if LAVA: exec(open(os.path.join(here, 'lava.py')).read())
+    if AUTOS and not LAVA:
      e0 = T['event']; dur = r['stop'] - e0; t = tt(dur + 3); ll = filt(noise(len(t)), [900, 9000], 'band') * .5 + filt(noise(len(t)), [180, 700], 'band') * (.6 + .4 * np.sin(2 * np.pi * .23 * t)); put('fx', ll * np.minimum(t / .2, 1) * np.minimum((t[-1] - t) / 2, 1), e0, .17)
      t = tt(2.4); put('fx', np.tanh(2 * np.sin(2 * np.pi * np.cumsum(620 + 230 * np.sign(np.sin(2 * np.pi * 2.73 * t))) / SR)) * np.exp(-t * .9), e0 + .02, .17)
      bt_ = 60 / 164
@@ -133,10 +136,10 @@ for r in T['rounds']:
     if AUTOS:
      f = np.zeros(int((r['stop'] - r['t0']) * SR)); tm = np.arange(len(f)) / SR + r['t0']
      for s in r['segs']:
-        if s['fase'] in ('show', 'mix'):
+        if s['fase'] in ('show', 'mix') or MARCHA and s['fase'] == 'intro':
             a = (tm >= s['t']) & (tm < s['t'] + s['d']); u = ((tm[a] - s['t']) / (8 * s['beat'])) % 1; f[a] = (78 + .35 * s['bpm']) * (.72 + .5 * u ** .7)
      f = sg.sosfiltfilt(sg.butter(1, 9, fs=SR, output='sos'), f); ph = np.cumsum(f) / SR; x = (ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1) + .5 * ((ph * 1.5) % 1 * 2 - 1)
-     x = np.tanh(1.8 * x) * (1 + .25 * filt(noise(len(x)), 60)); put('fx', filt(x, [160, 1300], 'band') * np.minimum((tm[-1] - tm) / .1, 1), r['t0'], .085)
+     x = np.tanh(1.8 * x) * (1 + .25 * filt(noise(len(x)), 60)); put('fx', filt(x, [160, 1300], 'band') * np.minimum((tm[-1] - tm) / .1, 1) * (np.interp(tm, [0, T['go'], T['go'] + .6], [.55, .7, 1]) if MARCHA else 1), r['t0'], .085)
     # frenada
      t = tt(r['stopD'] * .8); u = t / t[-1]; sq = sum(np.sin(2 * np.pi * np.cumsum(fr * (1 - .28 * u) + 30 * np.sin(2 * np.pi * v * t)) / SR) for fr, v in ((1080, 31), (1370, 27))) * .22 + filt(noise(len(t)), [700, 3000], 'band') * .7
      put('fx', sq * np.minimum(t / .02, 1) * (1 - u) ** 1.1, r['stop'], .42)
@@ -157,9 +160,9 @@ for r in T['rounds']:
     # bucle: arrancan otra vez, corren y frenan en la parrilla
     b = T['bucle']; d = T['duration'] - b; put('fx', impact(), b + .1, .5); put('fx', sweep(1.5, 300, 7000), b + .1, .5); put('fx', sweep(1.6, 300, 8000, True), b - 1.5, .35)
     if AUTOS:
-     t = tt(d); s = lambda u: np.clip(u, 0, 1) ** 2 * (3 - 2 * np.clip(u, 0, 1)); vel = s((t - .1) / 1.4) * s((d - .12 - t) / 1.35); rev = 62 + 105 * vel * (.75 + .35 * ((t * 1.1) % 1)); ph = np.cumsum(rev) / SR
+     t = tt(d); s = lambda u: np.clip(u, 0, 1) ** 2 * (3 - 2 * np.clip(u, 0, 1)); vel = s((t - .1) / 1.4) * s((d - .12 - t) / 1.35); vel = s((t - .1) / 1.4) * (.5 + .5 * s((d - t) / 1.35)) if MARCHA else vel; rev = 62 + 105 * vel * (.75 + .35 * ((t * 1.1) % 1)); ph = np.cumsum(rev) / SR
      x = np.tanh(2 * ((ph % 1 * 2 - 1) + .7 * ((ph * .5) % 1 * 2 - 1))) * (.35 + .65 * vel); put('fx', filt(x, [90, 1500], 'band') * np.minimum(t / .1, 1), b, .11)
-     t = tt(1.05); u = t / t[-1]; put('fx', (np.sin(2 * np.pi * np.cumsum(1080 * (1 - .28 * u) + 30 * np.sin(2 * np.pi * 31 * t)) / SR) * .2 + filt(noise(len(t)), [700, 3000], 'band') * .7) * np.minimum(t / .05, 1) * (1 - u) ** 1.1, T['duration'] - 1.5, .2)
+     if not MARCHA: t = tt(1.05); u = t / t[-1]; put('fx', (np.sin(2 * np.pi * np.cumsum(1080 * (1 - .28 * u) + 30 * np.sin(2 * np.pi * 31 * t)) / SR) * .2 + filt(noise(len(t)), [700, 3000], 'band') * .7) * np.minimum(t / .05, 1) * (1 - u) ** 1.1, T['duration'] - 1.5, .2)
 
 dicho = []
 if VOZ != 'no':
