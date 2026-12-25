@@ -159,9 +159,6 @@ for r in T['rounds']:
         if c.get('vis'):
             t = tt(.16); put('fx', np.sin(2 * np.pi * np.cumsum(380 + 900 * t / .16) / SR) * np.exp(-t * 14) * np.minimum(t / .004, 1), c['a'] + .12, .45)
         if c.get('vis') == 'compartir': put('fx', sweep(.5, 700, 5200), c['a'] + .3, .3, .3)
-        if c.get('vis') == 'comentar':   # teclas mientras se escribe y campanita al enviar
-            for k in range(9): t = tt(.03); put('fx', filt(noise(len(t)), [1500, 6000], 'band') * np.exp(-t * 170), c['a'] + .56 + k * .115, .34, .15 * (-1) ** k)
-            for k, m in enumerate((81, 88)): put('fx', tone(hz(m), .6, 6), c['a'] + 1.72 + k * .08, .2, .2 * (2 * k - 1))
         if c.get('vis') == 'seguir':
             t = tt(.05); put('fx', filt(noise(len(t)), [1800, 7000], 'band') * np.exp(-t * 130), c['a'] + .86, .9)
             for k, m in enumerate((86, 90, 93)): put('fx', tone(hz(m), .8, 5), c['a'] + .92 + k * .07, .2, .2 * (k - 1))
@@ -194,7 +191,7 @@ wet = sg.oaconvolve(bus['lead'] + .8 * bus['pad'] + .5 * bus['fx'], ir, axes=0)[
 mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * .8 + wet * (.2 + .55 * tun)) * duck[:, None]
 # la musica empieza baja y apagada, y se abre poco a poco
 seg = {(s['fase'], i): s for i, s in enumerate(T['rounds'][0]['segs'])}; mz = [s for s in T['rounds'][0]['segs'] if s['fase'] == 'mix']; ts = np.arange(N) / SR
-px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['rounds'][0]['reveal'] + 1.2, T['rounds'][0]['cues'][-4]['a'], T['bucle'], T['bucle'] + .3, T['bucle'] + 1.9, T['duration'] - .1]
+px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['rounds'][0]['reveal'] + 1.2, next(c['a'] for c in T['rounds'][0]['cues'] if c['a'] > T['rounds'][0]['reveal'] + .1), T['bucle'], T['bucle'] + .3, T['bucle'] + 1.9, T['duration'] - .1]
 nivel = np.interp(ts, px, [.13, .24, .42, .54, .72, .8, .92, .92, .5, .5, .62, .45, .13]); brillo = np.interp(ts, px, [0, .06, .22, .5, .92, 1, 1, 1, .8, .8, .85, .4, 0])[:, None]
 mus = (filt(mus, 420, o=2) * (1 - brillo) * 1.15 + mus * brillo) * nivel[:, None]
 mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .8 * va)[:, None]

@@ -74,5 +74,6 @@ La voz usa `gemini-3.8-flash-tts`; si se acaba su cupo diario sigue sola con `ge
 
 - Siempre "Sígueme" y "comenta" (nunca "Síguenos", "Únete" ni "escribe"). `engine/frases.mjs` avisa si un cierre no lo cumple.
 - Al preguntar: "¡Rápido, comenta tu número!" con la burbuja de tres puntos (`vis: 'escribir'`).
-- Tras la respuesta: "Si acertaste, comenta: ..." con una frase corta y propia de cada video, que se escribe sola en la burbuja (`vis: 'comentar'`).
+- El bucle dice siempre "Comenta si acertaste, y si no..." y se completa con la pregunta del comienzo ("¿Puedes seguir al auto verde hasta el final?"): el final y el inicio son una sola frase.
+- Cierre corto: respuesta, retar, "Sígueme", bucle (sin felicitacion).
 - Solo se pide comentar al final, nunca durante el reto.

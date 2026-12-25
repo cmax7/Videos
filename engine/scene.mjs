@@ -282,7 +282,7 @@ function drawHud(r, t, P) {
   if (LB && !MARCHA) { h.fillStyle = `rgba(4,2,16,${.16 * sm((u - .6) / 2)})`; h.fillRect(0, 0, W, H); }
   if (t >= r.eventT && t < r.stopT) { const k = (.5 + .5 * Math.cos((t - r.eventT) * 9)) * Math.exp(-(t - r.eventT) * .55) * .75 + .1, q = h.createRadialGradient(W / 2, H / 2, 560, W / 2, H / 2, 1120); q.addColorStop(0, 'rgba(255,40,20,0)'); q.addColorStop(1, `rgba(255,40,20,${k})`); h.fillStyle = q; h.fillRect(0, 0, W, H); const z = HIELO || MAR ? 0 : rayoAt(t); if (HIELO || MAR) { const z = rayoAt(t); if (z > .03) { h.fillStyle = `rgba(${MAR ? '190,235,230' : '255,120,40'},${z * .13})`; h.fillRect(0, 0, W, H); } } if (z > .03) { h.fillStyle = `rgba(215,230,255,${z * .16})`; h.fillRect(0, 0, W, H); const n = rayos.filter(q => q <= t).length, R = rng(n * 31), dibuja = (x, y, fin, g) => { h.beginPath(); h.moveTo(x, y); while (y < fin) { x += (R() - .5) * 90; y += 24 + R() * 34; h.lineTo(x, y); if (g > 5 && R() < .16) { const X = x, Y = y; h.stroke(); dibuja(x, y, y + 150, 3); h.lineWidth = g; h.beginPath(); h.moveTo(X, Y); } } h.lineWidth = g; h.stroke(); }; if (z > .2) { h.save(); h.globalAlpha = Math.min(1, z * 1.3); h.strokeStyle = '#f2f6ff'; h.shadowColor = '#7fa8ff'; h.shadowBlur = 40; h.lineJoin = 'round'; h.lineWidth = 8; dibuja(n % 2 ? 170 : 900, -10, 560, 8); h.restore(); } } }
   const bt = beatAt(plan, t), pulse = Math.sin((bt.b + bt.f) * Math.PI);
-  for (const c of r.cues) { const o = pop(t, c.a, c.b); if (o) c.ve.forEach((l, i) => txt(l, W / 2, 372 + i * 96, c.z, '#fff', MARCHA && c.a === 0 ? { k: 1, a: o.a } : o)); if (o && c.vis) llamado(c.vis, t - c.a, o.a, c.comenta); }
+  for (const c of r.cues) { const o = pop(t, c.a, c.b); if (o) c.ve.forEach((l, i) => txt(l, W / 2, 372 + i * 96, c.z, '#fff', MARCHA && c.a === 0 ? { k: 1, a: o.a } : o)); if (o && c.vis) llamado(c.vis, t - c.a, o.a); }
   // anillo objetivo
   if (t < r.drain || u > 1.5) { const p = P[r.target], o = pista(p[1]), c = proj(p[0] + o[0], .8 + o[1], p[1]), e = proj(p[0] + o[0] + 1.6, .8 + o[1], p[1]), rad = (e[0] - c[0]) * (1.05 + .07 * pulse), a = LB ? sm((u - 1.5) / .7) : cl((r.drain - t) / .25); h.globalAlpha = a; h.lineWidth = 9; h.strokeStyle = '#fff'; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.stroke(); const by = c[1] - rad - 24 - 12 * Math.abs(pulse); h.fillStyle = '#fff'; h.beginPath(); h.moveTo(c[0] - 26, by - 34); h.lineTo(c[0] + 26, by - 34); h.lineTo(c[0], by); h.fill(); h.globalAlpha = 1; }
   // numeros
@@ -301,8 +301,8 @@ function drawHud(r, t, P) {
 }
 
 // llamados a la accion: compartir y seguir
-function llamado(que, u, a, texto) {
-  if (MARCHA) { logoHud.h.clearRect(0, 0, W, H); logoHud.llamado(que, u, a, texto); h.drawImage(logoHud.hud, 0, 0); return; }   // version con el logo de la marca
+function llamado(que, u, a) {
+  if (MARCHA) { logoHud.h.clearRect(0, 0, W, H); logoHud.llamado(que, u, a); h.drawImage(logoHud.hud, 0, 0); return; }   // version con el logo de la marca
   const y = 655; h.save(); h.translate(W / 2, y); h.globalAlpha = a;
   if (que === 'compartir') {
     const k = back((u - .12) / .28), g = 1 + .07 * Math.max(0, Math.sin((u - .5) * 9)) * (u > .5); if (u < .12) { h.restore(); return; }
