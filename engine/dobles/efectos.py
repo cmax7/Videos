@@ -18,7 +18,7 @@ for q, x in enumerate(T['niveles']):
 for x, i, k in T['saltos']: put('fx', boing((330 if k == 0 else 415) * 2 ** (i * 3 / 12)), x, .45, .25 if k else -.15)
 
 def tic(f, d=.05): t = tt(d); return np.sin(2 * np.pi * f * t) * np.exp(-t * 90) + .5 * filt(noise(len(t)), [2500, 8000], 'band') * np.exp(-t * 300)   # reloj
-for k in range(1, int(r['stop']) + 1):   # un tic por segundo; en los ultimos cinco suena mas fuerte y doble
+for k in range(1, 31):   # un tic por segundo; en los ultimos cinco suena mas fuerte y doble
     x, u = r['stop'] - k, k <= 5; put('fx', tic(1900 if k % 2 else 1500), x, .5 if u else .16 if x < T['event'] else .24, .2)
     if u: put('fx', tone(hz(81 + KB), .12, 22), x, .3); put('fx', tic(1700), x + .5, .3, -.2)
 put('fx', paso(1.1, 120), T['event'] - .75, .8); put('fx', encaje(), T['event'], 1.)   # salto de velocidad

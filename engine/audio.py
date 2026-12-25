@@ -193,7 +193,7 @@ mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * 
 # la musica empieza baja y apagada, y se abre poco a poco
 seg = {(s['fase'], i): s for i, s in enumerate(T['rounds'][0]['segs'])}; mz = [s for s in T['rounds'][0]['segs'] if s['fase'] == 'mix']; ts = np.arange(N) / SR
 px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['rounds'][0]['reveal'] + 1.2, next(c['a'] for c in T['rounds'][0]['cues'] if c['a'] > T['rounds'][0]['reveal'] + .1), T['bucle'], T['bucle'] + .3, T['bucle'] + 1.9, T['duration'] - .1]
-nivel = np.interp(ts, px, [.13, .24, .42, .54, .72, .8, .92, .92, .5, .5, .62, .45, .13]); brillo = np.interp(ts, px, [0, .06, .22, .5, .92, 1, 1, 1, .8, .8, .85, .4, 0])[:, None]
+nivel = np.interp(ts, px, [.13, .24, .42, .54, .72, .8, .92, .92, .5, .5, .62, .45, .13]) * (.62 if JUEGO == 'dobles' else 1); brillo = np.interp(ts, px, [0, .06, .22, .5, .92, 1, 1, 1, .8, .8, .85, .4, 0])[:, None]
 mus = (filt(mus, 420, o=2) * (1 - brillo) * 1.15 + mus * brillo) * nivel[:, None]
 mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .8 * va)[:, None]
 def sobre(m):  # dB de la voz sobre la musica, en la banda donde se entiende el habla

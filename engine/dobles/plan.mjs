@@ -1,24 +1,25 @@
 // Dos tableros de 3x3 con 9 vasos cada uno y una bolita por tablero. Los vasos solo se deslizan: lo que se ve es exactamente lo que pasa.
 // Los tableros flotan quietos uno detras del otro. Un solo nivel, un reloj que corre y, a la mitad, un salto de velocidad.
 import { cierre } from '../frases.mjs'; const ID = 'vasos-02', Y_ = '#ffd84a', E_ = '#ff6a5a';
-export const HZ = 120, SX = 2.16, SZ = 1.88, VASO = { r: .69, h: 1.47 }, BOLA = .46, ALTO = 2.3, L = 180, GROSOR = .46, HOME = [1, 1], DZ = 3.07, COL = ['#ff4a1f', '#08c7b4'];
+export const HZ = 120, SX = 2.06, SZ = 1.9, VASO = { r: .69, h: 1.47 }, BOLA = .46, ALTO = 2.3, L = 180, GROSOR = .46, HOME = [1, 1], DZ = 3.1, COL = ['#ff4a1f', '#08c7b4'];
 export const VIDEO = {
   id: ID, seed: 1, seeds: 4000,
   // hasta: esos primeros beats se mezcla a la vista. n: cambios a la vez en cada tablero. paso: beats que dura cada cambio.
   fases: [
-    { fase: 'intro', bars: 2, bpm: 132, env: 0, v: 14, nivel: 1, n: 1, hasta: 5 },
-    { fase: 'show', bars: 1, bpm: 124, env: 0, v: 14, paso: 4 / 3, n: 1 },
-    { fase: 'mix', bars: 3, bpm: 124, env: 0, v: 15, paso: 4 / 3, n: 1 },
-    { fase: 'mix', bars: 3, bpm: 124, env: 0, v: 16, n: 1 },
-    { fase: 'mix', bars: 2, bpm: 124, env: 0, v: 16, n: 1 },
-    { fase: 'mix', bars: 9, bpm: 144, env: 1, v: 30, nivel: 2, n: 2, evento: true }, // quedan 15 segundos exactos
+    { fase: 'intro', bars: 2, bpm: 120, env: 0, v: 14, nivel: 1, n: 1, hasta: 5 },
+    { fase: 'show', bars: 1, bpm: 105, env: 0, v: 14, n: 1 }, // aqui parte el reloj: 30 segundos exactos hasta el alto
+    { fase: 'mix', bars: 2, bpm: 105, env: 0, v: 15, n: 1 },
+    { fase: 'mix', bars: 2, bpm: 105, env: 0, v: 16, n: 1 },
+    { fase: 'mix', bars: 2, bpm: 105, env: 0, v: 16, n: 1 },
+    { fase: 'mix', bars: 7, bpm: 120, env: 1, v: 28, nivel: 2, n: 2, evento: true }, // la voz avisa cuando quedan 15 y a los 14 se acelera
     { fase: 'stop', bars: 1, bpm: 120, env: 0 }, { fase: 'guess', bars: 2, bpm: 120, env: 0 }, { fase: 'reveal', bars: 4, bpm: 124, env: 0 },
     { fase: 'bucle', bars: 2, bpm: 124, env: 0, v: 14, nivel: 1 },
   ],
   voz: [
-    { s: 0, c: 0, di: '¿Puedes seguir las dos bolitas?', ve: [[['¿Puedes seguir']], [['las '], ['dos ', '#ff7a4d'], ['bolitas', '#2fe3d0'], ['?']]], z: 84, dura: 1.75 },
-    { s: 1, c: 0, di: '', ve: [[['¡YA!', '#5dff8f']]], z: 130, dura: .8 },
-    { s: 5, c: 0, di: '¡Quedan quince segundos! ¡Más rápido!', ve: [[['¡MÁS '], ['RÁPIDO', Y_], ['!']]], z: 106, dura: 1.7 },
+    { s: 0, c: 0, di: '¿Puedes seguir las dos bolitas?', ve: [[['¿Puedes seguir']], [['las '], ['dos ', '#ff7a4d'], ['bolitas', '#2fe3d0'], ['?']]], z: 74, dura: 1.75 },
+    { s: 1, c: 0, di: '', ve: [[['¡YA!', '#5dff8f']]], z: 92, dura: .8 },
+    { s: 5, c: -.5, di: '¡Quedan quince segundos! ¡Más rápido!', ve: [[['¡Quedan '], ['15 segundos', Y_], ['!']]], z: 70, dura: .5 },
+    { s: 5, c: 0, di: '', ve: [[['¡MÁS '], ['RÁPIDO', Y_], ['!']]], z: 84, dura: 1 },
     { s: 6, c: 0, di: '', ve: [[['¡ALTO!', Y_]]], z: 130, dura: .9 },
     { s: 7, c: 0, di: '¿Dónde están? ¡Comenta los dos números!', ve: [[['¿Dónde están las bolitas?']], [['Comenta', Y_], [' los dos números']]], z: 64, dura: 2 },
     { s: 8, c: 0, di: '¡El {a} y el {b}!', ve: [[['¡El '], ['{#a}', '#ff7a4d'], [' y el '], ['{#b}', '#2fe3d0'], ['!']]], z: 104, dura: 1.56 },
@@ -31,13 +32,13 @@ const NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho
 export function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); };
 export const celda = (c, k) => [(c - 1) * SX, (k - 1) * SZ], de = i => [i % 3, Math.floor(i / 3)];
-const posic = (at, mv, u) => { const P = []; at.forEach((v, c) => P[v] = celda(...de(c))); for (const [a, b, d] of mv) { const A = celda(...de(a)), B = celda(...de(b)), m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], h = [(A[0] - B[0]) / 2, (A[1] - B[1]) / 2], w = Math.PI * cl(u), C = Math.cos(w), G = d * (h[0] ? .73 * Math.sin(w) ** 2.6 : .79 * Math.sin(w) ** 1.5) / Math.hypot(...h); for (const [v, s] of [[at[a], 1], [at[b], -1]]) P[v] = [m[0] + s * (h[0] * C - h[1] * G), m[1] + s * (h[1] * C + h[0] * G)]; } return P; };
+const posic = (at, mv, u) => { const P = []; at.forEach((v, c) => P[v] = celda(...de(c))); for (const [a, b, d] of mv) { const A = celda(...de(a)), B = celda(...de(b)), m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], h = [(A[0] - B[0]) / 2, (A[1] - B[1]) / 2], w = Math.PI * cl(u), C = Math.cos(w), G = d * (h[0] ? .725 * Math.sin(w) ** 2.3 : .76 * Math.sin(w) ** 1.7) / Math.hypot(...h); for (const [v, s] of [[at[a], 1], [at[b], -1]]) P[v] = [m[0] + s * (h[0] * C - h[1] * G), m[1] + s * (h[1] * C + h[0] * G)]; } return P; };
 const minima = (at, mv) => { let m = 9; for (let u = .05; u < 1; u += .05) { const P = posic(at, mv, u); for (let i = 0; i < 9; i++) for (let j = 0; j < i; j++) m = Math.min(m, Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1])); } return m; };
 function simular(tiempos, sem) { // un tablero: mezcla sus 9 vasos; la bolita empieza en el centro
   const R = rng(sem), at = [...Array(9).keys()], target = 4, pasos = []; let antes = '', mios = 0, ev = 0, quieto = 0, peor = 0; const vis = new Set();
   for (const T of tiempos) { let ok; for (let q = 0; q < 60 && !ok; q++) { const us = new Set(), mv = []; for (let j = 0; j < 20 && mv.length < T.n; j++) { const h = R() < .55, c = Math.floor(R() * (h ? 2 : 3)), k = Math.floor(R() * (h ? 3 : 2)), a = k * 3 + c, b = h ? a + 1 : a + 3; if (us.has(a) || us.has(b)) continue; us.add(a); us.add(b); mv.push([a, b, R() < .5 ? 1 : -1]); }
       const f = mv.map(m => m[0] + '-' + m[1]).sort().join(), mio = us.has(at.indexOf(target)); if (f === antes || mv.length < T.n || (T.demo || quieto >= 2) && !mio) continue; if (T.demo) { const c = at.indexOf(target), m = mv.find(m => m[0] === c || m[1] === c), f2 = de(m[0] === c ? m[1] : m[0])[1]; if (f2 === 0) continue; } // a la vista, ni el texto ni el vaso levantado de abajo tapan la bolita roja
- if (minima(at, mv) > 1.43) ok = { mv, f, mio }; }
+ if (minima(at, mv) > 1.425) ok = { mv, f, mio }; }
     if (!ok) return null; antes = ok.f; if (ok.mio) { quieto = 0; mios += !T.demo; ev += !!T.ev; } else if (!T.demo) peor = Math.max(peor, ++quieto); pasos.push({ a: T.a, b: T.b, at: [...at], mv: ok.mv, mio: ok.mio, demo: T.demo }); for (const [a, b] of ok.mv) [at[a], at[b]] = [at[b], at[a]]; if (!T.demo) vis.add(at.indexOf(target)); }
   return { target, pasos, at, fin: de(at.indexOf(target)), mios, ev, peor, vis: vis.size, nota: mios * 3 + ev * 3 + vis.size * 4 - peor * 8 };
 }
@@ -45,7 +46,7 @@ export function build(video = VIDEO, log = () => {}) {
   let t = 0; const beats = [], segs = video.fases.map((s, idx) => { const beat = 60 / s.bpm, g = { ...s, idx, beat, t, d: s.bars * 4 * beat }; for (let b = 0; b < s.bars * 4; b++) beats.push({ t: t + b * beat, d: beat, fase: s.fase, seg: idx, bar: b >> 2, b: b & 3, bars: s.bars, bpm: s.bpm, evento: !!s.evento }); t += g.d; return g; });
   const by = f => segs.find(s => s.fase === f), st = by('stop'), ev = segs.find(s => s.evento), bu = by('bucle'), tiempos = [];
   for (const g of segs) { if (!g.n) continue; const p = g.paso || 1, n = Math.round((g.hasta || g.bars * 4) / p); for (let i = 0; i < n; i++) tiempos.push({ a: g.t + i * p * g.beat, b: g.t + (i + 1) * p * g.beat, n: g.n, demo: !!g.hasta, ev: !!g.evento }); }
-  const P = { id: video.id, segs, beats, duration: t, bucleT: bu.t, revealEnd: bu.t, goT: segs[1].t, tapaT: segs[0].hasta * segs[0].beat, niveles: segs.filter(s => s.nivel).map(s => [s.t, s.nivel]), eventT: ev.t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t };
+  const P = { id: video.id, segs, beats, duration: t, bucleT: bu.t, revealEnd: bu.t, goT: segs[1].t, tapaT: segs[0].hasta * segs[0].beat, niveles: segs.filter(s => s.nivel).map(s => [s.t, s.nivel]), eventT: ev.t, avisoT: st.t - 15, total: st.t - segs[1].t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t };
   const V = []; segs.forEach((s, i) => V.push(s.v ?? (s.fase === 'reveal' ? 13 : 10))); const vel = t => { let v = V[0]; segs.forEach((s, i) => { if (i) v += (V[i] - V[i - 1]) * sm((t - s.t) / 1.2); }); return v; }; let D = 0; const dist = [0], N = Math.round(t * HZ); for (let k = 1; k <= N; k++) { D += (vel((k - 1) / HZ) + vel(k / HZ)) / 2 / HZ; dist.push(D); } const vueltas = Math.round(D / L), e = vueltas * L / D; dist.forEach((x, i) => dist[i] = +(x * e).toFixed(4)); for (let k = 1; k <= 8; k++) dist.push(vueltas * L + dist[k]); P.dist = dist; P.vueltas = vueltas;
   const num = (b, [c, k]) => k * 3 + c + 1 + 9 * b, usadas = [];
   P.tab = [0, 1].map(b => { let best; for (let k = 0; k < video.seeds; k++) { const s = simular(tiempos, video.seed * 10000 + b * 5000 + k); if (!s || s.fin + '' === '1,1' || s.peor > 2 || usadas.includes(num(0, s.fin)) || num(0, s.fin) === 1 || s.fin[0] !== (b ? 0 : 2) || s.fin[1] !== 2) continue; if (!best || s.nota > best.nota) best = s; } if (!best) throw new Error('ninguna coreografia'); usadas.push(num(0, best.fin)); const ruta = [best.fin]; { let [c, k] = best.fin; while (c !== 1 || k !== 1) { if (c !== 1) c = 1; else k = 1; ruta.push([c, k]); } } const s0 = P.bucleT + .4 + b * .12, cola = 4 * segs[0].beat; return { ...best, numero: Array.from({ length: 9 }, (_, v) => num(b, de(best.at.indexOf(v)))), salto: { a: s0, b: t - cola, ruta } }; });
