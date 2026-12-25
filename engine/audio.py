@@ -59,7 +59,6 @@ GR = [0, 0, -2, -1]                                                             
 RIFF = [[0, None, 0, 7, None, 6, None, 4, None, 4, 5, 4, None, 3, 2, None], [0, None, 0, 7, None, 6, None, 4, 8, None, 7, None, 6, 4, 5, 6]]
 if AUTOS and T.get('musica') == 1: KB = -2; GR = [0, -2, -4, -1]; RIFF = [[7, None, 4, 7, None, 4, 8, None, 7, None, 4, None, 5, 4, None, 2], [7, None, 4, 7, None, 4, 9, None, 8, None, 7, 6, None, 4, 5, None]]   # segunda carrera: mas saltarina
 MARCHA = AUTOS and T.get('marcha'); EFEC = AUTOS and T.get('efectos')
-if AUTOS and T.get('musica') == 2: KB = 1; GR = [0, -2, -1, 1]; RIFF = [[4, None, 4, 5, None, 7, None, 5, 4, None, 2, None, 4, None, 0, None], [4, None, 4, 5, None, 7, None, 9, 8, None, 7, None, 5, 7, 4, None]]   # tercera carrera: aire de piratas
 if not AUTOS: GR = [0, -1, -2, -1]; RIFF = [[0, None, 4, None, 7, None, 4, 6, None, 5, None, 4, 2, None, 4, None], [0, None, 4, None, 7, None, 9, 8, None, 7, None, 6, 4, None, 2, 4]]
 if JUEGO == 'cartas':   # electronica nocturna: arpegio de sintetizador en vez de cencerro
     KB = 0; GR = [0, -2, 2, -1]; RIFF = [[0, 4, 7, 4, 9, 7, 4, 7, 0, 4, 7, 4, 11, 9, 7, 4], [0, 4, 7, 4, 9, 7, 4, 7, 14, None, 11, 9, 11, 9, 7, 4]]

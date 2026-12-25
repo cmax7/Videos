@@ -52,7 +52,7 @@ El narrador habla poco: unas 10 frases por video y, durante la mezcla, solo cuan
 ## Varios videos con el mismo juego
 
 `VIDEO=autos-08` elige cual carrera usar (sin nada: `autos-07`). Cada una es un bloque en `engine/plan.mjs` (fases, niveles, color del auto, frases);
-los escenarios nuevos estan en `engine/temas.mjs` y `engine/mar.mjs`, y sus sonidos en `engine/lava.py` y `engine/kraken.py`. `autos-09` es la carrera del auto verde (playa, tunel bajo el mar, bahia pirata, kraken).
+los escenarios nuevos estan en `engine/temas.mjs` y sus sonidos en `engine/lava.py`.
 
     VIDEO=autos-08 node engine/check.mjs
     VIDEO=autos-08 node engine/render.mjs video 60 4
@@ -74,7 +74,7 @@ La voz usa `gemini-3.8-flash-tts`; si se acaba su cupo diario sigue sola con `ge
 
 - Siempre "Sígueme" y "comenta" (nunca "Síguenos", "Únete" ni "escribe"). `engine/frases.mjs` avisa si un cierre no lo cumple.
 - Al preguntar: "¡Rápido, comenta tu número!" con la burbuja de tres puntos (`vis: 'escribir'`).
-- El bucle dice siempre "Comenta si acertaste, y si no..." y se completa con la pregunta del comienzo ("¿Puedes seguir al auto verde hasta el final?"): el final y el inicio son una sola frase.
+- El bucle dice siempre "Comenta si acertaste, y si no..." y se completa con la pregunta del comienzo ("¿Puedes seguir al pingüino de la bufanda roja hasta el final?"): el final y el inicio son una sola frase.
 - Cierre corto: respuesta, retar, "Sígueme", bucle (sin felicitacion).
 - El reto dice siempre a quien enviarlo y toca un vinculo (rivalidad, orgullo, carino): "Mándaselo a ese amigo con quien siempre compites". Ideas en `RETAS` de `engine/frases.mjs`.
 - Solo se pide comentar al final, nunca durante el reto.
