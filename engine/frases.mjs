@@ -11,11 +11,12 @@ export const CIERRES = {
   'vasos-01': { acierto: ['Si acertaste, estás en otro nivel.', [[['Si acertaste, estás']], [['en otro nivel', Y]]], 80], reta: ['Desafía a tu mejor amigo.', [[['Desafía', Y], [' a tu']], [['mejor amigo']]], 80], sigue: ['Síguenos, que el próximo es más difícil.', [[['Síguenos', Y], [', el próximo']], [['es más difícil']]], 76], bucle: ['¿Otra ronda?', [[['¿Otra ronda?']]], 96] },
   'autos-08': { acierto: ['Si lo lograste, ¡qué reflejos tienes!', [[['Si lo lograste,']], [['¡qué reflejos!', Y]]], 80], reta: ['¿Quién más podría lograrlo?', [[['¿Quién más']], [['podría lograrlo', Y], ['?']]], 80], sigue: ['Ya viene el próximo. ¡No te lo pierdas!', [[['Viene otro reto']], [['¡No te lo pierdas!', Y]]], 76], bucle: ['¿Una más?', [[['¿Una más?']]], 96] },
   'cartas-01': { reta: ['Mándaselo a ese amigo con quien siempre compites.', [[['Mándaselo a '], ['ese amigo', Y]], [['con quien siempre compites']]], 68], sigue: ['Sígueme, que esto recién empieza.', [[['Sígueme', Y], [', que esto']], [['recién empieza']]], 80], bucle: BUCLE },
+  'pinguinos-01': { reta: ['Pásaselo a tu hermano, a ver si te gana.', [[['Pásaselo a '], ['tu hermano', Y], [',']], [['a ver si te gana']]], 76], sigue: ['Sígueme y no te pierdas el próximo.', [[['Sígueme', Y], [' y no te']], [['pierdas el próximo']]], 80], bucle: BUCLE },
   'autos-09': { reta: ['Que lo intente tu familia.', [[['Que lo intente']], [['tu familia', Y]]], 80], sigue: ['Sígueme y entrena tu mente.', [[['Sígueme', Y], [' y entrena']], [['tu mente']]], 80], bucle: BUCLE },
 };
 // Ideas sin usar para "reta" (1.2 a 1.5 s de voz). Al usar una, borrarla de aqui.
 export const RETAS = [
-  'Envíaselo al que nunca acepta perder.', 'Pásaselo a tu hermano, a ver si te gana.', 'Mándaselo al más distraído de tu grupo.',
+  'Envíaselo al que nunca acepta perder.', 'Mándaselo al más distraído de tu grupo.',
   'Reta a tu pareja: el que pierde, paga.', 'Envíaselo al amigo que dice que todo es fácil.', 'Que lo intente tu mamá, te va a sorprender.', 'Compártelo con quien siempre te gana en todo.',
 ];
 const A_QUIEN = /\b(tus?|ese|esa|al|a la|quien|con)\b/i;

@@ -65,6 +65,7 @@ if JUEGO == 'cartas':   # electronica nocturna: arpegio de sintetizador en vez d
     KB = 0; GR = [0, -2, 2, -1]; RIFF = [[0, 4, 7, 4, 9, 7, 4, 7, 0, 4, 7, 4, 11, 9, 7, 4], [0, 4, 7, 4, 9, 7, 4, 7, 14, None, 11, 9, 11, 9, 7, 4]]
     @functools.cache
     def bell(m): t = tt(.36); f = hz(m); x = saw(f, t) * .6 + saw(f * 1.004, t, .3) * .6 + .5 * sqr(f / 2, t); return np.tanh(1.3 * (filt(x, [300, 2600], "band") * 1.1 + filt(x, [700, 6000], "band") * np.exp(-t * 16))) * np.exp(-t * 7) * env(t, .36) * 1.25
+if JUEGO == 'pinguinos': KB = 3; GR = [0, 0, -2, -1, 0, -2, -4, -1]; RIFF = [[7, None, 7, 9, None, 7, None, 4, 6, None, 5, 4, None, 2, None, 4], [7, None, 7, 9, None, 11, None, 9, 8, None, 7, None, 6, 4, 5, 6]]   # phonk de los autos, con melodia propia
 kicks = []; UPS = [0, 2, 3]
 for b0 in [b for b in T['beats'] if b['b'] == 0]:
     t, B, fase, bar = b0['t'], b0['d'], b0['fase'], b0['bar']; r = T['rounds'][b0['r']]; lv = r['i']; mixes = [s for s in r['segs'] if s['fase'] == 'mix']
@@ -72,7 +73,7 @@ for b0 in [b for b in T['beats'] if b['b'] == 0]:
     if bucle: fase = 'reveal' if bar == 0 else 'intro'   # el ultimo compas ya suena como el comienzo
     k = next((i for i, s in enumerate(mixes) if abs(s['t'] - t) < 1e-6 or s['t'] < t < s['t'] + s['d'] - 1e-6), -1) if fase == 'mix' else -1
     I = {'intro': 0, 'show': .5, 'mix': .7 + .12 * max(k, 0), 'stop': 0, 'guess': 0, 'reveal': .6}[fase]     # intensidad
-    ev = b0['evento']; pre = fase == 'mix' and not ev and k == len(mixes) - 2 and bar == b0['bars'] - 1; up = UPS[lv] + 3 * (T['event'] - 1e-6 <= t < T['bucle'] - 1e-6); gd = GR[bar % 4]; root = nota(gd, -2) + up; ch = tuple(nota(gd + q) + up for q in (0, 2, 4)); ult = fase == 'mix' and bar == b0['bars'] - 1
+    ev = b0['evento']; pre = fase == 'mix' and not ev and k == len(mixes) - 2 and bar == b0['bars'] - 1; up = UPS[lv] + 3 * (T['event'] - 1e-6 <= t < T['bucle'] - 1e-6); gd = GR[bar % len(GR)]; root = nota(gd, -2) + up; ch = tuple(nota(gd + q) + up for q in (0, 2, 4)); ult = fase == 'mix' and bar == b0['bars'] - 1
     s16 = B / 4
     if fase in ('show', 'mix', 'reveal'):
         hueco = 12 if pre else 14 if ult else 99                       # silencio justo antes de cada subida
