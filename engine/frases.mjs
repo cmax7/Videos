@@ -15,11 +15,12 @@ export const CIERRES = {
   'cartas-01': { reta: ['Mándaselo a ese amigo con quien siempre compites.', [[['Mándaselo a '], ['ese amigo', Y]], [['con quien siempre compites']]], 68], sigue: ['Sígueme, que esto recién empieza.', [[['Sígueme', Y], [', que esto']], [['recién empieza']]], 80], bucle: BUCLE },
   'pinguinos-01': { reta: ['Pásaselo a tu hermano, a ver si te gana.', [[['Pásaselo a '], ['tu hermano', Y], [',']], [['a ver si te gana']]], 76], sigue: ['Sígueme y no te pierdas el próximo.', [[['Sígueme', Y], [' y no te']], [['pierdas el próximo']]], 80], bucle: BUCLE },
   'pies-01': { nivel: ['¿Hasta qué nivel llegaste? ¡Rápido, comenta!', [[['¿Hasta qué '], ['nivel', Y], [' llegaste?']], [['¡Rápido, '], ['comenta', Y], ['!']]], 72], reta: ['Reta a tu pareja: el que pierde, paga.', [[['Reta a '], ['tu pareja', Y], [':']], [['el que pierde, paga']]], 76], sigue: ['Sígueme, que se viene otro reto.', [[['Sígueme', Y], [', que se']], [['viene otro reto']]], 80], bucle: BUCLE_HABIL },
+  'vasos-02': { reta: ['Envíaselo al amigo que dice que todo es fácil.', [[['Envíaselo '], ['al amigo', Y], [' que']], [['dice que todo es fácil']]], 72], sigue: ['Sígueme para el siguiente desafío.', [[['Sígueme', Y], [' para el']], [['siguiente desafío']]], 80], bucle: BUCLE },
 };
 // Ideas sin usar para "reta" (1.2 a 1.5 s de voz). Al usar una, borrarla de aqui.
 export const RETAS = [
   'Que lo intente tu familia.',   'Envíaselo al que nunca acepta perder.', 'Mándaselo al más distraído de tu grupo.',
-  'Envíaselo al amigo que dice que todo es fácil.', 'Que lo intente tu mamá, te va a sorprender.', 'Compártelo con quien siempre te gana en todo.',
+  'Que lo intente tu mamá, te va a sorprender.', 'Compártelo con quien siempre te gana en todo.',
 ];
 const A_QUIEN = /\b(tus?|ese|esa|al|a la|quien|con)\b/i;
 const YA_SUBIDOS = ['autos-07', 'vasos-01', 'autos-08'];   // hechos antes de esa regla

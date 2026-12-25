@@ -64,6 +64,7 @@ if JUEGO == 'cartas':   # electronica nocturna: arpegio de sintetizador en vez d
     KB = 0; GR = [0, -2, 2, -1]; RIFF = [[0, 4, 7, 4, 9, 7, 4, 7, 0, 4, 7, 4, 11, 9, 7, 4], [0, 4, 7, 4, 9, 7, 4, 7, 14, None, 11, 9, 11, 9, 7, 4]]
     @functools.cache
     def bell(m): t = tt(.36); f = hz(m); x = saw(f, t) * .6 + saw(f * 1.004, t, .3) * .6 + .5 * sqr(f / 2, t); return np.tanh(1.3 * (filt(x, [300, 2600], "band") * 1.1 + filt(x, [700, 6000], "band") * np.exp(-t * 16))) * np.exp(-t * 7) * env(t, .36) * 1.25
+if JUEGO == 'dobles': KB = 0; GR = [0, 0, -3, -2, 0, 0, -4, -1]; RIFF = [[7, None, 7, None, 9, 7, None, 4, None, 7, None, 6, 4, None, 2, None], [7, None, 7, None, 11, 9, None, 7, None, 9, None, 8, 7, 6, 4, 2]]   # phonk mas pesado, con respuesta grave-aguda para los dos tableros
 if JUEGO == 'pinguinos': KB = 3; GR = [0, 0, -2, -1, 0, -2, -4, -1]; RIFF = [[7, None, 7, 9, None, 7, None, 4, 6, None, 5, 4, None, 2, None, 4], [7, None, 7, 9, None, 11, None, 9, 8, None, 7, None, 6, 4, 5, 6]]   # phonk de los autos, con melodia propia
 kicks = []; UPS = [0, 2, 3]
 for b0 in [b for b in T['beats'] if b['b'] == 0]:
