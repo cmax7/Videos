@@ -66,7 +66,35 @@ const AM = ['AMARILLO', '#ffd21f'], A8 = {
     { s: 9, c: 1.0, ...cierre('autos-08').bucle, dura: 9 },
   ],
 };
-export const VIDEOS = Object.fromEntries([A7, A8].map(v => [v.id, v])), VIDEO = VIDEOS[globalThis.process?.env?.VIDEO || 'autos-07']; if (!VIDEO) throw new Error('No existe ese video');
+// Playa, tunel de cristal bajo el mar, bahia pirata y kraken.
+const A9 = {
+  id: 'autos-09', cars: 8, cols: 4, seed: 9, seeds: 40, respuestas: [2, 7, 8], marcha: true, auto: { hex: '#18d860', comunes: ['#cfd6e6', '#ff86b4', '#ffa24a', '#a48bff', '#ff7460', '#5fc8f0'] }, musica: 2, efectos: 'kraken',
+  fases: [
+    { fase: 'intro', bars: 2, bpm: 124, env: 'playa', v: 62, f: 1.0, nivel: 1 },
+    { fase: 'show', bars: 1, bpm: 124, env: 'playa', v: 62, f: 1.0 },
+    { fase: 'mix', bars: 4, bpm: 124, env: 'playa', v: 66, f: 1.12, barreras: [2.5] },
+    { fase: 'mix', bars: 4, bpm: 134, env: 'abismo', v: 78, f: 1.45, barreras: [2.4], nivel: 2 },
+    { fase: 'mix', bars: 4, bpm: 144, env: 'pirata', v: 88, f: 1.6, barreras: [2.3] },
+    { fase: 'mix', bars: 6, bpm: 168, env: 'kraken', v: 108, f: 2.05, barreras: [1.6, 4.2], evento: true, nivel: 3 },
+    { fase: 'stop', bars: 2, bpm: 168 }, { fase: 'guess', bars: 2, bpm: 120 }, { fase: 'reveal', bars: 4, bpm: 124 },
+    { fase: 'bucle', bars: 2, bpm: 124, env: 'playa', v: 112, nivel: 1 },
+  ],
+  voz: [
+    { s: 0, c: 0, di: '¿Puedes seguir al auto verde hasta el final?', ve: [[['¿Puedes seguir']], [['al auto '], ['VERDE', '#3dff86'], ['?']]], z: 84, dura: 1.6 },
+    { s: 1, c: 0, di: '', ve: [[['¡YA!', '#5dff8f']]], z: 150, dura: .8 },
+    { s: 2, c: 1.8, di: '¡Cuidado con los barriles!', ve: [[['¡Cuidado con los '], ['BARRILES', Y_], ['!']]], z: 84, dura: 1.2 },
+    { s: 3, c: 0, di: '¡Vamos bajo el mar!', ve: [[['¡Vamos '], ['BAJO EL MAR', '#6fe6f0'], ['!']]], z: 88, dura: 1.3 },
+    { s: 5, c: 0, di: '¡Oh, no! ¡Despertó el kraken!', ve: [[['¡EL KRAKEN!', E_]]], z: 124, dura: 1.8 },
+    { s: 6, c: 0, di: '', ve: [[['¡Meta!', Y_]]], z: 120, dura: 1.5 },
+    { s: 7, c: 0, di: '¿Dónde está? ¡Escribe tu número!', ve: [[['¿Dónde está el '], ['VERDE', '#3dff86'], ['?']], [['Escribe tu número ya', Y_]]], z: 68, dura: 2 },
+    { s: 8, c: 0, di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: .74 },
+    { s: 8, c: .76, ...cierre('autos-09').acierto, dura: 1.2 },
+    { s: 8, c: 1.98, ...cierre('autos-09').reta, dura: .72, vis: 'compartir' },
+    { s: 8, c: 2.72, ...cierre('autos-09').sigue, dura: 9, vis: 'seguir' },
+    { s: 9, c: 1.0, ...cierre('autos-09').bucle, dura: 9 },
+  ],
+};
+export const VIDEOS = Object.fromEntries([A7, A8, A9].map(v => [v.id, v])), VIDEO = VIDEOS[globalThis.process?.env?.VIDEO || 'autos-07']; if (!VIDEO) throw new Error('No existe ese video');
 const NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
 export function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const cl = (x, a, b) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u, 0, 1); return u * u * (3 - 2 * u); };
@@ -166,7 +194,7 @@ export function build(video = VIDEO, log = () => {}) {
     const beat = 60 / s.bpm, g = { ...s, idx, beat, t, d: s.bars * 4 * beat }; for (let b = 0; b < s.bars * 4; b++) beats.push({ t: t + b * beat, d: beat, fase: s.fase, seg: idx, bar: b >> 2, b: b & 3, bars: s.bars, bpm: s.bpm, evento: !!s.evento }); t += g.d; return g;
   });
   const by = f => segs.find(s => s.fase === f), st = by('stop'), mix = segs.filter(s => s.fase === 'mix'), ev = segs.find(s => s.evento);
-  const P = { id: video.id, marcha: !!video.marcha, auto: video.auto, musica: video.musica || 0, ruta: [...new Set(video.fases.map(s => s.env).filter(Boolean))], niveles: segs.filter(s => s.nivel).map(s => [s.t, s.nivel]), partida: video.marcha ? 0 : segs[1].t, cars: video.cars, segs, beats, duration: t, revealEnd: by('bucle').t, bucleT: by('bucle').t, goT: segs[1].t, drain: video.marcha ? segs[1].t - .45 : mix[0].t, eventT: ev.t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t };
+  const P = { id: video.id, marcha: !!video.marcha, auto: video.auto, musica: video.musica || 0, efectos: video.efectos, ruta: [...new Set(video.fases.map(s => s.env).filter(Boolean))], niveles: segs.filter(s => s.nivel).map(s => [s.t, s.nivel]), partida: video.marcha ? 0 : segs[1].t, cars: video.cars, segs, beats, duration: t, revealEnd: by('bucle').t, bucleT: by('bucle').t, goT: segs[1].t, drain: video.marcha ? segs[1].t - .45 : mix[0].t, eventT: ev.t, stopT: st.t, stopD: st.d, guessT: by('guess').t, guessD: by('guess').d, revealT: by('reveal').t };
   const t0fin = t - .12; P.segAt = t => { let g = segs[0]; for (const q of segs) if (t >= q.t - 1e-6) g = q; return g; };
   const vb = by('bucle').v, db = by('bucle').d; P.speedAt = t => { if (t >= P.bucleT) { const s = sm((t - P.bucleT - .1) / 1.4), q = sm((t0fin - t) / 1.35); return P.marcha ? s * (segs[0].v + (vb - segs[0].v) * q) : vb * s * q; } let v = segs[0].v; for (const m of mix) v += (m.v - segs[m.idx - 1].v) * sm((t - m.t) / .6); if (!P.marcha) v *= sm((t - segs[1].t) / 1.7) * .999; return t < st.t ? v : v * (1 - sm((t - st.t) / (st.d * .62))); };
   P.dist = [0]; for (let k = 1; k <= t * HZ + 8; k++) P.dist.push(P.dist[k - 1] + (P.speedAt((k - 1) / HZ) + P.speedAt(k / HZ)) / 2 / HZ);

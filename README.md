@@ -52,7 +52,7 @@ El narrador habla poco: unas 10 frases por video y, durante la mezcla, solo cuan
 ## Varios videos con el mismo juego
 
 `VIDEO=autos-08` elige cual carrera usar (sin nada: `autos-07`). Cada una es un bloque en `engine/plan.mjs` (fases, niveles, color del auto, frases);
-los escenarios nuevos estan en `engine/temas.mjs` y sus sonidos en `engine/lava.py`.
+los escenarios nuevos estan en `engine/temas.mjs` y `engine/mar.mjs`, y sus sonidos en `engine/lava.py` y `engine/kraken.py`. `autos-09` es la carrera del auto verde (playa, tunel bajo el mar, bahia pirata, kraken).
 
     VIDEO=autos-08 node engine/check.mjs
     VIDEO=autos-08 node engine/render.mjs video 60 4

@@ -1,13 +1,13 @@
 // Cierre de cada video: felicitar, desafiar, invitar a seguir y volver a empezar. Ninguna frase se repite entre videos.
 // La felicitacion siempre es condicional ("Si acertaste..."): no sabemos si la persona encontro la respuesta.
-// Tiempo disponible: acierto 2.5 s, reta 1.7 s, sigue 3.5 s, bucle 1.6 s. Los que empiezan con "libre" estan listos para los proximos videos.
+// Tiempo disponible: acierto 2.5 s, reta 1.7 s, sigue 3.5 s, bucle 1.6 s.
 const Y = '#ffd84a';
 export const CIERRES = {
   'autos-07': { acierto: ['Si acertaste, ¡tienes ojos de campeón!', [[['Si acertaste, ¡tienes']], [['ojos de campeón', Y], ['!']]], 76], reta: ['Reta a un amigo a superarte.', [[['Reta', Y], [' a un amigo']], [['a superarte']]], 80], sigue: ['Síguenos para el próximo reto.', [[['Síguenos', Y], [' para']], [['el próximo reto']]], 80], bucle: ['Y otra vez...', [[['Y otra vez...']]], 96] },
   'vasos-01': { acierto: ['Si acertaste, estás en otro nivel.', [[['Si acertaste, estás']], [['en otro nivel', Y]]], 80], reta: ['Desafía a tu mejor amigo.', [[['Desafía', Y], [' a tu']], [['mejor amigo']]], 80], sigue: ['Síguenos, que el próximo es más difícil.', [[['Síguenos', Y], [', el próximo']], [['es más difícil']]], 76], bucle: ['¿Otra ronda?', [[['¿Otra ronda?']]], 96] },
   'autos-08': { acierto: ['Si lo lograste, ¡qué reflejos tienes!', [[['Si lo lograste,']], [['¡qué reflejos!', Y]]], 80], reta: ['¿Quién más podría lograrlo?', [[['¿Quién más']], [['podría lograrlo', Y], ['?']]], 80], sigue: ['Ya viene el próximo. ¡No te lo pierdas!', [[['Viene otro reto']], [['¡No te lo pierdas!', Y]]], 76], bucle: ['¿Una más?', [[['¿Una más?']]], 96] },
   'cartas-01': { acierto: ['Si acertaste, muy pocos lo logran.', [[['Si acertaste,']], [['muy pocos lo logran', Y]]], 80], reta: ['Envíalo y compara resultados.', [[['Envíalo', Y], [' y compara']], [['resultados']]], 80], sigue: ['Síguenos, que esto recién empieza.', [[['Síguenos', Y], [', que esto']], [['recién empieza']]], 80], bucle: ['Desde el principio...', [[['Desde el principio...']]], 80] },
-  'libre-3': { acierto: ['Si no te engañó, nada te engaña.', [[['Si no te engañó,']], [['nada te engaña', Y]]], 80], reta: ['Que lo intente tu familia.', [[['Que lo intente']], [['tu familia', Y]]], 80], sigue: ['Únete y entrena tu mente.', [[['Únete', Y], [' y entrena']], [['tu mente']]], 80], bucle: ['¿Y si pruebas de nuevo?', [[['¿Y si pruebas']], [['de nuevo?']]], 80] },
+  'autos-09': { acierto: ['Si no te engañó, nada te engaña.', [[['Si no te engañó,']], [['nada te engaña', Y]]], 80], reta: ['Que lo intente tu familia.', [[['Que lo intente']], [['tu familia', Y]]], 80], sigue: ['Únete y entrena tu mente.', [[['Únete', Y], [' y entrena']], [['tu mente']]], 80], bucle: ['¿Y si pruebas de nuevo?', [[['¿Y si pruebas']], [['de nuevo?']]], 80] },
 };
 export function cierre(id) {
   const c = CIERRES[id]; if (!c) throw new Error('Falta escribir el cierre de ' + id + ' en engine/frases.mjs');

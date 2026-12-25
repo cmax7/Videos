@@ -58,7 +58,8 @@ SC = [0, 2, 3, 5, 7, 8, 10]; nota = lambda g, o=0: 62 + KB + 12 * (g // 7 + o) +
 GR = [0, 0, -2, -1]                                                                     # Rem Rem Sib Do
 RIFF = [[0, None, 0, 7, None, 6, None, 4, None, 4, 5, 4, None, 3, 2, None], [0, None, 0, 7, None, 6, None, 4, 8, None, 7, None, 6, 4, 5, 6]]
 if AUTOS and T.get('musica') == 1: KB = -2; GR = [0, -2, -4, -1]; RIFF = [[7, None, 4, 7, None, 4, 8, None, 7, None, 4, None, 5, 4, None, 2], [7, None, 4, 7, None, 4, 9, None, 8, None, 7, 6, None, 4, 5, None]]   # segunda carrera: mas saltarina
-MARCHA = AUTOS and T.get('marcha'); LAVA = AUTOS and T.get('erupcion')
+MARCHA = AUTOS and T.get('marcha'); EFEC = AUTOS and T.get('efectos')
+if AUTOS and T.get('musica') == 2: KB = 1; GR = [0, -2, -1, 1]; RIFF = [[4, None, 4, 5, None, 7, None, 5, 4, None, 2, None, 4, None, 0, None], [4, None, 4, 5, None, 7, None, 9, 8, None, 7, None, 5, 7, 4, None]]   # tercera carrera: aire de piratas
 if not AUTOS: GR = [0, -1, -2, -1]; RIFF = [[0, None, 4, None, 7, None, 4, 6, None, 5, None, 4, 2, None, 4, None], [0, None, 4, None, 7, None, 9, 8, None, 7, None, 6, 4, None, 2, 4]]
 if JUEGO == 'cartas':   # electronica nocturna: arpegio de sintetizador en vez de cencerro
     KB = 0; GR = [0, -2, 2, -1]; RIFF = [[0, 4, 7, 4, 9, 7, 4, 7, 0, 4, 7, 4, 11, 9, 7, 4], [0, 4, 7, 4, 9, 7, 4, 7, 14, None, 11, 9, 11, 9, 7, 4]]
@@ -129,8 +130,8 @@ for r in T['rounds']:
         t = tt(.7); u = t / .7; f = 520 - 260 / (1 + np.exp(-(u - .55) * 22)); w = np.exp(-((u - .55) / .16) ** 2); put('fx', (np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + filt(noise(len(t)), [500, 3800], 'band') * .9) * w, to - .385, .55, float(np.clip(pan, -.8, .8)))
         for q in range(3): put('fx', tone(1480, .09, 22), to - 1.5 + q * .17, .2)
     # tormenta: sirena, truenos, viento y lluvia
-    if LAVA: exec(open(os.path.join(here, 'lava.py')).read())
-    if AUTOS and not LAVA:
+    if EFEC: exec(open(os.path.join(here, EFEC + '.py')).read())
+    if AUTOS and not EFEC:
      e0 = T['event']; dur = r['stop'] - e0; t = tt(dur + 3); ll = filt(noise(len(t)), [900, 9000], 'band') * .5 + filt(noise(len(t)), [180, 700], 'band') * (.6 + .4 * np.sin(2 * np.pi * .23 * t)); put('fx', ll * np.minimum(t / .2, 1) * np.minimum((t[-1] - t) / 2, 1), e0, .17)
      t = tt(2.4); put('fx', np.tanh(2 * np.sin(2 * np.pi * np.cumsum(620 + 230 * np.sign(np.sin(2 * np.pi * 2.73 * t))) / SR)) * np.exp(-t * .9), e0 + .02, .17)
      bt_ = 60 / 164
