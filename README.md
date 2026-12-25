@@ -57,3 +57,15 @@ los escenarios nuevos estan en `engine/temas.mjs` y sus sonidos en `engine/lava.
     VIDEO=autos-08 node engine/check.mjs
     VIDEO=autos-08 node engine/render.mjs video 60 4
     VIDEO=autos-08 python3 engine/audio.py out/audio-autos-08.wav Fenrir
+
+## Cartas (sigue el as)
+
+`engine/cartas/`: mesa de poker que vuela por una ciudad. Seis cartas (normal), ocho cartas y la mesa que gira como ruleta (dificil), sin gravedad (extremo).
+`check.mjs` comprueba 60 veces por segundo que cartas, fichas y mesa no se atraviesen, que la respuesta sea real y que el final empalme con el comienzo.
+
+    node engine/cartas/check.mjs
+    JUEGO=cartas node engine/render.mjs encuadre
+    JUEGO=cartas node engine/render.mjs video 60 4
+    JUEGO=cartas python3 engine/audio.py out/audio-cartas-01.wav Fenrir
+
+La voz usa `gemini-3.8-flash-tts`; si se acaba su cupo diario sigue sola con `gemini-3.8-flash-lite-tts` (misma voz, otro cupo).

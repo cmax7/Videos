@@ -3,7 +3,7 @@ La clave no esta en el codigo: la agrega el proxy del entorno. Uso: python3 engi
 import base64, hashlib, warnings, json, os, subprocess, sys, urllib.request, urllib.error
 import numpy as np, scipy.io.wavfile as wf, scipy.signal as sg
 warnings.filterwarnings('ignore', category=wf.WavFileWarning)
-AQUI = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(AQUI, '..', '.voz', 'google'); BANCO = os.path.join(AQUI, '..', 'voces'); MODELO = 'gemini-3.8-flash-tts'
+AQUI = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(AQUI, '..', '.voz', 'google'); BANCO = os.path.join(AQUI, '..', 'voces'); MODELO, LITE = 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'  # misma voz, cada uno con su cupo diario
 JUEGO = os.environ.get('JUEGO', 'autos'); BASE = 'Español latino neutro. Joven, cercano, espontáneo, ritmo rápido, ' + ('comentarista de carreras. ' if JUEGO == 'autos' else 'presentador de un juego. ')
 ESTILOS = [('as de corazones', 'Desafiante y con picardía, como retando a un amigo.'), ('más cartas', 'Sorpresa y emoción.'), ('ruleta', 'Advertencia urgente y divertida.'), ('gravedad', 'Muy sorprendido, intenso.'), ('muy pocos', 'Admirado y divertido, felicitando de corazón.'), ('Envíalo', 'Retador, con una sonrisa pícara.'), ('recién empieza', 'Cercano y entusiasta, invitando.'), ('Desde el principio', 'Travieso, dejando la frase en suspenso, como si continuara.'), ('rocas', 'Advertencia urgente.'), ('explotó', 'Susto y alarma, muy intenso.'), ('volcán', 'Asombro y emoción creciente.'), ('lo lograste', 'Admirado y divertido, felicitando de corazón.'), ('Quién más', 'Retador, con una sonrisa pícara.'), ('te lo pierdas', 'Cercano y entusiasta, invitando.'), ('Una más', 'Travieso, invitando a jugar otra vez.'), ('encontraste', 'Curioso y luego admirado, felicitando de corazón.'), ('Desafía', 'Retador, con una sonrisa pícara.'), ('más difícil', 'Cercano y entusiasta, con picardía.'), ('ronda', 'Travieso, invitando a jugar otra vez.'), ('Empezamos', 'Grito de salida, explosivo.'), ('Todos los vasos', 'Sorpresa divertida.'), ('No la pierdas', 'Cómplice, tenso, casi en voz baja.'), ('Llegan', 'Sorpresa y emoción.'), ('Tranqui', 'Relajado, cómplice, con una sonrisa.'), ('gira', 'Advertencia urgente y divertida.'), ('concéntrate', 'Tensión que sube.'), ('la luz!', 'Muy sorprendido, intenso.'), ('rindas', 'Animando con mucha urgencia.'),  # direccion por frase (la primera palabra clave que aparezca en la frase)
     ('Puedes', 'Desafiante y con picardía, como retando a un amigo.'), ('Arrancan', 'Grito de salida, explosivo.'), ('iguales', 'Sorpresa divertida.'),
@@ -17,12 +17,15 @@ def frases():
     T = json.loads(subprocess.check_output(['node', os.path.join(AQUI, '' if JUEGO == 'autos' else JUEGO, 'timeline.mjs')])); return [c['di'] for r in T['rounds'] for c in r['cues']]
 
 def pedir(voz, F):
+    global MODELO
     partes = [{'text': f + (' <long pause>' if i < len(F) - 1 else ''), 'speechMetadata': {'style': estilo(f)}} for i, f in enumerate(F)]; txt = json.dumps(partes, ensure_ascii=False); f = os.path.join(CACHE, f"{voz}-{hashlib.md5((MODELO + txt).encode()).hexdigest()[:8]}.wav")
     if os.path.exists(f): return f
     cuerpo = {'contents': [{'role': 'user', 'parts': partes}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voz}}}}}
     q = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent', json.dumps(cuerpo).encode(), {'content-type': 'application/json'})
     try: d = json.load(urllib.request.urlopen(q, timeout=100))
-    except urllib.error.HTTPError as e: raise SystemExit(f'Google respondio {e.code}: {e.read().decode()[:600]}')
+    except urllib.error.HTTPError as e:
+        if e.code == 429 and MODELO != LITE: print('cupo diario agotado en', MODELO, '- sigo con', LITE); MODELO = LITE; return pedir(voz, F)
+        raise SystemExit(f'Google respondio {e.code}: {e.read().decode()[:600]}')
     p = d['candidates'][0]['content']['parts'][0]['inlineData']; b = base64.b64decode(p['data']); os.makedirs(CACHE, exist_ok=True)
     if b[:4] == b'RIFF': open(f, 'wb').write(b)
     else: wf.write(f, int(p['mimeType'].split('rate=')[1].split(';')[0]) if 'rate=' in p['mimeType'] else 24000, np.frombuffer(b, np.int16))
