@@ -27,7 +27,7 @@ export const VIDEO = {
     { s: 4, c: 0, di: '¡La mesa gira como ruleta!', ve: [[['¡La mesa '], ['GIRA', Y], ['!']]], z: 92, dura: 1.2 },
     { s: 5, c: 0, di: '¡Oh, no! ¡Se fue la gravedad!', ve: [[['¡SIN GRAVEDAD!', '#ff9a4a']]], z: 100, dura: 1.8 },
     { s: 6, c: 0, di: '', ve: [[['¡ALTO!', Y]]], z: 140, dura: .9 },
-    { s: 7, c: 0, di: '¿Dónde está? ¡Escribe tu número!', ve: [[['¿Dónde está el '], ['AS', Rj], ['?']], [['Escribe tu número', Y]]], z: 76, dura: 2 },
+    { s: 7, c: 0, di: '¿Dónde está? ¡Rápido, comenta tu número!', ve: [[['¿Dónde está el '], ['AS', Rj], ['?']], [['¡Comenta tu número!', Y]]], z: 76, dura: 2, vis: 'escribir' },
     { s: 8, c: 0, di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y], ['!']]], z: 124, dura: .76 },
     { s: 8, c: .78, ...cierre(ID).acierto, dura: 1.3 },
     { s: 8, c: 2.14, ...cierre(ID).reta, dura: .94, vis: 'compartir' },
@@ -51,7 +51,7 @@ export function build(video = VIDEO, log = () => {}) {
   let m = null, ok = 0; for (let k = 1; k <= video.seeds; k++) { const q = mezclar(segs, k); if (!video.respuestas.includes(q.num) || q.peor > 2) continue; ok++; if (!m || q.nota > m.nota) m = { ...q, semilla: k }; } if (!m) throw new Error('ninguna mezcla cumple'); log(`mezclas validas ${ok}/${video.seeds}, elegida ${m.semilla}`);
   // regreso: el as vuelve a su lugar de salida, las dos cartas extra se van y las filas se juntan
   const C = [...m.C], at = [...m.at], S = m.num - 1, casa = INI[AS]; C.push({ t: bu.t + 1, d: .95, a: S, b: casa, ca: AS, cb: at[casa], par: 0, mio: true, regreso: true }); [at[S], at[casa]] = [at[casa], AS];
-  const cues = video.voz.map(v => { const g = segs[v.s], a = g.t + v.c * 4 * g.beat; return { a, b: Math.min(g.fase === 'mix' ? by('stop').t : g.t + g.d, a + v.dura * 4 * g.beat), di: v.di.replace('{n}', NUM[m.num]), ve: v.ve.map(l => l.map(([x, k]) => [x.replace('{#}', m.num), k])), z: v.z, vis: v.vis }; });
+  const cues = video.voz.map(v => { const g = segs[v.s], a = g.t + v.c * 4 * g.beat; return { a, b: Math.min(g.fase === 'mix' ? by('stop').t : g.t + g.d, a + v.dura * 4 * g.beat), di: v.di.replace('{n}', NUM[m.num]), ve: v.ve.map(l => l.map(([x, k]) => [x.replace('{#}', m.num), k])), z: v.z, vis: v.vis, comenta: v.comenta }; });
   // recorrido: numero entero de vueltas de la ciudad, para que el final empalme con el comienzo
   const HZ = 120, V = segs.map(s => s.v), vel = x => { let v = V[0]; segs.forEach((s, i) => { if (i) v += (V[i] - V[i - 1]) * sm((x - s.t) / 1.2); }); return v; }; let D = 0; const dist = [0], N = Math.round(t * HZ); for (let k = 1; k <= N; k++) { D += (vel((k - 1) / HZ) + vel(k / HZ)) / 2 / HZ; dist.push(D); } const vueltas = Math.round(D / LAR), e = vueltas * LAR / D; dist.forEach((x, i) => dist[i] = +(x * e).toFixed(4)); for (let k = 1; k <= 8; k++) dist.push(vueltas * LAR + dist[k]);
   return { id: video.id, duration: t, segs, beats, C, dist, vueltas, HZ, answer: m.num, num: m.num, target: AS, tapa: segs[0].t + 5.2 * segs[0].beat, ya: segs[1].t, goT: segs[1].t, niveles: segs.filter(s => s.nivel).map(s => [s.t, s.nivel]), abre: ab.t, ruleta: ru.ruleta.map(b => ru.t + b * ru.beat), evento: ev.t, eventT: ev.t, giros: 2, alto: by('stop').t, stopT: by('stop').t, stopD: by('stop').d, pregunta: by('guess').t, guessT: by('guess').t, respuesta: by('reveal').t, revealT: by('reveal').t, bucleT: bu.t, cierra: bu.t + 1.95, cues, resumen: { peor: m.peor, vis: m.vis, mios: m.mios, repes: m.repes, total: m.C.length } };

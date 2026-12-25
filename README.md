@@ -69,3 +69,10 @@ los escenarios nuevos estan en `engine/temas.mjs` y `engine/mar.mjs`, y sus soni
     JUEGO=cartas python3 engine/audio.py out/audio-cartas-01.wav Fenrir
 
 La voz usa `gemini-3.8-flash-tts`; si se acaba su cupo diario sigue sola con `gemini-3.8-flash-lite-tts` (misma voz, otro cupo).
+
+## Llamados a la accion (regla para todos los videos)
+
+- Siempre "Sígueme" y "comenta" (nunca "Síguenos", "Únete" ni "escribe"). `engine/frases.mjs` avisa si un cierre no lo cumple.
+- Al preguntar: "¡Rápido, comenta tu número!" con la burbuja de tres puntos (`vis: 'escribir'`).
+- Tras la respuesta: "Si acertaste, comenta: ..." con una frase corta y propia de cada video, que se escribe sola en la burbuja (`vis: 'comentar'`).
+- Solo se pide comentar al final, nunca durante el reto.

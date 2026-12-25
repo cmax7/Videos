@@ -22,7 +22,8 @@ export function logo(x, y, r, u, a = 1) { // u: 0 vacio .. 1 completo
   if (s > 1) for (const [w, c] of [[258, '#f6f3ec'], [119, '#12152b'], [70, '#f6f3ec']]) { h.strokeStyle = c; h.lineWidth = w; h.lineCap = 'butt'; h.lineJoin = 'round'; h.beginPath(); h.moveTo(...PTS[0]); for (let q = 1; q < i; q++) h.lineTo(...PTS[q]); h.lineTo(...p); h.stroke(); }
   const v = cl((u - .8) / .2), by = u < .8 ? p[1] - (i > 160 ? 130 * cl((i - 160) / 40) : 0) : 430 - 190 * Math.sin(Math.PI * v) * (1 - v * .3); h.fillStyle = '#ff5b35'; h.beginPath(); h.arc(p[0], by, 87 + 45 * (1 - sm(u / .8)), 0, 7); h.fill(); h.restore();
 }
-export function llamado(que, u, a) {
+export function llamado(que, u, a, texto) {
+  if (que === 'comentar' || que === 'escribir') return comentario(u, a, texto);
   h.save(); h.translate(540, 655); h.globalAlpha = a;
   if (que === 'compartir') {
     const k = back((u - .12) / .28), g = 1 + .07 * Math.max(0, Math.sin((u - .5) * 9)) * (u > .5); if (u < .12) { h.restore(); return; }
@@ -40,4 +41,17 @@ export function llamado(que, u, a) {
     h.fillStyle = '#fff'; h.strokeStyle = '#120c24'; h.lineWidth = 6; h.lineJoin = 'round'; h.beginPath(); h.moveTo(0, 0); h.lineTo(0, 58); h.lineTo(14, 45); h.lineTo(24, 68); h.lineTo(36, 63); h.lineTo(26, 41); h.lineTo(44, 40); h.closePath(); h.stroke(); h.fill();
   }
   h.restore();
+}
+
+// burbuja de comentario: con texto se va escribiendo sola y se envia; sin texto, tres puntos que saltan (la persona escribe su numero)
+function comentario(u, a, texto) {
+  const k = back((u - .12) / .28); if (u < .12) return; h.save(); h.translate(540, 655); h.globalAlpha = a; h.scale(k, k);
+  h.font = '56px Russo'; const n = texto ? Math.min(texto.length, Math.floor((u - .55) / 1.05 * texto.length)) : 0, listo = texto && u > 1.72, tw = texto ? h.measureText(texto).width : 150, an = tw + (texto ? 250 : 110), g = listo ? 1 + .1 * Math.exp(-(u - 1.72) * 7) * Math.sin((u - 1.72) * 24) : texto ? 1 : 1 + .05 * Math.max(0, Math.sin(u * 7)); h.scale(g, g);
+  if (listo || !texto) for (let i = 0; i < 2; i++) { const w = texto ? (u - 1.72 - i * .2) / .6 : ((u - .3) / 1.1 - i * .5) % 1; if (w > 0 && w < 1) { h.globalAlpha = a * (1 - w) * .6; h.strokeStyle = texto ? '#ffd84a' : '#fff'; h.lineWidth = 7; rr(-an / 2 - 60 * w, -66 - 45 * w, an + 120 * w, 132 + 90 * w, 60 + 40 * w); h.stroke(); } } h.globalAlpha = a;
+  h.fillStyle = '#f6f3ec'; h.shadowColor = 'rgba(0,0,0,.55)'; h.shadowBlur = 30; h.beginPath(); h.roundRect(-an / 2, -66, an, 132, 58); h.moveTo(-an / 2 + 62, 58); h.lineTo(-an / 2 + 44, 104); h.lineTo(-an / 2 + 122, 60); h.closePath(); h.fill(); h.shadowBlur = 0;
+  if (!texto) for (let i = 0; i < 3; i++) { h.fillStyle = i === 1 ? '#ff5b35' : '#12152b'; h.beginPath(); h.arc((i - 1) * 58, -20 * Math.max(0, Math.sin(u * 8 - i * .9)), 17, 0, 7); h.fill(); }
+  else {
+    h.textAlign = 'left'; h.textBaseline = 'middle'; h.fillStyle = '#12152b'; const x = -an / 2 + 56, s = texto.slice(0, Math.max(0, n)); h.fillText(s, x, 4); if (!listo && Math.sin(u * 14) > -.3) { h.fillStyle = '#ff5b35'; h.fillRect(x + h.measureText(s).width + 5, -30, 6, 60); }
+    h.translate(an / 2 - 70, 0); h.fillStyle = listo ? '#12b76a' : '#ff5b35'; h.beginPath(); h.arc(0, 0, 46, 0, 7); h.fill(); h.strokeStyle = '#fff'; h.lineWidth = 9; h.lineCap = h.lineJoin = 'round'; h.beginPath(); if (listo) { h.moveTo(-18, 1); h.lineTo(-5, 15); h.lineTo(20, -14); } else { h.moveTo(0, 20); h.lineTo(0, -19); h.moveTo(-17, -3); h.lineTo(0, -20); h.lineTo(17, -3); } h.stroke();
+  } h.restore();
 }

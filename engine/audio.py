@@ -159,6 +159,9 @@ for r in T['rounds']:
         if c.get('vis'):
             t = tt(.16); put('fx', np.sin(2 * np.pi * np.cumsum(380 + 900 * t / .16) / SR) * np.exp(-t * 14) * np.minimum(t / .004, 1), c['a'] + .12, .45)
         if c.get('vis') == 'compartir': put('fx', sweep(.5, 700, 5200), c['a'] + .3, .3, .3)
+        if c.get('vis') == 'comentar':   # teclas mientras se escribe y campanita al enviar
+            for k in range(9): t = tt(.03); put('fx', filt(noise(len(t)), [1500, 6000], 'band') * np.exp(-t * 170), c['a'] + .56 + k * .115, .34, .15 * (-1) ** k)
+            for k, m in enumerate((81, 88)): put('fx', tone(hz(m), .6, 6), c['a'] + 1.72 + k * .08, .2, .2 * (2 * k - 1))
         if c.get('vis') == 'seguir':
             t = tt(.05); put('fx', filt(noise(len(t)), [1800, 7000], 'band') * np.exp(-t * 130), c['a'] + .86, .9)
             for k, m in enumerate((86, 90, 93)): put('fx', tone(hz(m), .8, 5), c['a'] + .92 + k * .07, .2, .2 * (k - 1))
