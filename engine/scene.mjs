@@ -199,7 +199,7 @@ const boca = (() => {
 })();
 const fondo = new THREE.Mesh(new THREE.CircleGeometry(20.6, 40), basic({ color: '#1a0730' })); sc.add(fondo); // fondo oscuro del tunel mientras no se ve la salida
 const road = new THREE.Mesh(new THREE.PlaneGeometry(ROADW * 2 + .4, 420, 1, 140), roadMat(ENV[ZA])); road.rotation.x = -Math.PI / 2; road.position.z = -180; road.renderOrder = 1; sc.add(road);
-const suelo = new THREE.Mesh(new THREE.PlaneGeometry(400, 420, 1, 140), basic({ color: '#fff', transparent: true, opacity: .9 })); suelo.rotation.x = -Math.PI / 2; suelo.position.set(0, -.06, -180); suelo.renderOrder = 0; sc.add(suelo);
+const suelo = new THREE.Mesh(new THREE.PlaneGeometry(400, 420, HIELO ? 40 : 1, 140), basic({ color: '#fff', transparent: true, opacity: .9 })); suelo.rotation.x = -Math.PI / 2; suelo.position.set(0, -.06, -180); suelo.renderOrder = 0; sc.add(suelo);
 const piso = HIELO ? suelo.material = terreno(U, PISTA, TUN0, TUN1) : null, volcan = HIELO ? volcanLejos(U) : null; if (volcan) sc.add(volcan);
 const w = (() => { const R = rng(462);
   // lineas de velocidad
@@ -367,6 +367,7 @@ function frame(t, solo) {
 
 const out = document.createElement('canvas'); out.width = W; out.height = H; const oc = out.getContext('2d', { alpha: false });
 document.body.append(out);
+window.escena = { sc, real, mir, road, suelo, U, pista };
 window.encuadre = t => frame(t, true);
 window.shot = async (t, q = .95) => { frame(t); oc.drawImage(gl.domElement, 0, 0); oc.drawImage(hud, 0, 0); const b = await new Promise(f => out.toBlob(f, 'image/jpeg', q)); return await new Promise(f => { const R = new FileReader(); R.onload = () => f(R.result.split(',')[1]); R.readAsDataURL(b); }); };
 await document.fonts.load('40px Russo'); { const f = carAt(plan, plan.target, plan.revealEnd - .02); window.answers = [plan.finals.findIndex(q => Math.hypot(q[0] - f[0], q[1] - f[1]) < .05) + 1]; } window.ready = true;
