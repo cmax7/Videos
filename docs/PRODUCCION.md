@@ -32,7 +32,7 @@ Además de lo anterior, `guion.mjs`, `timeline.mjs`, `index.html`, `check.mjs` (
     node engine/cerebro/check.mjs
     JUEGO=cerebro node engine/render.mjs video 60 4          # en segundo plano -> out/cerebro-01-mudo.mp4
     bash herramientas/unir.sh cerebro-01 out/cerebro-01.wav  # out/cerebro-01.mp4
-    bash herramientas/revisar.sh out/cerebro-01.mp4          # formato, cuadros negros o congelados, volumen y hoja
+    bash herramientas/revisar.sh out/cerebro-01.mp4          # formato, negros o congelados, volumen, bucle y hoja
 
 Mirar la hoja completa antes de entregar, y con más cuadros por segundo los momentos de cambio.
 
