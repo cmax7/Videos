@@ -7,7 +7,12 @@ Comenta hasta qué número llegaste y mándaselo a ese amigo con el que siempre 
 En Nejo Shorts hacemos juegos visuales para desafiar tu mente. Sígueme y no te pierdas el próximo.
 #retovisual #ejerciciomental #shorts
 
-## Instagram y TikTok
+## Instagram
 ¿Qué tan rápido piensa tu cerebro?
 Reto visual de atención y concentración: encuentra los números del 1 al 25 en orden, en 25 segundos. Comenta hasta qué número llegaste y mándaselo a ese amigo con el que siempre compites.
 #retovisual #ejerciciomental #concentracion #agilidadmental #juegos
+
+## TikTok (frase que la gente busca: "test de atención"; propuesta, falta aprobar)
+¿Qué tan rápido piensa tu cerebro? 🧠
+Test de atención: encuentra los números del 1 al 25 en orden, en 25 segundos. ¿Hasta qué número llegaste? Mándaselo a ese amigo con el que siempre compites.
+#testdeatencion #retovisual #concentracion #agilidadmental #reto
