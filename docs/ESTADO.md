@@ -34,6 +34,7 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 - El mapache es pequeño, corre en cuatro patas, salta a la repisa y escapa.
 - Gancho aprobado: "¿Qué tan buena es tu memoria? Si descubres qué se robó este mapache, tienes memoria fotográfica."
 - Cierre propuesto, en la muestra y sin aprobar: "Comenta si descubriste uno, los dos o ninguno." / "Mándaselo a ese amigo que siempre pierde las llaves." / "Sígueme, que este mapache va a volver."
+- Puesta en escena (la primera versión se rechazó por plana): carrusel sobre las nubes con luna, globos y faroles; torbellinos de juguetes, reloj de oro que cae, persiana que estalla, un 15 de oro, cielo rojo en la alarma y luz de oro al abrir el saco.
 - Hecho: muestra completa de 43,5 s con voz Achird, música y efectos; `check.mjs` comprueba el juego y el bucle.
 - Falta: APROBACIÓN de la muestra. Sin ella no se hace el video final (1080x1920 a 60 fps), ni se publica ni se programa. Después: `guion.mjs`, `timeline.mjs`, `index.html` y textos.
 
