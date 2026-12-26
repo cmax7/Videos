@@ -16,7 +16,7 @@ Carpeta `engine/<juego>/` con `plan.mjs` (tiempos y reglas), `scene.mjs`, `bocet
     node engine/boceto.mjs mapache                           # out/mapache-muestra.mp4 (en segundo plano; FPS=60 opcional)
     bash herramientas/celular.sh out/mapache-muestra.mp4     # copia liviana para el chat
 
-Con `ESCALA=.66667` delante (720x1280) la muestra sale en la mitad del tiempo; para cuadros sueltos, `ESCALA=.5`. La escena tiene que leer `?e=` como la del mapache.
+Con `ESCALA=.66667` delante (720x1280) la muestra sale en la mitad del tiempo; para cuadros sueltos, `ESCALA=.5`. La escena tiene que leer `?e=` como la del mapache. Para corregir solo un momento, `TRAMOS=11.2-14.2,18.9-20.6` vuelve a grabar esos segundos y los empalma en la muestra que ya existe (misma ESCALA y FPS).
 
 ## 2. Voz
 Frases en un JSON (el formato está dentro del programa) y una sola petición para todas:

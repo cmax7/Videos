@@ -25,13 +25,13 @@ export function gira(n, k, t) { const { i } = vuelo(n, k), [a, , , , v, r] = CAM
 export function juguete(n, t) {
   const i = NOM.indexOf(n), q = ROBO.indexOf(n); if (t < VU) t += DUR; let r = { p: lugar(0, n), u: null, post: 9 };
   if (q >= 0 && t >= TOMA[q] && t < TD) return { rob: true, sale: t - SALE[q] };
-  for (let k = 0; k < CAMB.length; k++) { const [a, , x, y] = CAMB[k]; if (t < a) break; const A = lugar(x, n) || MUESTRA[q], B = lugar(y, n), quieto = B && A && Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) < .01; if (quieto && k === 1) { r = { p: B, u: null, post: 9 }; continue; } if (!B && !lugar(x, n)) continue;
+  for (let k = 0; k < CAMB.length; k++) { const [a, , x, y] = CAMB[k]; if (t < a) break; const A = lugar(x, n) || MUESTRA[q], B = lugar(y, n), quieto = B && A && Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) < .01; if (quieto && k < 2) { r = { p: B, u: null, post: 9 }; continue; } if (!B && !lugar(x, n)) continue;
     const { s, e, o } = vuelo(n, k); if (t < s) { r = { p: A, u: 0, w: 0, k, de: q >= 0 && k === 3 ? q : -1, post: 0 }; continue; } if (B && t >= e) { r = { p: B, u: null, post: t - e }; continue; }
     const W = gira(n, k, t), f = B ? (t - s) / (e - s) : (t - s) / 2.4, sale = f < .5 || !B, C = sale ? A : B, v = sale ? t - s : e - t, kz = sm(v / (o * .60)), kx = sm((v - o * .32) / (o * .68)); r = { p: [lerp(C[0], W[0], kx), lerp(C[1], W[1], kx), lerp(C[2], W[2], kz)], u: cl(f), w: kx, k, de: q >= 0 && k === 3 ? q : -1, post: 0, giros: Math.max(1, Math.round((e - s) * .75)), enc: q >= 0 && t > TOMA[q] - .22 && t < TOMA[q] ? 1 - sm((t - TOMA[q] + .22) / .2) : 1 }; }
   return r;
 }
 // golpecitos al aterrizar, para chispas y sonido: [segundo, x, y]
-export const ATERRIZA = CAMB.flatMap(([, , x, y], k) => NOM.filter(n => lugar(y, n) && (k !== 1 || n === 'guitarra')).map(n => { const p = lugar(y, n); return [vuelo(n, k).e % DUR, p[0], p[1], y === 0 && NUE.includes(n) ? 0 : 1]; }));
+export const ATERRIZA = CAMB.flatMap(([, , x, y], k) => NOM.filter(n => lugar(y, n) && (k !== 1 || n === 'guitarra') && (k || !NUE.includes(n))).map(n => { const p = lugar(y, n); return [vuelo(n, k).e % DUR, p[0], p[1], y === 0 && NUE.includes(n) ? 0 : 1]; }));
 // recorrido del mapache: tramos corre / salta / quieto, con posiciones [x, y, z]. cua: 1 en cuatro patas, 0 de pie
 const F = (x, z = 2.4) => [x, SUE, z], R = (x, r) => [x, SU(r), ZR];
 const T = (a, b, tipo, p, q, o = {}) => ({ a, b, tipo, p, q, cua: 1, alto: .9, ...o }), d = (t0, l) => l.map(([a, b, ...r]) => T(t0 + a, t0 + b, ...r));
