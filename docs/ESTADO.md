@@ -42,7 +42,7 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 - Publicada el sábado 26 cerca de las 16:30: Reel del as de corazones con encuesta. Vence el domingo a esa hora; pedir antes una captura de los resultados.
 - Domingo 27, cerca de las 16:00: vasos, pregunta, con sticker ENCUESTA (no cuestionario) y opciones 1, 2, 3 y 4.
 - Lunes 28, cerca de las 15:30: vasos, respuesta (es el 4), con voz, logo y botón de seguir.
-- Los dos videos finales están en Drive, en "Videos Reto HD": "Historia 1 - Pregunta (con voz)" e "Historia 1 - Respuesta (con voz)".
+- Los videos van en Drive, en "Videos Reto HD" > "Historias", con una carpeta por historia ("Historia 1", "Historia 2"...).
 
 ## Pendientes
 1. Mover los videos en Drive de "2 Programados" a "1 Publicados" cuando salgan, y comprobar que salieron en las tres redes.
