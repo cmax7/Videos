@@ -1,0 +1,51 @@
+# Cómo se hace un video
+
+## Preparar la sesión
+    npm ci
+    export NODE_PATH=$(npm root -g)      # Playwright y Chromium ya vienen instalados
+Para subir a Drive falta `puente.local.json`. Hay una copia en Drive, carpeta "Videos Reto", llamada "puente.local.json (NO COMPARTIR)": descargarla con el conector de Drive a la raíz del proyecto, sin mostrar su contenido.
+La clave de la voz ya está en el entorno `videos-reto` (la agrega el proxy). Con otro entorno, la voz no funciona.
+
+## 1. Muestra
+Carpeta `engine/<juego>/` con `plan.mjs` (tiempos y reglas), `scene.mjs`, `boceto.html` y `boceto-plan.mjs` (exporta `plan()` → `{ dur }`). Ejemplo a imitar: `engine/mapache`.
+
+    bash herramientas/cuadros.sh mapache 1.7 7.6 12.4        # cuadros sueltos -> out/hoja.jpg
+    python3 engine/mapache/audio-muestra.py out/mapache.wav  # el boceto necesita out/<juego>.wav
+    node engine/boceto.mjs mapache                           # out/mapache-muestra.mp4 (en segundo plano; FPS=60 opcional)
+    bash herramientas/celular.sh out/mapache-muestra.mp4     # copia liviana para el chat
+
+La muestra del mapache (15,6 s a 30 fps) tardó unos 14 minutos, con otras tareas a la vez.
+
+## 2. Voz
+Frases en un JSON (el formato está dentro del programa) y una sola petición para todas:
+
+    python3 herramientas/grabar_voz.py frases.json     # voces/Achird/<prefijo>-<id>.wav
+    python3 herramientas/transcribir.py out/audio.wav  # comprobar que se entiende
+
+El cupo es de unas 10 peticiones diarias por modelo y se renueva cerca de las 05:00. Si aparece una pausa larga dentro de una frase, recortarla con un fundido corto.
+
+## 3. Video completo
+Además de lo anterior, `guion.mjs`, `timeline.mjs`, `index.html`, `check.mjs` (respuesta real, nada se atraviesa, el bucle cierra) y `audio.py`. Ejemplo reciente: `engine/cerebro`. Los cierres van en `engine/frases.mjs`, que avisa si se repiten o no cumplen las reglas.
+
+    node engine/cerebro/check.mjs
+    JUEGO=cerebro node engine/render.mjs video 60 4          # en segundo plano -> out/cerebro-01-mudo.mp4
+    bash herramientas/unir.sh cerebro-01 out/cerebro-01.wav  # out/cerebro-01.mp4
+    bash herramientas/revisar.sh out/cerebro-01.mp4          # formato, cuadros negros o congelados, volumen y hoja
+
+Mirar la hoja completa antes de entregar, y con más cuadros por segundo los momentos de cambio.
+
+## 4. Entregar
+1. Copia liviana al chat.
+2. `node engine/subir.mjs out/x.mp4 "Nombre claro.mp4"` y moverlo a "3 En reserva" con `node engine/drive.mjs mover ID deCarpeta aCarpeta`.
+   El conector de Drive no puede mover ni renombrar lo que subió el puente: usar siempre `drive.mjs`.
+3. Actualizar `docs/ESTADO.md` y `docs/TEXTOS.md`, commit y push.
+
+## Historias
+`engine/historia` (pregunta y respuesta en dos videos): `bash herramientas/historia.sh pregunta` y luego `respuesta`.
+Los vasos se comprueban con `node engine/historia/ver.mjs`. Dejar libre y≈1340 a 1650 para el sticker de encuesta.
+
+## Piezas compartidas
+- `engine/vasos/hud.mjs`: textos, logo animado y llamados (`seguir`, `escribir`, `compartir`).
+- `engine/ovnis/post.mjs`: acabado de imagen. `engine/pinguinos/util.mjs`: esculpir formas.
+- `engine/calido.py` y `voces/calido.json`: timbre cálido de la voz.
+- Marca: azul marino #12152B, crema #F6F3EC, coral #FF5B35, índigo #5468FF.

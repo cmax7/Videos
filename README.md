@@ -1,5 +1,7 @@
 # Motor de videos-reto
 
+> Las reglas vigentes están en `CLAUDE.md` y el flujo actual en `docs/`. Este archivo describe cada juego; si algo no coincide, manda `CLAUDE.md`.
+
 Videos verticales 1080x1920 hechos solo con código: 3D (three.js), coreografía verificada y música sintetizada.
 
 - `engine/plan.mjs`: guion, niveles y coreografía (cambia `VIDEO` y las `seed` para un video nuevo)
@@ -14,7 +16,7 @@ npm ci
 node engine/check.mjs
 node engine/render.mjs still 0.6 9.5
 node engine/render.mjs video 60 4
-python3 engine/audio.py out/audio.wav Fenrir   # voz oficial (Google); locales: st0..st9, alex, santa, dora, no
+python3 engine/audio.py out/audio.wav Fenrir   # voz de los primeros videos; la oficial ahora es Achird (herramientas/grabar_voz.py)
 ffmpeg -i out/autos-07-mudo.mp4 -i out/audio.wav -c:v copy -c:a aac -aac_coder fast -b:a 256k -movflags +faststart out/autos-07.mp4
 ```
 
@@ -45,9 +47,9 @@ Cada juego tiene su carpeta. La variable `JUEGO` elige cual usar (sin ella: auto
     JUEGO=vasos node engine/render.mjs video 60 4
     JUEGO=vasos python3 engine/audio.py out/audio-v1.wav Fenrir
 
-Los cierres (felicitar, desafiar, seguir, repetir) estan en `engine/frases.mjs`: cada video usa uno distinto y ninguna frase se repite. La voz nunca se comprime para que quepa, porque se oye doblada: si una frase no cabe, el programa avisa.
+Los cierres (desafiar, seguir, repetir) estan en `engine/frases.mjs`: cada video usa uno distinto y ninguna frase se repite. La voz nunca se comprime para que quepa, porque se oye doblada: si una frase no cabe, el programa avisa.
 
-El narrador habla poco: unas 10 frases por video y, durante la mezcla, solo cuando pasa algo. La felicitacion es siempre condicional ("Si acertaste...").
+El narrador habla poco: unas 10 frases por video y, durante la mezcla, solo cuando pasa algo.
 
 ## Varios videos con el mismo juego
 

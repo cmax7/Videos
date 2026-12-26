@@ -1,0 +1,19 @@
+# Publicar con vidIQ
+
+Solo con un sí explícito de la persona sobre el video, el texto, la fecha y las redes. Publicar, programar y listar no gasta créditos; las estadísticas gastan 5 por consulta.
+
+1. `vidiq_social_account_list`: cuentas conectadas de YouTube, Instagram y TikTok.
+2. `vidiq_video_upload` (localFile), luego `bash herramientas/subir-vidiq.sh archivo 'URL'`, y volver a llamar con el `uploadId` hasta que diga `ready`.
+3. `vidiq_social_post_draft_create` con las tres redes y la misma hora (`publishAt` con `-03:00`):
+   - YouTube: `title`, `text`, `privacyStatus: public`, `containsSyntheticMedia: true`, `categoryId: 20`, `tags`.
+   - Instagram: `isAiGenerated: true`.
+   - TikTok: `text` propio, `privacyLevel: PUBLIC_TO_EVERYONE`, `allowComment: true`, `musicUsageConfirmed: true`, `isAiGenerated: true`. Son elecciones de la persona: todos, con comentarios y música aceptada. Volver a preguntar si cambian.
+4. `vidiq_social_post_publish` y comprobar con `vidiq_social_post_status`.
+
+## Detalles que confunden
+- En YouTube `scheduledFor` aparece vacío y el estado dice `completed` aunque el video todavía esté programado: es normal.
+- YouTube acepta 3 subidas al día por esta vía; se renueva cerca de las 05:00.
+- Para cambiar algo programado: `draft_update` con `replaceScheduled: true` y TODOS los ajustes, y publicar de nuevo con el `publicationId` nuevo.
+- Horarios usados: 13:00 y 22:00.
+- Nunca publicar el auto verde.
+- Las historias de Instagram no se pueden publicar por aquí.
