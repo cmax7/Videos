@@ -1,8 +1,13 @@
-// Pon a prueba tu cerebro: 25 numeros nacen dentro de un cerebro, salen, lo rodean y arman un tablero; hay 25 segundos para encontrarlos del 1 al 25.
+// Que tan rapido piensa tu cerebro: 25 numeros nacen dentro de un cerebro electrico, lo rodean y arman una tabla; hay 25 segundos para encontrarlos del 1 al 25 en orden.
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u, az = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-export const DUR = 16.2, ORDEN = [16, 3, 22, 11, 8, 5, 19, 1, 25, 14, 12, 24, 9, 6, 20, 2, 17, 13, 21, 4, 23, 7, 18, 10, 15];
-export const SALE = 1.25, VUELA = 5.4, MARCO = 5.4, RELOJ = 8.2, PASA = 11.2, K1 = .085, NIV = PASA + 25 * K1 + .2;
-export const PASO = 1.66, BX = -.38, BY = -.35, MED = 4.52, PISO = -7.35, casa = i => [BX + (i % 5 - 2) * PASO, BY + (2 - Math.floor(i / 5)) * PASO, 0];
-// orden de llegada: del centro hacia afuera
-const O = ORDEN.map((_, i) => i).sort((a, b) => { const d = i => Math.hypot(i % 5 - 2, Math.floor(i / 5) - 2) + .13 * az(i + 3); return d(a) - d(b); }); export const TURNO = ORDEN.map((_, i) => O.indexOf(i)), VUE = .74;
-export const parte = i => VUELA - .05 + TURNO[i] * .066, golpe = i => parte(i) + VUE, FINT = VUELA - .05 + 24 * .066 + VUE; // sale de la orbita, golpea en su casa, tablero completo
+export const ORDEN = [16, 3, 22, 11, 8, 5, 19, 1, 25, 14, 12, 24, 9, 6, 20, 2, 17, 13, 21, 4, 23, 7, 18, 10, 15];
+export const SALE = 1.95, VUELA = 4.7, MARCO = 4.45, CUENTA = [8.7, 9.6, 10.5], RELOJ = 11.45, SALTA = RELOJ + 3, SIGUE = SALTA + .5, TIEMPO = SIGUE + 4, TRAZA = TIEMPO + 1.0, KT = .105, DUR = TRAZA + 25 * KT + 1.0;
+// segundos que quedan (en la muestra el reloj salta de 22 a 4)
+export const queda = t => t < SALTA ? 25 - (t - RELOJ) : t < SIGUE ? lerp(22, 4, sm((t - SALTA) / .5)) : Math.max(0, 4 - (t - SIGUE));
+export const PASO = 1.66, BX = -.38, BY = -.55, MED = 4.42, casa = i => [BX + (i % 5 - 2) * PASO, BY + (2 - Math.floor(i / 5)) * PASO, 0];
+const O = ORDEN.map((_, i) => i).sort((a, b) => { const d = i => Math.hypot(i % 5 - 2, Math.floor(i / 5) - 2) + .13 * az(i + 3); return d(a) - d(b); }); export const TURNO = ORDEN.map((_, i) => O.indexOf(i)), VUE = .72;
+export const parte = i => VUELA - .05 + TURNO[i] * .055, golpe = i => parte(i) + VUE, FINT = VUELA - .05 + 24 * .055 + VUE;
+// voz: [archivo del banco, desde, hasta, entra] y subtitulos palabra por palabra: [linea, palabra, segundo]
+export const VOZ = [['¿Qué tan rápido piensa tu cerebro?', 0, 9, .08], ['Tienes veinticinco segundos.', 0, 9, 2.62], ['Encuentra los números del uno al veinticinco, en orden.', 0, 9, 4.3], ['¿Listo? Tres... dos... uno... ¡Ya!', 0, .8, 7.75], ['¿Listo? Tres... dos... uno... ¡Ya!', 1.44, 2.3, CUENTA[0] - .04], ['¿Listo? Tres... dos... uno... ¡Ya!', 2.72, 3.6, CUENTA[1] - .04], ['¿Listo? Tres... dos... uno... ¡Ya!', 4.0, 4.7, CUENTA[2] - .04], ['¿Listo? Tres... dos... uno... ¡Ya!', 5.04, 9, RELOJ - .04], ['¡Tiempo!', 0, 9, TIEMPO + .04], ['¿Hasta qué número llegaste?', 0, 9, TRAZA + .1]];
+const f = (a, b, s) => ({ a, b, s });
+export const SUB = [f(-1, 2.5, [[0, '¿Qué', -1], [0, 'tan', .26], [0, 'rápido', .44], [1, 'piensa', .88], [1, 'tu', 1.26], [1, 'cerebro?', 1.52]]), f(2.6, 4.2, [[0, 'Tienes', 2.6], [1, '25', 3.1], [1, 'segundos', 3.42]]), f(4.28, 7.6, [[0, 'Encuentra', 4.28], [0, 'los', 4.74], [0, 'números', 4.88], [1, 'del', 5.3], [1, '1', 5.5], [1, 'al', 5.72], [1, '25', 5.88], [1, 'en', 6.75], [1, 'orden', 6.92]]), f(7.75, 8.62, [[0, '¿Listo?', 7.75]]), f(TRAZA + .1, DUR + 1, [[0, '¿Hasta', TRAZA + .1], [0, 'qué', TRAZA + .3], [0, 'número', TRAZA + .45], [1, 'llegaste?', TRAZA + .75]])];
