@@ -15,18 +15,23 @@ export const L = [
 export const NOM = [...L[0].flat()];
 export function lugar(k, n) { for (let r = 0; r < 5; r++) { const f = L[k][r], i = f.indexOf(n); if (i < 0) continue; if (f.length === 4) return i === 3 ? [.96, SU(0), -.95] : [(i - 1) * CO, SU(0), ZJ]; return [f.length === 3 ? (i - 1) * CO : (i - .5) * CO * 1.12, SU(r), ZJ]; } return null; }
 const az = (i, s = 0) => { const x = Math.sin(i * 91.7 + 3.1 + s * 17.3) * 43758.5; return x - Math.floor(x); };
-// cambios de lugar: [comienzo, fin, duracion de cada salto, de, a]
-export const CAMB = [[OSC1 + .35, LUZ1 - .15, .85, 0, 1], [ALARMA + .75, ALARMA + 1.75, .75, 1, 2], [OSC2 + .20, LUZ2 - .08, .62, 2, 3], [TD, TD + 1.95, .85, 3, 0]];
-export const MUESTRA = [[-1.42, SUE, 3.25], [0, 0, 0]];   // el trompo queda girando en la alfombra; la corona va en la cabeza (la pone la escena)
-// juguete n en el segundo t: { p, u (avance del salto o null), post (segundos desde que aterrizo), rob }
+// torbellinos: los juguetes salen de la repisa, giran delante y aterrizan en otro lugar. [comienzo, fin, de, a, giro por segundo, radio]
+export const CAMB = [[OSC1 + .28, LUZ1 - .04, 0, 1, 5.2, 2.45], [ALARMA + .55, ALARMA + 1.6, 1, 2, 4, 1.9], [OSC2 + .12, LUZ2 - .03, 2, 3, 8, 2.7], [TD, DUR + 2.25, 3, 0, 3.5, 2.55]];
+export const MUESTRA = [[-1.42, SUE, 3.25], [.55, SUE + 1.75, 2.9]];   // el trompo queda girando en la alfombra; la corona, en la cabeza
+const VU = 2.9;   // hasta aqui dura, ya empezado el video, el torbellino que viene del final
+export function vuelo(n, k) { const i = NOM.indexOf(n), [a, b, x, y] = CAMB[k], L_ = b - a, s = a + az(i, k) * Math.min(.45, L_ * .14), nue = k === 3 && NUE.includes(n), e = nue ? DUR + .02 + .16 * az(i, 7) : b - az(i, k + 9) * Math.min(1.25, L_ * .32), o = Math.min(.62, (e - s) * .42); return { s, e, o, i }; }
+export function gira(n, k, t) { const { i } = vuelo(n, k), [a, , , , v, r] = CAMB[k], g = i * 2.39996 + v * (t - a), q = (i * .618) % 1; return [r * (.80 + .2 * az(i, 3)) * Math.cos(g), lerp(PISO + 1.35, k > 0 && k < 3 ? 2.6 : 1.7, q) + .30 * Math.sin(t * 2.2 + i), 2.95 + 1.45 * Math.sin(g)]; }
+// juguete n en el segundo t: { p, u (avance del vuelo o null), post (segundos desde que aterrizo), rob, enc (se achica cuando lo roban) }
 export function juguete(n, t) {
-  const i = NOM.indexOf(n), q = ROBO.indexOf(n); if (t < .6) t += DUR; let k = 0, r = null;
+  const i = NOM.indexOf(n), q = ROBO.indexOf(n); if (t < VU) t += DUR; let r = { p: lugar(0, n), u: null, post: 9 };
   if (q >= 0 && t >= TOMA[q] && t < TD) return { rob: true, sale: t - SALE[q] };
-  for (const [a, b, d, x, y] of CAMB) { if (t < a) break; const A = lugar(x, n), B = lugar(y, n); if (!B) { k = y; continue; } const s = a + az(i, x) * (b - a - d), u = (t - s) / d, vuelve = !A; if (A && Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) < .01) { r = { p: B, u: null, post: 9 }; k = y; continue; } r = { p: B, de: A || (q === 0 ? MUESTRA[0] : null), corona: vuelve && q === 1, u: u < 1 ? cl(u) : null, post: u - 1 < 0 ? 0 : (u - 1) * d, i }; k = y; }
-  r ??= { p: lugar(0, n), u: null, post: 9 };
-  if (r.u !== null) { const u = r.u, A = r.de, B = r.p, e = sm((u - .16) / .68), out = sm(u / .24) * sm((1 - u) / .24); r.f = e; r.z = out; if (A) r.p = [lerp(A[0], B[0], e), lerp(A[1], B[1], e) + .45 * Math.sin(Math.PI * e), lerp(A[2], B[2], e) + (1.75 + .30 * (i % 4)) * out]; }
+  for (let k = 0; k < CAMB.length; k++) { const [a, , x, y] = CAMB[k]; if (t < a) break; const A = lugar(x, n) || MUESTRA[q], B = lugar(y, n), quieto = B && A && Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) < .01; if (quieto && k === 1) { r = { p: B, u: null, post: 9 }; continue; } if (!B && !lugar(x, n)) continue;
+    const { s, e, o } = vuelo(n, k); if (t < s) { r = { p: A, u: 0, w: 0, k, de: q >= 0 && k === 3 ? q : -1, post: 0 }; continue; } if (B && t >= e) { r = { p: B, u: null, post: t - e }; continue; }
+    const W = gira(n, k, t), f = B ? (t - s) / (e - s) : (t - s) / 2.4, sale = f < .5 || !B, C = sale ? A : B, v = sale ? t - s : e - t, kz = sm(v / (o * .60)), kx = sm((v - o * .32) / (o * .68)); r = { p: [lerp(C[0], W[0], kx), lerp(C[1], W[1], kx), lerp(C[2], W[2], kz)], u: cl(f), w: kx, k, de: q >= 0 && k === 3 ? q : -1, post: 0, giros: Math.max(1, Math.round((e - s) * .75)), enc: q >= 0 && t > TOMA[q] - .22 && t < TOMA[q] ? 1 - sm((t - TOMA[q] + .22) / .2) : 1 }; }
   return r;
 }
+// golpecitos al aterrizar, para chispas y sonido: [segundo, x, y]
+export const ATERRIZA = CAMB.flatMap(([, , x, y], k) => NOM.filter(n => lugar(y, n) && (k !== 1 || n === 'guitarra')).map(n => { const p = lugar(y, n); return [vuelo(n, k).e % DUR, p[0], p[1], y === 0 && NUE.includes(n) ? 0 : 1]; }));
 // recorrido del mapache: tramos corre / salta / quieto, con posiciones [x, y, z]. cua: 1 en cuatro patas, 0 de pie
 const F = (x, z = 2.4) => [x, SUE, z], R = (x, r) => [x, SU(r), ZR];
 const T = (a, b, tipo, p, q, o = {}) => ({ a, b, tipo, p, q, cua: 1, alto: .9, ...o }), d = (t0, l) => l.map(([a, b, ...r]) => T(t0 + a, t0 + b, ...r));
@@ -42,8 +47,10 @@ export function ladron(t) {
   const p = s.p.map((x, i) => lerp(x, s.q[i], g && i === 2 ? sm(u * (s.q[2] < s.p[2] ? 1 : 1.5)) : u)); const dy = s.q[1] - s.p[1]; let vy = 0; if (g) { p[1] = s.p[1] + dy * u + (s.alto * (dy < -1 ? .6 : 1) + Math.max(0, dy) * .25) * 4 * u * (1 - u); vy = (dy + (s.alto * (dy < -1 ? .6 : 1) + Math.max(0, dy) * .25) * 4 * (1 - 2 * u)) / (s.b - s.a); }
   const D = Math.hypot(s.q[0] - s.p[0], s.q[2] - s.p[2]); return { p, tipo: s.tipo, e, u, yaw: lerp(v ? rumbo(v) : rumbo(s), rumbo(s), m), cua: lerp(v ? v.cua : s.cua, s.cua, m), fase: D * u * 3.6 + n, vel: D / (s.b - s.a), pend: g ? Math.atan2(vy, D / (s.b - s.a)) : 0, vuelo: g ? sm(u / .15) * sm((1 - u) / .15) : 0, final: !!s.final, queda: s.b - t };
 }
-export const PERSI = t => sm((t - ALARMA - .30) / .85) * (1 - sm((t - TD - .80) / .60));   // persiana: 0 cerrada, 1 abierta
-export const RELAMPAGO = [OSC1 + 1.46, OSC2 + .92];
+export const ESTALLA = ALARMA + .38, QUINCE = ALARMA + .80;   // la persiana salta en pedazos; el 15 de oro cae
+export const PERSI = t => t < ESTALLA && t > .98 ? 0 : t <= .98 ? 1 - sm((t - .38) / .60) : 1;   // 0 cerrada, 1 abierta
+export const RELOJ = [{ cae: MEM1 - 1.02, ini: MEM1, fin: OSC1 }, { ini: LUZ1 + .2, fin: ALARMA }, { ini: MEM2, fin: OSC2, ira: 1 }, { ini: LUZ2 + .2, fin: FINAL, ira: 1 }];
+export const RELAMPAGO = [OSC1 + .62, OSC1 + 1.60, OSC2 + .50, OSC2 + 1.12];
 export const oscuro = t => { const e = (a, b) => t < a || t > b + .16 ? 0 : t < b ? sm((t - a) / .06) : (Math.sin((t - b) * 95) > .1 ? .55 : 0); return Math.max(e(OSC1, LUZ1), e(OSC2, LUZ2)); };
 export const alarma = t => sm((t - ALARMA) / .12) * (1 - sm((t - FINAL) / .5));
 export const VOZ = [['hook1', .10], ['hook2', 1.55], ['memo', MEM1 + .10], ['que', LUZ1 + .18], ['alarma', ALARMA + .35], ['otra', LUZ2 + .15], ['trompo', SALE[0] + .25], ['corona', SALE[1] + .25], ['comenta', COMENTA], ['manda', MANDA], ['sigue', SIGUE]];

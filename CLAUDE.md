@@ -28,6 +28,16 @@ La única excepción: los videos terminados se suben solos a su Drive.
 - Siempre con la etiqueta de contenido generado por IA.
 - Descartado: "por cada seguidor pasa X", responder un video en otro video (en historias sí se puede) y saltos de normal a extremo cuando se pidió un solo nivel.
 
+## Puesta en escena (tan importante como el juego)
+La calidad tiene que superar a la de los demás canales. Un juego correcto con una escena plana NO está listo ni para mostrarlo como muestra. Antes de enseñar cualquier imagen, comparar con `engine/letras`, `engine/pinguinos` y `engine/mapache` y cumplir todo esto:
+- **Un mundo, no un mueble:** escenario propio y llamativo, con profundidad (cielo, fondo vivo, primer plano), luz con intención y colores ricos. Nada café, oscuro o vacío.
+- **Entrada impactante:** en el primer segundo algo grande ya está pasando, con la cámara en vuelo.
+- **Cámara viva:** entra, persigue, se aleja y golpea; quieta solo mientras la persona juega.
+- **Cada momento importante tiene su espectáculo:** reloj que cae, revelación, cambio de mitad y final, con objetos 3D de oro, ondas, chispas, polvo de luz, haces y temblores.
+- **El cambio de mitad transforma el escenario entero,** no solo la luz.
+- **Personaje con actuación:** gestos, sorpresa y travesura.
+- **El espectáculo nunca tapa el juego:** al buscar o memorizar, todo se lee limpio.
+
 ## Voz
 Achird (Gemini TTS), natural y de corrido, sin pausas dentro de la frase y con pausas cortas entre frases (0,1 a 0,3 s). Se graba con `herramientas/grabar_voz.py`. Nunca doblar ni estirar la voz: si no cabe, se acorta la frase o se mueve el tiempo.
 

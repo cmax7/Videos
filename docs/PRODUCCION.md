@@ -7,6 +7,8 @@ Para subir a Drive falta `puente.local.json`. Hay una copia en Drive, carpeta "V
 La clave de la voz ya está en el entorno `videos-reto` (la agrega el proxy). Con otro entorno, la voz no funciona.
 
 ## 1. Muestra
+Primero la puesta en escena (reglas en `CLAUDE.md`). Piezas reutilizables: `engine/reloj.mjs` (reloj de oro que cae, con barra) y `engine/mapache/efectos.mjs` (chispas, estelas, haces, rayos, confeti y número de oro).
+
 Carpeta `engine/<juego>/` con `plan.mjs` (tiempos y reglas), `scene.mjs`, `boceto.html` y `boceto-plan.mjs` (exporta `plan()` → `{ dur }`). Ejemplo a imitar: `engine/mapache`.
 
     bash herramientas/cuadros.sh mapache 1.7 7.6 12.4        # cuadros sueltos -> out/hoja.jpg
