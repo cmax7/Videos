@@ -61,7 +61,7 @@ put('fx', tone(2100, .12, 30), C_[1]['a'] + .86, .2); put('fx', tone(2800, .3, 1
 from voz import decir
 dicho = []; VC = [c for c in P['cues'] if c.get('di')] if not os.environ.get('SINVOZ') else []
 for i, c in enumerate(VC):
-    ini = .05 if i == 0 else .08; tope = (VC[i + 1]['a'] if i + 1 < len(VC) else D) - c['a'] - ini; x = decir(c['di'], tope, VOZ); x = x * min(1.6, .27 / np.sqrt((x[np.abs(x) > .05] ** 2).mean())); i0 = int((c['a'] + ini) * SR); dicho.append((i0, min(N, i0 + len(x)))); put('voz', x, c['a'] + ini, .78 if i == 0 else 1.); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s (cabe {tope:.2f})  {c['di']}")
+    ini = .05 if i == 0 else .08; tope = (VC[i + 1]['a'] if i + 1 < len(VC) else D) - c['a'] - ini; x = decir(c['di'], tope, VOZ); ini += (tope - len(x) / SR - .5) if i == len(VC) - 1 else 0; x = x * min(1.6, .27 / np.sqrt((x[np.abs(x) > .05] ** 2).mean())); i0 = int((c['a'] + ini) * SR); dicho.append((i0, min(N, i0 + len(x)))); put('voz', x, c['a'] + ini, .78 if i == 0 else 1.); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s (cabe {tope:.2f})  {c['di']}")
 for (_, j), (i, _) in zip(dicho, dicho[1:]): assert j <= i, 'dos frases se pisan'
 
 duck = np.ones(N); e = 1 - .6 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
