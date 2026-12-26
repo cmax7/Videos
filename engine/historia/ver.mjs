@@ -1,0 +1,2 @@
+import * as p from './plan.mjs'; const { PARA, NUMS, CAMBIOS, FINAL, META, vaso, ALZA } = p; console.log({ PARA, NUMS, META: META + 1, FINAL, ALZA });
+let mi = 9; for (let t = 0; t < 13; t += .01) for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) { const A = vaso(a, t), B = vaso(b, t); mi = Math.min(mi, Math.hypot(A[0] - B[0], A[1] - B[1])); } console.log('distancia minima entre vasos', mi.toFixed(2), '(ancho 1.45)');
