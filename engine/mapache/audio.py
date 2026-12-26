@@ -28,16 +28,20 @@ for a in (q['OSC1'],q['LUZ1'],q['OSC2'],q['LUZ2']): clic(a)
 for t,tipo,d,x in q['S']:   # pasitos y saltos del mapache
     if tipo=='salta': put(F,aire(min(.34,d),500,4500),t,.20,x); put(F,toc(170),t+d-.01,.42,x)
     else: [put(F,paso(),t+i*.075,.26,x) for i in range(int(d/.075))]
-for i,(a,b,d,de,c) in enumerate(q['CAMB']):   # juguetes que cambian de lugar
-    n=[11,7,14,14][i]
-    for k in range(n): u=a+(b-a-d)*k/n; put(F,aire(d*.7,500,3000),u+.08,.055,.6*np.sin(k*2.3)); put(F,toc(210+17*(k*5%9)),u+d-.03,.20,.6*np.sin(k*2.3))
+for a,b,de,c,v,ra_ in q['CAMB']:   # torbellinos: un aire que gira y crece
+    t=T(b-a); w=ru(len(t)/R,300,2600)*np.sin(np.pi*np.linspace(0,1,len(t)))**.7*(.55+.45*np.sin(v*t-1)); put(F,w,a,.17 if b-a>1.2 else .10); [put(F,camp((76,81,83,88)[k%4]+12*(k%3==2),.5,9),a+.1+(b-a-.2)*k/9,.028,.7*np.sin(k*2.1)) for k in range(9)]
+for i,(t,x,y,s_) in enumerate(q['ATERRIZA']): put(F,toc(200+22*(i*5%9)),t-.01,.24 if s_ else .08,x/3.5)
+def golpe(t,g=1): put(F,bum(48,1.3),t,.75*g); put(F,ru(.9,900,9000)*np.exp(-T(.9)*6),t,.16*g); [put(F,camp(m,1.4,3.2),t+.02+k*.05,.09*g,(k-2)*.2) for k,m in enumerate((69,76,81,85,88))]
+C=q['RELOJ'][0]['cae']; put(F,ru(.45,300,5000)*np.linspace(0,1,int(.45*R))**2,C-.29,.26); golpe(C+.16,.8)
+golpe(q['LUZ1'],.8); golpe(q['LUZ2'],.9); golpe(q['QUINCE']+.34,1.0); put(F,ru(.5,400,6000)*np.linspace(0,1,int(.5*R))**2,q['QUINCE']-.16,.24)
+put(F,ru(1.0,200,3500)*np.exp(-T(1.0)*5),q['ESTALLA'],.55); put(F,bum(62,.8),q['ESTALLA'],.7); [put(F,toc(140+40*(k%5)),q['ESTALLA']+.08+k*.055,.24,.8*np.sin(k*2)) for k in range(9)]
+for t in (.5,1.0,1.7,2.6,3.5): put(F,ru(.5,500,7000)*np.exp(-T(.5)*9),q['SALE'][1]+.5+t,.10,.6*np.sin(t*4)); put(F,bum(75,.4),q['SALE'][1]+.5+t,.16)
+for k,n in ((q['RELOJ'][0],6),(q['RELOJ'][2],5)): [put(F,toc(480 if i%2 else 400),k['ini']+i,.12+.05*(i>=n-3)) for i in range(n)]
 for t in q['TOMA']: put(F,camp(93,.4,12),t,.13); put(F,aire(.22,700,5000),t,.30)
 for t in q['RELAMPAGO']: put(F,bum(42,1.1),t+.05,.40); put(F,ru(.8,60,900)*np.exp(-T(.8)*5),t+.05,.16)
 for a,b,n in ((q['LUZ1']+1.0,q['ALARMA'],6),(q['LUZ2']+.9,q['FINAL'],8)):   # tic tac para pensar
     for k in range(n): put(F,toc(520 if k%2 else 430),a+(b-a)*k/n,.13,.25*(-1)**k)
 t=T(q['FINAL']-q['ALARMA']); f=np.where((t*2.5)%1<.5,880,660); s=np.tanh(1.6*np.sin(2*np.pi*np.cumsum(f)/R)); en=np.minimum(1,t*30)*(.36+.64*np.exp(-np.maximum(0,t-.9)*1.6))*np.minimum(1,(t[-1]-t)*6); put(F,sg.sosfilt(sg.butter(2,2600/(R/2),output='sos'),s)*en,q['ALARMA'],.11); put(F,bum(50,1.2),q['ALARMA'],.6)
-put(F,ru(.85,300,2500)*np.linspace(.2,1,int(.85*R))*(1+np.sign(np.sin(2*np.pi*14*T(.85))))*.5,q['ALARMA']+.30,.22); put(F,toc(120),q['ALARMA']+1.14,.5)
-put(F,ru(.6,300,2200)*np.linspace(1,.3,int(.6*R)),q['TD']+.8,.10)
 for i,s in enumerate(q['SALE']):
     put(F,ru(.4,900,5000)*np.linspace(0,1,int(.4*R)),s-.42,.12,-.2); put(F,toc(300),s,.5,-.2)
     for k,m in enumerate(((69,73,76,81),(72,76,79,84,88))[i]): put(F,camp(m,1.3,3.5),s+.05+k*.07,.15,(k-2)*.2)
