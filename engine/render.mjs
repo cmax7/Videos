@@ -14,6 +14,11 @@ else if (mode === 'encuadre') { // ningun auto debe salirse de la pantalla
   const { b, p } = await open(), q = await p.evaluate(d => { const o = []; for (let t = 0; t < d; t += .05) o.push([t, encuadre(t)]); return o; }, P.duration); let fuera = 0, rojo = 0, mx = 0; for (const [t, c] of q) c.forEach((e, i) => { const x = Math.max(-e[0], e[1] - 1080, 0); if (x > 0 && !(e[4] < -.05)) { fuera++; if (i === P.target) rojo++; mx = Math.max(mx, x); } });
   if (J) { const w = {}; for (const [t, c] of q) c.forEach((e, i) => { const x = Math.max(-e[0], e[1] - 1080, 0); if (x > 4 && !(e[4] < -.05)) { const k = Math.floor(t); w[k] = Math.max(w[k] || 0, Math.round(x)); } }); console.log('por segundo (px):', JSON.stringify(w)); console.log('alto max/min de vasos:', Math.min(...q.filter(([t]) => t < P.revealT).flatMap(([, c]) => c.map(e => e[2]))).toFixed(0), Math.max(...q.filter(([t]) => t < P.revealT).flatMap(([, c]) => c.filter(e => !(e[4] < -.05)).map(e => e[3]))).toFixed(0)); }
   console.log(`encuadre: ${q.length} instantes, autos cortados ${fuera}, objetivo cortado ${rojo}, exceso max ${mx.toFixed(0)} px`); await b.close(); }
+else if (mode === 'tramo') { // tramo desde hasta: rehace solo esos cuadros (60 por segundo) en out/tramo_desde.mp4
+  const [s, e] = a.map(Number), { b, p } = await open(), ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', 60, '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-threads', '1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', path.join(out, `tramo_${s}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let i = s; i < e; i++) if (!ff.stdin.write(Buffer.from(await p.evaluate(t => window.shot(t), i / 60), 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
+  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
+}
 else {
   const fps = +(a[0] || 60), N = +(a[1] || 4), S = +(a[2] || 0), mudo = path.join(out, `${VIDEO.id}-mudo.mp4`), total = Math.round(P.duration * fps), parts = []; let done = 0; const t0 = Date.now();
   await Promise.all([...Array(N)].map(async (_, k) => {
