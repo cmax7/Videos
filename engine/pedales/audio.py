@@ -1,4 +1,4 @@
-"""Musica del karting: drift phonk donde cada placa es un golpe de cencerro; el motor sube con la velocidad y cada adelanto suena al pasar. Uso: JUEGO=pedales python3 engine/pedales/audio.py salida.wav Fenrir"""
+"""Musica del karting: drift phonk donde cada placa es un golpe de cencerro; el motor y el viento suben con la velocidad. Uso: JUEGO=pedales python3 engine/pedales/audio.py salida.wav Fenrir"""
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wf, functools, json, os, subprocess, sys
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQ, '..')); os.environ['JUEGO'] = 'pedales'
 src = open(os.path.join(AQ, '..', 'audio.py')).read(); a = src.index('hz = lambda m'); b = src.index('KB = 0 if AUTOS')
@@ -47,19 +47,17 @@ T1, T2, T4, TB = tb(24), SEG[1]['t'], SEG[2]['t'], P['bucleT']; G1 = tb(4)
 for x, g in ((G1, .4), (T1, .5), (T2, .95), (T4, .95)): put('fx', impact(), x, g); put('fx', sweep(1.5, 300, 9000, True), x - 1.5, .3 + .25 * g)
 put('fx', tone(1480, .9, 3.2), T4, .22); put('fx', tone(2220, .7, 4), T4, .14)
 put('fx', filt(noise(int(2.6 * SR)), [500, 3200], 'band') * env(tt(2.6), 2.6, .25, 1.9) * (.75 + .25 * np.sin(2 * np.pi * 7 * tt(2.6))), T4, .10)   # publico en la meta
-def pasa(f0, f1, d=.95):   # motor que pasa al lado: baja de tono al quedar atras
-    t = tt(d); u = 1 / (1 + np.exp(-(t - d * .45) * 14)); f = f0 + (f1 - f0) * u; p = 2 * np.pi * np.cumsum(f) / SR; x = np.tanh(1.8 * (np.sin(p) + .6 * np.sin(2 * p) + .4 * np.sin(3 * p))) + .5 * filt(noise(len(t)), [500, 4000], 'band'); return filt(x, [120, 3000], 'band') * np.exp(-((t - d * .45) / (d * .2)) ** 2)
-for i, q in enumerate(P['rivales']): put('fx', pasa(200 + 9 * i, 128 + 5 * i), q['t'] - .43, .5, .6 * q['s']); put('lead', bell(nota(7) + UPS[modo(int(q['b'] // 4))]), q['t'] + .09, .22, .2 * q['s']); put('lead', bell(nota(11) + UPS[modo(int(q['b'] // 4))]), q['t'] + .18, .2, .2 * q['s'])
-for i, q in enumerate(P['rivales'][:3]): put('fx', pasa(140, 210, .8), TB + .95 - i * .1, .26, .6 * q['s'])   # al volver a empezar te pasan
 for k in range(bars): put('fx', sweep(.6, 300, 4600), tb(k * 4 + 2) - .3, .16 + .08 * (modo(k) == 3))   # arcos
-ts0 = np.arange(N) / SR; vv = np.interp(ts0, np.linspace(0, D, len(P['vel'])), P['vel']); f = 45 + (vv - 180) * .20; ph = 2 * np.pi * np.cumsum(f) / SR; ph *= 2 * np.pi * round(ph[-1] / (2 * np.pi)) / ph[-1]; mot = np.tanh(1.6 * (np.sin(ph) + .7 * np.sin(2 * ph + .4) + .5 * np.sin(3 * ph) + .3 * np.sin(5 * ph))); put('fx', filt(mot, [90, 1100], 'band') + .10 * filt(noise(N), [500, 3500], 'band'), 0, .15)
+ts0 = np.arange(N) / SR; vv = np.interp(ts0, np.linspace(0, D, len(P['vel'])), P['vel']); f = 45 + (vv - 220) * .28; ph = 2 * np.pi * np.cumsum(f) / SR; ph *= 2 * np.pi * round(ph[-1] / (2 * np.pi)) / ph[-1]; mot = np.tanh(1.6 * (np.sin(ph) + .7 * np.sin(2 * ph + .4) + .5 * np.sin(3 * ph) + .3 * np.sin(5 * ph))); put('fx', filt(mot, [90, 1100], 'band') + .10 * filt(noise(N), [500, 3500], 'band'), 0, .17)
+put('fx', filt(noise(N), [350, 2600], 'band') * (.7 + .3 * np.sin(2 * np.pi * round(D * .9) * ts0 / D)) * (vv / 300), 0, .06)   # viento
+for k in range(P['pulsos']): put('fx', sweep(.24, 500, 3200), tb(k) - .12, .11, .7 * (-1) ** k)   # farolas que pasan
 Z = T4   # los tres llamados del cierre: burbuja, compartir, seguir
 C_ = [c for c in P['cues'] if c.get('vis')]
 for c in C_: put('fx', sweep(.22, 700, 4200), c['a'] - .04, .2); put('fx', tone(1320, .18, 18), c['a'] + .12, .10)
 put('fx', tone(2100, .12, 30), C_[1]['a'] + .86, .2); put('fx', tone(2800, .3, 12), C_[1]['a'] + .93, .14)
 
 from voz import decir
-dicho = []; VC = [c for c in P['cues'] if c.get('di')]
+dicho = []; VC = [c for c in P['cues'] if c.get('di')] if not os.environ.get('SINVOZ') else []
 for i, c in enumerate(VC):
     ini = .05 if i == 0 else .08; tope = (VC[i + 1]['a'] if i + 1 < len(VC) else D) - c['a'] - ini; x = decir(c['di'], tope, VOZ); x = x * min(1.6, .27 / np.sqrt((x[np.abs(x) > .05] ** 2).mean())); i0 = int((c['a'] + ini) * SR); dicho.append((i0, min(N, i0 + len(x)))); put('voz', x, c['a'] + ini, .78 if i == 0 else 1.); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s (cabe {tope:.2f})  {c['di']}")
 for (_, j), (i, _) in zip(dicho, dicho[1:]): assert j <= i, 'dos frases se pisan'
