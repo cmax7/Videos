@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: sábado 26 de diciembre de 2026, 20:00 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: sábado 26 de diciembre de 2026, 21:20 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -16,7 +16,8 @@ Actualizado: sábado 26 de diciembre de 2026, 20:00 (Chile). Comprobar siempre l
 | Karting neón | `engine/pedales` | En reserva, terminado |
 | Encuentra la N entre las M | `engine/letras` | En reserva, terminado |
 | Números del 1 al 25 | `engine/cerebro` | En reserva, terminado |
-| ¿Qué se robó? (mapache) | `engine/mapache` | En reserva, terminado |
+| ¿Qué se robó? (mapache), versión 1 de 43,5 s | commit `ac3269a` | En reserva, terminado. No borrar |
+| ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Muestra en revisión |
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
 
 Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
@@ -26,7 +27,15 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 - Propuesta SIN responder: karting el lunes 28 a las 13:00 y letras el martes 29 a las 13:00, dejando números y mapache en reserva.
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
-## El mapache (terminado el sábado 26)
+## El mapache, versión 2 (pedida el sábado 26 en la noche)
+- La persona pidió una versión nueva sin borrar la anterior. Primero muestra; NO hacer el video final, publicar ni programar hasta que la apruebe.
+- Robo 1: 9 juguetes (3 x 3), 6 s; apagón; 8 juguetes, 10 s para responder; el mapache muestra el trompo enseguida.
+- Nivel 2: el techo despega y baja con una repisa nueva ya puesta (tren, hongo y cubo) y el cactus llega en paracaídas al espacio libre. Los 8 no se mueven. Un segundo para mirar y suena la alarma.
+- Robo 2: 12 juguetes (3 x 4), 5 s; apagón; 11 juguetes, 6 s; se revela solo la corona. Cierre igual.
+- Inicio: el mapache entra caminando en cuatro patas, mira, parpadea y muestra la bolsa al decir "se robó este mapache". Marcador "Robo 1 de 2" y "Robo 2 de 2". El cronómetro grande cae arriba y no tapa la repisa. En la alarma el rojo queda en el cielo, no en los juguetes.
+- Si se aprueba: actualizar los textos (hoy dicen 15 juguetes) y volver a pedir permiso para programar.
+
+## El mapache, versión 1 (terminado el sábado 26)
 - Descartado: el hueco vacío que delataba la casilla (quedaba plano y muy fácil). También: tres niveles, desastre con objetos por el suelo y respuesta al día siguiente.
 - Ronda normal: repisa de 3 x 4 con 12 juguetes, 6 s para memorizar con barra. Apagón: el mapache roba 1 y los otros 11 cambian de lugar. Vuelve la luz sin hueco (las filas no tienen divisiones y se reparten) y hay unos 4 s para pensar.
 - Ronda alarma: luz roja, se abre la persiana de la fila de arriba y quedan 15 (3 x 5), 5 s para memorizar. Mismo robo, más rápido.

@@ -22,30 +22,34 @@ def musica(a,b,n,tenso):   # n: corcheas entre a y b, para que cada tramo calce 
         m=mel[k%16]
         if m: put(M,pizz(m+(3 if tenso else 0),.32),t,.12,.3*(-1)**k)
         if tenso: put(M,ru(.05,5000,12000)*np.exp(-T(.05)*80),t,.06); k%2==0 and put(M,bum(56,.3),t,.28)
-musica(0,q['ALARMA'],72,0); musica(q['ALARMA'],q['FINAL'],78,1); musica(q['FINAL'],D,50,0)
+musica(0,q['ALARMA'],120,0); musica(q['ALARMA'],q['FINAL'],84,1); musica(q['FINAL'],D,46,0)
 def clic(t): put(F,ru(.05,1200,6000)*np.exp(-T(.05)*90),t,.6); put(F,bum(70,.6),t,.45)
 for a in (q['OSC1'],q['LUZ1'],q['OSC2'],q['LUZ2']): clic(a)
 for t,tipo,d,x in q['S']:   # pasitos y saltos del mapache
-    if tipo=='salta': put(F,aire(min(.34,d),500,4500),t,.20,x); put(F,toc(170),t+d-.01,.42,x)
+    if tipo=='camina': [put(F,paso(),i*.19+t,.13,x) for i in range(int(d/.19))]
+    elif tipo=='salta': put(F,aire(min(.34,d),500,4500),t,.20,x); put(F,toc(170),t+d-.01,.42,x)
     else: [put(F,paso(),t+i*.075,.26,x) for i in range(int(d/.075))]
-for a,b,de,c,v,ra_ in q['CAMB']:   # torbellinos: un aire que gira y crece
+for a,b,de,c,v,ra_,_,_ in q['CAMB']:   # torbellinos: un aire que gira y crece
     t=T(b-a); w=ru(len(t)/R,300,2600)*np.sin(np.pi*np.linspace(0,1,len(t)))**.7*(.55+.45*np.sin(v*t-1)); put(F,w,a,.17 if b-a>1.2 else .10); [put(F,camp((76,81,83,88)[k%4]+12*(k%3==2),.5,9),a+.1+(b-a-.2)*k/9,.028,.7*np.sin(k*2.1)) for k in range(9)]
 for i,(t,x,y,s_) in enumerate(q['ATERRIZA']): put(F,toc(200+22*(i*5%9)),t-.01,.24 if s_ else .08,x/3.5)
 def golpe(t,g=1): put(F,bum(48,1.3),t,.75*g); put(F,ru(.9,900,9000)*np.exp(-T(.9)*6),t,.16*g); [put(F,camp(m,1.4,3.2),t+.02+k*.05,.09*g,(k-2)*.2) for k,m in enumerate((69,76,81,85,88))]
 C=q['RELOJ'][0]['cae']; put(F,ru(.45,300,5000)*np.linspace(0,1,int(.45*R))**2,C-.29,.26); golpe(C+.16,.8)
-golpe(q['LUZ1'],.8); golpe(q['LUZ2'],.9); golpe(q['QUINCE']+.34,1.0); put(F,ru(.5,400,6000)*np.linspace(0,1,int(.5*R))**2,q['QUINCE']-.16,.24)
-put(F,ru(1.0,200,3500)*np.exp(-T(1.0)*5),q['ESTALLA'],.55); put(F,bum(62,.8),q['ESTALLA'],.7); [put(F,toc(140+40*(k%5)),q['ESTALLA']+.08+k*.055,.24,.8*np.sin(k*2)) for k in range(9)]
+golpe(q['LUZ1'],.8); golpe(q['LUZ2'],.9); golpe(q['LLEGA'],1.0); golpe(q['TECHO0'],.45)
+N2=q['N2']; put(F,aire(.75,300,4200),N2+.05,.34); put(F,bum(62,.7),N2+.12,.5)   # el techo despega...
+t=T(q['LLEGA']-N2-.62); put(F,sg.sosfilt(sg.butter(2,[250/(R/2),3000/(R/2)],'band',output='sos'),rng.normal(size=len(t)))*(t/t[-1])**1.5*.5,N2+.62,.20); [put(F,camp(m,.7,6),N2+.62+k*.12,.07,(-1)**k*.4) for k,m in enumerate((64,67,69,72,76,79,81,84))]; [put(F,ru(.05,2500,9000)*np.exp(-T(.05)*70),N2+.6+k*.06,.07,(-1)**k*.5) for k in range(17)]   # ...y baja con sus cadenas
+pa=q['PARA']; put(F,aire(pa[1]-pa[0],500,3000),pa[0],.10); put(F,ru(.18,400,5000)*np.exp(-T(.18)*22),pa[0]+.05,.22); put(F,camp(88,.7,6),pa[1],.12); put(F,camp(93,.7,6),pa[1]+.08,.10)
+put(F,aire(.5,300,4000),q['TD']+.55,.16)
 for t in (.5,1.0,1.7,2.6,3.5): put(F,ru(.5,500,7000)*np.exp(-T(.5)*9),q['SALE'][1]+.5+t,.10,.6*np.sin(t*4)); put(F,bum(75,.4),q['SALE'][1]+.5+t,.16)
 for k,n in ((q['RELOJ'][0],6),(q['RELOJ'][2],5)): [put(F,toc(480 if i%2 else 400),k['ini']+i,.12+.05*(i>=n-3)) for i in range(n)]
 for t in q['TOMA']: put(F,camp(93,.4,12),t,.13); put(F,aire(.22,700,5000),t,.30)
 for t in q['RELAMPAGO']: put(F,bum(42,1.1),t+.05,.40); put(F,ru(.8,60,900)*np.exp(-T(.8)*5),t+.05,.16)
-for a,b,n in ((q['LUZ1']+1.0,q['ALARMA'],6),(q['LUZ2']+.9,q['FINAL'],8)):   # tic tac para pensar
+for a,b,n in ((q['LUZ1']+1.2,q['FIN1']-3,12),(q['FIN1']-3,q['FIN1'],12),(q['LUZ2']+1.2,q['FINAL'],15)):   # tic tac para pensar
     for k in range(n): put(F,toc(520 if k%2 else 430),a+(b-a)*k/n,.13,.25*(-1)**k)
 t=T(q['FINAL']-q['ALARMA']); f=np.where((t*2.5)%1<.5,880,660); s=np.tanh(1.6*np.sin(2*np.pi*np.cumsum(f)/R)); en=np.minimum(1,t*30)*(.36+.64*np.exp(-np.maximum(0,t-.9)*1.6))*np.minimum(1,(t[-1]-t)*6); put(F,sg.sosfilt(sg.butter(2,2600/(R/2),output='sos'),s)*en,q['ALARMA'],.11); put(F,bum(50,1.2),q['ALARMA'],.6)
 for i,s in enumerate(q['SALE']):
     put(F,ru(.4,900,5000)*np.linspace(0,1,int(.4*R)),s-.42,.12,-.2); put(F,toc(300),s,.5,-.2)
     for k,m in enumerate(((69,73,76,81),(72,76,79,84,88))[i]): put(F,camp(m,1.3,3.5),s+.05+k*.07,.15,(k-2)*.2)
-t=T(q['TD']-q['SALE'][0]-.9); put(F,ru(len(t)/R,300,900)*(.6+.4*np.sin(2*np.pi*7*t))*np.exp(-t*.9),q['SALE'][0]+.75,.05,-.4); put(F,toc(150),q['SALE'][0]+.75,.35,-.4); put(F,camp(88,.8,6),q['SALE'][1]+.75,.14)
+t=T(q['GUARDA']-q['SALE'][0]-.75); put(F,ru(len(t)/R,300,900)*(.6+.4*np.sin(2*np.pi*7*t))*np.exp(-t*.9),q['SALE'][0]+.75,.07,-.4); put(F,toc(150),q['SALE'][0]+.75,.35,-.4); put(F,aire(.36,500,5000),q['GUARDA'],.18,-.3); put(F,toc(260),q['GUARDA']+.36,.35,-.2); put(F,camp(88,.8,6),q['SALE'][1]+.75,.14)
 for t in (q['COMENTA']+.1,q['MANDA']+.1,q['SIGUE']+.1): put(F,camp(81,.4,12),t,.10); put(F,camp(88,.5,10),t+.07,.09)
 for n_,s in q['VOZ']:
     r,x=wf.read(f'{A}/../../voces/Achird/mapache-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s); print(n_,round(s,2),round(s+len(x)/R,2))
