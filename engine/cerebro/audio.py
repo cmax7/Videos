@@ -1,4 +1,4 @@
-"""Sonido de cerebro: musica calma que calza con el bucle (16 compases de 3,2 s), electricidad, reloj y voz Achird. Uso: python3 engine/cerebro/audio.py out/cerebro-01.wav"""
+"""Sonido de cerebro: musica calma que calza con el bucle (16 compases), electricidad, reloj y voz Achird. Uso: python3 engine/cerebro/audio.py out/cerebro-01.wav"""
 import numpy as np, json, os, subprocess, sys, scipy.signal as sg, scipy.io.wavfile as wf
 AQUI=os.path.dirname(os.path.abspath(__file__)); q=json.loads(subprocess.check_output(['node',AQUI+'/timeline.mjs'])); R=48000; D=q['DUR']; N=int(round(D*R)); rng=np.random.default_rng(3)
 B={k:np.zeros((N+5*R,2)) for k in('m','f','v')}; T=lambda d:np.arange(int(d*R))/R; P=lambda m:440*2**((m-69)/12)
@@ -12,15 +12,16 @@ def zap(d=.28): t=T(d); n=len(t); g=(rng.random(n//260+1)>.45).repeat(260)[:n]; 
 def camp(m,d=.6,k=9): t=T(d); f=P(m); return (np.sin(2*np.pi*f*t)+.3*np.sin(4*np.pi*f*t))*np.exp(-t*k)*np.minimum(1,t*400)
 # musica: colchon oscuro + pulso grave + arpegio lejano
 AC=[(33,(57,60,64,71)),(29,(57,60,65,69)),(36,(55,60,64,67)),(31,(55,59,62,69))]
+BA=D/16
 for k in range(16):
-    b,ch=AC[k%4]; t=T(3.9); x=np.zeros((len(t),2))
+    b,ch=AC[k%4]; t=T(BA+.7); x=np.zeros((len(t),2))
     for m in ch:
         for c,p in((-.06,.2),(.06,.8)): w=2*np.pi*P(m-12+c)*t+rng.random()*6; y=sum(np.sin(h*w)/h**1.35 for h in range(1,7)); x[:,0]+=y*(1-p); x[:,1]+=y*p
-    a=k*3.2; te=np.clip((a-q['DIEZ']+3)/8,0,1)*(a<q['TIEMPO']); put('m',fl(x,950)*env(3.9,.7,.8)[:,None],a,.045)
-    for i in range(4): t=T(.75); put('m',np.tanh(1.6*np.sin(2*np.pi*P(b)*t)+.6*np.sin(4*np.pi*P(b)*t))*np.exp(-t*3.2)*np.minimum(1,t*200),k*3.2+i*.8,.18)
-    for i in range(16): put('m',camp(ch[(i*3)%4]+12*(1+(i%5==4)),.7,7),k*3.2+i*.2,.030*(1+.5*(i%4==0))*(1+.7*te),.5*np.sin(i*1.7))
+    a=k*BA; te=np.clip((a-q['DIEZ']+3)/8,0,1)*(a<q['TIEMPO']); put('m',fl(x,950)*env(BA+.7,.6,.7)[:,None],a,.045)
+    for i in range(4): t=T(.75); put('m',np.tanh(1.6*np.sin(2*np.pi*P(b)*t)+.6*np.sin(4*np.pi*P(b)*t))*np.exp(-t*3.2)*np.minimum(1,t*200),k*BA+i*BA/4,.18)
+    for i in range(16): put('m',camp(ch[(i*3)%4]+12*(1+(i%5==4)),.7,7),k*BA+i*BA/16,.030*(1+.5*(i%4==0))*(1+.7*te),.5*np.sin(i*1.7))
 # electricidad en el cerebro y descargas de fondo
-for i in range(13): put('f',zap(.16+.16*rng.random()),.1+i*.29+.12*rng.random(),.045+.03*rng.random(),rng.uniform(-.6,.6))
+for i in range(9): put('f',zap(.16+.16*rng.random()),.1+i*.29+.12*rng.random(),.045+.03*rng.random(),rng.uniform(-.6,.6))
 put('f',ru(1.2,200,3500)*np.linspace(0,1,int(1.2*R))**3,q['SALE']-1.2,.24); put('f',bum(1),q['SALE'],.55); put('f',zap(.5),q['SALE'],.16); put('f',ru(1.1,500,7000)*np.exp(-T(1.1)*3.5),q['SALE'],.18)
 for i,s in enumerate(q['s']): put('f',ru(.3,900,5200)*np.exp(-T(.3)*16)*.5+camp(76+[0,3,7,10][i%4],.3,14)*.5,s+.04,.075,.7*np.sin(i*2.4))
 t=T(1.1); put('f',(fl(sg.sawtooth(2*np.pi*(55+3*np.sin(t*31))*t),2200)*.30+ru(1.1,1800,9000)*(.3+.7*(rng.random(len(t)//480+1)>.6).repeat(480)[:len(t)])*.3)*env(1.1,.08,.25),q['MARCO'],.16)
@@ -35,8 +36,8 @@ for m in(69,76,81): put('f',camp(m,1.4,3),q['RELOJ'],.09)
 def reloj():
     M=q['MUESTRA']; put('f',bum(1,88,.6),M+.05,.12)
     for i in range(1,26):
-        z=min(np.linspace(0,1,400),key=lambda z:abs(z*z*(3-2*z)-i/25)); t=T(.09); put('f',ru(.09,1800,7000)*np.exp(-t*80)+.6*np.sin(2*np.pi*(900+38*i)*t)*np.exp(-t*60),M+.15+1.5*z,.075)
-    put('f',bum(1,62,1.0),M+1.62,.16); [put('f',camp(m,1.2,3.5),M+1.62,.05) for m in(76,81)]; put('f',bum(1,80,.7),q['LISTO'],.22)
+        z=min(np.linspace(0,1,400),key=lambda z:abs(z*z*(3-2*z)-i/25)); t=T(.09); put('f',ru(.09,1800,7000)*np.exp(-t*80)+.6*np.sin(2*np.pi*(900+38*i)*t)*np.exp(-t*60),M+.12+1.1*z,.075)
+    put('f',bum(1,62,1.0),M+1.22,.16); [put('f',camp(m,1.2,3.5),M+1.22,.05) for m in(76,81)]; put('f',bum(1,80,.7),q['LISTO'],.22)
 def tic(s,alto,g=1): t=T(.12); put('f',ru(.12,1500,6500)*np.exp(-t*70)+.8*np.sin(2*np.pi*(1650 if alto else 1250)*t)*np.exp(-t*55),s,.40*g); t=T(.3); put('f',np.sin(2*np.pi*62*t)*np.exp(-t*13),s,.30*g); put('f',np.sin(2*np.pi*56*t)*np.exp(-t*14),s+.19,.18*g)
 reloj()
 for i in range(1,25): g=.42+.33*np.clip((i-8)/11,0,1); tic(q['RELOJ']+i,i%2,g if i<20 else 1.0)   # tictac: suave al buscar, mas presente al final
@@ -49,11 +50,11 @@ for i in range(25): put('f',camp(64+esc[i%5]+12*(i//5)//2,.5,10),q['TRAZA']+i*q[
 put('f',bum(.6,60,1.2),q['TRAZA']+25*q['KT'],.5); [put('f',camp(m,1.4,3),q['TRAZA']+25*q['KT'],.06) for m in(64,71,76)]
 # cierre: las fichas se sueltan, el cerebro se recompone y todo vuelve al principio
 C=q['CIERRE']; D8=D-C
-put('f',ru(1.2,300,6000)*np.linspace(0,1,int(1.2*R))**2,C+.7,.11); put('f',bum(1,58,1.3),C+1.9,.26); put('f',zap(.4),C+1.9,.08)
-for i in range(25): put('f',ru(.3,900,5200)*np.exp(-T(.3)*14)*.5+camp(83-(i%5)*3,.3,14)*.4,C+1.8+i*.055,.045,.7*np.sin(i*2.4))
-for i in range(8): put('f',zap(.16+.16*rng.random()),C+5.2+i*.29,.04,rng.uniform(-.6,.6))
+put('f',ru(1.2,300,6000)*np.linspace(0,1,int(1.2*R))**2,C+.1,.10); put('f',bum(1,58,1.3),C+2.3,.22); put('f',zap(.4),C+2.3,.07)
+for i in range(25): put('f',ru(.3,900,5200)*np.exp(-T(.3)*14)*.5+camp(83-(i%5)*3,.3,14)*.4,C+1.1+i*.05,.040,.7*np.sin(i*2.4))
+for i in range(7): put('f',zap(.16+.16*rng.random()),C+3.6+i*.29,.04,rng.uniform(-.6,.6))
 for n_,a,b in q['TARJETA']:
-    for d,m,g in {'escribir':[(.90,81,.10),(.97,88,.08)],'compartir':[(.72,76,.10),(1.22,81,.09),(1.28,84,.08),(1.34,88,.08)],'seguir':[(.86,79,.12),(.94,86,.10)]}[n_]: put('f',camp(m,.6,8),a+d,g)
+    for d,m,g in {'escribir':[(.74,81,.10),(.80,88,.08)],'compartir':[(.72,76,.10),(1.22,81,.09),(1.28,84,.08),(1.34,88,.08)],'seguir':[(.86,79,.12),(.94,86,.10)]}[n_]: put('f',camp(m,.6,8),a+d,g)
     put('f',bum(1,130,.3),a+.12,.14)
 for n,s,d,_ in q['VOZ']:
     r,x=wf.read(f'{AQUI}/../../voces/Achird/cerebro-{n}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.175; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k)
