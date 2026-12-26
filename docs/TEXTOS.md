@@ -25,5 +25,21 @@ Reto visual de atención y concentración: usa tus pies como pedales y aguanta d
 ## Letras (por escribir)
 Título: ¿Puedes encontrar la N entre todas estas M?
 
-## Mapache (por escribir)
-Título propuesto, sin aprobar: ¿Qué tan buena es tu memoria?
+## Mapache (propuestos, sin aprobar)
+Título: ¿Qué tan buena es tu memoria?
+
+**YouTube**
+Memoriza los juguetes, se apaga la luz y un mapache se roba uno. ¿Descubres cuál falta? En la segunda ronda suena la alarma y son 15.
+Comenta si descubriste uno, los dos o ninguno, y mándaselo a ese amigo que siempre pierde las llaves.
+En Nejo Shorts hacemos juegos visuales para desafiar tu mente. Sígueme y no te pierdas el próximo.
+#retovisual #ejerciciomental #shorts
+
+**Instagram**
+¿Qué tan buena es tu memoria?
+Reto visual de atención y concentración: memoriza los juguetes y descubre qué se robó el mapache. Comenta si descubriste uno, los dos o ninguno, y mándaselo a ese amigo que siempre pierde las llaves.
+#retovisual #ejerciciomental #concentracion #memoria #juegos
+
+**TikTok**
+¿Qué tan buena es tu memoria? 🦝
+Test de atención: el mapache se robó dos juguetes. ¿Descubriste cuáles? Comenta y mándaselo a ese amigo que siempre pierde las llaves.
+#testdeatencion #retovisual #memoria #ejerciciomental #juegos
