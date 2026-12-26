@@ -1,0 +1,51 @@
+"""Sonido del mapache: puntillas tranquilas que se tensan con la alarma, efectos y voz. Uso: python3 engine/mapache/audio.py out/mapache.wav"""
+import json, os, subprocess, sys, numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
+A=os.path.dirname(os.path.abspath(__file__)); q=json.loads(subprocess.check_output(['node','--input-type=module','-e',f"import*as p from '{A}/plan.mjs';const S=[];for(let i=1;i<p.DUR*120;i++){{const s=p.ladron(i/120),a=p.ladron((i-1)/120);if(s&&s.tipo!='quieto'&&(!a||a.tipo!=s.tipo||a.queda<s.queda-.02))S.push([i/120,s.tipo,s.queda,s.p[0]/3])}}console.log(JSON.stringify({{...p,S}}))"]))
+R=48000; D=q['DUR']; N=int(D*R); rng=np.random.default_rng(5); M=np.zeros((N+4*R,2)); F=M.copy(); L=M.copy(); T=lambda d:np.arange(int(d*R))/R; P=lambda m:440*2**((m-69)/12)
+def put(b,x,t,g=1,pan=0): t%=D; i=int(t*R); pan=max(-.9,min(.9,pan)); x=np.stack([x*np.sqrt(1-pan),x*np.sqrt(1+pan)],1); x=x[:len(b)-i]; b[i:i+len(x)]+=x*g
+def ru(d,a,b): x=sg.sosfilt(sg.butter(2,[a/(R/2),b/(R/2)],'band',output='sos'),rng.normal(size=int(d*R))); return x/abs(x).max()
+def pizz(m,d=.45): t=T(d); f=P(m); x=sum(np.sin(2*np.pi*f*k*t)*np.exp(-t*(7+4*k))/k**1.1 for k in range(1,8)); return x*np.minimum(1,t*700)*np.minimum(1,(d-t)*60)
+def camp(m,d=.8,k=6): t=T(d); f=P(m); return (np.sin(2*np.pi*f*t)+.3*np.sin(4*np.pi*f*t)+.12*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*9))*np.exp(-t*k)*np.minimum(1,t*500)*np.minimum(1,(d-t)*40)
+def bum(f=60,d=.7): t=T(d); return np.sin(2*np.pi*(f*t+f*.02*(1-np.exp(-t*18))))*np.exp(-t*6)+.3*ru(d,80,1400)*np.exp(-t*18)
+def paso(): t=T(.10); return .7*np.sin(2*np.pi*170*t)*np.exp(-t*50)+.5*ru(.10,600,3200)*np.exp(-t*70)
+def toc(f=230): t=T(.14); return np.sin(2*np.pi*(f*t+1.4*(1-np.exp(-t*60))))*np.exp(-t*34)+.4*ru(.14,900,4200)*np.exp(-t*70)
+def aire(d,a=400,b=5000): return ru(d,a,b)*np.sin(np.pi*np.linspace(0,1,int(d*R)))**2
+osc=lambda t:q['OSC1']<=t<q['LUZ1'] or q['OSC2']<=t<q['LUZ2']; al=lambda t:q['ALARMA']-.01<=t<q['FINAL']
+def musica(a,b,n,tenso):   # n: corcheas entre a y b, para que cada tramo calce justo
+    mel=[69,None,72,None,76,75,76,None,69,None,72,None,74,73,74,None]; baj=[45,52,45,52,41,48,40,47]; d=(b-a)/n
+    for k in range(n):
+        t=a+k*d
+        if osc(t): 
+            if k%4==0: put(M,pizz(33 if k%8 else 34,.5),t,.20)
+            continue
+        if k%2==0: put(M,pizz(baj[(k//2)%8]+(12 if tenso else 0)),t,.24)
+        m=mel[k%16]
+        if m: put(M,pizz(m+(3 if tenso else 0),.32),t,.12,.3*(-1)**k)
+        if tenso: put(M,ru(.05,5000,12000)*np.exp(-T(.05)*80),t,.06); k%2==0 and put(M,bum(56,.3),t,.28)
+musica(0,q['ALARMA'],72,0); musica(q['ALARMA'],q['FINAL'],78,1); musica(q['FINAL'],D,50,0)
+def clic(t): put(F,ru(.05,1200,6000)*np.exp(-T(.05)*90),t,.6); put(F,bum(70,.6),t,.45)
+for a in (q['OSC1'],q['LUZ1'],q['OSC2'],q['LUZ2']): clic(a)
+for t,tipo,d,x in q['S']:   # pasitos y saltos del mapache
+    if tipo=='salta': put(F,aire(min(.34,d),500,4500),t,.20,x); put(F,toc(170),t+d-.01,.42,x)
+    else: [put(F,paso(),t+i*.075,.26,x) for i in range(int(d/.075))]
+for i,(a,b,d,de,c) in enumerate(q['CAMB']):   # juguetes que cambian de lugar
+    n=[11,7,14,14][i]
+    for k in range(n): u=a+(b-a-d)*k/n; put(F,aire(d*.7,500,3000),u+.08,.055,.6*np.sin(k*2.3)); put(F,toc(210+17*(k*5%9)),u+d-.03,.20,.6*np.sin(k*2.3))
+for t in q['TOMA']: put(F,camp(93,.4,12),t,.13); put(F,aire(.22,700,5000),t,.30)
+for t in q['RELAMPAGO']: put(F,bum(42,1.1),t+.05,.40); put(F,ru(.8,60,900)*np.exp(-T(.8)*5),t+.05,.16)
+for a,b,n in ((q['LUZ1']+1.0,q['ALARMA'],6),(q['LUZ2']+.9,q['FINAL'],8)):   # tic tac para pensar
+    for k in range(n): put(F,toc(520 if k%2 else 430),a+(b-a)*k/n,.13,.25*(-1)**k)
+t=T(q['FINAL']-q['ALARMA']); f=np.where((t*2.5)%1<.5,880,660); s=np.tanh(1.6*np.sin(2*np.pi*np.cumsum(f)/R)); en=np.minimum(1,t*30)*(.36+.64*np.exp(-np.maximum(0,t-.9)*1.6))*np.minimum(1,(t[-1]-t)*6); put(F,sg.sosfilt(sg.butter(2,2600/(R/2),output='sos'),s)*en,q['ALARMA'],.11); put(F,bum(50,1.2),q['ALARMA'],.6)
+put(F,ru(.85,300,2500)*np.linspace(.2,1,int(.85*R))*(1+np.sign(np.sin(2*np.pi*14*T(.85))))*.5,q['ALARMA']+.30,.22); put(F,toc(120),q['ALARMA']+1.14,.5)
+put(F,ru(.6,300,2200)*np.linspace(1,.3,int(.6*R)),q['TD']+.8,.10)
+for i,s in enumerate(q['SALE']):
+    put(F,ru(.4,900,5000)*np.linspace(0,1,int(.4*R)),s-.42,.12,-.2); put(F,toc(300),s,.5,-.2)
+    for k,m in enumerate(((69,73,76,81),(72,76,79,84,88))[i]): put(F,camp(m,1.3,3.5),s+.05+k*.07,.15,(k-2)*.2)
+t=T(q['TD']-q['SALE'][0]-.9); put(F,ru(len(t)/R,300,900)*(.6+.4*np.sin(2*np.pi*7*t))*np.exp(-t*.9),q['SALE'][0]+.75,.05,-.4); put(F,toc(150),q['SALE'][0]+.75,.35,-.4); put(F,camp(88,.8,6),q['SALE'][1]+.75,.14)
+for t in (q['COMENTA']+.1,q['MANDA']+.1,q['SIGUE']+.1): put(F,camp(81,.4,12),t,.10); put(F,camp(88,.5,10),t+.07,.09)
+for n_,s in q['VOZ']:
+    r,x=wf.read(f'{A}/../../voces/Achird/mapache-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s); print(n_,round(s,2),round(s+len(x)/R,2))
+def cola(b): b=b.copy(); b[:4*R]+=b[N:N+4*R]; return b[:N]   # lo que sobra al final suena al comienzo: el bucle calza
+M,F,L=map(cola,(M,F,L)); e=sg.sosfiltfilt(sg.butter(1,6/(R/2),output='sos'),abs(L[:,0])); du=(1-.60*np.clip(e/.05,0,1))[:,None]; b=M*1.05*du+F*.85*(1-.45*(1-du)/.60)
+rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); v=e>.05; print('voz sobre el resto:',round(rms(L[v])-rms(b[v]),1),'dB; cierre:',round(rms(L[int(q['COMENTA']*R):][v[int(q['COMENTA']*R):]])-rms(b[int(q['COMENTA']*R):][v[int(q['COMENTA']*R):]]),1),'dB')
+x=np.tanh((b+L)*1.15); x*=.84/abs(x).max(); wf.write(sys.argv[1],R,(x*32767).astype('i2'))

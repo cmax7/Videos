@@ -26,16 +26,16 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 - Propuesta SIN responder: karting el lunes 28 a las 13:00 y letras el martes 29 a las 13:00, dejando números y mapache en reserva.
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
-## El mapache (en proceso)
-- Memoria: nueve juguetes en una repisa, se apaga la luz y el mapache se roba uno. UN solo nivel, normal.
-- Cerca del final suena la alarma con luz roja, se aceleran música y reloj y se lleva una segunda cosa. Solo un poco más difícil, con sensación de velocidad.
+## El mapache (en proceso, rediseñado el sábado 26)
+- Descartado: el hueco vacío que delataba la casilla (quedaba plano y muy fácil). También: tres niveles, desastre con objetos por el suelo y respuesta al día siguiente.
+- Ronda normal: repisa de 3 x 4 con 12 juguetes, 6 s para memorizar con barra. Apagón: el mapache roba 1 y los otros 11 cambian de lugar. Vuelve la luz sin hueco (las filas no tienen divisiones y se reparten) y hay unos 4 s para pensar.
+- Ronda alarma: luz roja, se abre la persiana de la fila de arriba y quedan 15 (3 x 5), 5 s para memorizar. Mismo robo, más rápido.
+- Final: el mapache abre el saco; salta el trompo (ronda 1) y la corona (ronda 2), que le cae en la cabeza. Al cerrar, todo vuelve a su lugar y empalma con el comienzo.
+- El mapache es pequeño, corre en cuatro patas, salta a la repisa y escapa.
 - Gancho aprobado: "¿Qué tan buena es tu memoria? Si descubres qué se robó este mapache, tienes memoria fotográfica."
-- La respuesta va en el mismo video: aparece con las dos cosas en las manos.
-- Cierre propuesto, sin aprobar: "Comenta si descubriste uno, los dos o ninguno." / "Mándaselo a ese amigo que siempre pierde las llaves." / "Sígueme..."
-- Bucle: devuelve todo, parpadea la luz y vuelve al comienzo.
-- Hecho: personaje, nueve juguetes, tienda y muestra de 15,6 s con música y efectos (`audio-muestra.py`).
-- Falta: opinión sobre la muestra, voz, video completo de unos 40 s (unos 6 s para memorizar), `guion.mjs`, `timeline.mjs`, `index.html`, `check.mjs` y textos.
-- Descartado: tres niveles, desastre con objetos por el suelo y respuesta al día siguiente.
+- Cierre propuesto, en la muestra y sin aprobar: "Comenta si descubriste uno, los dos o ninguno." / "Mándaselo a ese amigo que siempre pierde las llaves." / "Sígueme, que este mapache va a volver."
+- Hecho: muestra completa de 43,5 s con voz Achird, música y efectos; `check.mjs` comprueba el juego y el bucle.
+- Falta: APROBACIÓN de la muestra. Sin ella no se hace el video final (1080x1920 a 60 fps), ni se publica ni se programa. Después: `guion.mjs`, `timeline.mjs`, `index.html` y textos.
 
 ## Historias de Instagram
 - Objetivo: tener siempre una activa, para que quien visite el perfil vea vida. Las sube la persona desde el teléfono (vidIQ no puede, y los stickers se ponen a mano).

@@ -10,11 +10,11 @@ La clave de la voz ya está en el entorno `videos-reto` (la agrega el proxy). Co
 Carpeta `engine/<juego>/` con `plan.mjs` (tiempos y reglas), `scene.mjs`, `boceto.html` y `boceto-plan.mjs` (exporta `plan()` → `{ dur }`). Ejemplo a imitar: `engine/mapache`.
 
     bash herramientas/cuadros.sh mapache 1.7 7.6 12.4        # cuadros sueltos -> out/hoja.jpg
-    python3 engine/mapache/audio-muestra.py out/mapache.wav  # el boceto necesita out/<juego>.wav
+    python3 engine/mapache/audio.py out/mapache.wav          # el boceto necesita out/<juego>.wav
     node engine/boceto.mjs mapache                           # out/mapache-muestra.mp4 (en segundo plano; FPS=60 opcional)
     bash herramientas/celular.sh out/mapache-muestra.mp4     # copia liviana para el chat
 
-La muestra del mapache (15,6 s a 30 fps) tardó unos 14 minutos, con otras tareas a la vez.
+Con `ESCALA=.66667` delante (720x1280) la muestra sale en la mitad del tiempo; para cuadros sueltos, `ESCALA=.5`. La escena tiene que leer `?e=` como la del mapache.
 
 ## 2. Voz
 Frases en un JSON (el formato está dentro del programa) y una sola petición para todas:
