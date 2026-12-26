@@ -6,7 +6,7 @@ P = json.loads(subprocess.check_output(['node', os.path.join(AQ, 'timeline.mjs')
 bus = {k: np.zeros((N, 2)) for k in ('drum', 'bass', 'lead', 'pad', 'fx', 'voz')}; exec(src[a:b])
 KB = 1; SC = [0, 2, 3, 5, 7, 8, 10]; nota = lambda g, o=0: 62 + KB + 12 * (g // 7 + o) + SC[g % 7]; GR = [0, 0, -2, -1, 0, -2, -4, -1]
 SEG = P['seg']; seg = lambda x: [q for q in SEG if x >= q['b'] - 1e-9][-1]; tb = lambda x: seg(x)['t'] + (x - seg(x)['b']) * seg(x)['d']
-def modo(k): i = SEG.index(seg(k * 4)); return 0 if k == 0 or k == P['pulsos'] // 4 - 1 else [1 if k < 6 else 2, 3, 5][i]   # 0 comienzo/bucle, 1-2 normal, 3 ultimo tramo, 5 cierre
+def modo(k): i = SEG.index(seg(k * 4)); q = SEG[i]; return 0 if k == 0 or k == P['pulsos'] // 4 - 1 else 5 if q['cierre'] else 3 if q['rapido'] else 1 if k < 6 else 2   # 0 comienzo/bucle, 1-2 normal, 3 ultimo tramo, 5 cierre
 UPS = {0: 0, 1: 0, 2: 0, 3: 3, 4: 3, 5: 0}; INT = {0: .3, 1: .55, 2: .82, 3: 1., 4: 1.1, 5: .4}; kicks = []; bars = P['pulsos'] // 4; ocup = {round(n['b'] * 4) for n in P['notas']}; grado = lambda k: GR[k % 8] if modo(k) else 0
 for k in range(bars):
     s = seg(k * 4); B = s['d']; s16 = B / 4; t = tb(k * 4); m = modo(k); I = INT[m]; gd = grado(k); up = UPS[m]; root = nota(gd, -2) + up; ch = tuple(nota(gd + q) + up for q in (0, 2, 4)); sig = modo(k + 1) if k + 1 < bars else 0; ult = m in (1, 2, 3) and sig != m; h = 14 if ult else 99
@@ -43,14 +43,15 @@ for n in P['notas']:
     M_ = nota(g + gd) + up; p = .35 * n['s']; f = .7 if m == 5 else 1; put('lead', bell(M_), n['t'], .8 * f, p); put('lead', bell(M_ + 12), n['t'], .34 * f, p); put('fx', tone(2400 if not izq else 1800, .06, 60), n['t'], .1 * f, p)
     if n['d']:
         d = n['f'] - n['t']; x = tt(d); w = hz(M_) * (1 + .006 * np.sin(2 * np.pi * 6 * x)); y = np.tanh(2 * filt(saw(hz(M_), x) + saw(hz(M_) * 1.007, x, .3), [350, 2600], 'band')) * env(x, d, .03, .06) * (.85 + .15 * np.sin(2 * np.pi * 6 * x)); put('lead', y, n['t'], .34, p); put('lead', bell(M_ + 7), n['f'], .3, p)
-T1, T2, T4, TB = tb(24), SEG[1]['t'], SEG[2]['t'], P['bucleT']; G1 = tb(4)
+T1, T2, T4, TB = tb(24), P['rapido'], P['cierre'], P['bucleT']; G1 = tb(4)
 for x, g in ((G1, .4), (T1, .5), (T2, .95), (T4, .95)): put('fx', impact(), x, g); put('fx', sweep(1.5, 300, 9000, True), x - 1.5, .3 + .25 * g)
 put('fx', tone(1480, .9, 3.2), T4, .22); put('fx', tone(2220, .7, 4), T4, .14)
 put('fx', filt(noise(int(2.6 * SR)), [500, 3200], 'band') * env(tt(2.6), 2.6, .25, 1.9) * (.75 + .25 * np.sin(2 * np.pi * 7 * tt(2.6))), T4, .10)   # publico en la meta
-for k in range(bars): put('fx', sweep(.6, 300, 4600), tb(k * 4 + 2) - .3, .16 + .08 * (modo(k) == 3))   # arcos
-ts0 = np.arange(N) / SR; vv = np.interp(ts0, np.linspace(0, D, len(P['vel'])), P['vel']); f = 45 + (vv - 220) * .28; ph = 2 * np.pi * np.cumsum(f) / SR; ph *= 2 * np.pi * round(ph[-1] / (2 * np.pi)) / ph[-1]; mot = np.tanh(1.6 * (np.sin(ph) + .7 * np.sin(2 * ph + .4) + .5 * np.sin(3 * ph) + .3 * np.sin(5 * ph))); put('fx', filt(mot, [90, 1100], 'band') + .10 * filt(noise(N), [500, 3500], 'band'), 0, .17)
-put('fx', filt(noise(N), [350, 2600], 'band') * (.7 + .3 * np.sin(2 * np.pi * round(D * .9) * ts0 / D)) * (vv / 300), 0, .06)   # viento
-for k in range(P['pulsos']): put('fx', sweep(.24, 500, 3200), tb(k) - .12, .11, .7 * (-1) ** k)   # farolas que pasan
+VE = lambda t: (float(np.interp(t, np.linspace(0, D, len(P['vel'])), P['vel'])) - 100) / 200   # 0 a 100 km/h, 1 a 300
+for x in P['arcos']: d = round(.75 - .4 * VE(x), 2); put('fx', sweep(d, 300, 3200 + 2400 * VE(x)), x - d / 2, .10 + .16 * VE(x))   # arcos
+ts0 = np.arange(N) / SR; vv = np.interp(ts0, np.linspace(0, D, len(P['vel'])), P['vel']); f = 42 + (vv - 100) * .27; ph = 2 * np.pi * np.cumsum(f) / SR; ph *= 2 * np.pi * round(ph[-1] / (2 * np.pi)) / ph[-1]; mot = np.tanh(1.6 * (np.sin(ph) + .7 * np.sin(2 * ph + .4) + .5 * np.sin(3 * ph) + .3 * np.sin(5 * ph))); put('fx', filt(mot, [90, 1100], 'band') + .10 * filt(noise(N), [500, 3500], 'band'), 0, .17)
+put('fx', filt(noise(N), [350, 2600], 'band') * (.7 + .3 * np.sin(2 * np.pi * round(D * .9) * ts0 / D)) * (vv / 300) ** 1.6, 0, .10)   # viento
+for k, x in enumerate(P['farolas']): d = round(.3 - .16 * VE(x), 2); put('fx', sweep(d, 500, 2600 + 1800 * VE(x)), x - d / 2, .06 + .08 * VE(x), .7 * (-1) ** k)   # farolas que pasan
 Z = T4   # los tres llamados del cierre: burbuja, compartir, seguir
 C_ = [c for c in P['cues'] if c.get('vis')]
 for c in C_: put('fx', sweep(.22, 700, 4200), c['a'] - .04, .2); put('fx', tone(1320, .18, 18), c['a'] + .12, .10)

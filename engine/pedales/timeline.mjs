@@ -1,2 +1,2 @@
 // Lo que usan audio.py y voz_google.py
-import { plan } from './guion.mjs'; import { vel } from './plan.mjs'; const p = plan(); console.log(JSON.stringify({ ...p, vel: [...Array(400)].map((_, i) => vel(p, p.duration * i / 399)), rounds: [{ cues: p.cues.filter(c => c.di) }] }));
+import { plan } from './guion.mjs'; import { vel, camino, LARGO } from './plan.mjs'; const p = plan(), d = camino(p), cada = (n, o) => [...Array(LARGO / n)].map((_, i) => d.cuando(i * n + o)); console.log(JSON.stringify({ ...p, vel: [...Array(600)].map((_, i) => vel(p, p.duration * i / 599)), arcos: cada(120, 70), farolas: cada(30, 11), rounds: [{ cues: p.cues.filter(c => c.di) }] }));
