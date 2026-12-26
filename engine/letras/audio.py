@@ -1,79 +1,73 @@
-"""Musica del 6 escondido: drift phonk que parte bajito, losas de piedra, reloj de madera, latido final y mono. Uso: JUEGO=letras python3 engine/letras/audio.py salida.wav Fenrir"""
+"""Musica calmada para los retos de concentracion: colchon suave, kalimba, bajo redondo y un pulso apenas marcado a 72 por minuto. Todo lo que suena despues del final entra por el comienzo, asi el bucle no se nota.
+Uso: JUEGO=letras python3 engine/letras/audio.py salida.wav Fenrir"""
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wf, functools, json, os, subprocess, sys
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQ, '..')); os.environ['JUEGO'] = 'letras'
-src = open(os.path.join(AQ, '..', 'audio.py')).read(); a = src.index('hz = lambda m'); b = src.index('KB = 0 if AUTOS')
-P = json.loads(subprocess.check_output(['node', os.path.join(AQ, 'timeline.mjs')])); VOZ = sys.argv[2] if len(sys.argv) > 2 else 'Fenrir'; SR = 44100; D = P['duration']; N = int(round(D * SR)); rnd = np.random.default_rng(7)
-bus = {k: np.zeros((N, 2)) for k in ('drum', 'bass', 'lead', 'pad', 'fx', 'voz')}; exec(src[a:b])
-B, INI, FIN, VUELVE, BUCLE = (P[k] for k in ('B', 'INI', 'FIN', 'VUELVE', 'BUCLE')); s16 = B / 4; bars = int(round(D / (4 * B)))
-KB = -1; SC = [0, 2, 3, 5, 7, 8, 10]; nota = lambda g, o=0: 62 + KB + 12 * (g // 7 + o) + SC[g % 7]; GR = [0, 0, 0, 0, 0, -2, -1, 0, -2, 0, 0, -2, -1, 0, -1, 0, -2, 0, 0, -2, -1, -1]; kicks = []
-RIFF = [[0, None, 4, None, 7, None, 4, 5, None, 4, None, 2, 3, None, 2, None], [0, None, 4, None, 7, None, 9, 8, None, 7, None, 4, 5, 4, 2, None]]
-modo = lambda k: 0 if k < 3 or k == bars - 1 else 1 if k < 9 else 2 if k < 13 else 3 if k < 15 else 2 if k < 17 else 5   # 0 gancho y bucle, 1 primeros diez, 2 ultimos diez, 3 cuenta final, 5 cierre
-for k in range(bars):
-    t = k * 4 * B; m = modo(k); gd = GR[k]; up = 3 if m == 3 else 0; root = nota(gd, -2) + up; ch = tuple(nota(gd + q) + up for q in (0, 2, 4)); ult = k in (2, 8, 14); h = 14 if ult and k != 2 else 99
-    for q in range(16):
-        x = t + q * s16
-        if q >= h: continue
-        if m in (0, 5):
-            if q % 8 == 0 or (m == 5 and q % 4 == 0): put('drum', K, x, .55); kicks.append(x)
-            if q % 2 == 0: put('drum', H1, x, .11, .3 * (-1) ** (q // 2))
-            if (m == 5 or k == 2) and q in (4, 12): put('drum', C, x, .3)
-            continue
-        if q % 4 == 0 or q in (6, 14) or (m == 3 and q == 11): put('drum', K, x, .95 if q % 4 == 0 else .6); kicks.append(x)
-        if q in (4, 12): put('drum', C, x, .62)
-        if q % 4 == 2: put('drum', H2, x, .28, .15)
-        put('drum', H1, x, .20 if q % 2 == 0 else .12, -.3 if q % 4 < 2 else .3)
-        if m == 3 and q in (7, 15): put('drum', H1, x + s16 / 2, .2, .4)
-        if q in (3, 10): put('drum', tone(210 if q == 3 else 160, .16, 20), x, .34, .35 if q == 3 else -.35)   # tambor de la selva
-    if m in (0, 5):
-        d = 4 * B; x = tt(d); put('pad', np.tanh(1.6 * filt(saw(hz(root), x) + saw(hz(root) * 1.006, x) + .6 * saw(hz(root + 7), x), 700)) * env(x, d, .05, .05), t, .42); put('bass', bass(root, round(1.8 * B, 4), 2.2), t, .4); put('bass', bass(root, round(1.8 * B, 4), 2.2), t + 2 * B, .36)
-    else:
-        for q, d, o in ([(0, 3, 0), (3, 3, 0), (6, 2, 12), (8, 3, 0), (11, 3, 0), (14, 2, 7)] if m < 3 else [(0, 2, 0), (2, 1, 0), (3, 3, 12), (6, 2, 0), (8, 2, 0), (10, 1, 0), (11, 3, 12), (14, 2, 7)]):
-            if q < h: put('bass', bass(root + o, round(d * s16 * .94, 4), 3.4 if m < 3 else 4.4), t + q * s16, .6)
-        for q in ([2, 6, 10, 14] if m == 1 else [0, 3, 6, 10, 12, 14]):
-            if q < h: put('pad', stab(ch, round(s16 * 1.9, 4), 3600 if m == 1 else 5200), t + q * s16, .36)
-    for q, g in enumerate(RIFF[k % 2]):
-        if g is not None and q < h: M_ = nota(g + gd) + up; f = .26 if m in (0, 5) else .52 if m == 1 else .66; put('lead', bell(M_), t + q * s16, f, .25 * (-1) ** q); put('lead', bell(M_ + 12), t + q * s16, 0 if m in (0, 5) else .4 * f)
-    if ult:
-        for q in range(8, 14): put('drum', C, t + q * s16, .14 + .05 * (q - 8)); put('drum', C, t + (q + .5) * s16, .07 + .04 * (q - 8))
-def piedra(f=170): x = tt(.16); return (np.sin(2 * np.pi * f * x) * np.exp(-x * 34) + .8 * filt(noise(len(x)), [700, 3600], 'band') * np.exp(-x * 60)) * np.minimum(1, x / .002)   # losa contra losa
-for O, t0 in zip(P['olas'], (.05, P['mezcla'], VUELVE)):
-    for n, x0 in enumerate(O): put('fx', piedra(130 + 90 * rnd.random()), x0, .10 + .05 * rnd.random(), .5 * (-1) ** n)
-    put('fx', sweep(1.1, 200, 2600), t0, .30)
-put('fx', sweep(.3, 500, 5200, True), P['ESTALLA'] - .08, .3); put('fx', impact(), P['ESTALLA'] + .16, .4)
-for j, r in enumerate((1, 1.5, 2, 3)): put('fx', tone(880 * r, .5, 8), P['ESTALLA'] + .16 + .04 * j, .16)
-put('fx', sweep(.25, 700, 4200), 3.1, .2); put('fx', sweep(.55, 400, 5200, True), 4.42, .22); put('fx', impact(), INI, .8)
-for j in range(14): put('fx', tone(900 + 60 * j, .05, 60), 3.36 + .055 * j, .12)   # el reloj se llena
-for n in range(1, 21):   # segundero de madera; mas presente a los diez y con latido en los tres ultimos
-    x0 = FIN - n; g = .44 if n <= 3 else .30 if n <= 10 else .17; put('fx', tone(1180 if n <= 3 else 880 if n <= 10 else 700, .10, 42), x0, g); put('fx', tone(560, .08, 50), x0 + .5, .5 * g)
-    if n <= 3:
-        for q in (0, .5): put('fx', tone(58, .22, 16), x0 + q, .8); put('fx', tone(52, .2, 18), x0 + q + .16, .5)
-put('fx', impact(), INI + 10, .45); put('fx', sweep(1.3, 300, 8000, True), FIN - 1.3, .42); put('fx', impact(), FIN, .85)
-for j, r in enumerate((1, 1.26, 1.5, 2, 2.52, 3)): put('fx', tone(587 * r, .8, 6), FIN + .05 * j, .26)
-def mono_(d, a, b): x = tt(d); f = a + (b - a) * np.sin(np.pi * x / d); return np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * env(x, d, .015, .05)
-for x0, a, b in ((FIN + 1.35, 430, 820), (FIN + 1.53, 470, 940), (FIN + 1.71, 520, 1050), (INI + 6.2, 400, 620), (INI + 14.1, 420, 700), (INI + 14.3, 420, 660)): put('fx', filt(mono_(.15, a, b), [350, 2600], 'band'), x0, .17)
-x = tt(12.); put('fx', filt(noise(len(x)), [3800, 6200], 'band') * (np.sin(2 * np.pi * 4.6 * x) > .2) * (.6 + .4 * np.sin(2 * np.pi * 31 * x)) * env(x, 12., 3., 2.), INI + 9, .035, .4)   # grillos al caer la noche
+P = json.loads(subprocess.check_output(['node', os.path.join(AQ, 'timeline.mjs')])); VOZ = sys.argv[2] if len(sys.argv) > 2 else 'Fenrir'; SR = 44100; D = P['duration']; N = int(round(D * SR)); rnd = np.random.default_rng(7); B = P['B']; F1, F2 = P['F']
+bus = {k: np.zeros((N, 2)) for k in ('pad', 'kal', 'bajo', 'per', 'fx', 'voz')}; hz = lambda m: 440 * 2 ** ((m - 69) / 12); tt = lambda d: np.arange(int(d * SR)) / SR; noise = lambda n: rnd.normal(size=n)
+def put(b, x, t, g=1., pan=0.):
+    if x.ndim == 1: x = np.stack([x * np.sqrt(1 - pan), x * np.sqrt(1 + pan)], 1)
+    i = int(round(t * SR)); j = (i + np.arange(len(x))) % N; np.add.at(bus[b], j, x * g)   # lo que pasa del final sigue en el comienzo
+def filt(x, f, kind='low', o=2): return sg.sosfilt(sg.butter(o, np.array(f) / (SR / 2), kind, output='sos'), x, axis=0)
+def curva(d, a, r): t = tt(d); return np.sin(np.pi / 2 * np.minimum(1, t / a)) ** 2 * np.sin(np.pi / 2 * np.minimum(1, (d - t) / r)).clip(0) ** 2
+@functools.cache
+def kalimba(m, d=2.6):
+    t = tt(d); f = hz(m); x = np.sin(2 * np.pi * f * t) * np.exp(-t * 2.4) + .30 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 4) + .16 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t * 16); return x * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .2)
+def colchon(notas, d):
+    t = tt(d); L = np.zeros((len(t), 2))
+    for m in notas:
+        for k, (c, p) in enumerate(((-.05, .3), (.05, .7), (0, .5))): ph = rnd.random() * 6.28; w = 2 * np.pi * hz(m + c) * t + ph; y = np.sin(w) + .28 * np.sin(2 * w) + .12 * np.sin(3 * w); L[:, 0] += y * (1 - p); L[:, 1] += y * p
+    return L * curva(d, 1.0, 1.3)[:, None] / len(notas)
+def tone(f, d, dec=8): t = tt(d); return np.sin(2 * np.pi * f * t) * np.exp(-t * dec) * np.minimum(t / .004, 1) * np.minimum(1, (d - t) / .02)
+def soplo(d, lo, hi): n = int(d * SR); return filt(noise(n), [lo, hi], 'band') * np.sin(np.pi * np.arange(n) / n) ** 2
+# acordes en re menor, uno cada dos medios compases (3.33 s); el ultimo medio compas prepara la vuelta al comienzo
+AC = {'Dm9': (38, (57, 60, 64, 65)), 'Bb': (34, (58, 62, 65, 69)), 'F': (41, (57, 60, 65, 67)), 'C': (36, (55, 60, 62, 64)), 'Gm': (43, (58, 62, 65, 67)), 'Am': (45, (57, 60, 64, 67))}
+CAN = ['Dm9', 'Bb', 'F', 'C', 'Dm9', 'Bb', 'Gm', 'Dm9', 'Bb', 'F', 'C', 'Bb', 'F']; M = 4 * B; busca = lambda t: any(f['INI'] - .1 <= t < f['FIN'] - .1 for f in (F1, F2))
+MEL = [[(0, 74), (3, 77), (6, 76), (10, 72)], [(0, 77), (4, 74), (7, 70), (12, 72)], [(0, 72), (3, 76), (6, 79), (11, 77)], [(0, 76), (5, 74), (8, 72), (13, 67)]]
+for k, c in enumerate(CAN + ['Am']):
+    t = 2 * k * M; d = 2 * M if k < 13 else M; ba, ch = AC[c]; put('pad', colchon(ch, d + 1.3), t - .25, 1.)
+    for q in (0, 1.5 * M) if d > M else (0,): x = tt(1.5); put('bajo', (np.sin(2 * np.pi * hz(ba) * x) + .35 * np.sin(4 * np.pi * hz(ba) * x) + .12 * np.sin(6 * np.pi * hz(ba) * x)) * np.exp(-x * 1.7) * np.minimum(1, x / .02) * np.minimum(1, (1.5 - x) / .1), t + q, 1. if q == 0 else .6)
+    for q, m in MEL[k % 4]:   # melodia lenta: una nota cada segundo y medio, con eco
+        if q * B / 2 >= d: continue
+        for e, g in ((0, 1.), (3 * B / 2, .30), (3 * B, .13)): put('kal', kalimba(m), t + q * B / 2 + e, g, (.25 if q % 2 else -.25) * (-1 if e else 1))
+    for q in range(int(round(d / B))):   # pulso suave solo mientras se busca
+        x0 = t + q * B
+        if not busca(x0): continue
+        if q % 4 == 0: x = tt(.32); put('per', np.sin(2 * np.pi * np.cumsum(48 + 45 * np.exp(-x * 30)) / SR) * np.exp(-x * 11) * np.minimum(1, x / .004), x0, .8)
+        if q % 2 == 1: x = tt(.12); put('per', filt(noise(len(x)), [5000, 9000], 'band') * np.exp(-x * 34) * np.minimum(1, x / .012), x0, .16, .3)
+        if q % 8 in (2, 5): put('kal', kalimba(ch[(k + q) % 4] + 12), x0, .22, -.4)
+# efectos suaves: losas, reloj de madera, campanitas
+def losa(f): x = tt(.14); return (np.sin(2 * np.pi * f * x) * np.exp(-x * 36) + .35 * filt(noise(len(x)), [500, 2200], 'band') * np.exp(-x * 55)) * np.minimum(1, x / .004)
+for O in P['olas']:
+    for n, x0 in enumerate(O): put('fx', losa(140 + 80 * rnd.random()), x0, .075 + .03 * rnd.random(), .5 * (-1) ** n)
+    put('fx', soplo(1.2, 300, 1800), O[0] - .3, .07)
+def campanas(t, L, g=.3, paso=.09):
+    for j, m in enumerate(L): put('fx', kalimba(m), t + paso * j, g, .3 * (-1) ** j)
+for F in (F1, F2):
+    campanas(F['estalla'] + .1, (81, 86, 88), .16, .06); campanas(F['INI'], (69, 74), .30, .05); campanas(F['FIN'], (74, 77, 81, 86, 89), .24)
+    for n in range(1, 11): x0 = F['FIN'] - n; g = .24 if n <= 3 else .13; put('fx', tone(1050 if n <= 3 else 820, .09, 48), x0, g); put('fx', tone(620, .08, 55), x0 + .5, .4 * g)
+    for n in (3, 2, 1): put('fx', tone(62, .25, 14), F['FIN'] - n, .32); put('fx', tone(56, .22, 16), F['FIN'] - n + .17, .2)
+x = tt(12.); put('fx', filt(noise(len(x)), [3900, 5600], 'band') * (np.sin(2 * np.pi * 4.6 * x) > .2) * (.6 + .4 * np.sin(2 * np.pi * 31 * x)) * curva(12., 4., 3.), 25., .018, .4)   # grillos al caer la noche
 C_ = [c for c in P['cues'] if c.get('vis')]
-for c in C_: put('fx', sweep(.22, 700, 4200), c['a'] - .04, .2); put('fx', tone(1320, .18, 18), c['a'] + .12, .10)
-put('fx', tone(2100, .12, 30), C_[1]['a'] + .86, .2); put('fx', tone(2800, .3, 12), C_[1]['a'] + .93, .14)
+for c in C_: campanas(c['a'] + .08, (79, 84), .15, .07)
+put('fx', tone(1900, .1, 34), C_[1]['a'] + .86, .12)
 
 from voz import decir
-dicho = []; VC = [c for c in P['cues'] if c.get('di')] if not os.environ.get('SINVOZ') else []
-for i, c in enumerate(VC):
-    ini = .05 if i == 0 else .08; tope = (VC[i + 1]['a'] if i + 1 < len(VC) else D) - c['a'] - ini; x = decir(c['di'], tope, VOZ); ini += (tope - len(x) / SR - .5) if i == len(VC) - 1 else 0; x = x * min(1.6, .27 / np.sqrt((x[np.abs(x) > .05] ** 2).mean())); i0 = int((c['a'] + ini) * SR); dicho.append((i0, min(N, i0 + len(x)))); put('voz', x, c['a'] + ini, .78 if i == 0 else 1.); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s (cabe {tope:.2f})  {c['di']}")
+dicho = []; VC = [c for c in P['cues'] if c.get('di')] if not os.environ.get('SINVOZ') else []; X = []
+for c in VC:
+    x = decir(c['di'], 9, VOZ); ini = c['a'] + (.05 if c['a'] == 0 else .08)
+    if c['di'].endswith('¡Ya!'):   # el "¡Ya!" cae justo cuando parte el reloj
+        h = SR // 100; e = np.array([np.abs(x[i:i + h]).max() for i in range(0, len(x) - h, h)]); on = e > .05; f = np.flatnonzero(on)[-1]; hueco = 0; k = f
+        while hueco < 12: hueco = 0 if on[k] else hueco + 1; k -= 1
+        ini = c['a'] - (k + 13) * .01 - .03
+    X.append([ini, x])
+X[-1][0] = D - .5 - len(X[-1][1]) / SR
+for i, (c, (ini, x)) in enumerate(zip(VC, X)):
+    x = x * min(1.9, .20 / np.sqrt((x[np.abs(x) > .05] ** 2).mean())); i0 = int(ini * SR); dicho.append((i0, i0 + len(x))); put('voz', x, ini); print(f"{ini:6.2f} a {ini + len(x)/SR:5.2f} s  {c['di']}")
 for (_, j), (i, _) in zip(dicho, dicho[1:]): assert j <= i, 'dos frases se pisan'
 
-duck = np.ones(N); e = 1 - .6 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
-for k in kicks: i = int(k * SR); q = e[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
-va = np.abs(bus['voz']).max(1); va = sg.sosfiltfilt(sg.butter(1, 5, fs=SR, output='sos'), (va > .03).astype(float)).clip(0, 1); vd = (1 - .55 * va)[:, None]
-ir = noise((int(1.2 * SR) * 2)).reshape(-1, 2) * np.exp(-tt(1.2) * 5)[:, None]; ir = filt(filt(ir, 7000), 400, 'high'); ir /= np.sqrt((ir ** 2).sum(0)); wet = sg.oaconvolve(bus['lead'] + .8 * bus['pad'] + .5 * bus['fx'], ir, axes=0)[:N]
-# empieza baja y apagada, se abre al partir el reloj y vuelve a bajar en el cierre para que el bucle no se note
-ts = np.arange(N) / SR; px = [0, INI - .3, INI, INI + 9.9, INI + 10, FIN - 3.1, FIN - 3, FIN, FIN + 2.9, FIN + 3.4, BUCLE, D]
-niv = np.interp(ts, px, [.42, .52, .72, .76, .84, .88, .96, 1, .9, .52, .46, .42])[:, None]; bri = np.interp(ts, px, [.12, .30, .75, .85, .95, 1, 1, 1, .9, .45, .22, .12])[:, None]
-mus = bus['drum'] * .74 + (bus['bass'] * .85 + bus['pad'] * .7) * duck[:, None] + wet * .2; mus = (filt(mus, 480) * (1 - bri) * 1.15 + mus * bri) * niv
-mus = np.tanh(mus * .95 + bus['lead'] * (.55 + .45 * duck[:, None]) * (.45 + .55 * niv)) + bus['fx'] * .6 * (1 - .7 * va)[:, None]
-def sobre(m):
-    q = lambda x: filt(filt(x, 300, 'high'), 4000); V, M = q(bus['voz']).mean(1), q(m).mean(1); return [20 * np.log10(np.sqrt((V[i:j] ** 2).mean()) / np.sqrt((M[i:j] ** 2).mean())) for i, j in dicho]
-for k, d in enumerate(sobre(mus * vd)):
-    falta = min(10, max(0, (11 if k else 7) - d)); i, j = dicho[k]; m = np.zeros(N); m[max(0, i - int(.05 * SR)):j + int(.05 * SR)] = 1; vd = vd * (10 ** (-falta * sg.sosfiltfilt(sg.butter(1, 5, fs=SR, output='sos'), m).clip(0, 1) / 20))[:, None]
-print('voz sobre musica (dB):', ' '.join(f'{d:.1f}' for d in sobre(mus * vd)))
-mx = filt(mus * vd + bus['voz'], 32, 'high'); mx = np.tanh(mx * .86); f = int(.012 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .68 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16)); print('listo', round(D, 2))
+ir = noise(int(2.4 * SR) * 2).reshape(-1, 2) * np.exp(-tt(2.4) * 2.6)[:, None]; ir = filt(filt(ir, 4200), 300, 'high'); ir /= np.sqrt((ir ** 2).sum(0)); seco = bus['kal'] + .35 * bus['pad'] + .4 * bus['fx']; eco = np.fft.irfft(np.fft.rfft(seco, axis=0) * np.fft.rfft(np.concatenate([ir, np.zeros((N - len(ir), 2))]), axis=0), N, axis=0)   # reverberacion circular
+niv = lambda x, db: x * 10 ** (db / 20) / np.sqrt((x ** 2).mean())
+mus = niv(bus['pad'], -31) + niv(bus['kal'], -29.5) + niv(bus['bajo'], -32) + bus['per'] * .10 + niv(eco, -34); fx = bus['fx'] * .42
+va = np.abs(bus['voz']).max(1); va = sg.sosfiltfilt(sg.butter(1, 3, fs=SR, output='sos'), (va > .02).astype(float)).clip(0, 1); fondo = (mus * (1 - .6 * va)[:, None] + fx * (1 - .65 * va)[:, None])
+db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print('voz sobre el fondo (dB):', ' '.join(f"{db(bus['voz'][i:j]) - db(fondo[i:j]):.1f}" for i, j in dicho))
+mx = fondo + bus['voz']; mx = np.where(np.abs(mx) > .6, np.sign(mx) * (.6 + .3 * np.tanh((np.abs(mx) - .6) / .3)), mx); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16)); wf.write(sys.argv[1].replace('.wav', '-fondo.wav'), SR, (fondo * 32767).astype(np.int16)); print('listo', round(D, 2))
