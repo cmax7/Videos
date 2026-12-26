@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: sábado 26 de diciembre de 2026, 17:00 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: sábado 26 de diciembre de 2026, 20:00 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -16,7 +16,7 @@ Actualizado: sábado 26 de diciembre de 2026, 17:00 (Chile). Comprobar siempre l
 | Karting neón | `engine/pedales` | En reserva, terminado |
 | Encuentra la N entre las M | `engine/letras` | En reserva, terminado |
 | Números del 1 al 25 | `engine/cerebro` | En reserva, terminado |
-| El mapache | `engine/mapache` | Muestra aprobada el sábado 26; video final en proceso |
+| ¿Qué se robó? (mapache) | `engine/mapache` | En reserva, terminado |
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
 
 Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
@@ -26,7 +26,7 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 - Propuesta SIN responder: karting el lunes 28 a las 13:00 y letras el martes 29 a las 13:00, dejando números y mapache en reserva.
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
-## El mapache (en proceso, rediseñado el sábado 26)
+## El mapache (terminado el sábado 26)
 - Descartado: el hueco vacío que delataba la casilla (quedaba plano y muy fácil). También: tres niveles, desastre con objetos por el suelo y respuesta al día siguiente.
 - Ronda normal: repisa de 3 x 4 con 12 juguetes, 6 s para memorizar con barra. Apagón: el mapache roba 1 y los otros 11 cambian de lugar. Vuelve la luz sin hueco (las filas no tienen divisiones y se reparten) y hay unos 4 s para pensar.
 - Ronda alarma: luz roja, se abre la persiana de la fila de arriba y quedan 15 (3 x 5), 5 s para memorizar. Mismo robo, más rápido.
@@ -36,7 +36,7 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 - Cierre aprobado con la muestra: "Comenta si descubriste uno, los dos o ninguno." / "Mándaselo a ese amigo que siempre pierde las llaves." / "Sígueme, que este mapache va a volver."
 - Puesta en escena (la primera versión se rechazó por plana): carrusel sobre las nubes con luna, globos y faroles; torbellinos de juguetes, reloj de oro que cae, persiana que estalla, un 15 de oro, cielo rojo en la alarma y luz de oro al abrir el saco.
 - Hecho: muestra completa de 43,5 s con voz Achird, música y efectos; `check.mjs` comprueba el juego y el bucle.
-- Muestra APROBADA el sábado 26, con sus frases de cierre. Falta: terminar el video final, textos y permiso para programar.
+- Muestra APROBADA y video final hecho (43,5 s), en Drive "3 En reserva". Falta: aprobar los textos (`docs/TEXTOS.md`) y el permiso para programar.
 
 ## Historias de Instagram
 - Objetivo: tener siempre una activa, para que quien visite el perfil vea vida. Las sube la persona desde el teléfono (vidIQ no puede, y los stickers se ponen a mano).
