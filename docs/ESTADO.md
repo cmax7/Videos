@@ -16,7 +16,7 @@ Actualizado: sábado 26 de diciembre de 2026, 17:00 (Chile). Comprobar siempre l
 | Karting neón | `engine/pedales` | En reserva, terminado |
 | Encuentra la N entre las M | `engine/letras` | En reserva, terminado |
 | Números del 1 al 25 | `engine/cerebro` | En reserva, terminado |
-| El mapache | `engine/mapache` | Muestra enviada, espera opinión |
+| El mapache | `engine/mapache` | Muestra aprobada el sábado 26; video final en proceso |
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
 
 Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
@@ -33,10 +33,10 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 - Final: el mapache abre el saco; salta el trompo (ronda 1) y la corona (ronda 2), que le cae en la cabeza. Al cerrar, todo vuelve a su lugar y empalma con el comienzo.
 - El mapache es pequeño, corre en cuatro patas, salta a la repisa y escapa.
 - Gancho aprobado: "¿Qué tan buena es tu memoria? Si descubres qué se robó este mapache, tienes memoria fotográfica."
-- Cierre propuesto, en la muestra y sin aprobar: "Comenta si descubriste uno, los dos o ninguno." / "Mándaselo a ese amigo que siempre pierde las llaves." / "Sígueme, que este mapache va a volver."
+- Cierre aprobado con la muestra: "Comenta si descubriste uno, los dos o ninguno." / "Mándaselo a ese amigo que siempre pierde las llaves." / "Sígueme, que este mapache va a volver."
 - Puesta en escena (la primera versión se rechazó por plana): carrusel sobre las nubes con luna, globos y faroles; torbellinos de juguetes, reloj de oro que cae, persiana que estalla, un 15 de oro, cielo rojo en la alarma y luz de oro al abrir el saco.
 - Hecho: muestra completa de 43,5 s con voz Achird, música y efectos; `check.mjs` comprueba el juego y el bucle.
-- Falta: APROBACIÓN de la muestra. Sin ella no se hace el video final (1080x1920 a 60 fps), ni se publica ni se programa. Después: `guion.mjs`, `timeline.mjs`, `index.html` y textos.
+- Muestra APROBADA el sábado 26, con sus frases de cierre. Falta: terminar el video final, textos y permiso para programar.
 
 ## Historias de Instagram
 - Objetivo: tener siempre una activa, para que quien visite el perfil vea vida. Las sube la persona desde el teléfono (vidIQ no puede, y los stickers se ponen a mano).

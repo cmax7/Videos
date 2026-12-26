@@ -49,6 +49,7 @@ export function ladron(t) {
 }
 export const ESTALLA = ALARMA + .38, QUINCE = ALARMA + .80;   // la persiana salta en pedazos; el 15 de oro cae
 export const PERSI = t => t < ESTALLA && t > .98 ? 0 : t <= .98 ? 1 - sm((t - .38) / .60) : 1;   // 0 cerrada, 1 abierta
+export const HONDO = t => t < ESTALLA + .3 ? .32 * sm((t - .16) / .22) * (1 - sm((t - ESTALLA) / .3)) : 0;   // los guardados se retiran hacia el fondo para no asomarse por la persiana
 export const RELOJ = [{ cae: MEM1 - 1.02, ini: MEM1, fin: OSC1 }, { ini: LUZ1 + .2, fin: ALARMA }, { ini: MEM2, fin: OSC2, ira: 1 }, { ini: LUZ2 + .2, fin: FINAL, ira: 1 }];
 export const RELAMPAGO = [OSC1 + .62, OSC1 + 1.60, OSC2 + .50, OSC2 + 1.12];
 export const oscuro = t => { const e = (a, b) => t < a || t > b + .16 ? 0 : t < b ? sm((t - a) / .06) : (Math.sin((t - b) * 95) > .1 ? .55 : 0); return Math.max(e(OSC1, LUZ1), e(OSC2, LUZ2)); };
