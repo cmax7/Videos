@@ -49,6 +49,7 @@ put('fx', tone(1480, .9, 3.2), T4, .22); put('fx', tone(2220, .7, 4), T4, .14)
 put('fx', filt(noise(int(2.6 * SR)), [500, 3200], 'band') * env(tt(2.6), 2.6, .25, 1.9) * (.75 + .25 * np.sin(2 * np.pi * 7 * tt(2.6))), T4, .10)   # publico en la meta
 VE = lambda t: (float(np.interp(t, np.linspace(0, D, len(P['vel'])), P['vel'])) - 100) / 200   # 0 a 100 km/h, 1 a 300
 for x in P['arcos']: d = round(.75 - .4 * VE(x), 2); put('fx', sweep(d, 300, 3200 + 2400 * VE(x)), x - d / 2, .10 + .16 * VE(x))   # arcos
+for k, x in enumerate(P['hitos']): put('fx', sweep(.9, 260, 7000), x - .12, .30 + .06 * k); put('fx', impact(), x, .26 + .08 * k); [put('fx', tone(880 * 2 ** (k / 6) * r, .7, 5), x + .05 * j, .10) for j, r in enumerate((1, 1.5, 2))]   # pasa por 150, 200 y 250
 ts0 = np.arange(N) / SR; vv = np.interp(ts0, np.linspace(0, D, len(P['vel'])), P['vel']); f = 42 + (vv - 100) * .27; ph = 2 * np.pi * np.cumsum(f) / SR; ph *= 2 * np.pi * round(ph[-1] / (2 * np.pi)) / ph[-1]; mot = np.tanh(1.6 * (np.sin(ph) + .7 * np.sin(2 * ph + .4) + .5 * np.sin(3 * ph) + .3 * np.sin(5 * ph))); put('fx', filt(mot, [90, 1100], 'band') + .10 * filt(noise(N), [500, 3500], 'band'), 0, .17)
 put('fx', filt(noise(N), [350, 2600], 'band') * (.7 + .3 * np.sin(2 * np.pi * round(D * .9) * ts0 / D)) * (vv / 300) ** 1.6, 0, .10)   # viento
 for k, x in enumerate(P['farolas']): d = round(.3 - .16 * VE(x), 2); put('fx', sweep(d, 500, 2600 + 1800 * VE(x)), x - d / 2, .06 + .08 * VE(x), .7 * (-1) ** k)   # farolas que pasan
