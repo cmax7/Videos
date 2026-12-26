@@ -1,6 +1,6 @@
 """Sonido del mini reto de historia: musica calma, roce de vasos y golpes. Uso: PARTE=pregunta|respuesta python3 engine/historia/audio.py salida.wav"""
 import json, os, subprocess, sys, numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
-A=os.path.dirname(os.path.abspath(__file__)); q=json.loads(subprocess.check_output(['node','--input-type=module','-e',f"import*as p from '{A}/plan.mjs';console.log(JSON.stringify({{C:p.CAMBIOS,TAPA:p.TAPA,NUMS:p.NUMS,PARA:p.PARA,ALZA:p.ALZA,TOTAL:p.TOTAL,...p.plan()}}))"]))
+A=os.path.dirname(os.path.abspath(__file__)); q=json.loads(subprocess.check_output(['node','--input-type=module','-e',f"import*as p from '{A}/plan.mjs';console.log(JSON.stringify({{C:p.CAMBIOS,TAPA:p.TAPA,NUMS:p.NUMS,PARA:p.PARA,ALZA:p.ALZA,SEG:p.SEG,VOZ:p.VOZ,TOTAL:p.TOTAL,...p.plan()}}))"]))
 R=48000; D=q['TOTAL']; N=int(D*R); rng=np.random.default_rng(5); M=np.zeros((N+3*R,2)); F=M.copy(); T=lambda d:np.arange(int(d*R))/R; P=lambda m:440*2**((m-69)/12)
 def put(b,x,t,g=1,pan=0): i=int(t*R); x=np.stack([x*np.sqrt(1-pan),x*np.sqrt(1+pan)],1); x=x[:len(b)-i]; b[i:i+len(x)]+=x*g
 def ru(d,a,b): x=sg.sosfilt(sg.butter(2,[a/(R/2),b/(R/2)],'band',output='sos'),rng.normal(size=int(d*R))); return x/abs(x).max()
@@ -26,5 +26,9 @@ for i in range(6): put(F,bum(80+5*i,.3),z-1.1+[0,.24,.45,.63,.79,.93][i],.26+.05
 put(F,bum(55,1.3),z,.8); put(F,ru(.9,900,9000)*np.exp(-T(.9)*5),z+.05,.18)
 for i,m in enumerate((69,73,76,81,85)): put(F,camp(m,1.6,3),z+.05+i*.07,.17,(i-2)*.25)
 for s in (.66,1.22,1.78): put(F,toc(),z+s,.25)
-[put(F,camp(m,.7,7),z+s,.12) for s,m in ((1.1,81),(1.9,83),(1.96,88))]
-x=(M*.75+F)[int(q['desde']*R):int((q['desde']+q['dur'])*R)]; e=int(.03*R); x[:e]*=np.linspace(0,1,e)[:,None]; e=int(.5*R); x[-e:]*=np.linspace(1,0,e)[:,None]; x=np.tanh(x*1.3); x*=.84/abs(x).max(); wf.write(sys.argv[1],R,(x*32767).astype('i2'))
+G=q['SEG']; [put(F,camp(m,.7,7),z+2.0+i*.08,.11) for i,m in enumerate((76,81))]; put(F,ru(.5,500,6000)*np.sin(np.pi*np.linspace(0,1,int(.5*R)))**2,G-.42,.22); put(F,toc(),G+.10,.4); put(F,ru(.75,900,7000)*np.sin(np.pi*np.linspace(0,1,int(.75*R)))**2,G+.15,.09)
+put(F,ru(.05,1500,7000)*np.exp(-T(.05)*110),G+.86,.45); [put(F,camp(m,1.1,4),G+.90+i*.07,.15,.2*(i-1)) for i,m in enumerate((81,85,88,93))]; put(F,toc(),G+1.10,.3); [put(F,toc(),G+.9+.8+i*.10,.28) for i in range(4)]
+L=np.zeros((N+3*R,2))
+for n_,s in q['VOZ']:
+    r,x=wf.read(f'{A}/../../voces/Achird/historia1-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s); print(n_,round(s,2),round(s+len(x)/R,2))
+e=sg.sosfiltfilt(sg.butter(1,6/(R/2),output='sos'),abs(L[:,0])); du=(1-.62*np.clip(e/.05,0,1))[:,None]; b=M*.62*du+F*.72*(1-.45*(1-du)/.62); x=(b+L)[int(q['desde']*R):int((q['desde']+q['dur'])*R)]; e=int(.03*R); x[:e]*=np.linspace(0,1,e)[:,None]; e=int(.5*R); x[-e:]*=np.linspace(1,0,e)[:,None]; x=np.tanh(x*1.15); x*=.84/abs(x).max(); wf.write(sys.argv[1],R,(x*32767).astype('i2'))
