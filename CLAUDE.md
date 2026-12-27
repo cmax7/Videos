@@ -47,6 +47,7 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 Achird (Gemini TTS), natural y de corrido, sin pausas dentro de la frase y con pausas cortas entre frases (0,1 a 0,3 s). Se graba con `herramientas/grabar_voz.py`. Nunca doblar ni estirar la voz: si no cabe, se acorta la frase o se mueve el tiempo.
 
 ## Técnica
+- La grabación final de un video debe tardar como máximo cerca de 1 hora. Medir los ms por cuadro en la muestra; si se pasa, aligerar la escena (pelo, sombras) sin que se note ANTES de mostrarla. Dar tiempos medidos, no supuestos.
 - Comandos rápidos en primer plano; los renders largos, en segundo plano. Un solo render a la vez: comparten archivos temporales en `out/`.
 - `out/`, `.voz/` y `puente.local.json` no están en git: se pierden con la sesión. Lo terminado se guarda en Drive y lo reutilizable, en el repositorio.
 - El repositorio es PÚBLICO: nunca subir claves, correos, identificadores de cuentas ni estadísticas. Eso va en el documento privado de Drive "Nejo Shorts - datos privados".
