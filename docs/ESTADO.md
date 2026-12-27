@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: sábado 26 de diciembre de 2026, 23:52 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: domingo 27 de diciembre de 2026, 16:25 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -20,8 +20,9 @@ Actualizado: sábado 26 de diciembre de 2026, 23:52 (Chile). Comprobar siempre l
 | ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Terminado y revisado. Programado: martes 29, 21:00 en Instagram y TikTok. YouTube: subido el domingo 27 y programado a la misma hora |
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
 | El expreso de medianoche (contar pasajeros), 57,6 s | `engine/expreso` | Terminado y revisado. Programado: miércoles 30, 13:00 en Instagram y TikTok. YouTube: aprobado; se sube el lunes 28 a las 05:20 con una tarea programada, por el cupo diario |
+| Rojo y amarillo a la vez (autos 09), 60,4 s | `engine/` (autos-09) | Terminado y aprobado. Programado: miércoles 30, 21:00 en Instagram y TikTok. YouTube: aprobado; se sube el lunes 28 a las 05:20 con la misma tarea programada |
 
-Desde el miércoles 30 a las 21:00 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
+Desde el jueves 31 a las 13:00 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
 ## Decisiones de programación
 - Decidido el sábado 26: dos de reserva para el lunes 28 (karting y números). Cuando esté el mapache versión 2, programar los otros dos (letras y mapache versión 2), aprobados para el martes 29.
@@ -31,7 +32,7 @@ Desde el miércoles 30 a las 21:00 no hay nada programado. Los archivos finales 
 - **Seguir DOS autos (rojo y amarillo a la vez).** Misma estética de neón de autos 07 y 08, mejorada. Estética y gancho APROBADOS el domingo 27. Muestra 1 rechazada; muestra 2 enviada el mismo día, ESPERA APROBACIÓN. Pedido de la persona, a mantener en todo el video: difuminado de los bordes casi nulo, flechas a los dos autos durante la pregunta, poco reflejo en el suelo, 20% menos de brillo de neón y 20% más de claridad, con los autos resaltando por contraste y no por brillo. Muestra 3: música con ritmo desde el primer segundo (pedido de la persona).
 - Código: `engine/plan.mjs` (A9, `duo`), `engine/pro.mjs` (autos, avenida, asfalto, portal "SIN COLOR", sello). Voz: `engine/autos-09.json`.
 - Muestra: `VIDEO=autos-09 python3 engine/audio.py out/autos-09.wav Achird` y luego `VIDEO=autos-09 ESCALA=.66667 node engine/render.mjs muestra 0 13.2`. Midió 146 ms por cuadro.
-- Vista previa completa APROBADA el domingo 27 con cambios, ya aplicados: "¡Llegó la tormenta!" en vez del apagón, sin ballena (solo en este video) y entorno más simple, con todo fijo en el mundo. Mundos: ciudad, túnel de vidrio bajo el mar, costa, tormenta con faro y revelación (rojo 3, amarillo 5); `engine/litoral.mjs`. Versión final TERMINADA el domingo 27 (`VIDEO=autos-09 node engine/render.mjs trozos`, 20 min, 333 ms por cuadro), revisada y en Drive, "3 En reserva". Falta la aprobación de la persona al video final, a los textos (borrador en docs/TEXTOS.md) y a la fecha (hueco pensado: miércoles 30, 21:00).
+- Vista previa completa APROBADA el domingo 27 con cambios, ya aplicados: "¡Llegó la tormenta!" en vez del apagón, sin ballena (solo en este video) y entorno más simple, con todo fijo en el mundo. Mundos: ciudad, túnel de vidrio bajo el mar, costa, tormenta con faro y revelación (rojo 3, amarillo 5); `engine/litoral.mjs`. Versión final TERMINADA el domingo 27 (`VIDEO=autos-09 node engine/render.mjs trozos`, 20 min, 333 ms por cuadro), revisada, APROBADA y en Drive, "2 Programados". Textos en docs/TEXTOS.md. Sale el miércoles 30 a las 21:00.
 
 ## El expreso de medianoche (terminado el domingo 27)
 - Juego de concentración: contar pasajeros de un tren; suman los que suben y restan los que bajan. Estética y sello APROBADOS por la persona con una imagen el sábado 26 (`engine/expreso/estudio.mjs`). Muestra de 20 s APROBADA el domingo 27, con un pedido: la cámara un 5 % más lejos (`LEJOS` en `plan.mjs`, ya aplicado). Video completo de 57,6 s armado: 6 estaciones (cuenta 3, 4, 5, 7, 6, **8**), túnel, tormenta, ventanas que revelan a los pasajeros, cierre y bucle. La persona pidió quitar la pausa de la mitad (reloj, "¿Cuántos van?" y "Van 5"): hay una sola pregunta, al final. Muestra completa y cierre APROBADOS el domingo 27 ("Comenta si contaste ocho o te perdiste" / "Mándaselo a ese amigo que se distrae con todo" / "Sígueme, que el próximo tren ya viene"). Video final: `JUEGO=expreso node engine/render.mjs trozos` (si se corta, repetir y sigue donde iba), luego `unir.sh expreso-01`. Textos APROBADOS (en docs/TEXTOS.md) y fecha aprobada: miércoles 30, 13:00 en las tres redes. Video final revisado y en Drive (grabado en 34 min, 586 ms por cuadro, 12 partes).

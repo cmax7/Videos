@@ -114,7 +114,7 @@ Comenta cuántos contaste y sígueme para el próximo.
 Reto visual 🚂 Suma los que suben al tren y resta los que bajan. ¿Cuántos pasajeros quedan? Pon a prueba tu agilidad mental y mándaselo a ese amigo que se distrae con todo.
 #retovisual #juegosmentales #agilidadmental #concentracion #trenes
 
-## Autos 09 (BORRADOR, espera aprobación)
+## Autos 09 (aprobado)
 Título de YouTube: Reto visual: ¿puedes seguir dos autos a la vez?
 
 **YouTube**
