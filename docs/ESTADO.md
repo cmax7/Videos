@@ -27,8 +27,10 @@ Desde el miércoles 30 a las 21:00 no hay nada programado. Los archivos finales 
 - Decidido el sábado 26: dos de reserva para el lunes 28 (karting y números). Cuando esté el mapache versión 2, programar los otros dos (letras y mapache versión 2), aprobados para el martes 29.
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
-## El expreso de medianoche (terminado el domingo 27)
+## Autos 09 (en producción desde el domingo 27)
 - **Autos 09, seguir DOS autos (rojo y amarillo a la vez):** pedido el domingo 27, misma estética de neón de autos 07 y 08 con una mejora clara. Motor en `engine/plan.mjs` (A9, `duo`) y puesta en escena nueva en `engine/pro.mjs`. Ver: `VIDEO=autos-09 node engine/render.mjs still 0.3 4.6`. Imagen del antes y ahora enviada; ESPERA APROBACIÓN. Falta: muestra del gancho con voz, túnel, costa y tormenta al mismo nivel de la ciudad, revelación de los dos números y textos con "Comenta". Hueco pensado: miércoles 30, 21:00.
+
+## El expreso de medianoche (terminado el domingo 27)
 - Juego de concentración: contar pasajeros de un tren; suman los que suben y restan los que bajan. Estética y sello APROBADOS por la persona con una imagen el sábado 26 (`engine/expreso/estudio.mjs`). Muestra de 20 s APROBADA el domingo 27, con un pedido: la cámara un 5 % más lejos (`LEJOS` en `plan.mjs`, ya aplicado). Video completo de 57,6 s armado: 6 estaciones (cuenta 3, 4, 5, 7, 6, **8**), túnel, tormenta, ventanas que revelan a los pasajeros, cierre y bucle. La persona pidió quitar la pausa de la mitad (reloj, "¿Cuántos van?" y "Van 5"): hay una sola pregunta, al final. Muestra completa y cierre APROBADOS el domingo 27 ("Comenta si contaste ocho o te perdiste" / "Mándaselo a ese amigo que se distrae con todo" / "Sígueme, que el próximo tren ya viene"). Video final: `JUEGO=expreso node engine/render.mjs trozos` (si se corta, repetir y sigue donde iba), luego `unir.sh expreso-01`. Textos APROBADOS (en docs/TEXTOS.md) y fecha aprobada: miércoles 30, 13:00 en las tres redes. Video final revisado y en Drive (grabado en 34 min, 586 ms por cuadro, 12 partes).
 - Código: `plan.mjs` (tiempos, cámara y pasajeros), `tren.mjs`, `gente.mjs`, `mundo.mjs`, `scene.mjs`, `audio.py`. Muestra: `ESCALA=.66667 node engine/boceto.mjs expreso` (3 min). Video final estimado: menos de 45 min.
 - Guiños: "Andén 9 ¾" en la estación 1 y "221 B" en la estación 2.
@@ -70,7 +72,7 @@ Desde el miércoles 30 a las 21:00 no hay nada programado. Los archivos finales 
 ## Pendientes
 1. Mover los videos en Drive de "2 Programados" a "1 Publicados" cuando salgan, y comprobar que salieron en las tres redes.
 2. Los créditos de vidIQ se renuevan el lunes 28 cerca de las 17:20: revisar estadísticas (5 créditos por consulta).
-3. Expreso: solo falta YouTube (lunes 28, 05:20). Próximo juego: 3 ideas con las reglas nuevas y muestra corta del gancho.
+3. Expreso: solo falta YouTube (lunes 28, 05:20). Próximo juego: autos 09 (dos autos).
 
 ## Ideas a futuro
 - Página web donde la gente juegue estos mismos juegos, con botones. Cuando los videos demuestren que funcionan.
