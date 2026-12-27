@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: sábado 26 de diciembre de 2026, 22:30 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: sábado 26 de diciembre de 2026, 23:52 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -17,7 +17,7 @@ Actualizado: sábado 26 de diciembre de 2026, 22:30 (Chile). Comprobar siempre l
 | Encuentra la N entre las M | `engine/letras` | Programado: martes 29, 13:00 en Instagram y TikTok. YouTube: borrador listo, se programa el domingo 27 a las 05:12 (tarea programada) |
 | Números del 1 al 25 | `engine/cerebro` | Programado: lunes 28, 21:00 en Instagram y TikTok. YouTube: borrador listo, se programa el domingo 27 a las 05:12 al renovarse el cupo (tarea programada) |
 | ¿Qué se robó? (mapache), versión 1 de 43,5 s | commit `ac3269a` | En reserva, terminado. No borrar |
-| ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Muestra y textos APROBADOS el sábado 26; video final en proceso. Aprobado programarlo para el martes 29, 21:00 en las tres redes |
+| ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Terminado y revisado. Programado: martes 29, 21:00 en Instagram y TikTok. YouTube: borrador listo, se programa el domingo 27 a las 05:12 (tarea programada) |
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
 
 Desde el miércoles 30 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
@@ -41,7 +41,7 @@ Desde el miércoles 30 no hay nada programado. Los archivos finales están en Dr
 - Robo 2: 12 juguetes (3 x 4), 7 s; apagón; 11 juguetes, 7 s; se revela solo la corona. Cierre igual.
 - Inicio: el mapache entra caminando en cuatro patas, mira, parpadea y muestra la bolsa al decir "se robó este mapache". Marcador "Robo 1 de 2" y "Robo 2 de 2". El cronómetro grande cae arriba y no tapa la repisa. En la alarma el rojo queda en el cielo, no en los juguetes.
 - Segunda muestra (cambios pedidos): zoom al mapache, que muestra la bolsa, se mueve y guiña un ojo; en "memoria fotográfica" dispara una cámara y la repisa queda dentro de una foto; al pasar al nivel 2 todo tiembla, el mapache se asusta, el techo sale disparado, golpea un "Nivel 2" gigante y la repisa cae con peso; voz nueva con emoción y latido en los últimos 3 segundos.
-- Muestra aprobada ("me gustaron los cambios"). Textos aprobados.
+- Muestra aprobada ("me gustaron los cambios"). Textos aprobados. Video final en Drive, "2 Programados".
 - Aprendizaje: la persona lo encontró difícil. El PRÓXIMO video de memoria debe ser un poco más simple (menos juguetes o más tiempo). Este no se cambia.
 
 ## El mapache, versión 1 (terminado el sábado 26)
@@ -66,7 +66,7 @@ Desde el miércoles 30 no hay nada programado. Los archivos finales están en Dr
 ## Pendientes
 1. Mover los videos en Drive de "2 Programados" a "1 Publicados" cuando salgan, y comprobar que salieron en las tres redes.
 2. Los créditos de vidIQ se renuevan el lunes 28 cerca de las 17:20: revisar estadísticas (5 créditos por consulta).
-3. Terminar el mapache versión 2 y programarlo para el martes 29 a las 21:00.
+3. Terminar la muestra en movimiento del expreso.
 
 ## Ideas a futuro
 - Página web donde la gente juegue estos mismos juegos, con botones. Cuando los videos demuestren que funcionan.
