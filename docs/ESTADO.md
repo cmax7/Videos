@@ -27,7 +27,9 @@ Desde el miércoles 30 no hay nada programado. Los archivos finales están en Dr
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
 ## El expreso de medianoche (en muestra)
-- Juego de concentración: contar pasajeros de un tren; suman los que suben y restan los que bajan. Estética y sello APROBADOS por la persona con una imagen el sábado 26 (`engine/expreso/estudio.mjs`). Falta: muestra en movimiento, aprobarla, video final y textos.
+- Juego de concentración: contar pasajeros de un tren; suman los que suben y restan los que bajan. Estética y sello APROBADOS por la persona con una imagen el sábado 26 (`engine/expreso/estudio.mjs`). Muestra en movimiento de 20 s HECHA (inicio, explicación con +1 y -1, estaciones 1 y 2) y enviada: falta que la persona la apruebe. Después: resto del video, frases del cierre, textos y video final.
+- Código: `plan.mjs` (tiempos, cámara y pasajeros), `tren.mjs`, `gente.mjs`, `mundo.mjs`, `scene.mjs`, `audio.py`. Muestra: `ESCALA=.66667 node engine/boceto.mjs expreso` (3 min). Video final estimado: menos de 45 min.
+- Guiños: "Andén 9 ¾" en la estación 1 y "221 B" en la estación 2.
 - Mundo: misterio de los años 20, locomotora negra y dorada, noche nevada, pasajeros con abrigo, sombrero y maleta, inspector con los ojos bajo la gorra.
 - Sello del canal: logo en la placa de la locomotora y en la gorra; contador = reloj de bolsillo con las tres líneas del logo y la bolita coral marcando el tiempo (el mismo en todos los videos desde ahora); bolita coral escondida; mismo "Listo... ¡ya!"; misma tipografía y cierre.
 - Comienzo: "¿Qué tan buena es tu concentración? Cuenta los pasajeros del tren: suma los que suben y resta los que bajan, sin equivocarte. Listo... ¡ya!"
