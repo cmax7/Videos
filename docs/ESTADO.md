@@ -10,14 +10,14 @@ Actualizado: sábado 26 de diciembre de 2026, 22:30 (Chile). Comprobar siempre l
 | Auto amarillo | `engine/` (autos-08) | Publicado |
 | Vasos 1 | `engine/vasos` | Publicado |
 | Sigue el as | `engine/cartas` | Publicado |
-| Ritmo con los pies | `engine/pies` | Programado: sábado 26, 22:00 |
+| Ritmo con los pies | `engine/pies` | Publicado: sábado 26, 22:00 |
 | Sigue al pingüino | `engine/pinguinos` | Programado: domingo 27, 13:00 |
-| Dos tableros de vasos | `engine/dobles` | Programado: domingo 27, 22:00 |
+| Dos tableros de vasos | `engine/dobles` | Programado: domingo 27, 21:00 en Instagram y TikTok. YouTube sigue a las 22:00 (sin créditos): falta que la persona lo cambie en YouTube Studio |
 | Karting neón | `engine/pedales` | En reserva, terminado |
 | Encuentra la N entre las M | `engine/letras` | En reserva, terminado |
 | Números del 1 al 25 | `engine/cerebro` | En reserva, terminado |
 | ¿Qué se robó? (mapache), versión 1 de 43,5 s | commit `ac3269a` | En reserva, terminado. No borrar |
-| ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Muestra en revisión |
+| ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Segunda muestra enviada el sábado 26, 22:05; falta su aprobación |
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
 
 Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
