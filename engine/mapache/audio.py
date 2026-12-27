@@ -15,6 +15,7 @@ def musica(a,b,n,tenso):   # n: corcheas entre a y b, para que cada tramo calce 
     mel=[69,None,72,None,76,75,76,None,69,None,72,None,74,73,74,None]; baj=[45,52,45,52,41,48,40,47]; d=(b-a)/n
     for k in range(n):
         t=a+k*d
+        if q['N2']<=t<q['LLEGA']-.02: continue   # silencio: todo tiembla
         if osc(t): 
             if k%4==0: put(M,pizz(33 if k%8 else 34,.5),t,.20)
             continue
@@ -22,7 +23,7 @@ def musica(a,b,n,tenso):   # n: corcheas entre a y b, para que cada tramo calce 
         m=mel[k%16]
         if m: put(M,pizz(m+(3 if tenso else 0),.32),t,.12,.3*(-1)**k)
         if tenso: put(M,ru(.05,5000,12000)*np.exp(-T(.05)*80),t,.06); k%2==0 and put(M,bum(56,.3),t,.28)
-musica(0,q['ALARMA'],120,0); musica(q['ALARMA'],q['FINAL'],84,1); musica(q['FINAL'],D,46,0)
+musica(0,q['ALARMA'],108,0); musica(q['ALARMA'],q['FINAL'],102,1); musica(q['FINAL'],D,46,0)
 def clic(t): put(F,ru(.05,1200,6000)*np.exp(-T(.05)*90),t,.6); put(F,bum(70,.6),t,.45)
 for a in (q['OSC1'],q['LUZ1'],q['OSC2'],q['LUZ2']): clic(a)
 for t,tipo,d,x in q['S']:   # pasitos y saltos del mapache
@@ -35,9 +36,18 @@ for i,(t,x,y,s_) in enumerate(q['ATERRIZA']): put(F,toc(200+22*(i*5%9)),t-.01,.2
 def golpe(t,g=1): put(F,bum(48,1.3),t,.75*g); put(F,ru(.9,900,9000)*np.exp(-T(.9)*6),t,.16*g); [put(F,camp(m,1.4,3.2),t+.02+k*.05,.09*g,(k-2)*.2) for k,m in enumerate((69,76,81,85,88))]
 C=q['RELOJ'][0]['cae']; put(F,ru(.45,300,5000)*np.linspace(0,1,int(.45*R))**2,C-.29,.26); golpe(C+.16,.8)
 golpe(q['LUZ1'],.8); golpe(q['LUZ2'],.9); golpe(q['LLEGA'],1.0); golpe(q['TECHO0'],.45)
-N2=q['N2']; put(F,aire(.75,300,4200),N2+.05,.34); put(F,bum(62,.7),N2+.12,.5)   # el techo despega...
-t=T(q['LLEGA']-N2-.62); put(F,sg.sosfilt(sg.butter(2,[250/(R/2),3000/(R/2)],'band',output='sos'),rng.normal(size=len(t)))*(t/t[-1])**1.5*.5,N2+.62,.20); [put(F,camp(m,.7,6),N2+.62+k*.12,.07,(-1)**k*.4) for k,m in enumerate((64,67,69,72,76,79,81,84))]; [put(F,ru(.05,2500,9000)*np.exp(-T(.05)*70),N2+.6+k*.06,.07,(-1)**k*.5) for k in range(17)]   # ...y baja con sus cadenas
-pa=q['PARA']; put(F,aire(pa[1]-pa[0],500,3000),pa[0],.10); put(F,ru(.18,400,5000)*np.exp(-T(.18)*22),pa[0]+.05,.22); put(F,camp(88,.7,6),pa[1],.12); put(F,camp(93,.7,6),pa[1]+.08,.10)
+N2,DE,LL=q['N2'],q['DESP'],q['LLEGA']
+def metal(m,d=1.6): t=T(d); f=P(m); x=sum(np.sin(2*np.pi*f*k*t+.3*k)*np.exp(-t*(1.2+.9*k))/k for k in range(1,9)); return x*np.minimum(1,t*45)*np.minimum(1,(d-t)*10)
+t=T(DE-N2); put(F,sg.sosfilt(sg.butter(2,150/(R/2),output='sos'),rng.normal(size=len(t)))*(t/t[-1])**1.3*3.2,N2,.55); [put(F,toc(95+rng.uniform(0,60)),N2+.05+k*.055,.10+.03*k,.7*(-1)**k) for k in range(10)]   # el temblor crece
+put(F,aire(.8,300,4200),DE-.06,.42); put(F,bum(44,1.5),DE,.95); put(F,ru(.9,200,5000)*np.exp(-T(.9)*5),DE,.30); [put(F,metal(m,1.2),DE+.12,.10,(k-1.5)*.2) for k,m in enumerate((45,57,64,69))]   # el techo sale disparado y golpea el "Nivel 2"
+t=T(LL-DE-.5); put(F,sg.sosfilt(sg.butter(2,[250/(R/2),3000/(R/2)],'band',output='sos'),rng.normal(size=len(t)))*(t/t[-1])**1.6*.5,DE+.5,.26); [put(F,camp(m,.7,6),DE+.5+k*.14,.08,(-1)**k*.4) for k,m in enumerate((64,67,69,72,76,79,81,84))]; [put(F,ru(.05,2500,9000)*np.exp(-T(.05)*70),DE+.5+k*.065,.08,(-1)**k*.5) for k in range(18)]   # baja con sus cadenas
+put(F,bum(36,2.0),LL,1.0); put(F,ru(1.3,60,2200)*np.exp(-T(1.3)*4),LL,.45); [put(F,metal(m,2.2),LL+.01,.13,(k-2)*.18) for k,m in enumerate((45,57,61,64,69,73))]   # cae con todo su peso
+[put(F,camp(m,.9,5),q['PARA'][1]+.06+i*.16,.15,(i-1.5)*.3) for i,m in enumerate((76,81,85,88))]   # los cuatro nuevos, uno por uno
+t=T(.55); put(F,np.sin(2*np.pi*np.cumsum(1500+3800*(t/.55)**2)/R)*np.minimum(1,t*30)*np.minimum(1,(.55-t)*60),q['FOTO']-.57,.035); put(F,ru(.05,1500,9000)*np.exp(-T(.05)*80),q['FOTO'],.9); put(F,toc(320),q['FOTO']+.005,.6); put(F,ru(.06,900,7000)*np.exp(-T(.06)*70),q['FOTO']+.09,.6); put(F,ru(1.0,2000,9000)*np.exp(-T(1.0)*7),q['FOTO']+.01,.16); t=T(.34); put(F,ru(.34,300,1800)*(.6+.4*np.sign(np.sin(2*np.pi*46*t)))*np.sin(np.pi*t/.34)**.5,q['FOTO']+.14,.10)   # carga del flash, disparo y la foto que sale
+put(F,camp(93,.5,9),3.18,.12); put(F,camp(97,.5,9),3.25,.08); put(F,ru(.16,300,2500)*np.exp(-T(.16)*20),2.44,.25); put(F,ru(.12,300,2500)*np.exp(-T(.12)*24),2.62,.18)   # el guino y la bolsa
+for fi in (q['FIN1'],q['FINAL']):   # latido
+    for e in (3,2,1.5,1,.5): put(F,bum(50,.22),fi-e,.55); put(F,bum(46,.22),fi-e+.16,.38)
+pa=q['PARA']; put(F,aire(pa[1]-pa[0],500,3000),pa[0],.10); put(F,ru(.18,400,5000)*np.exp(-T(.18)*22),pa[0]+.05,.22); put(F,toc(210),pa[1]-.02,.35)
 put(F,aire(.5,300,4000),q['TD']+.55,.16)
 for t in (.5,1.0,1.7,2.6,3.5): put(F,ru(.5,500,7000)*np.exp(-T(.5)*9),q['SALE'][1]+.5+t,.10,.6*np.sin(t*4)); put(F,bum(75,.4),q['SALE'][1]+.5+t,.16)
 for k,n in ((q['RELOJ'][0],6),(q['RELOJ'][2],5)): [put(F,toc(480 if i%2 else 400),k['ini']+i,.12+.05*(i>=n-3)) for i in range(n)]

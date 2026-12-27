@@ -4,8 +4,9 @@
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
 export const VIDEO = { id: 'mapache-02', titulo: '¿Qué tan buena es tu memoria?' };
 export const CO = 1.92, FI = 1.86, NF = 4, AN = 3 * CO + .16, AL = NF * FI + .16, PISO = -AL / 2 - .52, TECHO = AL / 2 + .40, SU = r => (1.5 - r) * FI - FI / 2 + .08, ZJ = -.52, ZR = .22, SUE = PISO + .07;
-export const MEM1 = 5.3, OSC1 = 11.3, LUZ1 = 14.0, FIN1 = 24.2, N2 = 27.2, ALARMA = 30.5, MEM2 = 31.6, OSC2 = 36.6, LUZ2 = 38.2, FINAL = 44.4, SALE = [25.05, 45.70], COMENTA = 47.6, MANDA = 50.5, SIGUE = 52.85, TD = 54.4, DUR = 55.9;
-export const ROBO = ['trompo', 'corona'], TOMA = [OSC1 + 2.02, OSC2 + .82], GUARDA = 26.55;   // GUARDA: el trompo vuelve a la bolsa
+export const MEM1 = 6.5, OSC1 = 12.5, LUZ1 = 15.2, FIN1 = 20.4, N2 = 23.4, ALARMA = 27.5, MEM2 = 28.6, OSC2 = 35.6, LUZ2 = 37.2, FINAL = 44.4, SALE = [FIN1 + .85, FINAL + 1.30], COMENTA = 47.6, MANDA = 50.5, SIGUE = 52.85, TD = 54.4, DUR = 55.9;
+export const FOTO = 4.72;   // "memoria fotografica": el mapache dispara la camara y la repisa queda dentro de una foto
+export const ROBO = ['trompo', 'corona'], TOMA = [OSC1 + 2.02, OSC2 + .82], GUARDA = FIN1 + 2.35;   // GUARDA: el trompo vuelve a la bolsa
 // filas de arriba (0, la repisa que llega en el nivel 2) a abajo (3)
 export const NUE = ['tren', 'hongo', 'cubo', 'cactus'];
 export const L = [
@@ -21,13 +22,15 @@ const az = (i, s = 0) => { const x = Math.sin(i * 91.7 + 3.1 + s * 17.3) * 43758
 export const CAMB = [[OSC1 + .28, LUZ1 - .04, 0, 1, 5.2, 2.45, PISO + 1.3, 1.5], [OSC2 + .12, LUZ2 - .03, 2, 3, 8, 2.7, PISO + 1.3, 2.9], [TD, DUR + 2.25, 3, 0, 3.5, 2.55, PISO + 2.6, 1.0]];
 export const BOLSA = [-.20, SUE + .90, 3.15], MUESTRA = [BOLSA, [.55, SUE + 1.75, 2.9]];   // al final, el trompo sale de la bolsa y la corona, de la cabeza
 // nivel 2: el techo sube, vuelve con la repisa nueva debajo y encaja; al cerrar el bucle hace lo contrario
-export const LLEGA = N2 + 1.6, PARA = [N2 + .95, N2 + 2.3], ALTO = 12;
-const encaja = (u, de, a) => u < .82 ? lerp(de, a + .42, 1 - (1 - u / .82) ** 2.6) : lerp(a + .42, a, ((u - .82) / .18) ** 2), rebote = e => e > 0 && e < .6 ? .10 * Math.exp(-e * 9) * Math.abs(Math.sin(e * 17)) : 0;
+// N2: todo tiembla y el mapache se asusta; DESP: el techo sale disparado; LLEGA: la repisa nueva cae con todo su peso
+export const DESP = N2 + .62, LLEGA = N2 + 2.40, PARA = [N2 + 1.60, N2 + 3.0], ALTO = 12;
+export const BRILLA = i => PARA[1] + .06 + i * .16;   // los cuatro nuevos saludan uno por uno
+const encaja = (u, de, a) => u < .82 ? lerp(de, a + .95, 1 - (1 - u / .82) ** 2.4) : lerp(a + .95, a, ((u - .82) / .18) ** 2), rebote = e => e > 0 && e < .6 ? .10 * Math.exp(-e * 9) * Math.abs(Math.sin(e * 17)) : 0;
 const CIERRA = [TD + .60, TD + 1.10, DUR + .42]; export const TECHO0 = CIERRA[2] - DUR;
 export function copa(t) { if (t < 2) t += DUR; if (t >= CIERRA[1]) { const u = cl((t - CIERRA[1]) / (CIERRA[2] - CIERRA[1])); return { y: encaja(u, ALTO, -FI) + rebote(t - CIERRA[2]), mod: false, viaja: u < 1 }; } if (t >= CIERRA[0]) return { y: ALTO * ((t - CIERRA[0]) / .5) ** 2, mod: true, viaja: true };
-  const a = N2 + .12, b = a + .5; if (t < a) return { y: -FI, mod: false, viaja: false }; if (t < b) return { y: -FI + (ALTO + FI) * ((t - a) / .5) ** 2, mod: false, viaja: true }; const u = cl((t - b) / (LLEGA - b)); return { y: encaja(u, ALTO, 0) + rebote(t - LLEGA), mod: true, viaja: u < 1 }; }
+  const a = DESP, b = a + .5; if (t < a) return { y: -FI, mod: false, viaja: false }; if (t < b) return { y: -FI + (ALTO + FI) * ((t - a) / .5) ** 2, mod: false, viaja: true }; const u = cl((t - b) / (LLEGA - b)); return { y: encaja(u, ALTO, 0) + rebote(t - LLEGA), mod: true, viaja: u < 1 }; }
 // el que llega en paracaidas: baja balanceandose por delante y se mete en el espacio libre
-export function baja(n, t) { const B = lugar(2, n); if (n !== 'cactus') return t < N2 + .62 ? null : [B[0], B[1] + copa(t).y, B[2]]; const u = (t - PARA[0]) / (PARA[1] - PARA[0]); if (u < 0) return null; const v = cl(u / .74), w = sm((u - .70) / .30); return [B[0] + 1.5 * (1 - v) * Math.cos(v * 7) * (1 - w), lerp(lerp(8.6, B[1] + .34, 1 - (1 - v) ** 1.7), B[1], w), lerp(2.3, B[2], w)]; }
+export function baja(n, t) { const B = lugar(2, n); if (n !== 'cactus') return t < DESP + .5 ? null : [B[0], B[1] + copa(t).y, B[2]]; const u = (t - PARA[0]) / (PARA[1] - PARA[0]); if (u < 0) return null; const v = cl(u / .74), w = sm((u - .70) / .30); return [B[0] + 1.5 * (1 - v) * Math.cos(v * 7) * (1 - w), lerp(lerp(8.6, B[1] + .34, 1 - (1 - v) ** 1.7), B[1], w), lerp(2.3, B[2], w)]; }
 const VU = 2.9;   // hasta aqui dura, ya empezado el video, el torbellino que viene del final
 export function vuelo(n, k) { const i = NOM.indexOf(n), [a, b] = CAMB[k], L_ = b - a, s = a + az(i, k) * Math.min(.45, L_ * .14), nue = k === 2 && NUE.includes(n), e = nue ? DUR + .10 + .25 * az(i, 7) : b - az(i, k + 9) * Math.min(1.25, L_ * .32), o = Math.min(.62, (e - s) * .42); return { s, e, o, i }; }
 export function gira(n, k, t) { const { i } = vuelo(n, k), [a, , , , v, r, y0, y1] = CAMB[k], g = i * 2.39996 + v * (t - a), q = (i * .618) % 1; return [r * (.80 + .2 * az(i, 3)) * Math.cos(g), lerp(y0, y1, q) + .26 * Math.sin(t * 2.2 + i), 2.95 + 1.45 * Math.sin(g)]; }
@@ -46,11 +49,11 @@ export const ATERRIZA = [...CAMB.flatMap(([, , , y], k) => NOM.filter(n => lugar
 // recorrido del mapache: tramos camina / corre / salta / quieto, con posiciones [x, y, z]. cua: 1 en cuatro patas, 0 de pie
 const F = (x, z = 2.4) => [x, SUE, z], R = (x, r) => [x, SU(r), ZR];
 const T = (a, b, tipo, p, q, o = {}) => ({ a, b, tipo, p, q, cua: 1, alto: .9, ...o }), d = (t0, l) => l.map(([a, b, ...r]) => T(t0 + a, t0 + b, ...r));
-export const LLEGO = 1.62, PIE = 2.16;   // llega caminando al centro, mira y parpadea; de pie, muestra la bolsa
+export const LLEGO = 1.55, PIE = 2.02, VETE = 5.02;   // llega caminando al centro, mira y parpadea; de pie, muestra la bolsa, guina un ojo y dispara la foto
 const ZE = 3.1, entra = t0 => T(t0 - .64, t0 + LLEGO, 'camina', F(-3.54, ZE), F(0, ZE)), Z9 = 2.9;
-export const CAM = [entra(0), T(LLEGO, PIE, 'quieto', F(0, ZE), F(0, ZE), { yaw: 0, gira: .36 }), T(PIE, 4.12, 'quieto', F(0, ZE), F(0, ZE), { cua: 0, yaw: 0, gira: .34, bolsa: 1 }), T(4.12, 5.0, 'corre', F(0, ZE), F(4.9, ZE)),
+export const CAM = [entra(0), T(LLEGO, PIE, 'quieto', F(0, ZE), F(0, ZE), { yaw: 0, gira: .36 }), T(PIE, VETE, 'quieto', F(0, ZE), F(0, ZE), { cua: 0, yaw: 0, gira: .34, bolsa: 1 }), T(VETE, VETE + .8, 'corre', F(0, ZE), F(4.9, ZE)),
   ...d(OSC1, [[.12, .52, 'corre', F(4.6), F(2.4)], [.52, .92, 'salta', F(2.4), R(1.15, 3)], [.92, 1.30, 'corre', R(1.15, 3), R(-1.0, 3)], [1.30, 1.68, 'salta', R(-1.0, 3), R(.45, 2), { alto: .8 }], [1.68, 1.92, 'corre', R(.45, 2), R(1.55, 2)], [1.92, 2.12, 'quieto', R(1.55, 2), R(1.55, 2), { yaw: 1.2 }], [2.12, 2.47, 'salta', R(1.55, 2), F(3.2), { alto: .5 }], [2.47, 2.70, 'corre', F(3.2), F(4.9)]]),
-  T(FIN1 - .40, FIN1 + .22, 'corre', F(4.9, Z9), F(.55, Z9)), T(FIN1 + .22, N2 - .02, 'quieto', F(.55, Z9), F(.55, Z9), { cua: 0, yaw: -.10, final: 1, k: 0 }), T(N2 - .02, N2 + .66, 'corre', F(.55, Z9), F(5.2, Z9)),
+  T(FIN1 - .40, FIN1 + .22, 'corre', F(4.9, Z9), F(.55, Z9)), T(FIN1 + .22, DESP - .05, 'quieto', F(.55, Z9), F(.55, Z9), { cua: 0, yaw: -.10, final: 1, k: 0 }), T(DESP - .05, DESP + .58, 'corre', F(.55, Z9), F(5.2, Z9)),
   ...d(OSC2, [[.04, .24, 'corre', F(-5.2), F(-2.9)], [.24, .52, 'salta', F(-2.9), R(-.5, 3)], [.52, .76, 'salta', R(-.5, 3), R(1.2, 2), { alto: .6 }], [.76, .92, 'corre', R(1.2, 2), R(1.6, 2)], [.92, 1.22, 'salta', R(1.6, 2), F(3.3), { alto: .5 }], [1.22, 1.46, 'corre', F(3.3), F(5.6)]]),
   T(FINAL + .05, FINAL + .60, 'corre', F(5.0, Z9), F(.55, Z9)), T(FINAL + .60, TD + .28, 'quieto', F(.55, Z9), F(.55, Z9), { cua: 0, yaw: -.10, final: 1, k: 1 }),
   T(TD + .28, DUR - .68, 'corre', F(.55, Z9), F(5.0, Z9)), entra(DUR)];
@@ -64,5 +67,5 @@ export const RELOJ = [{ cae: MEM1 - 1.02, ini: MEM1, fin: OSC1 }, { ini: LUZ1 + 
 export const RELAMPAGO = [OSC1 + .62, OSC1 + 1.60, OSC2 + .50, OSC2 + 1.12];
 export const oscuro = t => { const e = (a, b) => t < a || t > b + .16 ? 0 : t < b ? sm((t - a) / .06) : (Math.sin((t - b) * 95) > .1 ? .55 : 0); return Math.max(e(OSC1, LUZ1), e(OSC2, LUZ2)); };
 export const alarma = t => sm((t - ALARMA) / .12) * (1 - sm((t - FINAL) / .5));
-export const VOZ = [['hook1', .10], ['hook2', 1.55], ['memo', MEM1 + .10], ['que', LUZ1 + .18], ['trompo', SALE[0] + .12], ['nivel', N2 + .10], ['alarma2', ALARMA + .28], ['otra', LUZ2 + .15], ['corona2', SALE[1] + .18], ['comenta', COMENTA], ['manda', MANDA], ['sigue', SIGUE]];
+export const VOZ = [['hook1', .10], ['hook2', 1.55], ['memo', MEM1 + .10], ['que', LUZ1 + .18], ['trompo', SALE[0] + .12], ['nivel', N2 + .55], ['alarma', ALARMA + .22], ['otra', LUZ2 + .15], ['corona', SALE[1] + .18], ['comenta', COMENTA], ['manda', MANDA], ['sigue', SIGUE]];
 export const plan = () => ({ dur: DUR });

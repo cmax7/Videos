@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: sábado 26 de diciembre de 2026, 21:20 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: sábado 26 de diciembre de 2026, 22:30 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -29,10 +29,11 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 
 ## El mapache, versión 2 (pedida el sábado 26 en la noche)
 - La persona pidió una versión nueva sin borrar la anterior. Primero muestra; NO hacer el video final, publicar ni programar hasta que la apruebe.
-- Robo 1: 9 juguetes (3 x 3), 6 s; apagón; 8 juguetes, 10 s para responder; el mapache muestra el trompo enseguida.
+- Robo 1: 9 juguetes (3 x 3), 6 s; apagón; 8 juguetes, 5 s para responder; el mapache muestra el trompo enseguida.
 - Nivel 2: el techo despega y baja con una repisa nueva ya puesta (tren, hongo y cubo) y el cactus llega en paracaídas al espacio libre. Los 8 no se mueven. Un segundo para mirar y suena la alarma.
-- Robo 2: 12 juguetes (3 x 4), 5 s; apagón; 11 juguetes, 6 s; se revela solo la corona. Cierre igual.
+- Robo 2: 12 juguetes (3 x 4), 7 s; apagón; 11 juguetes, 7 s; se revela solo la corona. Cierre igual.
 - Inicio: el mapache entra caminando en cuatro patas, mira, parpadea y muestra la bolsa al decir "se robó este mapache". Marcador "Robo 1 de 2" y "Robo 2 de 2". El cronómetro grande cae arriba y no tapa la repisa. En la alarma el rojo queda en el cielo, no en los juguetes.
+- Segunda muestra (cambios pedidos): zoom al mapache, que muestra la bolsa, se mueve y guiña un ojo; en "memoria fotográfica" dispara una cámara y la repisa queda dentro de una foto; al pasar al nivel 2 todo tiembla, el mapache se asusta, el techo sale disparado, golpea un "Nivel 2" gigante y la repisa cae con peso; voz nueva con emoción y latido en los últimos 3 segundos.
 - Si se aprueba: actualizar los textos (hoy dicen 15 juguetes) y volver a pedir permiso para programar.
 
 ## El mapache, versión 1 (terminado el sábado 26)

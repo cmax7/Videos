@@ -36,6 +36,8 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 - **Cada momento importante tiene su espectáculo:** reloj que cae, revelación, cambio de mitad y final, con objetos 3D de oro, ondas, chispas, polvo de luz, haces y temblores.
 - **El cambio de mitad transforma el escenario entero,** no solo la luz.
 - **Personaje con actuación:** gestos, sorpresa y travesura.
+- **Contexto y emoción, no solo estética:** cada escena representa lo que se está diciendo y lo que la persona debería sentir en ese momento (intriga, sorpresa, susto, urgencia, triunfo), para que se sienta dentro. Toda frase con peso tiene su gancho visual (ejemplo: "memoria fotográfica" = el mapache dispara una cámara y la repisa queda dentro de una foto). Imagen, voz, sonido y cámara cuentan lo mismo a la vez.
+- **Los momentos grandes tienen peso:** se preparan (temblor, silencio), golpean y dejan consecuencia. La voz ahí va con emoción de verdad, nunca plana.
 - **El espectáculo nunca tapa el juego:** al buscar o memorizar, todo se lee limpio.
 
 ## Voz
