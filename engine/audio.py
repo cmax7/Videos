@@ -100,7 +100,24 @@ for b0 in [b for b in T['beats'] if b['b'] == 0]:
                 if q < hueco: put('pad', stab(ch, round(s16 * 1.9, 4), int(2200 + 3800 * I)), t + q * s16, .34 + .16 * I)
         if ult:
             for q in range(8, 14): put('drum', C, t + q * s16, .2 + .05 * (q - 8)); put('drum', C, t + (q + .5) * s16, .12 + .04 * (q - 8))
-    if fase == 'intro':   # salida: latido, bajo lejano y melodia apenas insinuada
+    if fase == 'intro' and AUTOS and T.get('portal'):   # comienzo con ritmo propio desde el primer cuadro; crece por compas y calla justo antes del "ya"
+        n = 1 if bucle else bar; fin = bar == b0['bars'] - 1 and not bucle; corte = 14 if fin else 99
+        for q in range(16):
+            if q >= corte: continue
+            x = t + q * s16
+            if q % 4 == 0 or q == 14 or (n >= 2 and q == 6): put('drum', K, x, .85 if q % 4 == 0 else .5); kicks.append(x)
+            if q in (4, 12): put('drum', C, x, .5)
+            if q % 4 == 2: put('drum', H2, x, .3, .15)
+            put('drum', H1, x, (.24 if q % 2 == 0 else .14), -.3 if q % 4 < 2 else .3)
+        for q, d, o in [(0, 3, 0), (3, 3, 0), (6, 2, 12), (8, 3, 0), (11, 3, 0), (14, 2, 7)]:
+            if q < corte: put('bass', bass(root + o, round(d * s16 * .94, 4), 3.), t + q * s16, .55)
+        for q, g in enumerate(RIFF[bar % 2]):
+            if g is not None and q < corte: put('lead', bell(nota(g + gd) + up), t + q * s16, .36, .12 * (-1) ** q); put('lead', bell(nota(g + gd) + up), t + (q + 3) * s16, .08, .5 * (-1) ** q)
+        for q in (2, 6, 10, 14):
+            if q < corte: put('pad', stab(ch, round(s16 * 1.9, 4), 3200), t + q * s16, .3)
+        if fin:
+            for q in range(8, 14): put('drum', C, t + q * s16, .12 + .05 * (q - 8))
+    elif fase == 'intro':   # salida: latido, bajo lejano y melodia apenas insinuada
         for q in range(4): put('drum', K, t + q * B, .55); put('drum', K, t + (q + .3) * B, .3)
         for q, g in enumerate(RIFF[bar % 2]):
             if g is not None: put('lead', bell(nota(g + gd) + up), t + q * s16, .3)
@@ -199,7 +216,7 @@ mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * 
 # la musica empieza baja y apagada, y se abre poco a poco
 seg = {(s['fase'], i): s for i, s in enumerate(T['rounds'][0]['segs'])}; mz = [s for s in T['rounds'][0]['segs'] if s['fase'] == 'mix']; ts = np.arange(N) / SR
 px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['rounds'][0]['reveal'] + 1.2, next((c['a'] for c in T['rounds'][0]['cues'] if c['a'] > T['rounds'][0]['reveal'] + .1), T['bucle'] - 1), T['bucle'], T['bucle'] + .3, T['bucle'] + 1.9, T['duration'] - .1]
-nivel = np.interp(ts, px, [.30, .42, .50,] + [.54, .72, .8, .92, .92, .5, .5, .62, .45, .30] if T.get('portal') else [.13, .24, .42, .54, .72, .8, .92, .92, .5, .5, .62, .45, .13]) * (.62 if JUEGO == 'dobles' else 1); brillo = np.interp(ts, px, [.10, .22, .40, .5, .92, 1, 1, 1, .8, .8, .85, .4, .10] if T.get('portal') else [0, .06, .22, .5, .92, 1, 1, 1, .8, .8, .85, .4, 0])[:, None]
+nivel = np.interp(ts, px, [.62, .66, .66,] + [.66, .74, .8, .92, .92, .5, .5, .62, .62, .62] if T.get('portal') else [.13, .24, .42, .54, .72, .8, .92, .92, .5, .5, .62, .45, .13]) * (.62 if JUEGO == 'dobles' else 1); brillo = np.interp(ts, px, [.70, .78, .80, .80, .92, 1, 1, 1, .8, .8, .85, .75, .70] if T.get('portal') else [0, .06, .22, .5, .92, 1, 1, 1, .8, .8, .85, .4, 0])[:, None]
 mus = (filt(mus, 420, o=2) * (1 - brillo) * 1.15 + mus * brillo) * nivel[:, None]
 mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .8 * va)[:, None]
 def sobre(m):  # dB de la voz sobre la musica, en la banda donde se entiende el habla
@@ -209,7 +226,7 @@ def sobre(m):  # dB de la voz sobre la musica, en la banda donde se entiende el 
 if VOZ != 'no':  # cada frase baja la musica lo justo para entenderse; en el cierre, mas
     C = [c for r in T['rounds'] for c in r['cues']]; antes = sobre(mus * vd)
     for k, (c, d) in enumerate(zip(C, antes)):
-        falta = min(9, max(0, (11 if c['a'] > T['rounds'][0]['reveal'] + .5 else 6) - d)); i, j = dicho[k]; m = np.zeros(N); m[max(0, i - int(.05 * SR)):j + int(.05 * SR)] = 1
+        falta = min(9, max(0, (11 if c['a'] > T['rounds'][0]['reveal'] + .5 else 9 if c.get('w') else 6) - d)); i, j = dicho[k]; m = np.zeros(N); m[max(0, i - int(.05 * SR)):j + int(.05 * SR)] = 1
         vd = vd * (10 ** (-falta * sg.sosfiltfilt(sg.butter(1, 5, fs=SR, output='sos'), m).clip(0, 1) / 20))[:, None]
     print('antes de ajustar:', ' '.join(f'{d:.1f}' for d in antes)); print('voz sobre musica (dB):', ' '.join(f"{c['di'][:12]}={d:.1f}" for c, d in zip([c for r in T['rounds'] for c in r['cues']], sobre(mus * vd))))
 mx = filt(mus * vd + bus['voz'] * 1.0, 32, 'high'); mx = np.tanh(mx * .82)

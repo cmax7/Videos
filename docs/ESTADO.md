@@ -28,7 +28,7 @@ Desde el miércoles 30 a las 21:00 no hay nada programado. Los archivos finales 
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
 ## Autos 09 (en producción desde el domingo 27)
-- **Seguir DOS autos (rojo y amarillo a la vez).** Misma estética de neón de autos 07 y 08, mejorada. Estética y gancho APROBADOS el domingo 27. Muestra 1 rechazada; muestra 2 enviada el mismo día, ESPERA APROBACIÓN. Pedido de la persona, a mantener en todo el video: difuminado de los bordes casi nulo, flechas a los dos autos durante la pregunta, poco reflejo en el suelo, 20% menos de brillo de neón y 20% más de claridad, con los autos resaltando por contraste y no por brillo.
+- **Seguir DOS autos (rojo y amarillo a la vez).** Misma estética de neón de autos 07 y 08, mejorada. Estética y gancho APROBADOS el domingo 27. Muestra 1 rechazada; muestra 2 enviada el mismo día, ESPERA APROBACIÓN. Pedido de la persona, a mantener en todo el video: difuminado de los bordes casi nulo, flechas a los dos autos durante la pregunta, poco reflejo en el suelo, 20% menos de brillo de neón y 20% más de claridad, con los autos resaltando por contraste y no por brillo. Muestra 3: música con ritmo desde el primer segundo (pedido de la persona).
 - Código: `engine/plan.mjs` (A9, `duo`), `engine/pro.mjs` (autos, avenida, asfalto, portal "SIN COLOR", sello). Voz: `engine/autos-09.json`.
 - Muestra: `VIDEO=autos-09 python3 engine/audio.py out/autos-09.wav Achird` y luego `VIDEO=autos-09 ESCALA=.66667 node engine/render.mjs muestra 0 13.2`. Midió 146 ms por cuadro.
 - Falta: túnel, costa y tormenta al nivel de la ciudad, revelación de los dos números, cierre con "Comenta", voz del resto, bucle y revisar todo. Hueco pensado: miércoles 30, 21:00.
