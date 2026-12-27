@@ -1,6 +1,6 @@
-// Comprueba el juego: la cuenta da 5 y 8, quien baja habia subido, nadie se atraviesa, las puertas estan abiertas al pasar, las respuestas se leen y el bucle cierra.
+// Comprueba el juego: la cuenta da 8, quien baja habia subido, nadie se atraviesa, las puertas estan abiertas al pasar, las respuestas se leen y el bucle cierra.
 import * as P from './plan.mjs'; let mal = 0; const ok = (c, m) => { console.log(c ? 'OK   ' : 'MAL  ', m); if (!c) mal++; };
-const cu = [0, 1, 2, 3, 4, 5, 6].map(k => P.GENTE.filter(g => g[0] <= k).reduce((a, g) => a + g[1], 0)); ok(cu.join() === '0,3,4,5,7,6,8', 'cuenta tras cada estacion: ' + cu.join(' ')); ok(P.PREG[0].cu === cu[3] && P.PREG[1].cu === cu[6], 'las respuestas 5 y 8 salen de la cuenta'); ok(P.abordo(3).length === 5 && P.abordo(6).length === 8, 'pasajeros en las ventanas: 5 y 8');
+const cu = [0, 1, 2, 3, 4, 5, 6].map(k => P.GENTE.filter(g => g[0] <= k).reduce((a, g) => a + g[1], 0)); ok(cu.join() === '0,3,4,5,7,6,8', 'cuenta tras cada estacion: ' + cu.join(' ')); ok(P.PREG.length === 1 && P.PREG[0].cu === cu[6] && P.PREG[0].est === 6, 'la respuesta 8 sale de la cuenta'); ok(P.abordo(6).length === 8, 'pasajeros en las ventanas: 8');
 { let b = true; const S = new Set(); for (const [, tp, , , r] of [...P.GENTE].sort((a, b) => a[2] - b[2])) { if (tp > 0) { if (S.has(r)) b = false; S.add(r); } else { if (!S.has(r)) b = false; S.delete(r); } } ok(b, 'quien baja habia subido antes, y nadie sube dos veces seguidas'); }
 ok(P.GENTE.every(g => g[2] > P.LLEGA[g[0]] + .15 && g[2] < P.CIERRA[g[0]]), 'todos cruzan con el tren detenido');
 // choques entre personas (se recalcula la ruta igual que en scene.mjs)

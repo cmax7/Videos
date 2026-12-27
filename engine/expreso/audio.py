@@ -12,9 +12,9 @@ def toc(f=230): t=T(.14); return np.sin(2*np.pi*(f*t+1.4*(1-np.exp(-t*60))))*np.
 def aire(d,a=400,b=5000): return ru(d,a,b)*np.sin(np.pi*np.linspace(0,1,int(d*R)))**2
 def cuerda(m,d,at=.5): t=T(d); f=P(m); x=sum(np.sin(2*np.pi*f*k*t*(1+e)+k+2*e*900+.25*np.sin(2*np.pi*5.1*t+k))/k**1.5 for k in range(1,9) for e in(-.0015,.0015)); return x*np.minimum(1,t/at)*np.minimum(1,(d-t)/.5)*.5
 # ---- musica: vals de misterio, pizzicato y celesta (la menor), 3 tiempos
-be=DU/168; AC=[(45,(60,64)),(45,(60,64)),(41,(57,60)),(41,(57,60)),(38,(57,62)),(38,(57,65)),(40,(56,62)),(40,(56,64))]; ME=[76,None,75,76,None,72,69,None,72,77,None,76,74,None,73,74,None,77,76,None,74,71,None,68]
-TO=lambda t:34<t<49.2; CALLA=lambda t:any(g['cae']-.1<t<g['num'] for g in q['PREG'])
-for k in range(168):
+be=DU/144; AC=[(45,(60,64)),(45,(60,64)),(41,(57,60)),(41,(57,60)),(38,(57,62)),(38,(57,65)),(40,(56,62)),(40,(56,64))]; ME=[76,None,75,76,None,72,69,None,72,77,None,76,74,None,73,74,None,77,76,None,74,71,None,68]
+TO=lambda t:27<t<42.2; CALLA=lambda t:any(g['cae']-.1<t<g['num'] for g in q['PREG'])
+for k in range(144):
     c,s=divmod(k,3); ba,ar=AC[c%8]; t=k*be; j=t>q['YA']; tm=TO(t); ca=.35 if CALLA(t) else 1
     if s==0: put(M,pizz(ba,.9),t,.34*ca); put(M,cuerda(ba+12,be*3+.4),t,.035,-.3); put(M,cuerda(ar[1],be*3+.4),t,.026,.3)
     else: [put(M,pizz(n,.4),t,.10*ca,(-.25,.25)[i]) for i,n in enumerate(ar)]
@@ -37,7 +37,7 @@ for k,l in enumerate(q['LLEGA']):   # frenos, golpe y vapor
     dd=1.0; t=T(dd); fr=2350-500*(t/dd); x=np.sin(2*np.pi*np.cumsum(fr)/R+2.5*np.sin(2*np.pi*31*t))*.5+ru(dd,1800,5200)*.6; put(F,x*np.minimum(1,t*5)*np.minimum(1,(dd-t)*9),l-dd,.055); put(F,bum(46,.9),l,.55); put(F,toc(95),l,.4); vapor(l)
     put(F,ru(.30,300,2200)*np.sin(np.pi*T(.30)/.30),l+.03,.12); put(F,toc(180),l+.33,.30)
 for c,s in zip(q['CIERRA'],q['SALE']): put(F,ru(.30,300,2200)*np.sin(np.pi*T(.30)/.30),c,.10); put(F,toc(150),c+.33,.32); vapor(s,1.1,.22)
-silbato(q['YA']+.02,1.15,.17); put(F,bum(42,1.3),q['YA'],.9); vapor(q['YA'],1.5,.30); silbato(q['SALE'][1]+.05,.5,.07); silbato(q['SALE'][2]+.05,.5,.07); silbato(32.55,1.0,.13); silbato(40.1,.5,.07); silbato(45.0,.5,.07); silbato(57.35,.9,.11); silbato(.02,.5,.05)
+silbato(q['YA']+.02,1.15,.17); put(F,bum(42,1.3),q['YA'],.9); vapor(q['YA'],1.5,.30); silbato(q['SALE'][1]+.05,.5,.07); silbato(q['SALE'][2]+.05,.5,.07); silbato(25.55,1.0,.13); silbato(33.1,.5,.07); silbato(38.0,.5,.07); silbato(50.35,.9,.11); silbato(.02,.5,.05)
 for m,g in((64,.10),(69,.12),(76,.13)): put(F,camp(m,1.8,2.4),q['YA']+.03,g)
 # ---- pasajeros: pasos y una campanita distinta si sube o baja
 for k,tp,tc,*_ in q['GENTE']:
@@ -47,9 +47,9 @@ for i in range(2,8): put(F,toc(520 if i%2 else 430),6.9+i*.15,.07)   # tic tac d
 for t in(3.70,4.62,5.76): put(F,aire(.24,600,5000),t-.10,.12)
 # ---- tunel, tormenta y truenos
 tn=np.arange(N)/R; en=lambda a,b,s:np.clip((tn-a)/s,0,1)*np.clip((b-tn)/s,0,1)
-y=lazo(45,260); F[:N]+=(y/abs(y).max()*en(33.0,35.3,.35)*.75)[:,None]; y=lazo(500,1500); F[:N]+=(y/abs(y).max()*en(34.6,57.3,1.0)*(.55+.45*np.sin(tn*1.1)*np.sin(tn*.37))*.15)[:,None]
+y=lazo(45,260); F[:N]+=(y/abs(y).max()*en(26.0,28.3,.35)*.75)[:,None]; y=lazo(500,1500); F[:N]+=(y/abs(y).max()*en(27.6,50.3,1.0)*(.55+.45*np.sin(tn*1.1)*np.sin(tn*.37))*.15)[:,None]
 for r_ in q['RAYOS']:
-    t=T(2.6); g=.55 if 36<r_<47 else .75; put(F,ru(.16,900,9000)*np.exp(-T(.16)*26),r_+.03,.30*g); put(F,ru(2.6,35,240)*np.exp(-t*1.5)*(.7+.3*np.sin(t*17+4*np.sin(t*5))),r_+.06,.75*g,.3*np.sin(r_*9))
+    t=T(2.6); g=.55 if 29<r_<40 else .75; put(F,ru(.16,900,9000)*np.exp(-T(.16)*26),r_+.03,.30*g); put(F,ru(2.6,35,240)*np.exp(-t*1.5)*(.7+.3*np.sin(t*17+4*np.sin(t*5))),r_+.06,.75*g,.3*np.sin(r_*9))
 # ---- preguntas: el reloj cae, cuenta, y una campana por pasajero en su ventana
 ES=[69,71,72,74,76,79,81,84]
 for G in q['PREG']:
@@ -66,7 +66,7 @@ for G in q['PREG']:
 c=q['COMENTA']
 for i in range(7): put(F,toc(900+60*(i%3)),c+.44+i*.125,.06)
 put(F,camp(88,.5,8),c+1.55,.09); put(F,aire(.4,700,6000),q['MANDA']+.62,.14); [put(F,camp(m,.6,7),q['MANDA']+1.12+i*.06,.08) for i,m in enumerate((81,85,88))]; put(F,toc(600),q['SIGUE']+.74,.30); [put(F,camp(m,.9,5),q['SIGUE']+.78+i*.07,.09) for i,m in enumerate((81,88))]
-for t in(33.9,q['COMENTA'],q['MANDA'],q['SIGUE']): put(F,aire(.24,600,5000),t-.10,.10)
+for t in(26.9,q['COMENTA'],q['MANDA'],q['SIGUE']): put(F,aire(.24,600,5000),t-.10,.10)
 for n_,s in q['VOZ']:
     r,x=wf.read(f'{A}/../../voces/Achird/expreso-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s); print(n_,round(s,2),round(s+len(x)/R,2))
 def cola(b): b=b.copy(); b[:4*R]+=b[N:N+4*R]; return b[:N]   # lo que sobra al final suena al comienzo
