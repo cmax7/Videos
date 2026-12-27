@@ -55,6 +55,7 @@ Achird (Gemini TTS), natural y de corrido, sin pausas dentro de la frase y con p
 
 ## Técnica
 - La grabación final de un video debe tardar como máximo cerca de 1 hora. Medir los ms por cuadro en la muestra; si se pasa, aligerar la escena (pelo, sombras) sin que se note ANTES de mostrarla. Dar tiempos medidos, no supuestos.
+- El video final se graba SIEMPRE por partes que se van guardando: `JUEGO=x node engine/render.mjs trozos`. Si algo se corta, se repite el mismo comando y sigue donde iba, sin perder lo ya grabado.
 - Comandos rápidos en primer plano; los renders largos, en segundo plano. Un solo render a la vez: comparten archivos temporales en `out/`.
 - `out/`, `.voz/` y `puente.local.json` no están en git: se pierden con la sesión. Lo terminado se guarda en Drive y lo reutilizable, en el repositorio.
 - El repositorio es PÚBLICO: nunca subir claves, correos, identificadores de cuentas ni estadísticas. Eso va en el documento privado de Drive "Nejo Shorts - datos privados".

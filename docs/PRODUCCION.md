@@ -30,8 +30,7 @@ El cupo es de unas 10 peticiones diarias por modelo y se renueva cerca de las 05
 Además de lo anterior, `guion.mjs`, `timeline.mjs`, `index.html`, `check.mjs` (respuesta real, nada se atraviesa, el bucle cierra) y `audio.py`. Ejemplo reciente: `engine/cerebro`. Los cierres van en `engine/frases.mjs`, que avisa si se repiten o no cumplen las reglas.
 
     node engine/cerebro/check.mjs
-    JUEGO=cerebro node engine/render.mjs video 60 4          # en segundo plano -> out/cerebro-01-mudo.mp4
-    JUEGO=expreso node engine/render.mjs trozos             # igual, pero en trozos guardados: si se corta, repetir y sigue donde iba (recomendado)
+    JUEGO=cerebro node engine/render.mjs trozos              # en segundo plano, por partes que se guardan -> out/cerebro-01-mudo.mp4 (si se corta, repetir y sigue)
     bash herramientas/unir.sh cerebro-01 out/cerebro-01.wav  # out/cerebro-01.mp4
     bash herramientas/revisar.sh out/cerebro-01.mp4          # formato, negros o congelados, volumen, bucle y hoja
 
