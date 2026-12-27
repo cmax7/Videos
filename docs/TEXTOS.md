@@ -84,7 +84,7 @@ Test de atención: el mapache se robó dos juguetes. ¿Descubriste cuáles? Come
 #testdeatencion #retovisual #memoria #ejerciciomental #juegos
 
 ## Expreso (aprobado)
-Título de YouTube: Reto visual: ¿cuántos pasajeros quedan en el tren?
+Título de YouTube: ¿Cuántos pasajeros quedan en el tren? #retovisual #juegosmentales
 
 **YouTube**
 Reto visual de concentración y agilidad mental: suma los pasajeros que suben al tren, resta los que bajan y no pierdas la cuenta.
@@ -100,13 +100,13 @@ En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para de
 #retovisual #juegosmentales #agilidadmental
 
 **Instagram** (menos de 500 caracteres: un estudio de 2026 vio menos alcance en Reels con textos más largos)
-Reto visual: ¿cuántos pasajeros quedan en el tren? 🚂
+¿Cuántos pasajeros quedan en el tren? 🚂
 
 Mándaselo a ese amigo que se distrae con todo, a ver si llega al final sin perder la cuenta.
 
 Suma los que suben y resta los que bajan en seis estaciones. En la mitad llega la tormenta, y suben y bajan al mismo tiempo.
 
-Un juego mental de concentración, memoria y agilidad mental: sin pausar y sin usar los dedos.
+Un reto visual y juego mental de concentración, memoria y agilidad mental: sin pausar y sin usar los dedos.
 
 Comenta cuántos contaste y sígueme para el próximo.
 
@@ -117,7 +117,7 @@ Reto visual 🚂 Suma los que suben al tren y resta los que bajan. ¿Cuántos pa
 #retovisual #juegosmentales #agilidadmental #concentracion #trenes
 
 ## Autos 09 (aprobado)
-Título de YouTube: Reto visual: ¿puedes seguir dos autos a la vez?
+Título de YouTube: ¿Puedes seguir dos autos a la vez? #retovisual #juegosmentales
 
 **YouTube**
 Reto visual de atención y agilidad mental: sigue al auto rojo y al amarillo al mismo tiempo, incluso cuando pierden su color.
@@ -133,13 +133,13 @@ En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para de
 #retovisual #juegosmentales #agilidadmental
 
 **Instagram**
-Reto visual: ¿puedes seguir dos autos a la vez? 🚗
+¿Puedes seguir dos autos a la vez? 🚗
 
 Mándaselo a quien dice que puede hacer dos cosas a la vez, a ver si es verdad.
 
 Sigue al rojo y al amarillo. De pronto pierden su color, los ocho autos quedan iguales y llega la tormenta.
 
-Un juego mental de atención, concentración y memoria visual: sin pausar y sin usar el dedo.
+Un reto visual y juego mental de atención, concentración y memoria visual: sin pausar y sin usar el dedo.
 
 Comenta tus dos números y sígueme para el próximo.
 
@@ -149,7 +149,7 @@ Comenta tus dos números y sígueme para el próximo.
 Reto visual 🚗 Sigue al auto rojo y al amarillo a la vez, aunque pierdan su color. ¿En qué números quedaron? Pon a prueba tu agilidad mental y mándaselo a quien dice que puede hacer dos cosas a la vez.
 #retovisual #juegosmentales #agilidadmental #concentracion #autos
 
-## Karting 2 (TikTok aprobado; YouTube e Instagram corregidos, esperan el sí)
+## Karting 2 (aprobado)
 Título de YouTube: ¿Qué tan buena es tu coordinación? #retovisual #juegosmentales
 
 **YouTube**
