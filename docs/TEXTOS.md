@@ -146,3 +146,36 @@ Comenta tus dos números y sígueme para el próximo.
 **TikTok**
 Reto visual 🚗 Sigue al auto rojo y al amarillo a la vez, aunque pierdan su color. ¿En qué números quedaron? Pon a prueba tu agilidad mental y mándaselo a quien dice que puede hacer dos cosas a la vez.
 #retovisual #juegosmentales #agilidadmental #concentracion #autos
+
+## Karting 2 (BORRADOR, espera aprobación)
+Título de YouTube: Reto visual: ¿qué tan buena es tu coordinación?
+
+**YouTube**
+Reto visual de coordinación y agilidad mental: usa tus pies como pedales y pisa cada bloque justo cuando llegue al aro, al ritmo del Invierno de Vivaldi.
+
+Son 105 pisadas entre los canales de Venecia. Partes a 100 km/h, cae la noche, la música se acelera y cruzas la meta a 300. Hay bloques que se mantienen y otros que se pisan con los dos pies a la vez.
+
+Este juego mental pone a prueba tu concentración, tus reflejos y tu ritmo. Esta es la dificultad normal: hazlo sin pausar el video.
+
+Comenta si quieres que el próximo sea más difícil, y mándaselo a ese amigo que tiene dos pies izquierdos.
+
+En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para desafiar tu mente. Sígueme y no te pierdas el próximo.
+
+#retovisual #juegosmentales #agilidadmental
+
+**Instagram**
+Reto visual: ¿qué tan buena es tu coordinación? 👟
+
+Mándaselo a ese amigo que tiene dos pies izquierdos, a ver si llega a la meta.
+
+Usa tus pies como pedales y pisa cada bloque cuando llegue al aro, al ritmo del Invierno de Vivaldi. Son 105 pisadas y cada vez va más rápido.
+
+Un juego mental de coordinación, concentración y agilidad mental.
+
+¿Fue muy fácil? Comenta si quieres que el próximo sea más difícil y sígueme para no perdértelo.
+
+#retovisual #juegosmentales #agilidadmental #coordinacion #vivaldi
+
+**TikTok**
+Reto visual 👟 Usa tus pies como pedales y sigue el ritmo del Invierno de Vivaldi. ¿Llegaste a la meta sin fallar? Pon a prueba tu agilidad mental y mándaselo a ese amigo que tiene dos pies izquierdos.
+#retovisual #juegosmentales #agilidadmental #coordinacion #vivaldi
