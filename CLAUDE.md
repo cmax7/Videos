@@ -34,7 +34,10 @@ Todos los videos salen a las 13:00 o a las 21:00, hora de Chile, en las tres red
 
 ## Puesta en escena (tan importante como el juego)
 La calidad tiene que superar a la de los demás canales. Un juego correcto con una escena plana NO está listo ni para mostrarlo como muestra. Antes de enseñar cualquier imagen, comparar con `engine/letras`, `engine/pinguinos` y `engine/mapache` y cumplir todo esto:
-- **Animales sí, pero nada infantil:** los animales emocionan y conviene usarlos, con proporciones creíbles, elegantes y luz de película. Descartado: animalitos de juguete, plastilina, papel recortado, madera pintada y mundos de cuento. El mapache se aceptó porque ya estaba hecho, pero su estética también resultó infantil.
+- **Cada juego es un mundo propio:** estética distinta en cada uno, pensada para ese juego. No repetir la del anterior.
+- **Sello del canal en todos:** pocos elementos pequeños que siempre son iguales (logo, contador y otros detalles), para que se reconozca Nejo Shorts en cualquier mundo.
+- **Nada infantil:** elegante, con proporciones creíbles y luz de película. Descartado: juguetes, plastilina, papel recortado, madera pintada y mundos de cuento. El mapache se aceptó porque ya estaba hecho, pero su estética también resultó infantil.
+- **Los animales son opcionales:** atraen y emocionan, pero no son una regla ni el único atractivo.
 - **Guiños:** esconder detalles que la gente reconozca de otras historias (idea de la persona: una esfera del dragón). Hacerlos inspirados, no copias de personajes o logos.
 - **Gancho visual sin exceso de efectos:** la primera imagen tiene que mostrar por sí sola que te retan a un juego mental.
 - **Un mundo, no un mueble:** escenario propio y llamativo, con profundidad (cielo, fondo vivo, primer plano), luz con intención y colores ricos. Nada café, oscuro o vacío.
