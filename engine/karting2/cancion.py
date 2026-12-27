@@ -3,7 +3,7 @@
 import sys, json, functools, numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
 SR = 44100; BPM = 138; B = 60 / BPM; S = B / 4; rnd = np.random.default_rng(4); hz = lambda m: 440 * 2 ** ((m - 69) / 12); tt = lambda d: np.arange(int(d * SR)) / SR
 filt = lambda x, f, k='low', o=2: sg.sosfilt(sg.butter(o, f, k, fs=SR, output='sos'), x, axis=0)
-TEMPO = [138] * 12 + [146] * 9 + [154] * 10; CB = np.concatenate([[0], np.cumsum([240 / b for b in TEMPO])]); COM = 30; N = int((CB[COM] + 2.2) * SR); bus = {k: np.zeros((N, 2)) for k in ('bat', 'bajo', 'cue', 'fx')}
+TEMPO = [138] * 12 + [146] * 9 + [154] * 10; CB = np.concatenate([[0], np.cumsum([240 / b for b in TEMPO])]); COM = 30; N = int((CB[COM] + 2.2) * SR); bus = {k: np.zeros((N, 2)) for k in ('bat', 'bajo', 'cue', 'fx', 'epi')}
 def put(b, x, t, g=1., pan=0.):
     i = int(round(t * SR)); x = x[:max(0, N - i)]
     if x.ndim == 1: a = (pan + 1) * np.pi / 4; x = x[:, None] * np.array([np.cos(a), np.sin(a)]) * 1.414
@@ -49,62 +49,79 @@ ARP = [72, 84, 84, 79, 79, 75, 75, 72]; BAJA = [72, 84, 82, 80, 79, 77, 75, 74];
 def ritmo(c):
     global B, S
     B = 60 / TEMPO[c]; S = B / 4
-def pisa(t, voces, raiz, hasta, nivel, ambos=False, fin=0, otro=False):   # la melodia va en violas y chelos (una octava bajo la partitura); el violin original solo la perfila. fin: hasta cuando se mantiene
-    global pie
-    for p in ((-1, 1) if ambos else (pie,)): pasos.append({'t': round(t, 4), 's': p, 'a': ambos, 'f': round(fin or t, 4)})
-    bombo(t, .8 if otro else 1.12); put('bat', golpe('caja'), t, (.34, .42, .5)[nivel - 1]); put('fx', campana(max(voces) - 12), t, .30, .3 * pie)
-    for m in voces:
-        nota(m - 12, t, S * 1.7, 1.12, 5200); nota(m, t, S * 1.2, .34, 3600)
-        if fin: nota(m - 12, t + S * 1.5, fin - t - S * 1.5, .62, 3400)   # se mantiene: el arco no se levanta
-    d = round(min(hasta - t, 2 * B) * .94, 4)
-    if not otro: put('bajo', grunido(raiz, round(fin - t, 4), 4 if nivel < 3 else 6, 0) if fin else bajo(raiz, round(min(d, B * .8), 4)) if nivel == 1 or d < B * .8 else grunido(raiz, d, 4, 0), t, .98)
-    if fin: put('fx', sweep_(.12), fin - .06, .22)
-    if not (ambos or otro): pie = -pie
 def sweep_(d): x = tt(d); return filt(rnd.standard_normal(len(x)), [1500, 6000], 'band') * np.sin(np.pi * x / d)
-def frase(c, k, A, Z, nivel, toque=False):   # dos compases por acorde. A: el vaiven. Z: la frase famosa, "taaa (corre, corre) ta-ta-ta-ta": la larga se MANTIENE y despues vienen las cuatro
-    ritmo(c); hi, lo, co, pi = TEMA[k]; t = c0(c); u = c0(c + 1); fin = u + 1.72 * B; L = [(t + b * B, hi, RAIZ[k][0], 0, False) for b in A] + [(u, co, RAIZ[k][1], fin, False)] + ([(u + B, co, RAIZ[k][1], 0, True)] if toque else []) + [(u + b * B, co, RAIZ[k][1], 0, False) for b in Z]; en = lambda x: any(abs(x - y[0]) < .01 for y in L)
-    for n, (x, v, r, f, o) in enumerate(L): pisa(x, v, r, L[n + 1][0] if n + 1 < len(L) else c0(c + 2), nivel, False, f, o)
-    for q in range(16):   # el vaiven a la velocidad original de Vivaldi, por debajo de las pisadas
+@functools.lru_cache(None)
+def coro(m, d):   # voces "aaah" lejanas: es lo que da la grandeza
+    n = int((d + .35) * SR); t = np.arange(n) / SR; r = np.random.default_rng(m); y = np.zeros((n, 2))
+    for i in range(6): a = i / 5 * np.pi / 2; y += saw(hz(m) * 2 ** (r.uniform(-16, 16) / 1200) * (1 + .006 * np.sin(2 * np.pi * r.uniform(4.6, 5.8) * t + r.uniform(0, 6))), n, r.random())[:, None] * [np.cos(a), np.sin(a)]
+    y = filt(y, [560, 820], 'band', 1) + .7 * filt(y, [980, 1300], 'band', 1) + .22 * filt(y, [2400, 3000], 'band', 1) + .25 * filt(y, 400); return y * (np.minimum(1, t / .09) * np.clip((d + .35 - t) / .35, 0, 1) ** 2)[:, None]
+@functools.lru_cache(None)
+def bronce(m, d):   # trompas y trombones: abren de golpe y se cierran
+    n = int((d + .2) * SR); t = np.arange(n) / SR; y = np.zeros((n, 2))
+    for i, c in enumerate((-9, -3, 4, 10)): y += saw(hz(m) * 2 ** (c / 1200), n, i * .23)[:, None] * [1 - i * .2, .4 + i * .2]
+    L, H = filt(y, 420), filt(y, 1900); k = (np.minimum(1, t / .05) * (.35 + .65 * np.exp(-t * 3.2)))[:, None]; return np.tanh(.9 * (L * (1 - k) + H * k)) * (np.minimum(1, t / .012) * np.clip((d + .2 - t) / .2, 0, 1))[:, None]
+@functools.lru_cache(None)
+def timbal(m): t = tt(1.3); f = hz(m) * (1 + .12 * np.exp(-t * 30)); return (np.sin(2 * np.pi * np.cumsum(f) / SR) + .5 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR) * np.exp(-t * 3) + .3 * np.sin(2 * np.pi * np.cumsum(f * 1.98) / SR) * np.exp(-t * 5) + .3 * filt(rnd.standard_normal(len(t)), 700) * np.exp(-t * 40)) * np.exp(-t * 3.4)
+SUBE = 0   # en el ultimo tramo todo sube dos semitonos
+def acorde(k): hi, lo, co, pi = TEMA[k]; return (sorted({m - 12 for m in hi + lo}), sorted({m - 12 for m in co} | {pi - 12}))
+def pisa(t, pies, voces, raiz, hasta, nivel, fin=0, otro=False):   # pies: (-1,), (1,) o los dos. fin: hasta cuando se mantiene
+    for p in pies: pasos.append({'t': round(t, 4), 's': p, 'a': len(pies) > 1, 'f': round(fin or t, 4)})
+    dos = len(pies) > 1; pan = 0 if dos else .3 * pies[0]; bombo(t, .85 if otro else 1.12); put('bat', golpe('caja'), t, (.32, .42, .5)[nivel - 1] * (1.3 if dos else 1)); put('fx', campana(max(voces) - 12), t, .26, pan)
+    if dos: put('bat', golpe('cajon'), t, .42 + .12 * nivel); put('fx', timbal(raiz + 12), t, .5)
+    for m in voces:
+        nota(m - 12, t, S * 1.7, 1.12, 5200); nota(m, t, S * 1.3, (.30, .40, .55)[nivel - 1], 4200)
+        if fin: nota(m - 12, t + S * 1.5, fin - t - S * 1.5, .5, 3400)   # se mantiene: el arco no se levanta
+    d = round(min(hasta - t, 2 * B) * .94, 4)
+    if not otro: put('bajo', grunido(raiz, round((fin or t + d) - t, 4), 4 if nivel < 3 else 6, 0) if fin or (nivel > 1 and d > B * .8) else bajo(raiz, round(min(d, B * .8), 4)), t, 1.)
+    if fin: put('fx', sweep_(.12), fin - .06, .22); [put('epi', bronce(raiz + o, round(fin - t, 4)), t, (.20, .27, .34)[nivel - 1]) for o in (12, 19, 24)]; put('fx', timbal(raiz + 12), t, .45)
+PIE = {'I': (-1,), 'D': (1,), 'A': (-1, 1)}
+def frase(c, k, dib, nivel):   # dos compases por acorde, con las pisadas dibujadas en corcheas: I izquierdo, D derecho, A ambos; minuscula = mantener
+    ritmo(c); up = SUBE; hi, lo, co, pi = [tuple(m + up for m in v) if isinstance(v, tuple) else v + up for v in TEMA[k]]; RZ = [r + up for r in RAIZ[k]]; t = c0(c); u = c0(c + 1); A, Z = dib.split('/'); fin = u + 1.72 * B
+    L = [(t + i * B / 2, PIE[x], hi, RZ[0], 0, False) for i, x in enumerate(A) if x != '.'] + [(u + i * B / 2, PIE[x.upper()], co, RZ[1], (u + 1.25 * B if x == 'a' else fin) if x.islower() else 0, i in (1, 2, 3)) for i, x in enumerate(Z) if x != '.']; en = lambda x: any(abs(x - y[0]) < .01 for y in L)
+    for n, (x, q, v, r, f, o) in enumerate(L): pisa(x, q, v, r, L[n + 1][0] if n + 1 < len(L) else c0(c + 2), nivel, f, o)
+    for q in range(16):   # el vaiven original de Vivaldi, apenas, para que corra por debajo
         x = t + q * S
-        if not en(x): [nota(m - 12, x, S * .85, (.30 if q % 2 == 0 else .22) + .025 * nivel, 3600) for m in (lo if q % 2 else hi)]
-    for q in range(6): [nota(m - 12, u + B / 2 + q * S, S * .8, .34 + .07 * q, 2600 + 600 * q) for m in co]   # la carrera, mientras se mantiene
-    for b in (2.5, 3.5):
-        if not en(u + b * B): [nota(m - 12, u + b * B, S * 1.2, .34, 3000) for m in co]
-    for q in range(32):   # movimiento suave por debajo: maraca en semicorcheas y contratiempo que rebota
-        x = t + q * S; put('bat', golpe('hat'), x, (.05, .11, .08, .11)[q % 4] * (.8 + .25 * nivel), .4 * (-1) ** q)
-        if q % 4 == 2: put('bat', golpe('open'), x, .05 + .035 * nivel, .2); en(x) or u <= x < fin or put('bajo', bajo(RAIZ[k][q // 16] + 12, round(S * 1.1, 4)), x, .26)
-    put('fx', golpe('plato'), t, .16 + .05 * nivel)
-    if k in (1, 3): subida(u, 3.9 * B, .10)
-# 0-1: la frase famosa suena entera desde el primer segundo (encima va la voz). 2: cuenta
+        if not en(x): [nota(m - 12, x, S * .85, (.24 if q % 2 == 0 else .17) + .03 * nivel, 3400) for m in (lo if q % 2 else hi)]
+    for q in range(6): [nota(m - 12, u + B / 2 + q * S, S * .8, .34 + .08 * q, 2600 + 600 * q) for m in co]   # la carrera, mientras se mantiene
+    for q in range(32):
+        x = t + q * S; put('bat', golpe('hat'), x, (.05, .11, .08, .11)[q % 4] * (.7 + .3 * nivel), .4 * (-1) ** q)
+        if q % 4 == 2: put('bat', golpe('open'), x, .04 + .045 * nivel, .2); en(x) or u <= x < fin or put('bajo', bajo(RZ[q // 16] + 12, round(S * 1.1, 4)), x, .28)
+    for x, v, h in ((t, acorde(k)[0], u - t), (u, acorde(k)[1], c0(c + 2) - u)): [put('epi', coro(m + up, round(h, 4)), x, (.10, .24, .38)[nivel - 1]) for m in v]
+    [put('epi', bronce(RZ[0] + o, round(1.6 * B, 4)), t, (.0, .20, .32)[nivel - 1]) for o in (12, 19, 24) if nivel > 1]; put('fx', timbal(RZ[0] + 12), t, .3 + .1 * nivel); put('fx', golpe('plato'), t, .14 + .07 * nivel)
+    if k in (1, 3): subida(u, 3.9 * B, .10 + .04 * nivel)
+def corte(c, notas, g):   # todo se corta, el viento sube con redoble de timbales, y un tiempo entero de silencio antes del golpe
+    ritmo(c); put('fx', golpe('boom'), c0(c), .9); [nota(m - 12 + SUBE, c0(c) + i * S, S * .9, .6 + .05 * i, 2600 + 260 * i) for i, m in enumerate(notas[:12])]; subida(c0(c), 3 * B, g)
+    for i in range(12): put('fx', timbal(36 + SUBE), c0(c) + i * S, .10 + .035 * i); i > 5 and put('bat', golpe('caja'), c0(c) + i * S, .08 + .035 * i)
+    put('fx', campana(77 + SUBE), c0(c) + 3 * B, .3)
+# 0-1: empieza lejos y suave, y va creciendo. La frase famosa se reconoce, pero sin golpear (encima va la voz)
 for c, (v, w, r) in enumerate((((80, 77), (72, 68), 29), ((73, 77), None, 34))):
     ritmo(c); t = c0(c)
-    if w: [nota(m - 12, t + q * S, S * .85, (.95 if q % 4 == 0 else .6 if q % 2 == 0 else .42), 4600) for q in range(16) for m in (w if q % 2 else v)]
+    if w: [nota(m - 12, t + q * S, S * .85, (.95 if q % 4 == 0 else .6 if q % 2 == 0 else .42), 1500 + 130 * q) for q in range(16) for m in (w if q % 2 else v)]
     else:
-        for a, l in [(0, 2)] + [(2 + i, 1) for i in range(6)] + [(8 + 2 * i, 2) for i in range(4)]: [nota(m - 12, t + a * S, l * S * .82, .95 if a in (0, 8, 10, 12, 14) else .5 + .05 * a, 4600) for m in v]
+        for a, l in [(0, 2)] + [(2 + i, 1) for i in range(6)] + [(8 + 2 * i, 2) for i in range(4)]: [nota(m - 12, t + a * S, l * S * .82, .95 if a in (0, 8, 10, 12, 14) else .5 + .05 * a, 3600 + 100 * a) for m in v]
+    for m in (53, 56, 60) if c == 0 else (53, 58, 61): put('epi', coro(m, round(4 * B, 4)), t, .22)
     for q in range(4):
-        bombo(t + q * B, .85); put('bajo', bajo(r, round(B * .42, 4)), t + q * B, .6); put('bajo', bajo(r + 12, round(B * .3, 4)), t + (q + .5) * B, .34); put('bat', golpe('open'), t + (q + .5) * B, .12)
+        bombo(t + q * B, .7); put('bajo', bajo(r, round(B * .42, 4)), t + q * B, .6); put('bajo', bajo(r + 12, round(B * .3, 4)), t + (q + .5) * B, .3)
         for i in range(4): put('bat', golpe('hat'), t + q * B + i * S, .08, .3 * (-1) ** i)
-ritmo(2); put('fx', golpe('boom'), c0(2), .6); subida(c0(2), 4 * B, .16)
-for q in range(4): put('bat', golpe('caja'), c0(2) + q * B, .5 + .12 * q); put('fx', campana(77 if q == 3 else 65), c0(2) + q * B, .55)
-R = (0, 1, 2, 3); D2 = (2, 3); D4 = (2, 2.5, 3, 3.5)
-put('fx', golpe('boom'), c0(3), .5)
-for k in range(4): frase(3 + 2 * k, k, R, D2 if k < 2 else D4, 1)            # parte 1 (138)
-ritmo(11); put('fx', golpe('boom'), c0(11), .8); [nota(m - 12, c0(11) + i * S, S * .9, .95, 4200) for i, m in enumerate(ARP)]; subida(c0(11), 4 * B, .3)
-for q in (2, 3): put('bat', golpe('caja'), c0(11) + q * B, .8); put('fx', campana(65 + 12 * (q - 2)), c0(11) + q * B, .5)
-put('fx', golpe('boom'), c0(12), .9)
-for k in range(4): frase(12 + 2 * k, k, (0, 1, 2, 2.5, 3), D4, 2)            # parte 2 (146)
-ritmo(20); put('fx', golpe('boom'), c0(20), 1.); viento(c0(20), [m - 12 for m in BAJA], 1.05, 5200, S); subida(c0(20), 4 * B, .36)
-for q in (2, 2.5, 3): put('bat', golpe('caja'), c0(20) + q * B, .6 + .25 * (q - 2)); put('fx', campana(65 + 12 * (q == 3)), c0(20) + q * B, .5)
-put('fx', golpe('boom'), c0(21), 1.1)
-for k in range(4): frase(21 + 2 * k, k, (0, .5, 1, 2, 2.5, 3) if k % 2 else (0, 1, 1.5, 2, 3), D4 if k < 3 else (2, 2.5, 3), 3, k % 2 == 1)   # parte 3 (154): ademas, mantener con un pie y pisar con el otro
-F = c0(29); ritmo(29); put('fx', golpe('plato'), F, .4); put('fx', golpe('boom'), F, .9); pisa(F, (77, 80, 84), 29, F + 1.2, 1, True)
+ritmo(2); subida(c0(2), 3.9 * B, .3)
+for q in range(4): put('bat', golpe('caja'), c0(2) + q * B, .5 + .14 * q); put('fx', campana(77 if q == 3 else 65), c0(2) + q * B, .55); put('fx', timbal(41), c0(2) + q * B, .4 + .1 * q)
+put('fx', golpe('boom'), c0(3), .7)
+for k, d in enumerate(('I.D.I.D./i...D.I.', 'D.D.I.I./d...I.D.', 'I.D.A.../i...DIDI', 'D.I.A.../d...I.A.')): frase(3 + 2 * k, k, d, 1)
+corte(11, ARP + BAJA, .3); put('fx', golpe('boom'), c0(12), 1.)
+for k, d in enumerate(('I.I.DID./i...D.I.', 'DID.A.../d...IDI.', 'A.A.ID../i...D.A.', 'D.I.DID./d...I.A.')): frase(12 + 2 * k, k, d, 2)
+SUBE = 2; corte(20, BAJA + ARP, .4); put('fx', golpe('boom'), c0(21), 1.2)
+for k, d in enumerate(('I.DID.A./i.D.DIDI', 'D.D.IDI./d.I.I.A.', 'A.A.IDI./d.I.IDID', 'I.I.DID./a...IDI.')): frase(21 + 2 * k, k, d, 3)
+F = c0(29); ritmo(29); put('fx', golpe('plato'), F, .5); put('fx', golpe('boom'), F, 1.1); pisa(F, (-1, 1), (79, 82, 86), 31, F + 1.2, 3); [put('epi', coro(m, 1.1), F, .42) for m in (55, 62, 67, 70, 74)]; [put('epi', bronce(m, .9), F, .34) for m in (43, 50, 55)]
 json.dump({'tempo': TEMPO, 'compases': CB.tolist(), 'dura': N / SR, 'pasos': pasos, 'cuentas': [[c0(2) + i * 60 / 138 for i in range(4)]], 'partes': [c0(3), c0(12), c0(21), F]}, open(sys.argv[1].replace('.wav', '.json'), 'w'))
-duck = np.ones(N); e = lambda g: 1 - .68 * min(1, g) * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
+duck = np.ones(N); hueco = np.ones(N); e = lambda g: 1 - .68 * min(1, g) * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for t, g in kicks: i = int(t * SR); q = e(g)[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
 def sala(d, k, hp): ir = rnd.standard_normal((int(d * SR), 2)) * np.exp(-tt(d) * k)[:, None]; ir = filt(filt(ir, 6500), hp, 'high'); return ir / np.sqrt((ir ** 2).sum(0))
-wet = sg.oaconvolve(bus['cue'] + .35 * bus['fx'], sala(2.0, 3.2, 350), axes=0)[:N]; wb = sg.oaconvolve(bus['bat'], sala(.6, 9, 500), axes=0)[:N]; D = duck[:, None]
-mx = bus['bat'] * .60 + wb * .08 + bus['bajo'] * .46 * D + (bus['cue'] * 1.38 + wet * .30) * (.35 + .65 * D) + bus['fx'] * .5
-mx = filt(mx, 30, 'high'); mx = np.tanh(mx * .85); f = int(.4 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .80 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
+for t in {p['t'] for p in pasos}:   # el coro y los bronces se apartan en cada pisada y vuelven a crecer: respiran con los pies
+    x = tt(.36); q = 1 - .85 * np.exp(-(x / .16) ** 4); i = int(max(0, t - .015) * SR); q = q[:N - i]; hueco[i:i + len(q)] = np.minimum(hueco[i:i + len(q)], q)
+wet = sg.oaconvolve(bus['cue'] + .5 * bus['epi'] + .35 * bus['fx'], sala(2.0, 3.2, 350), axes=0)[:N]; wb = sg.oaconvolve(bus['bat'], sala(.6, 9, 500), axes=0)[:N]; D = duck[:, None]
+mx = bus['bat'] * .60 + wb * .08 + bus['bajo'] * .46 * D + (bus['cue'] * 1.38 + wet * .30) * (.35 + .65 * D) + bus['fx'] * .5 + bus['epi'] * .62 * hueco[:, None]
+tm = np.arange(N) / SR; vol = 10 ** (np.interp(tm, [0, c0(1), c0(2), c0(2) + 1.2, c0(3) - .02, c0(3), c0(11), c0(12), c0(20), c0(21), c0(29)], [-14, -9, -4, -2, -1, -2.2, -2.2, -1.1, -1.1, 0, 0]) / 20)[:, None]   # crece desde muy abajo, y cada parte es mas grande que la anterior
+mx = filt(mx, 30, 'high'); mx = np.tanh(mx * .80) * vol; f = int(.4 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .80 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
 r = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(c0(a) * SR):int(c0(b) * SR)] ** 2).mean()) + 1e-9)
 for n, a, b in (('comienzo', 0, 2), ('parte 1', 3, 11), ('parte 2', 12, 20), ('parte 3', 21, 29)): print(n, f'{c0(a):.1f}s', 'mezcla %.1f | bat %.1f bajo %.1f cue %.1f' % (r(mx, a, b), r(bus['bat'] * .60, a, b), r(bus['bajo'] * .46 * D, a, b), r(bus['cue'] * 1.38, a, b)))
 print('dura', round(N / SR, 2))
