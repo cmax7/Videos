@@ -42,12 +42,13 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 - **Gancho visual sin exceso de efectos:** la primera imagen tiene que mostrar por sí sola que te retan a un juego mental.
 - **Un mundo, no un mueble:** escenario propio y llamativo, con profundidad (cielo, fondo vivo, primer plano), luz con intención y colores ricos. Nada café, oscuro o vacío.
 - **Entrada impactante:** en el primer segundo algo grande ya está pasando, con la cámara en vuelo.
-- **Cámara viva:** entra, persigue, se aleja y golpea; quieta solo mientras la persona juega.
+- **Cámara viva:** entra, persigue, se aleja y golpea; casi quieta solo mientras la persona juega.
 - **Cada momento importante tiene su espectáculo:** reloj que cae, revelación, cambio de mitad y final, con objetos 3D de oro, ondas, chispas, polvo de luz, haces y temblores.
 - **El cambio de mitad transforma el escenario entero,** no solo la luz.
 - **Personaje con actuación:** gestos, sorpresa y travesura.
 - **Contexto y emoción, no solo estética:** cada escena representa lo que se está diciendo y lo que la persona debería sentir en ese momento (intriga, sorpresa, susto, urgencia, triunfo), para que se sienta dentro. Toda frase con peso tiene su gancho visual (ejemplo: "memoria fotográfica" = el mapache dispara una cámara y la repisa queda dentro de una foto). Imagen, voz, sonido y cámara cuentan lo mismo a la vez.
 - **Los momentos grandes tienen peso:** se preparan (temblor, silencio), golpean y dejan consecuencia. La voz ahí va con emoción de verdad, nunca plana.
+- **Las 5 de la captura (pedido de la persona, domingo 27), en cada plano de los próximos videos:** (1) empieza con la acción ya en marcha; (2) siempre algo cerca, algo en medio y algo al fondo; (3) que se note el material: huellas, rayas, vetas, escarcha, óxido o reflejos (sin caer en la plastilina ni en lo infantil); (4) la cámara nunca se queda quieta del todo: mientras la persona juega, un movimiento lento y mínimo que no estorbe; (5) la luz cuenta la hora y el lugar, con una fuente que se vea (un faro, una ventana, la luna).
 - **El espectáculo nunca tapa el juego:** al buscar o memorizar, todo se lee limpio.
 
 ## Voz
