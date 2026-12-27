@@ -19,7 +19,7 @@ def cuerda(m, d, br, var=0):   # seccion de violines: 8 arcos desafinados, ataqu
         f = hz(m) * 2 ** ((r.uniform(-13, 13) / 1200)) * (1 + .003 * np.sin(2 * np.pi * r.uniform(5, 6.4) * t + r.uniform(0, 6)) * np.minimum(1, t / .25)); a = (i / 7) * np.pi / 2; y += saw(f, n, r.random())[:, None] * [np.cos(a), np.sin(a)]
     y /= 5; ar = filt(r.standard_normal(n), [1800, 7000], 'band') * np.exp(-t * 60); e = np.minimum(1, t / .005) * np.where(t < d, .62 + .38 * np.exp(-t * 16), .62 * np.exp(-(t - d) * 55)); y = filt(y, min(9000, br)) * e[:, None] + .35 * ar[:, None]
     return filt(y + .35 * filt(y, [420, 620], 'band') + .4 * filt(y, [2300, 3600], 'band'), 190, 'high')
-def nota(m, t, d, g, br=6500, gb='cue'): ORQ.append(('violin' if m > 71 else 'viola' if m > 57 else 'chelo', t, d, m, g)); put(gb, cuerda(m, round(d, 4), br, int(t / S) % 3), t, g * .95)
+def nota(m, t, d, g, br=6500, gb='cue', sint=.8): ORQ.append(('violin' if m > 71 else 'viola' if m > 57 else 'chelo', t, d, m, g)); put(gb, cuerda(m, round(d, 4), br, int(t / S) % 3), t, g * sint)
 @functools.lru_cache(None)
 def golpe(k):
     if k == 'bombo': t = tt(.42); f = 47 + 150 * np.exp(-t * 42) + 420 * np.exp(-t * 260); return np.tanh(2.1 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 7.5)) * np.minimum(1, (.42 - t) / .03) + .25 * filt(rnd.standard_normal(len(t)), 3500, 'high') * np.exp(-t * 330)
@@ -69,11 +69,11 @@ SUBE = 0   # en el ultimo tramo todo sube dos semitonos
 def acorde(k): hi, lo, co, pi = TEMA[k]; return (sorted({m - 12 for m in hi + lo}), sorted({m - 12 for m in co} | {pi - 12}))
 def pisa(t, pies, voces, raiz, hasta, nivel, fin=0, otro=False):   # pies: (-1,), (1,) o los dos. fin: hasta cuando se mantiene
     for p in pies: pasos.append({'t': round(t, 4), 's': p, 'a': len(pies) > 1, 'f': round(fin or t, 4)})
-    dos = len(pies) > 1; pan = 0 if dos else .3 * pies[0]; bombo(t, .85 if otro else 1.12); put('bat', golpe('caja'), t, (.32, .42, .5)[nivel - 1] * (1.3 if dos else 1)); put('fx', campana(max(voces) - 12), t, .26, pan)
+    dos = len(pies) > 1; pan = 0 if dos else .3 * pies[0]; bombo(t, .85 if otro else 1.12); put('bat', golpe('caja'), t, (.32, .42, .5)[nivel - 1] * (1.3 if dos else 1)); put('fx', campana(max(voces) - 12), t, .36, pan)
     if dos: put('bat', golpe('cajon'), t, .42 + .12 * nivel); put('fx', timbal(raiz + 12), t, .5)
     for m in voces:
-        nota(m - 12, t, S * 1.7, 1.12, 5200); nota(m, t, S * 1.3, (.30, .40, .55)[nivel - 1], 4200)
-        if fin: nota(m - 12, t + S * 1.5, fin - t - S * 1.5, .5, 3400)   # se mantiene: el arco no se levanta
+        nota(m - 12, t, S * 1.7, 1.12, 5200, sint=1.5); nota(m, t, S * 1.3, (.30, .40, .55)[nivel - 1], 4200, sint=1.5)
+        if fin: nota(m - 12, t + S * 1.5, fin - t - S * 1.5, .5, 3400, sint=1.3)   # se mantiene: el arco no se levanta
     d = round(min(hasta - t, 2 * B) * .94, 4); otro or [toca('bajos', raiz + o, t, min(d, B * .9) if not fin else fin - t, .9 if o else .8) for o in (0, 12)]
     if nivel > 2 or dos: toca('taiko', 48, t, .5, .8 if dos else .5)
     if not otro: put('bajo', grunido(raiz, round((fin or t + d) - t, 4), 4 if nivel < 3 else 6, 0) if fin or (nivel > 1 and d > B * .8) else bajo(raiz, round(min(d, B * .8), 4)), t, 1.)
@@ -121,7 +121,7 @@ for c, (v, w, r) in enumerate((((80, 77), (72, 68), 29), ((73, 77), None, 34))):
 ritmo(2); subida(c0(2), 3.9 * B, .3)
 for q in range(4): put('bat', golpe('caja'), c0(2) + q * B, .5 + .14 * q); put('fx', campana(77 if q == 3 else 65), c0(2) + q * B, .55); put('fx', timbal(41), c0(2) + q * B, .4 + .1 * q)
 put('fx', golpe('boom'), c0(3), .7)
-for k, d in enumerate(('I.D.I.D./i...D.I.', 'D.D.I.I./d...I.D.', 'I.D.A.../i...DIDI', 'D.I.A.../d...I.A.')): frase(3 + 2 * k, k, d, 1)
+for k, d in enumerate(('I.D.I.D./i...DID.', 'D.D.I.I./d...IDI.', 'I.D.A.A./i...DIDI', 'D.I.DID./d...I.A.')): frase(3 + 2 * k, k, d, 1)
 corte(11, ARP + BAJA, .3); put('fx', golpe('boom'), c0(12), 1.)
 for k, d in enumerate(('I.I.DID./i...D.I.', 'DID.A.../d...IDI.', 'A.A.ID../i...D.A.', 'D.I.DID./d...I.A.')): frase(12 + 2 * k, k, d, 2)
 SUBE = 2; corte(20, BAJA + ARP, .4); put('fx', golpe('boom'), c0(21), 1.2)
@@ -151,15 +151,15 @@ def orquesta(k):
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(4) as ex: OR = dict(zip(INS, ex.map(orquesta, INS)))
 def paneo(x, p): m = x.mean(1, keepdims=True); a = (p + 1) * np.pi / 4; return .55 * x + .8 * m * np.array([np.cos(a), np.sin(a)])
-H = hueco[:, None]; D = duck[:, None]; orq = np.zeros((N, 2)); GO = float(os.environ.get('ORQ', 2.1))
+H = hueco[:, None]; D = duck[:, None]; orq = np.zeros((N, 2)); GO = float(os.environ.get('ORQ', 1.85))
 for k, (b, p, ad, g, pn, ap) in INS.items(): orq += paneo(OR[k], pn) * g * (H if ap else .5 + .5 * D)
 orq = filt(orq, 45, 'high') * GO; orq = orq - .45 * filt(orq, [170, 420], 'band', 1) + .45 * filt(orq, 2600, 'high', 1)   # menos barro, mas brillo
 wet = sg.oaconvolve(bus['cue'] + .5 * bus['epi'] + .35 * bus['fx'], sala(2.0, 3.2, 350), axes=0)[:N]; wb = sg.oaconvolve(bus['bat'], sala(.6, 9, 500), axes=0)[:N]; salon = sg.oaconvolve(orq, sala(3.4, 2.0, 220), axes=0)[:N]
-D2 = D ** 1.5; bj = filt(bus['bajo'], 38, 'high') * D2
+D2 = D; bj = filt(bus['bajo'], 38, 'high') * D2
 golpe_ = bus['bat'] + .5 * filt(bus['bat'], [1800, 6000], 'band', 1) + .35 * filt(bus['bat'], [70, 130], 'band', 1)
-mx = golpe_ * .70 + wb * .08 + bj * .46 + (bus['cue'] * 1.0 + wet * .20) * (.35 + .65 * D) + bus['fx'] * .42 + bus['epi'] * .5 * H + orq + salon * .15
+mx = golpe_ * .64 + wb * .08 + bj * .50 + (bus['cue'] * 1.0 + wet * .20) * (.35 + .65 * D) + bus['fx'] * .42 + bus['epi'] * .5 * H + orq + salon * .15
 tm = np.arange(N) / SR; vol = 10 ** (np.interp(tm, [0, c0(1), c0(2), c0(2) + 1.2, c0(3) - .02, c0(3), c0(11), c0(12), c0(20), c0(21), c0(29)], [-14, -9, -4, -2, -1, -2.2, -2.2, -1.1, -1.1, 0, 0]) / 20)[:, None]   # crece desde muy abajo, y cada parte es mas grande que la anterior
-mx = filt(mx, 30, 'high'); mx = np.tanh((mx + .08 * filt(mx, 5000, 'high', 1)) * .72) * vol; f = int(1.3 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .80 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
+mx = filt(mx, 30, 'high'); mx = np.tanh((mx + .08 * filt(mx, 5000, 'high', 1)) * .72) * vol; f = int(1.3 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .66 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
 r = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(c0(a) * SR):int(c0(b) * SR)] ** 2).mean()) + 1e-9)
 for n, a, b in (('comienzo', 0, 2), ('parte 1', 3, 11), ('parte 2', 12, 20), ('parte 3', 21, 29)): print(n, f'{c0(a):.1f}s', 'mezcla %.1f | bat %.1f bajo %.1f sint %.1f orq %.1f |' % (r(mx, a, b), r(golpe_ * .70, a, b), r(bj * .46, a, b), r(bus['cue'], a, b), r(orq, a, b)), ' '.join('%s %.0f' % (k, r(OR[k] * INS[k][3] * GO, a, b)) for k in INS))
 if os.environ.get('CAPAS'): np.savez(os.environ['CAPAS'], **{k: OR[k].mean(1).astype('f4') for k in OR})
