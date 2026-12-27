@@ -50,6 +50,7 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 - **Contexto y emoción, no solo estética:** cada escena representa lo que se está diciendo y lo que la persona debería sentir en ese momento (intriga, sorpresa, susto, urgencia, triunfo), para que se sienta dentro. Toda frase con peso tiene su gancho visual (ejemplo: "memoria fotográfica" = el mapache dispara una cámara y la repisa queda dentro de una foto). Imagen, voz, sonido y cámara cuentan lo mismo a la vez.
 - **Los momentos grandes tienen peso:** se preparan (temblor, silencio), golpean y dejan consecuencia. La voz ahí va con emoción de verdad, nunca plana.
 - **Las 5 de la captura (pedido de la persona, domingo 27), en cada plano de los próximos videos:** (1) empieza con la acción ya en marcha; (2) siempre algo cerca, algo en medio y algo al fondo; (3) que se note el material: huellas, rayas, vetas, escarcha, óxido o reflejos (sin caer en la plastilina ni en lo infantil); (4) la cámara nunca se queda quieta del todo: mientras la persona juega, un movimiento lento y mínimo que no estorbe; (5) la luz cuenta la hora y el lugar, con una fuente que se vea (un faro, una ventana, la luna).
+- **Nada flota ni viaja pegado a la cámara (pedido de la persona, domingo 27):** cada elemento queda fijo en el mundo y se acerca con él (salvo cielo, sol y lluvia). Si hay muchos elementos, reducir la cantidad, no el nivel de detalle.
 - **El espectáculo nunca tapa el juego:** al buscar o memorizar, todo se lee limpio.
 
 ## Voz

@@ -88,7 +88,7 @@ const A9 = {
     { s: 1, c: 0, di: '', ve: [[['¡YA!', '#5dff8f']]], z: 230, dura: .5 },
     { s: 2, c: .1, di: '¡Ahora todos son iguales!', w: 'iguales', vs: .3, ve: [[['¡Ahora todos']], [['son '], ['IGUALES', '#ffffff'], ['!']]], z: 92, dura: .95 },
     { s: 4, c: .55, di: '¿Todavía los tienes a los dos?', w: 'tienes', vs: 1.05, ve: [[['¿Todavía los tienes']], [['A LOS DOS', Y_], ['?']]], z: 84, dura: 1.2 },
-    { s: 5, c: .45, di: '¡Se fue la luz! ¡No los pierdas!', w: 'apagon', vs: .8, ve: [[['¡SE FUE LA LUZ!', '#ffb02e']], [['No los pierdas']]], z: 92, dura: 1.45 },
+    { s: 5, c: .45, di: '¡Llegó la tormenta! ¡No los pierdas!', w: 'tormenta', vs: .8, ve: [[['¡Llegó la '], ['TORMENTA', '#ffb02e'], ['!']], [['No los pierdas']]], z: 92, dura: 1.45 },
     { s: 6, c: .95, di: '¿Dónde quedaron? Comenta tus dos números.', w: 'donde', vs: 1.55, ve: [[['¿Dónde quedaron?']]], z: 100, dura: 1.05 },
     { s: 7, c: 0, di: '', ve: [[['Comenta', Y_], [' tus']], [['DOS NÚMEROS']]], z: 96, dura: 1.98 },
     { s: 8, c: .1, di: 'El rojo, en el {n}. El amarillo, en el {m}.', w: 'revela', vs: .4, ve: [[['Rojo: ', '#ff5a5a'], ['{#}']], [['Amarillo: ', '#ffd21f'], ['{##}']]], z: 104, dura: 1.62 },

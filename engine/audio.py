@@ -144,15 +144,8 @@ for r in T['rounds']:
     if AUTOS and T.get('portal'):
         g0 = T['portal']; put('fx', sweep(1.5, 200, 7000, True), g0 - 1.5, .7); put('fx', impact(), g0 + .05, .9); t = tt(1.1); put('fx', sum(np.sin(2 * np.pi * np.cumsum(fr * (1 - .55 * t / 1.1)) / SR) for fr in (1320, 1760, 2640)) * np.exp(-t * 4) * .2, g0 + .05, .9)
         for k in range(8): put('fx', tone(1500 + 130 * k, .16, 26), g0 + .06 * k, .2, (-1) ** k * .5)
-    if AUTOS and T.get('portal'):   # mundos nuevos: ballena bajo el mar, corte de luz, olas contra el paseo y la luz que vuelve
-        def canto(d, a, b, v): t = tt(d); u = t / d; f = a + (b - a) * u + 9 * np.sin(2 * np.pi * 4.2 * t) * u; ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sin(ph) + .5 * np.sin(2 * ph) + .28 * np.sin(3 * ph) + .12 * filt(noise(len(t)), [f.min(), f.max() * 3], 'band')) * np.sin(np.pi * u) ** .8 * v
-        b0_ = T['tunel'][0] + 2.3
-        for dt, d, a, b, v, p in ((0, 1.5, 210, 330, .5, .5), (1.35, 1.9, 340, 190, .5, 0), (3.3, 1.2, 250, 420, .32, -.5)):
-            for e_, g in ((0, 1), (.32, .4), (.66, .2)): put('fx', canto(d, a, b, v), b0_ + dt + e_, g * .55, p)
+    if AUTOS and T.get('portal'):   # tunel bajo el mar: burbujas suaves al entrar
         for k in range(26): t = tt(.09); put('fx', np.sin(2 * np.pi * np.cumsum(rnd.uniform(420, 900) * (1 + 2.2 * t / .09)) / SR) * np.exp(-t * 34), T['tunel'][0] + .3 + rnd.uniform(0, 6.2), .1, rnd.uniform(-.7, .7))
-        t = tt(1.5); put('fx', np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(420 * np.exp(-t * 3.4) + 28) / SR)) * np.exp(-t * 1.6), T['event'] + .12, .34)
-        for g_ in T['golpes']: t = tt(1.7); put('fx', filt(noise(len(t)), [220, 5200], 'band') * np.minimum(t / .06, 1) * np.exp(-t * 2.3) + .5 * filt(noise(len(t)), 260) * 3 * np.exp(-t * 3), g_ - .03, .34, .45)
-        t = tt(.9); put('fx', np.sin(2 * np.pi * np.cumsum(90 + 520 * (t / .9) ** 2) / SR) * np.minimum(t / .05, 1) * (1 - t / .9), r['reveal'] + .45, .16)
     for t, d, n, pan in r['passes']: put('fx', sweep(max(d * 1.05, .3), 380, 2400 + 400 * lv), t, .26 + .05 * n, float(np.clip(pan, -.8, .8)))
     if not AUTOS: exec(open(os.path.join(here, JUEGO, 'efectos.py')).read())
     # barreras: zumbido que pasa con efecto doppler
