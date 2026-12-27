@@ -28,6 +28,12 @@ Desde el jueves 31 a las 13:00 no hay nada programado. Los archivos finales est�
 - Decidido el sábado 26: dos de reserva para el lunes 28 (karting y números). Cuando esté el mapache versión 2, programar los otros dos (letras y mapache versión 2), aprobados para el martes 29.
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
+## Karting 2 (concepto en curso desde el domingo 27)
+- Pedido de la persona: otro de los pies como el karting (`engine/pedales`), con MÁS NIVEL y diciéndolo en el video, y con música clásica de Vivaldi adaptada a electrónica con bajo fuerte ("dumpeado", por confirmar).
+- Gancho APROBADO: "¿Qué tan buena es tu coordinación? Si llegas a la meta sin fallar, eres nivel experto. Pisa cada bloque con el pie de su color, aunque esté cruzado. Listo... ¡ya!"
+- Propuesto: cerca de 90 pisadas (el 1 tiene 58), de 200 a 400 km/h, dos seguidas con el mismo pie y pies cruzados (el color dice el pie; el bloque puede estar en cualquier lado). En la mitad se corta la música, la pista cae en picada y vuelve el bajo.
+- Por confirmar: canción (Verano recomendada; Primavera; Invierno) y mundo (Venecia dorada al anochecer, o la ciudad azul del 1). Verano e Invierno necesitan la partitura: no reconstruir las notas de memoria. Primero, un trozo de la canción para que la escuche; después, imagen y muestra.
+
 ## Autos 09 (terminado el domingo 27)
 - **Seguir DOS autos (rojo y amarillo a la vez).** Misma estética de neón de autos 07 y 08, mejorada. Estética y gancho APROBADOS el domingo 27. Muestra 1 rechazada; muestra 2 enviada el mismo día, ESPERA APROBACIÓN. Pedido de la persona, a mantener en todo el video: difuminado de los bordes casi nulo, flechas a los dos autos durante la pregunta, poco reflejo en el suelo, 20% menos de brillo de neón y 20% más de claridad, con los autos resaltando por contraste y no por brillo. Muestra 3: música con ritmo desde el primer segundo (pedido de la persona).
 - Código: `engine/plan.mjs` (A9, `duo`), `engine/pro.mjs` (autos, avenida, asfalto, portal "SIN COLOR", sello). Voz: `engine/autos-09.json`.
