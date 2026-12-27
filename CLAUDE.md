@@ -8,6 +8,7 @@ Videos verticales de juegos, retos visuales y test de atención, hechos solo con
 ## Trato con la persona
 - Español, respuestas cortas, lenguaje neutro en género. Trabaja desde el teléfono y vive en Chile: todas las horas son de Chile (`TZ=America/Santiago date`).
 - Formato de las respuestas (pedido de la persona): si hay más de un tema, cada uno con su encabezado grande (`##`) y una línea separadora entre temas, con pocas líneas cortas debajo. Lo que tiene que responder va siempre al final, bajo su propio encabezado. Si se alarga, recortar: con respuestas largas se pierde.
+- Avisar al terminar (pedido de la persona, domingo 27): cada vez que termine un trabajo pedido, mandar una notificación al teléfono con `PushNotification` y decir qué está listo y qué tiene que hacer. Al empezar algo largo, decir cuánto va a tardar.
 - Pasos pequeños con el nombre real de los botones. No vemos su pantalla: si algo no calza, pedir una captura.
 - Honestidad ante todo: no podemos escuchar audio, solo medirlo y transcribirlo; decirlo así. No afirmar que algo está listo sin comprobarlo.
 - Para conceptos y frases nuevas: dar opciones con una recomendación, y una muestra corta animada en el chat antes de producir el video completo.
@@ -39,6 +40,7 @@ Calidad es que cada cosa esté bien hecha y tenga una razón para estar, no que 
 - El narrador interrumpe poco. La persona se siente acompañada hasta el final, y solo ahí se le pide comentar.
 - Decir "Sígueme", "Comenta" y "Mándaselo a..." (a quién, con rivalidad o cariño). Nunca "Síguenos", "escribe" ni "compártelo". Sin frases de felicitación.
 - "Test de atención", "reto mental" y otras palabras de búsqueda van SOLO en el texto de la publicación: nunca en la voz ni en pantalla.
+- En los videos de pies, la música enseña a pisar (pedido de la persona, domingo 27): lo fuerte (bombo, bajo y nota acentuada) cae SOLO en las pisadas, lo demás suena mucho más suave, y se cuenta "1, 2, 3, ¡ya!" antes de empezar. Con los ojos cerrados se tiene que saber cuándo pisar.
 - Música tranquila y baja en memoria, búsqueda y concentración; enérgica en ritmo, pies y autos. Efectos claros. La voz del cierre, bien por encima de la música.
 - Siempre con la etiqueta de contenido generado por IA.
 - Descartado: "por cada seguidor pasa X", responder un video en otro video (en historias sí se puede) y saltos de normal a extremo cuando se pidió un solo nivel.
