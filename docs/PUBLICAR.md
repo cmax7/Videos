@@ -11,6 +11,7 @@ Solo con un sí explícito de la persona sobre el video, el texto, la fecha y la
 4. `vidiq_social_post_publish` y comprobar con `vidiq_social_post_status`.
 
 ## Detalles que confunden
+- Las tarjetas de vidIQ en el chat (borrador y publicar) son muy invasivas para la persona (domingo 27) y su tamaño no se puede cambiar desde aquí. Usar las menos posibles: mostrar los textos en el chat, y recién con el sí crear UN borrador con las tres redes ya definitivo y publicarlo en una sola llamada. No crear borradores antes de que los textos estén aprobados.
 - En YouTube `scheduledFor` aparece vacío y el estado dice `completed` aunque el video todavía esté programado: es normal.
 - YouTube acepta 3 subidas al día por esta vía; se renueva cerca de las 05:00.
 - Para cambiar algo programado: `draft_update` con `replaceScheduled: true` y TODOS los ajustes, y publicar de nuevo con el `publicationId` nuevo.
