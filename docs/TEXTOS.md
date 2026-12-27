@@ -5,12 +5,13 @@
 - **Instagram**: título; "Reto visual de atención y concentración: ..."; comentar y mandar; 5 etiquetas.
 - **TikTok**: título con emoji; "Test de atención: ..." con una pregunta; máximo 5 etiquetas, con `#testdeatencion #retovisual`.
 
-## Investigación del domingo 27 (fórmula nueva PROPUESTA, falta aprobar)
+## Investigación del domingo 27 (fórmula APROBADA; falta medir el volumen de las palabras)
 Lo que dicen las fuentes (oficiales salvo donde se indica; varias páginas tienen años):
 - **YouTube**: en búsqueda pesa que título, descripción y video calcen con lo buscado, y cuánto engancha. Palabras importantes al comienzo de un título corto; 1 o 2 palabras principales en título y descripción. Las etiquetas internas (tags) casi no influyen. Se muestran hasta 3 hashtags. El feed de Shorts se mueve por cuántos eligen verlo y cuánto lo ven.
 - **Instagram**: para salir en búsqueda, palabras clave y hashtags en el texto, no en los comentarios. Máximo informado: 5 hashtags, específicos. Los hashtags no dan más alcance (Mosseri, según Buffer); lo dan el tiempo visto y los envíos por mensaje.
 - **TikTok**: en búsqueda pesa más que el contenido calce con lo escrito. Usar el texto para dar contexto. #fyp y #parati no ayudan. Máximo informado: 5 hashtags. La búsqueda aporta cerca del 5 % de las vistas (Metricool, 2026).
-- No encontramos datos de qué palabras se buscan más en español: falta medirlo con vidIQ (gasta créditos: pedir permiso).
+- **Lo que la gente escribe en español** (sugerencias de búsqueda en Chile, México, España y Argentina, `herramientas/sugerencias.py`; no dicen cuántas búsquedas hay): test de concentración / concentración visual; test de memoria / memoria visual; test de atención; test de reflejos; juegos mentales; cálculo mental; agilidad mental; encuentra la letra diferente; encuentra el diferente; "qué tan buena es tu memoria" y "qué tan buena es tu vista"; pon a prueba tu mente / tu memoria / tu cerebro; juego de ritmo; juegos con los pies.
+- YouTube no muestra sugerencias para nada que empiece por "reto", "desafío" o "gimnasia" en las pruebas hechas; Google sí. No significa que no se busquen: falta el volumen, que da vidIQ (5 créditos por consulta: pedir permiso).
 
 Fórmula: (1) primera línea = lo que la gente buscaría + la pregunta del juego; (2) qué hay que hacer, con palabras propias de ESE juego; (3) a quién mandárselo; (4) comentar; (5) hashtags: 2 del canal y 2 o 3 del juego.
 
@@ -74,21 +75,21 @@ Reto visual de atención y concentración: memoriza los juguetes y descubre qué
 Test de atención: el mapache se robó dos juguetes. ¿Descubriste cuáles? Comenta y mándaselo a ese amigo que siempre pierde las llaves.
 #testdeatencion #retovisual #memoria #ejerciciomental #juegos
 
-## Expreso (aprobado)
-Título: ¿Qué tan buena es tu concentración?
+## Expreso (aprobado con la fórmula nueva; se revisan las palabras cuando esté el volumen)
+Título de YouTube: Test de concentración: ¿cuántos pasajeros quedan en el tren?
 
 **YouTube**
-Un tren, seis estaciones y una sola tarea: suma los pasajeros que suben y resta los que bajan. En la mitad llega la tormenta, y suben y bajan al mismo tiempo.
+Test de concentración y cálculo mental: suma los pasajeros que suben al tren y resta los que bajan, durante seis estaciones y sin perder la cuenta.
 Comenta cuántos contaste y mándaselo a ese amigo que se distrae con todo.
-En Nejo Shorts hacemos juegos visuales para desafiar tu mente. Sígueme y no te pierdas el próximo.
-#retovisual #ejerciciomental #shorts
+En Nejo Shorts hacemos juegos mentales y retos visuales. Sígueme y no te pierdas el próximo.
+#retovisual #calculomental #concentracion
 
 **Instagram**
-¿Qué tan buena es tu concentración?
-Reto visual de atención y concentración: suma los pasajeros que suben al tren y resta los que bajan, sin equivocarte. Comenta cuántos contaste y mándaselo a ese amigo que se distrae con todo.
-#retovisual #ejerciciomental #concentracion #calculomental #juegos
+Test de concentración: ¿cuántos pasajeros quedan en el tren? 🚂
+Mándaselo a ese amigo que se distrae con todo, a ver si llega al final sin perder la cuenta.
+Suma los que suben y resta los que bajan en seis estaciones. Comenta cuántos contaste.
+#retovisual #juegosmentales #concentracion #calculomental #trenes
 
 **TikTok**
-¿Qué tan buena es tu concentración? 🚂
-Test de atención: suma los que suben y resta los que bajan durante seis estaciones. ¿Cuántos pasajeros quedaron? Mándaselo a ese amigo que se distrae con todo.
-#testdeatencion #retovisual #concentracion #calculomental #reto
+Test de concentración 🚂 Suma los que suben al tren y resta los que bajan. ¿Cuántos pasajeros quedan? Mándaselo a ese amigo que se distrae con todo.
+#testdeconcentracion #retovisual #calculomental #juegosmentales #trenes
