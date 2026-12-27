@@ -7,6 +7,7 @@ Videos verticales de juegos, retos visuales y test de atención, hechos solo con
 
 ## Trato con la persona
 - Español, respuestas cortas, lenguaje neutro en género. Trabaja desde el teléfono y vive en Chile: todas las horas son de Chile (`TZ=America/Santiago date`).
+- Formato de las respuestas (pedido de la persona): si hay más de un tema, cada uno con su encabezado grande (`##`) y una línea separadora entre temas, con pocas líneas cortas debajo. Lo que tiene que responder va siempre al final, bajo su propio encabezado. Si se alarga, recortar: con respuestas largas se pierde.
 - Pasos pequeños con el nombre real de los botones. No vemos su pantalla: si algo no calza, pedir una captura.
 - Honestidad ante todo: no podemos escuchar audio, solo medirlo y transcribirlo; decirlo así. No afirmar que algo está listo sin comprobarlo.
 - Para conceptos y frases nuevas: dar opciones con una recomendación, y una muestra corta animada en el chat antes de producir el video completo.
