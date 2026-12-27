@@ -26,6 +26,14 @@ Desde el miércoles 30 no hay nada programado. Los archivos finales están en Dr
 - Decidido el sábado 26: dos de reserva para el lunes 28 (karting y números). Cuando esté el mapache versión 2, programar los otros dos (letras y mapache versión 2), aprobados para el martes 29.
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
+## El expreso de medianoche (en muestra)
+- Juego de concentración: contar pasajeros de un tren; suman los que suben y restan los que bajan. Estética y sello APROBADOS por la persona con una imagen el sábado 26 (`engine/expreso/estudio.mjs`). Falta: muestra en movimiento, aprobarla, video final y textos.
+- Mundo: misterio de los años 20, locomotora negra y dorada, noche nevada, pasajeros con abrigo, sombrero y maleta, inspector con los ojos bajo la gorra.
+- Sello del canal: logo en la placa de la locomotora y en la gorra; contador = reloj de bolsillo con las tres líneas del logo y la bolita coral marcando el tiempo (el mismo en todos los videos desde ahora); bolita coral escondida; mismo "Listo... ¡ya!"; misma tipografía y cierre.
+- Comienzo: "¿Qué tan buena es tu concentración? Cuenta los pasajeros del tren: suma los que suben y resta los que bajan, sin equivocarte. Listo... ¡ya!"
+- Primera parte: 3 estaciones (+3; +2 -1; +3 -2), revelación en 5. Túnel. Segunda parte, tormenta y más rápido, suben y bajan a la vez (+4 -2; +2 -3; +3 -1), final 8. Los números se pueden ajustar.
+- Descartado: tren con animales de juguete, papel, plastilina, gatos en un templo (sin movimiento).
+
 ## El mapache, versión 2 (pedida el sábado 26 en la noche)
 - La persona pidió una versión nueva sin borrar la anterior. Primero muestra; NO hacer el video final, publicar ni programar hasta que la apruebe.
 - Robo 1: 9 juguetes (3 x 3), 6 s; apagón; 8 juguetes, 5 s para responder; el mapache muestra el trompo enseguida.
