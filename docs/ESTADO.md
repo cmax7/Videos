@@ -51,8 +51,8 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 ## Historias de Instagram
 - Objetivo: tener siempre una activa, para que quien visite el perfil vea vida. Las sube la persona desde el teléfono (vidIQ no puede, y los stickers se ponen a mano).
 - Publicada el sábado 26 cerca de las 16:30: Reel del as de corazones con encuesta. Vence el domingo a esa hora; pedir antes una captura de los resultados.
-- Domingo 27, cerca de las 16:00: vasos, pregunta, con sticker ENCUESTA (no cuestionario) y opciones 1, 2, 3 y 4.
-- Lunes 28, cerca de las 15:30: vasos, respuesta (es el 4), con voz, logo y botón de seguir.
+- Decisión: pregunta y respuesta se suben UNA SEGUIDA DE LA OTRA, el mismo día, para que quien ve la primera sepa la respuesta al tiro.
+- Domingo 27, cerca de las 16:00: vasos, parte 1 (pregunta), con sticker ENCUESTA (no cuestionario) y opciones 1, 2, 3 y 4. Enseguida, parte 2 (respuesta: es el 4), con voz, logo y botón de seguir.
 - Los videos van en Drive, en "Videos Reto HD" > "Historias", con una carpeta por historia ("Historia 1", "Historia 2"...).
 
 ## Pendientes

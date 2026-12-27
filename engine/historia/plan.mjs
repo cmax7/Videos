@@ -1,4 +1,4 @@
-// Mini reto para historias: cuatro vasos, una bolita. PARTE=pregunta (la gente toca el cuestionario) o respuesta (se sube al dia siguiente).
+// Mini reto para historias: cuatro vasos, una bolita. PARTE=pregunta (la gente toca la encuesta) o respuesta (se sube enseguida, el mismo dia).
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
 export const N = 4, PASO = 1.78, SX = i => (i - (N - 1) / 2) * PASO, TAPA = 1.05, FIN0 = 13, TOTAL = 22.1;
 const PARES = [[0, 1], [2, 3], [1, 2], [0, 2], [1, 3], [0, 1, 2, 3], [1, 2], [0, 3], [0, 1, 2, 3], [0, 2], [1, 3], [1, 2], [0, 1], [2, 3]], EMP = 0; // los de cuatro numeros son dos cambios a la vez

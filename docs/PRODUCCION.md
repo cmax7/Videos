@@ -43,7 +43,7 @@ Mirar la hoja completa antes de entregar, y con más cuadros por segundo los mom
 3. Actualizar `docs/ESTADO.md` y `docs/TEXTOS.md`, commit y push.
 
 ## Historias
-`engine/historia` (pregunta y respuesta en dos videos): `bash herramientas/historia.sh pregunta` y luego `respuesta`.
+`engine/historia` (pregunta y respuesta en dos videos, que se suben uno seguido del otro): `bash herramientas/historia.sh pregunta` y luego `respuesta`.
 Los vasos se comprueban con `node engine/historia/ver.mjs`. Dejar libre y≈1340 a 1650 para el sticker de encuesta.
 
 ## Piezas compartidas
