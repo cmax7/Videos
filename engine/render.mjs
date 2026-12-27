@@ -19,6 +19,15 @@ else if (mode === 'tramo') { // tramo desde hasta: rehace solo esos cuadros (60 
   for (let i = s; i < e; i++) if (!ff.stdin.write(Buffer.from(await p.evaluate(t => window.shot(t), i / 60), 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
 }
+else if (mode === 'trozos') { // trozos [workers] [cuadros por trozo]: video final en pedazos que se guardan al terminar; si se corta, repetir el comando y sigue donde iba
+  const N = +(a[0] || 4), C = +(a[1] || 288), total = Math.round(P.duration * 60), dir = path.join(out, 'trozos-' + VIDEO.id), T = [...Array(Math.ceil(total / C)).keys()], nom = k => path.join(dir, String(k).padStart(3, '0') + '.mp4'); fs.mkdirSync(dir, { recursive: true });
+  const cola = T.filter(k => !fs.existsSync(nom(k))), t0 = Date.now(); let done = 0; console.log('faltan', cola.length, 'de', T.length);
+  await Promise.all([...Array(Math.min(N, cola.length))].map(async () => { const { b, p } = await open(); for (let k; (k = cola.shift()) !== undefined;) { const tmp = nom(k) + '.tmp', e = Math.min(total, (k + 1) * C);
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', 60, '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-threads', '1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-f', 'mp4', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let i = k * C; i < e; i++) { if (!ff.stdin.write(Buffer.from(await p.evaluate(t => window.shot(t), i / 60), 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); done++; }
+    ff.stdin.end(); const c = await new Promise(r => ff.on('close', r)); if (c) throw new Error('ffmpeg ' + c); fs.renameSync(tmp, nom(k)); console.log('trozo', k, 'listo,', done, 'cuadros,', ((Date.now() - t0) / done).toFixed(0), 'ms/f'); } await b.close(); }));
+  fs.writeFileSync(path.join(dir, 'lista.txt'), T.map(k => `file '${nom(k)}'`).join('\n')); execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'lista.txt'), '-c', 'copy', path.join(out, VIDEO.id + '-mudo.mp4')]); console.log('listo');
+}
 else {
   const fps = +(a[0] || 60), N = +(a[1] || 4), S = +(a[2] || 0), mudo = path.join(out, `${VIDEO.id}-mudo.mp4`), total = Math.round(P.duration * fps), parts = []; let done = 0; const t0 = Date.now();
   await Promise.all([...Array(N)].map(async (_, k) => {

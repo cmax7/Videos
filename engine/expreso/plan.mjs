@@ -1,4 +1,5 @@
 // El expreso de medianoche: tiempos, recorrido, pasajeros y camara. Todo lo que pasa se decide aqui (tambien lo lee audio.py).
+export const VIDEO = { id: 'expreso-01' };
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u, az = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 export const DUR = 57.6, X0 = -.80, VUELTA = 600, LEJOS = 1.05;                // la via da la vuelta cada 600 m; LEJOS: la camara, un 5 % mas lejos (pedido)
 export const S = [0, 75, 150, 225, 375, 450, 525, 600];                         // parada de cada estacion, en metros (la 7 es otra vez la primera)

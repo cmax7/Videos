@@ -51,4 +51,4 @@ window.shot = t => {
   { const e = DUR - t; if (e < .2) { const u = 1 - e / .2; letra('¿Qué tan buena es tu', 222, 60, BLA, 1, u); letra('concentración?', 328, 98, ORO, 1, u); } }
   pista(t, d);
   return o.toDataURL('image/jpeg', .93).split(',')[1];
-}; window.shot(0); window.ready = true;
+}; window.shot(0); window.answers = [PREG[0].cu]; window.ready = true;

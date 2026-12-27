@@ -64,3 +64,22 @@ Reto visual de atención y concentración: memoriza los juguetes y descubre qué
 ¿Qué tan buena es tu memoria? 🦝
 Test de atención: el mapache se robó dos juguetes. ¿Descubriste cuáles? Comenta y mándaselo a ese amigo que siempre pierde las llaves.
 #testdeatencion #retovisual #memoria #ejerciciomental #juegos
+
+## Expreso (propuesto, falta aprobar)
+Título: ¿Qué tan buena es tu concentración?
+
+**YouTube**
+Un tren, seis estaciones y una sola tarea: suma los pasajeros que suben y resta los que bajan. En la mitad llega la tormenta, y suben y bajan al mismo tiempo.
+Comenta cuántos contaste y mándaselo a ese amigo que se distrae con todo.
+En Nejo Shorts hacemos juegos visuales para desafiar tu mente. Sígueme y no te pierdas el próximo.
+#retovisual #ejerciciomental #shorts
+
+**Instagram**
+¿Qué tan buena es tu concentración?
+Reto visual de atención y concentración: suma los pasajeros que suben al tren y resta los que bajan, sin equivocarte. Comenta cuántos contaste y mándaselo a ese amigo que se distrae con todo.
+#retovisual #ejerciciomental #concentracion #calculomental #juegos
+
+**TikTok**
+¿Qué tan buena es tu concentración? 🚂
+Test de atención: suma los que suben y resta los que bajan durante seis estaciones. ¿Cuántos pasajeros quedaron? Mándaselo a ese amigo que se distrae con todo.
+#testdeatencion #retovisual #concentracion #calculomental #reto

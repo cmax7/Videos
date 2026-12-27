@@ -27,7 +27,7 @@ Desde el miércoles 30 no hay nada programado. Los archivos finales están en Dr
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
 ## El expreso de medianoche (en muestra)
-- Juego de concentración: contar pasajeros de un tren; suman los que suben y restan los que bajan. Estética y sello APROBADOS por la persona con una imagen el sábado 26 (`engine/expreso/estudio.mjs`). Muestra de 20 s APROBADA el domingo 27, con un pedido: la cámara un 5 % más lejos (`LEJOS` en `plan.mjs`, ya aplicado). Video completo de 57,6 s armado: 6 estaciones (cuenta 3, 4, 5, 7, 6, **8**), túnel, tormenta, ventanas que revelan a los pasajeros, cierre y bucle. La persona pidió quitar la pausa de la mitad (reloj, "¿Cuántos van?" y "Van 5"): hay una sola pregunta, al final. Falta: que la persona apruebe la muestra completa y las frases del cierre, video final y textos.
+- Juego de concentración: contar pasajeros de un tren; suman los que suben y restan los que bajan. Estética y sello APROBADOS por la persona con una imagen el sábado 26 (`engine/expreso/estudio.mjs`). Muestra de 20 s APROBADA el domingo 27, con un pedido: la cámara un 5 % más lejos (`LEJOS` en `plan.mjs`, ya aplicado). Video completo de 57,6 s armado: 6 estaciones (cuenta 3, 4, 5, 7, 6, **8**), túnel, tormenta, ventanas que revelan a los pasajeros, cierre y bucle. La persona pidió quitar la pausa de la mitad (reloj, "¿Cuántos van?" y "Van 5"): hay una sola pregunta, al final. Muestra completa y cierre APROBADOS el domingo 27 ("Comenta si contaste ocho o te perdiste" / "Mándaselo a ese amigo que se distrae con todo" / "Sígueme, que el próximo tren ya viene"). Video final: `JUEGO=expreso node engine/render.mjs trozos` (si se corta, repetir y sigue donde iba), luego `unir.sh expreso-01`. Falta: textos y programar.
 - Código: `plan.mjs` (tiempos, cámara y pasajeros), `tren.mjs`, `gente.mjs`, `mundo.mjs`, `scene.mjs`, `audio.py`. Muestra: `ESCALA=.66667 node engine/boceto.mjs expreso` (3 min). Video final estimado: menos de 45 min.
 - Guiños: "Andén 9 ¾" en la estación 1 y "221 B" en la estación 2.
 - Mundo: misterio de los años 20, locomotora negra y dorada, noche nevada, pasajeros con abrigo, sombrero y maleta, inspector con los ojos bajo la gorra.
@@ -68,7 +68,7 @@ Desde el miércoles 30 no hay nada programado. Los archivos finales están en Dr
 ## Pendientes
 1. Mover los videos en Drive de "2 Programados" a "1 Publicados" cuando salgan, y comprobar que salieron en las tres redes.
 2. Los créditos de vidIQ se renuevan el lunes 28 cerca de las 17:20: revisar estadísticas (5 créditos por consulta).
-3. Expreso: aprobar la muestra completa, video final, textos y programar.
+3. Expreso: video final, textos y programar.
 
 ## Ideas a futuro
 - Página web donde la gente juegue estos mismos juegos, con botones. Cuando los videos demuestren que funcionan.
