@@ -81,21 +81,35 @@ Reto visual de atención y concentración: memoriza los juguetes y descubre qué
 Test de atención: el mapache se robó dos juguetes. ¿Descubriste cuáles? Comenta y mándaselo a ese amigo que siempre pierde las llaves.
 #testdeatencion #retovisual #memoria #ejerciciomental #juegos
 
-## Expreso (aprobado con la fórmula nueva; se revisan las palabras cuando esté el volumen)
-Título de YouTube: Test de concentración: ¿cuántos pasajeros quedan en el tren?
+## Expreso (versión densa PROPUESTA, falta aprobar)
+Título de YouTube: Reto visual: ¿cuántos pasajeros quedan en el tren?
 
 **YouTube**
-Test de concentración y cálculo mental: suma los pasajeros que suben al tren y resta los que bajan, durante seis estaciones y sin perder la cuenta.
-Comenta cuántos contaste y mándaselo a ese amigo que se distrae con todo.
-En Nejo Shorts hacemos juegos mentales y retos visuales. Sígueme y no te pierdas el próximo.
-#retovisual #calculomental #concentracion
+Reto visual de concentración y agilidad mental: suma los pasajeros que suben al tren, resta los que bajan y no pierdas la cuenta.
 
-**Instagram**
-Test de concentración: ¿cuántos pasajeros quedan en el tren? 🚂
+Son seis estaciones en menos de un minuto. Al principio parece fácil, pero en la mitad llega la tormenta, y suben y bajan al mismo tiempo. Un solo descuido y hay que empezar de nuevo.
+
+Este juego mental pone a prueba tu atención, tu memoria y tu cálculo mental, todo a la vez. Hazlo sin pausar el video y sin contar con los dedos.
+
+Comenta cuántos pasajeros contaste y mándaselo a ese amigo que se distrae con todo, a ver si llega al final.
+
+En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para desafiar tu mente. Sígueme y no te pierdas el próximo.
+
+#retovisual #juegosmentales #agilidadmental
+
+**Instagram** (menos de 500 caracteres: un estudio de 2026 vio menos alcance en Reels con textos más largos)
+Reto visual: ¿cuántos pasajeros quedan en el tren? 🚂
+
 Mándaselo a ese amigo que se distrae con todo, a ver si llega al final sin perder la cuenta.
-Suma los que suben y resta los que bajan en seis estaciones. Comenta cuántos contaste.
-#retovisual #juegosmentales #concentracion #calculomental #trenes
+
+Suma los que suben y resta los que bajan en seis estaciones. En la mitad llega la tormenta, y suben y bajan al mismo tiempo.
+
+Un juego mental de concentración, memoria y agilidad mental: sin pausar y sin usar los dedos.
+
+Comenta cuántos contaste y sígueme para el próximo.
+
+#retovisual #juegosmentales #agilidadmental #concentracion #trenes
 
 **TikTok**
-Test de concentración 🚂 Suma los que suben al tren y resta los que bajan. ¿Cuántos pasajeros quedan? Mándaselo a ese amigo que se distrae con todo.
-#testdeconcentracion #retovisual #calculomental #juegosmentales #trenes
+Reto visual 🚂 Suma los que suben al tren y resta los que bajan. ¿Cuántos pasajeros quedan? Pon a prueba tu agilidad mental y mándaselo a ese amigo que se distrae con todo.
+#retovisual #juegosmentales #agilidadmental #concentracion #trenes
