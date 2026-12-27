@@ -6,15 +6,17 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CAR, carAt, beatAt, distAt, speedAt, rng, BAR_W } from './plan.mjs';
 import * as logoHud from './vasos/hud.mjs';
+import { ENV3, entorno, autoPro, avenida, ASFALTO, Velocidad, pistaCanal } from './pro.mjs';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { ENV2, terreno, decorado, volcanLejos, roca, erupcion } from './temas.mjs';
 
 await document.fonts.load('40px Russo');
-const W = 1080, H = 1920, plan = await (await fetch(`/out/plan-${new URLSearchParams(location.search).get('v')}.json`)).json(), [ZA, ZT, ZB, ZE] = plan.ruta, HIELO = ZA === 'artico', MARCHA = plan.marcha;
+const W = 1080, H = 1920, plan = await (await fetch(`/out/plan-${new URLSearchParams(location.search).get('v')}.json`)).json(), [ZA, ZT, ZB, ZE] = plan.ruta, HIELO = ZA === 'artico', MARCHA = plan.marcha, PRO = plan.pro, ES = +(new URLSearchParams(location.search).get('e') || 1);
 const lerp = (a, b, u) => a + (b - a) * u, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); };
 const back = u => { u = cl(u); const c = 1.9; return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2; };
 
 const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
-gl.setSize(W, H, false); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15;
+gl.setSize(W * ES, H * ES, false); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15;
 const cam = new THREE.PerspectiveCamera(56, W / H, .5, 700);
 const U = { trk: { value: new THREE.Vector4() }, boc: { value: new THREE.Vector2(1e6, 1e6) }, lp: { value: new THREE.Vector4(1e6, 2e6, 3e6, 1e6) }, lpc: { value: new THREE.Vector2() }, dist: { value: 0 }, time: { value: 0 }, beat: { value: 0 } };
 
@@ -95,7 +97,7 @@ Object.assign(ENV, {
   volcan: { base: 'espacio', top: '#120404', mid: '#5a1405', low: '#7a2206', fog: '#4c1506', road: '#150807', edge: '#ff8a1f', edge2: '#ffd23a', amb: '#ffc090', sun: '#ffe0b0', hue: .04, cols: ['#3b1410', '#ff7a1a', '#5a2016', '#ffb52e'] },
   aurora: { base: 'espacio', top: '#010a1a', mid: '#062f55', low: '#05303f', fog: '#052c44', road: '#030c18', edge: '#16b87c', edge2: '#5f8bff', amb: '#7d9cc4', sun: '#cfe0ea', hue: .42, cols: ['#1fae7c', '#2f7fd0', '#8a50d0', '#58c8c0'] },
 });
-Object.assign(ENV, ENV2);
+Object.assign(ENV, ENV2, ENV3);
 const ROADW = 8.2;
 function roadMat(e, mirrorAlpha) {
   return new THREE.ShaderMaterial({
@@ -105,11 +107,12 @@ function roadMat(e, mirrorAlpha) {
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
     void main(){ float s=w.z-dist; s+=step(lp.w,-s)*lp.x; float S=-s; vec3 base,c1,c2; if(S<tun.x){base=ZB[0];c1=Z1[0];c2=Z2[0];} else if(S<tun.y){base=ZB[1];c1=Z1[1];c2=Z2[1];} else {base=mix(ZB[2],ZB[3],kS);c1=mix(Z1[2],Z1[3],kS);c2=mix(Z2[2],Z2[3],kS);} float ax=abs(w.x); float aa=dep*.0011;
       float wet=n(vec2(w.x*.35,s*.06)); vec3 c=base*(.75+.6*n(vec2(w.x*6.,s*.5))); float a=mix(.62,.93,wet);
+      ${PRO ? ASFALTO : ''}
       float L=3.15; float lx=abs(fract(w.x/L+.5+ .5)-.5)*L; float dash=step(fract(s/11.),.42);
       float ln=smoothstep(.09+aa,.05,lx)*dash*step(ax,7.); c=mix(c,vec3(.95),ln*.85); a=max(a,ln);
       float ed=smoothstep(.16+aa,.08,abs(ax-7.35)); c+=c1*ed*2.2; a=max(a,ed);
       float curb=step(7.6,ax); vec3 cc=mix(c1,vec3(.95),step(.5,fract(s/5.))); c=mix(c,cc*.55,curb); a=max(a,curb);
-      float ch=mod(s,150.)-ax*.9; float v=mod(ch,5.); float chev=step(0.,ch)*step(ch,20.5)*step(2.4,v)*step(ax,6.6); c+=c2*chev*(.35+.35*beat); a=max(a,chev*.85);
+      float ch=mod(s,150.)-ax*.9; float v=mod(ch,5.); float chev=step(0.,ch)*step(ch,20.5)*step(2.4,v)*step(ax,6.6); ${PRO ? 'float gas=smoothstep(.25,.6,n(vec2(w.x*2.2,s*.9))); c+=c2*chev*(.16+.22*beat)*(.35+.65*gas); a=max(a,chev*.7*gas);' : 'c+=c2*chev*(.35+.35*beat); a=max(a,chev*.85);'}
       float lz=w.z-line; if(lz>0.&&lz<3.2&&ax<7.3){ float k=mod(floor(w.x/.8)+floor(lz/.8),2.); c=mix(vec3(.03),vec3(BL),k); a=1.; }
       float f=1.-exp(-pow(max(0.,dep-40.)*.0085,1.6)); c=mix(c,fogc,f); gl_FragColor=vec4(c,mix(a,1.,f)); 
       #include <colorspace_fragment>
@@ -120,7 +123,7 @@ function sky(e, stars) {
   const m = new THREE.ShaderMaterial({
     depthWrite: false, side: THREE.BackSide, uniforms: { ...U, a: { value: new THREE.Color(e.top) }, b: { value: new THREE.Color(e.mid) }, c: { value: new THREE.Color(e.low) }, st: { value: stars }, au: { value: 0 } },
     vertexShader: `varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position.z=gl_Position.w*.99999; }`,
-    fragmentShader: `uniform vec3 a,b,c; uniform float st,time,au; varying vec3 d; float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);} void main(){ vec3 n=normalize(d); float y=n.y; vec3 k=mix(c,b,smoothstep(-.12,.10,y)); k=mix(k,a,smoothstep(.06,.42,y)); vec2 g=vec2(atan(n.x,-n.z),y)*70.; vec2 i=floor(g); float r=h(i); vec2 o=fract(g)-.5; k+=st*step(.9,r)*smoothstep(.12,.0,length(o))*(.6+.4*sin(time*4.+r*90.)); if(au>0.){ float x=atan(n.x,-n.z); for(int i=0;i<3;i++){ float f=float(i); float w=.085+.075*f+.022*sin(x*(4.+f)+time*.5+f*2.)+.012*sin(x*11.-time*.7+f); float h_=y-w; float ray=.55+.45*sin(x*(46.+f*13.)+sin(x*9.+time*.8)*2.5+f); float v=(h_<0.? exp(h_*70.): exp(-h_*(13.+f*4.)))*ray; k+=au*v*mix(vec3(.10,.95,.62),vec3(.50,.32,1.),clamp(h_*9.+f*.22,0.,1.))*(.62-.12*f); } } gl_FragColor=vec4(k,1.); }`,
+    fragmentShader: `uniform vec3 a,b,c; uniform float st,time,au; varying vec3 d; float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);} void main(){ vec3 n=normalize(d); float y=${PRO ? 'n.y<0.?-n.y*1.6+.05:n.y' : 'n.y'}; vec3 k=mix(c,b,smoothstep(-.12,.10,y)); k=mix(k,a,smoothstep(.06,.42,y)); vec2 g=vec2(atan(n.x,-n.z),y)*70.; vec2 i=floor(g); float r=h(i); vec2 o=fract(g)-.5; k+=st*step(.9,r)*smoothstep(.12,.0,length(o))*(.6+.4*sin(time*4.+r*90.)); if(au>0.){ float x=atan(n.x,-n.z); for(int i=0;i<3;i++){ float f=float(i); float w=.085+.075*f+.022*sin(x*(4.+f)+time*.5+f*2.)+.012*sin(x*11.-time*.7+f); float h_=y-w; float ray=.55+.45*sin(x*(46.+f*13.)+sin(x*9.+time*.8)*2.5+f); float v=(h_<0.? exp(h_*70.): exp(-h_*(13.+f*4.)))*ray; k+=au*v*mix(vec3(.10,.95,.62),vec3(.50,.32,1.),clamp(h_*9.+f*.22,0.,1.))*(.62-.12*f); } } gl_FragColor=vec4(k,1.); }`,
   }); const s = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 16), m); s.frustumCulled = false; s.renderOrder = -10; return s;
 }
 
@@ -144,6 +147,7 @@ function makeZona(name, s0, s1, off = 0) {
   put(i => { const g = new THREE.Group(); for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.BoxGeometry(.22, .22, 8.05, 1, 1, 3), rail); a.position.set(s * (ROADW + .3), 1.25, 0); const b = new THREE.Mesh(new THREE.BoxGeometry(.5, 1, 8.05, 1, 1, 3), rail2); b.position.set(s * (ROADW + .35), .5, 0); g.add(a, b); } return g; }, 40, 8, true, 0);
   if (name === ZB) tint.rail.push(rail);
   if (kind === 'hielo' || kind === 'lava') decorado(kind, put, side, lam, basic, tex);
+  if (kind === 'neon') avenida(put, side, basic, lam, add, glowTex);
   if (kind === 'costa') {
     if (!off) {
     const sun = new THREE.Mesh(new THREE.PlaneGeometry(210, 210), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: U, vertexShader: `varying vec2 u; void main(){u=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: `varying vec2 u; uniform float beat; void main(){ float r=length(u)*1.6; float k=smoothstep(1.,.985,r); float s=fract(u.y*7.); float cut=step(u.y,.12)*step(s,clamp(.12-u.y,.0,1.)*.95); vec3 c=mix(vec3(.75,.03,.2),vec3(.95,.38,.05),smoothstep(-.5,.55,u.y)); float g=exp(-max(0.,r-1.)*5.)*.45*(1.-k)*smoothstep(1.6,1.1,r); gl_FragColor=vec4(c*(.8+.12*beat),max(k*(1.-cut),g)); }` }));
@@ -221,16 +225,16 @@ const w = (() => { const R = rng(462);
   const luz = new THREE.DirectionalLight('#dfe9ff', 0); luz.position.set(5, 20, -20); sc.add(luz);
   return { streaks, barreras, humo, lluvia, luz, salida };
 })();
-const cars = [...Array(8)].map(makeCar), ghost = cars.map(() => 0);
+const reflejo = PRO ? entorno(gl) : null, cars = [...Array(8)].map(() => PRO ? autoPro(reflejo, add, glowTex, trailTex) : makeCar()), ghost = cars.map(() => 0);
 
-const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+const rt = new THREE.WebGLRenderTarget(W * ES, H * ES, { type: THREE.HalfFloatType, samples: 4 });
 const comp = new EffectComposer(gl, rt), rp = new RenderPass(new THREE.Scene(), cam), bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .5, .55, .82);
-comp.addPass(rp); comp.addPass(bloom); comp.addPass(new OutputPass());
+const vel_ = PRO ? new ShaderPass(Velocidad) : null; comp.addPass(rp); if (vel_) comp.addPass(vel_); comp.addPass(bloom); comp.addPass(new OutputPass());
 
 /* ---------- fisica de la carrera ---------- */
 const rayos = []; { const s = plan.segs.find(s => s.evento); for (const b of [0, 4, 9.5, 14, 17, 21.5, 26]) rayos.push(s.t + b * s.beat); }
 const rayoAt = t => { let k = 0; for (const q of rayos) if (t >= q) { const u = t - q; k = Math.max(k, Math.exp(-u * 9) * (u > .09 && u < .13 ? .25 : 1)); } return k; };
-const HOT = plan.auto?.hex || '#ff0a10', SAME = ['#eaf0ff'], CYCLE = plan.auto?.comunes || ['#eaf0ff', '#ffd23a', '#39f0d0', '#ff6fd0', '#9d7bff', '#7dff6a'];
+const HOT_ = plan.auto?.hex || '#ff0a10', HOT = HOT_, SAME = ['#eaf0ff'], CYCLE = plan.auto?.comunes || ['#eaf0ff', '#ffd23a', '#39f0d0', '#ff6fd0', '#9d7bff', '#7dff6a'];
 const lava = HIELO ? erupcion(sc, add, glowTex, rng, plan, rayos.slice(1)) : null;
 const hud = document.createElement('canvas'); hud.width = W; hud.height = H; const h = hud.getContext('2d');
 const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
@@ -257,11 +261,11 @@ function drawHud(r, t, P) {
   const g = h.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(5,2,20,.62)'); g.addColorStop(1, 'rgba(5,2,20,0)'); h.fillStyle = g; h.fillRect(0, 0, W, 640);
   const v = h.createRadialGradient(W / 2, H / 2, 700, W / 2, H / 2, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,10,.55)'); h.fillStyle = v; h.fillRect(0, 0, W, H);
   const LB = t >= r.bucleT, u = t - r.bucleT, tl = t - r.duration, resta = r.duration - t, ev = t >= r.eventT && t < r.guessT; let tono = ev ? '#ff4438' : '#ffd23a';
-  if (r.niveles.length) tono = nivel(r.niveles, t, LB ? u : -1); else {
+  if (PRO) pistaCanal(h, r, t, LB ? 1 - sm((u - .15) / 2.6) : cl((t - r.goT) / (r.stopT + r.stopD * .5 - r.goT)), LB ? tl : t); else if (r.niveles.length) tono = nivel(r.niveles, t, LB ? u : -1); else {
   const u0 = ev ? r.eventT : 0, lab = ev ? '¡ALERTA! TORMENTA' : 'NIVEL DIFÍCIL'; h.font = '40px Russo'; const lw = h.measureText(lab).width + 64, lk = back((t - u0) / .25) * (LB ? 1 - sm((.42 - resta) / .3) : 1);
   h.save(); h.translate(W / 2, 178); h.scale(lk, lk); h.fillStyle = tono; rr(-lw / 2, -36, lw, 72, 36); h.fill(); h.fillStyle = ev ? '#fff' : '#0d0820'; h.textAlign = 'center'; h.textBaseline = 'middle'; h.fillText(lab, 0, 3); h.restore();
   }
-  { // progreso: un autito que avanza hasta la meta
+  if (!PRO) { // progreso: un autito que avanza hasta la meta
     const x0 = 150, x1 = 884, y = 268, p = LB ? 1 - sm((u - .15) / 2.6) : cl((t - r.goT) / (r.stopT + r.stopD * .5 - r.goT)), tf = LB ? tl : t, x = x0 + (x1 - x0) * p, bot = Math.sin(t * 26) * 1.6 * (p > 0 && p < 1);
     h.fillStyle = 'rgba(10,6,24,.6)'; rr(x0 - 6, y - 14, x1 - x0 + 12, 28, 14); h.fill(); h.fillStyle = 'rgba(255,255,255,.28)'; rr(x0, y - 8, x1 - x0, 16, 8); h.fill();
     h.fillStyle = tono; rr(x0, y - 8, Math.max(16, x - x0), 16, 8); h.fill(); h.fillStyle = 'rgba(255,255,255,.85)'; for (let k = x0 + 20; k < x1 - 60; k += 46) if (k > x + 60) h.fillRect(k, y - 2, 20, 4);
@@ -280,7 +284,7 @@ function drawHud(r, t, P) {
   const bt = beatAt(plan, t), pulse = Math.sin((bt.b + bt.f) * Math.PI);
   for (const c of r.cues) { const o = pop(t, c.a, c.b); if (o) c.ve.forEach((l, i) => txt(l, W / 2, 372 + i * 96, c.z, '#fff', MARCHA && c.a === 0 ? { k: 1, a: o.a } : o)); if (o && c.vis) llamado(c.vis, t - c.a, o.a); }
   // anillo objetivo
-  if (t < r.drain || u > 1.5) { const p = P[r.target], o = pista(p[1]), c = proj(p[0] + o[0], .8 + o[1], p[1]), e = proj(p[0] + o[0] + 1.6, .8 + o[1], p[1]), rad = (e[0] - c[0]) * (1.05 + .07 * pulse), a = LB ? sm((u - 1.5) / .7) : cl((r.drain - t) / .25); h.globalAlpha = a; h.lineWidth = 9; h.strokeStyle = '#fff'; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.stroke(); const by = c[1] - rad - 24 - 12 * Math.abs(pulse); h.fillStyle = '#fff'; h.beginPath(); h.moveTo(c[0] - 26, by - 34); h.lineTo(c[0] + 26, by - 34); h.lineTo(c[0], by); h.fill(); h.globalAlpha = 1; }
+  if (t < r.drain || u > 1.5) for (const i of r.par || [r.target]) { const p = P[i], o = pista(p[1]), c = proj(p[0] + o[0], .8 + o[1], p[1]), e = proj(p[0] + o[0] + 1.6, .8 + o[1], p[1]), rad = (e[0] - c[0]) * (1.05 + .07 * pulse), a = PRO ? cl((r.drain - t) / .25) * sm((t - 2.9) / .4) * !LB : LB ? sm((u - 1.5) / .7) : cl((r.drain - t) / .25), cA = PRO ? r.duo[r.par.indexOf(i)] : '#fff'; if (PRO) { h.globalAlpha = a * .10; h.fillStyle = cA; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.fill(); } h.globalAlpha = a; if (PRO) { h.lineWidth = 17; h.strokeStyle = cA; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.stroke(); } h.lineWidth = PRO ? 6 : 9; h.strokeStyle = '#fff'; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.stroke(); const by = c[1] - rad - 24 - 12 * Math.abs(pulse); h.fillStyle = cA; if (PRO) { h.strokeStyle = '#fff'; h.lineWidth = 10; h.lineJoin = 'round'; } h.beginPath(); h.moveTo(c[0] - 26, by - 34); h.lineTo(c[0] + 26, by - 34); h.lineTo(c[0], by); if (PRO) { h.closePath(); h.stroke(); } h.fill(); h.globalAlpha = 1; }
   // numeros
   const nt = r.stopT + r.stopD * .8; if (t > nt && u < .35) P.forEach((p, i) => { const num = r.numberOf[i], k = back((t - nt - num * .035) / .2); if (t < nt + num * .035) return; const o = pista(p[1]), c = proj(p[0] + o[0], 1.3 + o[1], p[1] + .5), win = t >= r.revealT && i === r.target; const dim = t >= r.revealT && !win; txt(String(num), c[0], c[1] - (win ? 95 * sm((t - r.revealT) / .2) : 0), win ? 128 : 64, win ? '#ffd84a' : '#fff', { k: win ? back((t - r.revealT) / .25) : k, a: (dim ? .4 : 1) * (LB ? 1 - sm(u / .35) : 1) }); });
   if (t >= r.guessT && t < r.revealT) {
@@ -317,8 +321,12 @@ function llamado(que, u, a) {
   h.restore();
 }
 
-const col = new THREE.Color(), col2 = new THREE.Color(), c3 = new THREE.Color();
-function frame(t, solo) {
+let kCam = 0; const col = new THREE.Color(), col2 = new THREE.Color(), c3 = new THREE.Color();
+// el sol de siempre, al fondo de la avenida y de la costa, con su reflejo en la pista
+const soles = PRO ? soloCosta.filter(o => o.geometry.parameters.width === 210) : []; if (PRO) { soles[0].scale.setScalar(.8); suelo.material.opacity = .62; suelo.material.needsUpdate = true; }
+function solPro(D, kS) { soloCosta.forEach(o => { o.visible = o !== soles[0] ? D > TUN1 - 200 && t_ < plan.bucleT : true; }); soles[0].position.set(cl(pista(-230)[0] * 1.25, -150, 150), 34 - 40 * kS, -420); }
+let t_ = 0;
+function frame(t, solo) { t_ = t;
   const r = plan; let gi = 0; r.segs.forEach((q, i) => { if (t >= q.t - 1e-6) gi = i; }); while (!r.segs[gi].env) gi--; const sg = r.segs[gi], ev = !!sg.evento;
   const D = distAt(r, t), v = speedAt(r, t), vn = v / r.segs[0].v, bf = beatAt(r, t).f, beat = Math.exp(-bf * 5), stop = t >= r.stopT, rayo = ev ? rayoAt(t) : 0;
   const LB = t >= r.bucleT, u = t - r.bucleT, tl = t - r.duration, kL = LB ? sm((u - .1) / 2.2) : 0, DL = LB ? D - FIN : D, tt = MARCHA && LB ? tl : t, vaiven = (f, g = 0) => lerp(Math.sin(t * f + g), Math.sin(tl * f + g), kL);
@@ -327,16 +335,20 @@ function frame(t, solo) {
   const mez = (o, k, a = kT, b = kC) => o.set(E[ZA][k]).lerp(c3.set(E[ZT][k]), a).lerp(c3.set(E[ZB][k]), b).lerp(c3.set(E[ZE][k]), kS).lerp(c3.set(E[ZA][k]), kL);
   mez(sc.fog.color, 'fog'); road.material.uniforms.fogc.value.copy(sc.fog.color); road.material.uniforms.kS.value = kS; if (piso) { piso.uniforms.fogc.value.copy(sc.fog.color); piso.uniforms.kE.value = kS * (1 - kL) * (.75 + .5 * rayo); } else mez(suelo.material.color, 'road');
   if (volcan) { const q = volcan.material.uniforms, sale = LB ? 1 - sm((u - .2) / 2) : 1; volcan.visible = D > TUN1 - 150 && sale > 0; volcan.scale.setScalar(.5); volcan.position.set(pista(-150)[0] * .35, 62 + pista(-300)[1] * .3 - 150 * (1 - sale), -425); q.alfa.value = sm((D - TUN1 + 150) / 60); q.kE.value = kS; q.eT.value = Math.max(0, t - r.eventT); cielo.material.uniforms.au.value = LB ? kL : 1 - cT; } mez(hemi.color, 'amb'); mez(hemi.groundColor, 'road'); mez(dirL.color, 'sun'); mez(rimL.color, 'edge');
-  const cu = cielo.material.uniforms; mez(cu.a.value, 'top', cT, cC); mez(cu.b.value, 'mid', cT, cC); mez(cu.c.value, 'low', cT, cC); cu.st.value = lerp(lerp(.5, 1, cC), .5, kL); soloCosta.forEach((o, i) => { o.visible = D < TUN0 + 22 || kL > 0; if (!i) o.position.y = 14 - 190 * (LB ? 1 - sm((u - .2) / 2.5) : 0); });
+  const cu = cielo.material.uniforms; mez(cu.a.value, 'top', cT, cC); mez(cu.b.value, 'mid', cT, cC); mez(cu.c.value, 'low', cT, cC); cu.st.value = lerp(lerp(.5, 1, cC), .5, kL); if (PRO) solPro(D, kS * (1 - kL)); else soloCosta.forEach((o, i) => { o.visible = D < TUN0 + 22 || kL > 0; if (!i) o.position.y = 14 - 190 * (LB ? 1 - sm((u - .2) / 2.5) : 0); });
   { const k = LB ? sm((u - .1) / 1.5) : 0; tint.casa.forEach(m => { m.color.setScalar(lerp(.12, 1, k)); m.emissiveIntensity = lerp(.1, .45, k); }); tint.palma.forEach(([m, c]) => m.color.set(c).multiplyScalar(lerp(.2, 1, k))); }
-  tint.rail.forEach(m => m.color.set(E[ZB].edge).lerp(c3.set(E[ZE].edge), kS)); tint.ventana.forEach(m => m.color.setScalar(lerp(1, E[ZE].dim, kS))); tint.arco.forEach(([m, a, b]) => m.color.set(a).lerp(c3.set(b), kS));
+  tint.rail.forEach(m => m.color.set(E[ZB].edge).lerp(c3.set(E[ZE].edge), kS)); tint.ventana.forEach(m => m.color.setScalar(lerp(1, E[ZE].dim ?? 1, kS))); tint.arco.forEach(([m, a, b]) => m.color.set(a).lerp(c3.set(b), kS));
   { const S = Math.max(D + 238, TUN0 + 30); fondo.visible = S < TUN1 - 4; fondo.position.z = D - S; }
   { const z = D - TUN0; boca.g.visible = z > -430 && z < 24; boca.g.position.z = z; boca.roca.opacity = cl((z + 430) / 90); }
   const curva = (rumbo(-S0 - 12)[0] - rumbo(-S0 + 12)[0]) * 1.0, o17 = pista(17), mira = pista(-26), tv = ev && !stop ? .11 + .5 * Math.exp(-(t - r.eventT) * 3) : .035;
   cam.fov = 58 + 5.5 * cl(vn - 1, 0, 1.2) - .9 * beat * cl(vn) + (t > r.revealT ? -3.5 * sm((t - r.revealT) / .4) * (LB ? 1 - sm(u / .9) : 1) : 0);
   cam.position.set(o17[0] * .8 + vaiven(.6) * .5 + Math.sin(tt * 37) * tv * vn, 14.2 + o17[1] * .9 + vaiven(.45) * .5 + Math.sin(tt * 43 + 1) * tv * vn, 17.2);
   const asoma = sm((D - TUN0 + 250) / 110) * (1 - sm((D - TUN0 + 20) / 60)) + .6 * sm((D - TUN1 + 200) / 100) * (1 - sm((D - TUN1 + 10) / 60)) + (HIELO ? .95 * sm((t - r.eventT + .5) / .6) * (1 - sm((t - r.eventT - 1.5) / .9)) + .55 * sm((D - TUN1 - 10) / 60) * (1 - sm((t - r.stopT) / .8)) : 0);
-  cam.lookAt(mira[0] * .55, mira[1] * .55 + 4.6 * asoma, -17.5); cam.rotation.z += cl(-curva * .42, -.13, .13) * cl(vn); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  if (PRO) { // entra a ras de pista entre los dos autos y sube hasta la vista de juego; al final baja y empalma
+    const k = LB ? sm((u - .5) / (r.duration - r.bucleT - .9)) : 1 - sm((t - 1.7) / 2.3), [A, B] = r.par.map(i => carAt(r, i, t)), mx = (A[0] + B[0]) / 2, mz = Math.max(A[1], B[1]), q = pista(mz + 8.2);
+    cam.position.lerp(new THREE.Vector3(mx + q[0] + .5 * Math.sin(tt * .9), 2.55 + q[1] + .04 * Math.sin(tt * 31), mz + 8.2), k); const o = pista(-20), a = [lerp(mira[0] * .55, mx * .8 + o[0] * .5, k), lerp(mira[1] * .55 + 2.9 + 3 * asoma, 2.5 + o[1] * .5, k), lerp(-17.5, -20, k)]; cam.fov += 6 * k; cam.lookAt(...a); kCam = k;
+    vel_.uniforms.c.value.set(.5, lerp(.40, .52, k)); vel_.uniforms.k.value = lerp(.055, .085, k) * cl(vn) * (1 + .6 * cl(vn - 1)) * (stop && !LB ? cl(vn) : 1); vel_.uniforms.s.value = (t * 60) % 97;
+  } else cam.lookAt(mira[0] * .55, mira[1] * .55 + 4.6 * asoma, -17.5); cam.rotation.z += cl(-curva * .42, -.13, .13) * cl(vn); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   for (const it of zonas) { const Di = D - it.off, z = 26 - (((it.z0 - Di) % it.L) + it.L) % it.L, S = Di - z, v = S >= it.a && S < it.b; it.o.visible = v; it.o.position.z = z; if (it.m) { it.m.visible = v; it.m.position.z = z; } }
   road.material.uniforms.line.value = !MARCHA && LB && D - r.metaD > 28 ? DL - 25 : !MARCHA && D < 90 ? D - 25 : D - r.dist[Math.round((r.stopT + r.stopD * .62) * 120)] - 2.2;
   const previa = !MARCHA && t < r.goT, luces = previa ? Math.min(3, Math.floor(t + 1e-6)) : 0;
@@ -353,11 +365,12 @@ function frame(t, solo) {
     const p = P[i], [vx, vz] = vel(i, t), [px, pz] = vel(i, t - .12), az = (vz - pz) / .12, o = pista(p[1]), a = rumbo(p[1]), firme = LB ? 1 : 1 - sm((t - r.stopT - r.stopD * .5) / (r.stopD * .3));
     c.g.scale.setScalar(CAR.k); c.g.position.set(p[0] + o[0], o[1], p[1]); c.g.rotation.set(Math.atan(a[1]), -Math.atan(a[0]), cl(curva * .05, -.05, .05), 'YXZ');
     c.b.rotation.y = cl(-(vx * .036 + (vx - px) / .12 * .0035) * firme, -.62, .62); c.b.rotation.z = cl((vx - px) / .12 * .0032 + vx * .006, -.17, .17); c.b.rotation.x = cl(-az * .0016 - vz * .002, -.07, .07) - (stop && !LB ? .05 * firme * cl(vn) : 0); c.b.position.y = Math.abs(Math.sin(tt * 23 + i * 2)) * .03 * vn + (previa || LB ? Math.abs(Math.sin((LB ? tl : t) * 41 + i * 1.7)) * .035 * (LB ? sm(u / .3) : 1) : 0);
-    const hot = i === r.target && (t < r.drain || t >= r.revealT), dim = t >= r.revealT && !hot ? (LB ? 1 - sm(u / .6) : 1) : 0; col.set(hot ? HOT : common); if (MARCHA && i === r.target && t >= r.drain && t < r.drain + .4) col.set(HOT).lerp(c3.set(common), sm((t - r.drain) / .4)); if (dim) col.multiplyScalar(lerp(1, .22, dim));
+    const el = r.par ? r.par.indexOf(i) : i === r.target ? 0 : -1, HOT = PRO ? r.duo[Math.max(0, el)] : HOT_, hot = el >= 0 && (t < r.drain || t >= r.revealT), dim = t >= r.revealT && !hot ? (LB ? 1 - sm(u / .6) : 1) : 0; col.set(hot ? HOT : common); if (MARCHA && el >= 0 && t >= r.drain && t < r.drain + .4) col.set(HOT).lerp(c3.set(common), sm((t - r.drain) / .4)); if (dim) col.multiplyScalar(lerp(1, .22, dim));
     const nitro = cl((-vz - 3) / 9), freno = LB ? sm((r.duration - t < 1.5 ? 1.5 - (r.duration - t) : 0) / .2) : stop || previa ? 1 : cl((vz - 1.5) / 5);
     c.paint.color.copy(col); c.paint.emissive.copy(col).multiplyScalar(lerp(hot ? (MARCHA ? .5 : .32) : ev ? .2 : MARCHA ? .07 : .13, .02, dim)); c.tail.material.color.set('#ff1830').multiplyScalar(.9 + 2.2 * freno);
     c.glow.material.color.copy(col2.copy(col)); c.glow.material.opacity = lerp(hot ? .8 : (.3 + .16 * beat) * (MARCHA ? .55 : 1), .05, dim); c.jet.material.color.setRGB(1, .75, .45).multiplyScalar((.2 + 1.4 * cl(vn)) * (.5 + 1.8 * nitro));
     const len = (5.5 + 8 * nitro) * cl(vn, 0, 1.3) * (.92 + .08 * Math.sin(tt * 60 + i)); c.trails.forEach(q => { q.visible = len > .3; q.scale.y = len; q.position.z = 2.1 + len / 2; q.position.y = .4; q.material.color.copy(col); q.material.opacity = .5 + .4 * nitro; }); c.beam.material.opacity = lerp(ev ? .55 : .3, .03, dim);
+    if (PRO) { c.mb.rotation.copy(c.b.rotation); c.mb.position.copy(c.b.position); c.ruedas.forEach(q => { q.rotation.x = -D * 2.38 * (1 / CAR.k) % 6.283; }); c.paint.emissive.multiplyScalar(hot ? .35 : .5); c.liso.color.copy(c.paint.color); c.liso.emissive.copy(c.paint.emissive); c.rojo.material.opacity = (.22 + .5 * freno) * (1 - .9 * dim); c.trails.forEach(q => { q.position.y = .8; q.material.color.set('#ff2038').lerp(col2, .55); }); c.llamas.forEach(q => { q.material.opacity = .9 * nitro * cl(vn); q.scale.setScalar(.35 + .9 * nitro * (.8 + .2 * Math.sin(t * 90 + i))); }); }
     // humo de derrape: cada bocanada nace donde el auto derrapo y se queda atras
     for (let k = 1; k <= 9; k++) { const m = w.humo[nh++], q = t - (k - 1 + (t * 28 % 1)) / 28, u = t - q, [hx] = q > 0 ? vel(i, q) : [0], lat = cl((Math.abs(hx) - 5) / 6) + (q > r.stopT && q < r.stopT + r.stopD * .6 ? .8 : 0) + (q > r.goT - .5 && q < r.goT + .8 ? .9 : 0) + (q > r.bucleT + .05 && q < r.bucleT + 1 ? .9 : 0) + (q > r.duration - 1.5 && q < r.duration - .5 ? .7 * cl((r.duration - .5 - q) / .3) : 0); if (lat <= .02 || q <= 0) { m.visible = false; continue; } const b = carAt(r, i, q), z = b[1] + 1.3 + (D - distAt(r, q)) * .55, oo = pista(z); m.visible = z < 13; m.position.set(b[0] + oo[0] + Math.sin(k * 7 + i) * .3, .45 + u * 2 + oo[1], z); m.scale.setScalar(.9 + u * 7.5); m.material.opacity = .34 * cl(lat) * cl(1 - u / .32); m.material.color.set(HIELO ? (D > TUN1 && !LB ? '#c9a49a' : '#e6f6ff') : ev ? '#9fb6dd' : '#e9dcff'); }
   });
@@ -365,9 +378,9 @@ function frame(t, solo) {
   rp.scene = sc; bloom.strength = .42 + .14 * beat ; comp.render(1 / 60); drawHud(r, t, P);
 }
 
-const out = document.createElement('canvas'); out.width = W; out.height = H; const oc = out.getContext('2d', { alpha: false });
+const out = document.createElement('canvas'); out.width = W * ES; out.height = H * ES; const oc = out.getContext('2d', { alpha: false });
 document.body.append(out);
 window.escena = { sc, real, mir, road, suelo, U, pista };
 window.encuadre = t => frame(t, true);
-window.shot = async (t, q = .95) => { frame(t); oc.drawImage(gl.domElement, 0, 0); oc.drawImage(hud, 0, 0); const b = await new Promise(f => out.toBlob(f, 'image/jpeg', q)); return await new Promise(f => { const R = new FileReader(); R.onload = () => f(R.result.split(',')[1]); R.readAsDataURL(b); }); };
+window.shot = async (t, q = .95) => { frame(t); oc.drawImage(gl.domElement, 0, 0); oc.drawImage(hud, 0, 0, W * ES, H * ES); const b = await new Promise(f => out.toBlob(f, 'image/jpeg', q)); return await new Promise(f => { const R = new FileReader(); R.onload = () => f(R.result.split(',')[1]); R.readAsDataURL(b); }); };
 await document.fonts.load('40px Russo'); { const f = carAt(plan, plan.target, plan.revealEnd - .02); window.answers = [plan.finals.findIndex(q => Math.hypot(q[0] - f[0], q[1] - f[1]) < .05) + 1]; } window.ready = true;
