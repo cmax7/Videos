@@ -76,5 +76,6 @@ Desde el miércoles 30 a las 21:00 no hay nada programado. Los archivos finales 
 
 ## Referencias vistas el domingo 27
 - Captura "5 frases para Claude" (acción, profundidad, material, cámara, luz): ya está como regla en `CLAUDE.md`.
+- Las referencias no son para copiar: son para ver qué técnicas podemos usar en NUESTRO estilo (aclarado por la persona).
 - Video de motion graphics hecho con Claude (79 s). Lo aprovechable: estela de movimiento (motion blur) al entrar y salir, objetos con peso (caen, rebotan, salpican), letras 3D de materiales distintos, un cambio visual cada 1 o 2 segundos en los momentos sin juego, y un personaje que une todas las escenas. No copiar su mascota ni su estética.
 - Nombra 6 skills. Ideas por probar, con permiso y revisándolas antes: LottieFiles/motion-design-skill (tiempos y frenadas) y CloudAI-X/threejs-skills. Remotion, GSAP y HyperFrames hacen lo que ya hace nuestro motor.
