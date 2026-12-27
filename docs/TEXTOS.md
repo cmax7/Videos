@@ -81,7 +81,7 @@ Reto visual de atención y concentración: memoriza los juguetes y descubre qué
 Test de atención: el mapache se robó dos juguetes. ¿Descubriste cuáles? Comenta y mándaselo a ese amigo que siempre pierde las llaves.
 #testdeatencion #retovisual #memoria #ejerciciomental #juegos
 
-## Expreso (versión densa PROPUESTA, falta aprobar)
+## Expreso (aprobado)
 Título de YouTube: Reto visual: ¿cuántos pasajeros quedan en el tren?
 
 **YouTube**
