@@ -19,6 +19,8 @@ Lo que dicen las fuentes (oficiales salvo donde se indica; varias páginas tiene
   - Uso: juegos en general = "reto visual" + "juegos mentales"; memoria = "test de memoria" + "memoria visual"; calcular o reaccionar = "agilidad mental".
   - Sin medir: test de atención, cálculo mental, juego de ritmo.
 
+**Corrección de la persona (domingo 27), manda sobre la fórmula:** el título de YouTube es SOLO la pregunta del gancho más hashtags ("¿Qué tan buena es tu coordinación? #retovisual #juegosmentales"), sin "Reto visual:" adelante. En Instagram, la primera línea también es solo la pregunta. "Reto visual" y las demás palabras de búsqueda van en la descripción. TikTok sigue como estaba.
+
 Fórmula: (1) primera línea = lo que la gente buscaría + la pregunta del juego; (2) qué hay que hacer, con palabras propias de ESE juego; (3) a quién mandárselo; (4) comentar; (5) hashtags: 2 del canal y 2 o 3 del juego.
 
 ## Números del 1 al 25 (aprobado)
@@ -147,8 +149,8 @@ Comenta tus dos números y sígueme para el próximo.
 Reto visual 🚗 Sigue al auto rojo y al amarillo a la vez, aunque pierdan su color. ¿En qué números quedaron? Pon a prueba tu agilidad mental y mándaselo a quien dice que puede hacer dos cosas a la vez.
 #retovisual #juegosmentales #agilidadmental #concentracion #autos
 
-## Karting 2 (BORRADOR, espera aprobación)
-Título de YouTube: Reto visual: ¿qué tan buena es tu coordinación?
+## Karting 2 (TikTok aprobado; YouTube e Instagram corregidos, esperan el sí)
+Título de YouTube: ¿Qué tan buena es tu coordinación? #retovisual #juegosmentales
 
 **YouTube**
 Reto visual de coordinación y agilidad mental: usa tus pies como pedales y pisa cada bloque justo cuando llegue al aro, al ritmo del Invierno de Vivaldi.
@@ -164,13 +166,13 @@ En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para de
 #retovisual #juegosmentales #agilidadmental
 
 **Instagram**
-Reto visual: ¿qué tan buena es tu coordinación? 👟
+¿Qué tan buena es tu coordinación? 👟
 
 Mándaselo a ese amigo que tiene dos pies izquierdos, a ver si llega a la meta.
 
 Usa tus pies como pedales y pisa cada bloque cuando llegue al aro, al ritmo del Invierno de Vivaldi. Son 105 pisadas y cada vez va más rápido.
 
-Un juego mental de coordinación y ritmo.
+Un reto visual y juego mental de coordinación y ritmo.
 
 ¿Fue muy fácil? Comenta si quieres que el próximo sea más difícil y sígueme para no perdértelo.
 
