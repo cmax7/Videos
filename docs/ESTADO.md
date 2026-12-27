@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: domingo 27 de diciembre de 2026, 16:25 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: domingo 27 de diciembre de 2026, 20:45 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -11,8 +11,8 @@ Actualizado: domingo 27 de diciembre de 2026, 16:25 (Chile). Comprobar siempre l
 | Vasos 1 | `engine/vasos` | Publicado |
 | Sigue el as | `engine/cartas` | Publicado |
 | Ritmo con los pies | `engine/pies` | Publicado: sábado 26, 22:00 |
-| Sigue al pingüino | `engine/pinguinos` | Publicado: domingo 27, 13:00 (TikTok e Instagram confirmados; en YouTube, por comprobar que quedó público) |
-| Dos tableros de vasos | `engine/dobles` | Programado: domingo 27, 21:00 en Instagram y TikTok. YouTube sigue a las 22:00 (sin créditos): falta que la persona lo cambie en YouTube Studio |
+| Sigue al pingüino | `engine/pinguinos` | Publicado: domingo 27, 13:00 en las tres redes (la persona confirmó que en YouTube está público) |
+| Dos tableros de vasos | `engine/dobles` | Programado: domingo 27, 21:00 en las tres redes (la persona cambió la hora en YouTube Studio) |
 | Karting neón | `engine/pedales` | Programado: lunes 28, 13:00 en las tres redes |
 | Encuentra la N entre las M | `engine/letras` | Programado: martes 29, 13:00 en Instagram y TikTok. YouTube: subido el domingo 27 y programado a la misma hora |
 | Números del 1 al 25 | `engine/cerebro` | Programado: lunes 28, 21:00 en Instagram y TikTok. YouTube: subido el domingo 27 y programado a la misma hora |
@@ -28,6 +28,9 @@ Desde el jueves 31 a las 21:00 no hay nada programado. Los archivos finales est�
 ## Decisiones de programación
 - Decidido el sábado 26: dos de reserva para el lunes 28 (karting y números). Cuando esté el mapache versión 2, programar los otros dos (letras y mapache versión 2), aprobados para el martes 29.
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
+
+## Próximo: juego de memoria (concepto en curso desde el domingo 27)
+- Más simple que el mapache. Espacio libre: jueves 31, 21:00. Propuesto, SIN aprobar: el puente del templo perdido. Se iluminan las piedras seguras, se apagan, y hay que cruzar recordando el camino; las falsas se caen. Parte 1: 5 filas de 2 piedras. Parte 2: 6 filas de 3 piedras.
 
 ## Karting 2 (concepto en curso desde el domingo 27)
 - Pedido de la persona: otro de los pies como el karting (`engine/pedales`), con MÁS NIVEL y diciéndolo en el video, y con música clásica de Vivaldi adaptada a electrónica con bajo fuerte.
