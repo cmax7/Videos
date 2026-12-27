@@ -17,7 +17,7 @@ Actualizado: sábado 26 de diciembre de 2026, 22:30 (Chile). Comprobar siempre l
 | Encuentra la N entre las M | `engine/letras` | En reserva, terminado |
 | Números del 1 al 25 | `engine/cerebro` | En reserva, terminado |
 | ¿Qué se robó? (mapache), versión 1 de 43,5 s | commit `ac3269a` | En reserva, terminado. No borrar |
-| ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Segunda muestra enviada el sábado 26, 22:05; falta su aprobación |
+| ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Muestra APROBADA el sábado 26; video final en proceso |
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
 
 Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
@@ -34,7 +34,8 @@ Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, 
 - Robo 2: 12 juguetes (3 x 4), 7 s; apagón; 11 juguetes, 7 s; se revela solo la corona. Cierre igual.
 - Inicio: el mapache entra caminando en cuatro patas, mira, parpadea y muestra la bolsa al decir "se robó este mapache". Marcador "Robo 1 de 2" y "Robo 2 de 2". El cronómetro grande cae arriba y no tapa la repisa. En la alarma el rojo queda en el cielo, no en los juguetes.
 - Segunda muestra (cambios pedidos): zoom al mapache, que muestra la bolsa, se mueve y guiña un ojo; en "memoria fotográfica" dispara una cámara y la repisa queda dentro de una foto; al pasar al nivel 2 todo tiembla, el mapache se asusta, el techo sale disparado, golpea un "Nivel 2" gigante y la repisa cae con peso; voz nueva con emoción y latido en los últimos 3 segundos.
-- Si se aprueba: actualizar los textos (hoy dicen 15 juguetes) y volver a pedir permiso para programar.
+- Muestra aprobada ("me gustaron los cambios"). Falta: aprobar los textos (`docs/TEXTOS.md`) y el permiso para programar.
+- Aprendizaje: la persona lo encontró difícil. El PRÓXIMO video de memoria debe ser un poco más simple (menos juguetes o más tiempo). Este no se cambia.
 
 ## El mapache, versión 1 (terminado el sábado 26)
 - Descartado: el hueco vacío que delataba la casilla (quedaba plano y muy fácil). También: tres niveles, desastre con objetos por el suelo y respuesta al día siguiente.

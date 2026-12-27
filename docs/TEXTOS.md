@@ -25,11 +25,11 @@ Reto visual de atención y concentración: usa tus pies como pedales y aguanta d
 ## Letras (por escribir)
 Título: ¿Puedes encontrar la N entre todas estas M?
 
-## Mapache (propuestos, sin aprobar)
+## Mapache, versión 2 (propuestos, sin aprobar)
 Título: ¿Qué tan buena es tu memoria?
 
 **YouTube**
-Memoriza los juguetes, se apaga la luz y un mapache se roba uno. ¿Descubres cuál falta? En la segunda ronda suena la alarma y son 15.
+Memoriza los juguetes, se apaga la luz y un mapache se roba uno. ¿Descubres cuál falta? En el nivel 2 llegan cuatro más y suena la alarma.
 Comenta si descubriste uno, los dos o ninguno, y mándaselo a ese amigo que siempre pierde las llaves.
 En Nejo Shorts hacemos juegos visuales para desafiar tu mente. Sígueme y no te pierdas el próximo.
 #retovisual #ejerciciomental #shorts
