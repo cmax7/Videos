@@ -5,7 +5,6 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { logo, hud as LH, h as lh } from './vasos/hud.mjs';
 export const ENV3 = {
   neon: { top: '#0a0530', mid: '#6a1290', low: '#ff6a5a', fog: '#4a1580', road: '#0b0a1c', edge: '#19dcff', edge2: '#ff3fb4', amb: '#a79bff', sun: '#ffc9a0' },
-  marejada: { base: 'costa', top: '#0a0416', mid: '#3a0f3c', low: '#a02a3a', fog: '#2e1030', road: '#0d0812', edge: '#ff5a2a', edge2: '#ffd23a', amb: '#b08cc0', sun: '#ffd0c0', dim: .4 },
 };
 const lienzo = (w, h, f, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 export const texLogo = lienzo(512, 512, x => { lh.clearRect(0, 0, 1080, 1920); logo(540, 540, 500, 1); x.drawImage(LH, 30, 30, 1020, 1020, 0, 0, 512, 512); lh.clearRect(0, 0, 1080, 1920); });
@@ -106,7 +105,7 @@ export function avenida(put, side, basic, lam, add, glowTex) {
 /* ---------- asfalto mojado (se suma al material de la pista) ---------- */
 export const ASFALTO = `
       { float gr=h(floor(vec2(w.x*42.,s*9.))); float gr2=n(vec2(w.x*9.,s*2.2)); c=(base*1.5+vec3(.012,.012,.02))*(.55+.5*gr2+.35*gr); float lx0=(fract(w.x/3.15+.5)-.5)*3.15; float hue=exp(-pow((abs(lx0)-.62)/.16,2.))*(.35+.65*n(vec2(floor(w.x/3.15+.5)*7.,s*.045))); c*=1.-.6*hue; float gri=smoothstep(.035+aa,.0,abs(w.x-2.2*sin(s*.021)-1.1*sin(s*.093+2.)-.25*n(vec2(s*.8,3.))))*step(.45,n(vec2(1.,s*.03))); c*=1.-.7*gri;
-        float ch=smoothstep(.48,.66,n(vec2(w.x*.42+3.,s*.085))*.75+.25*n(vec2(w.x*1.7,s*.4))); a=mix(.975,.885,ch)+.02*hue; float bri=1.-ch*.4; c*=bri; float orilla=exp(-(7.35-min(ax,7.35))*.62); c+=c1*orilla*(.10+.15*ch)*(.7+.3*gr2); c+=c2*exp(-(7.35-min(ax,7.35))*.28)*.045; a=max(a,orilla*.5); }`;
+        float ch=smoothstep(.48,.66,n(vec2(w.x*.42+3.,s*.085))*.75+.25*n(vec2(w.x*1.7,s*.4))); a=mix(.975,.885,ch)+.02*hue; float bri=1.-ch*.4; c*=bri; float orilla=exp(-(7.35-min(ax,7.35))*.62); c+=c1*orilla*(.10+.15*ch)*(.7+.3*gr2); c+=c2*exp(-(7.35-min(ax,7.35))*.28)*.045; a=max(a,orilla*.5); if(S>tun.x&&S<tun.y){ vec2 q=vec2(w.x*.55,s*.32); float ca=pow(1.-abs(n(q*1.9+time*.5)+n(q*3.1-time*.6+7.)-1.),6.)*smoothstep(.35,.8,n(q*.5-time*.25)); float bor=smoothstep(tun.x,tun.x+30.,S)*smoothstep(tun.y,tun.y-45.,S); c+=vec3(.014,.05,.056)*ca*bor; c-=c1*orilla*.09*bor; a=max(a,.95); } }`;
 
 /* ---------- velocidad en los bordes, un poco de grano y separacion de color ---------- */
 export const Velocidad = { uniforms: { tDiffuse: { value: null }, k: { value: 0 }, c: { value: new THREE.Vector2(.5, .62) }, s: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: `uniform sampler2D tDiffuse; uniform float k,s; uniform vec2 c; varying vec2 u; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }

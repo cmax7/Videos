@@ -7,6 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CAR, carAt, beatAt, distAt, speedAt, rng, BAR_W } from './plan.mjs';
 import * as logoHud from './vasos/hud.mjs';
 import { ENV3, entorno, autoPro, avenida, ASFALTO, Velocidad, pistaCanal, portal } from './pro.mjs';
+import { ENVL, acuario, ballena, litoral, oceano, faro, rompientes, luces as focosCosta } from './litoral.mjs';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { ENV2, terreno, decorado, volcanLejos, roca, erupcion } from './temas.mjs';
 
@@ -97,7 +98,7 @@ Object.assign(ENV, {
   volcan: { base: 'espacio', top: '#120404', mid: '#5a1405', low: '#7a2206', fog: '#4c1506', road: '#150807', edge: '#ff8a1f', edge2: '#ffd23a', amb: '#ffc090', sun: '#ffe0b0', hue: .04, cols: ['#3b1410', '#ff7a1a', '#5a2016', '#ffb52e'] },
   aurora: { base: 'espacio', top: '#010a1a', mid: '#062f55', low: '#05303f', fog: '#052c44', road: '#030c18', edge: '#16b87c', edge2: '#5f8bff', amb: '#7d9cc4', sun: '#cfe0ea', hue: .42, cols: ['#1fae7c', '#2f7fd0', '#8a50d0', '#58c8c0'] },
 });
-Object.assign(ENV, ENV2, ENV3);
+Object.assign(ENV, ENV2, ENV3, PRO ? ENVL : {});
 const ROADW = 8.2, NEON = .5;   // NEON: la escena nueva va con mas luz general (exposicion 1.7) y con menos brillo de neon
 function roadMat(e, mirrorAlpha) {
   return new THREE.ShaderMaterial({
@@ -105,7 +106,7 @@ function roadMat(e, mirrorAlpha) {
     vertexShader: PISTA + `varying vec3 w; varying float dep; void main(){ w=(modelMatrix*vec4(position,1.)).xyz; vec4 mvPosition=viewMatrix*vec4(w+pista(w.z),1.); dep=-mvPosition.z; gl_Position=projectionMatrix*mvPosition; }`,
     defines: { BL: MARCHA ? '.62' : '1.' }, fragmentShader: `uniform vec4 lp; uniform float dist,time,beat,lanes,line; uniform vec3 fogc,ZB[4],Z1[4],Z2[4]; uniform vec2 tun; uniform float kS; varying vec3 w; varying float dep;
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-    void main(){ float s=w.z-dist; s+=step(lp.w,-s)*lp.x; float S=-s; vec3 base,c1,c2; if(S<tun.x){base=ZB[0];c1=Z1[0];c2=Z2[0];} else if(S<tun.y){base=ZB[1];c1=Z1[1];c2=Z2[1];} else {base=mix(ZB[2],ZB[3],kS);c1=mix(Z1[2],Z1[3],kS);c2=mix(Z2[2],Z2[3],kS);} float ax=abs(w.x); float aa=dep*.0011;
+    void main(){ float s=w.z-dist; s+=step(lp.w,-s)*lp.x; float S=-s; vec3 base,c1,c2; if(S<tun.x){base=ZB[0];c1=Z1[0];c2=Z2[0];} else if(S<tun.y){base=ZB[1];c1=Z1[1];c2=Z2[1];${PRO ? 'float sal=smoothstep(tun.y-42.,tun.y,S); base=mix(base,ZB[2],sal);c1=mix(c1,Z1[2],sal);c2=mix(c2,Z2[2],sal);' : ''}} else {base=mix(ZB[2],ZB[3],kS);c1=mix(Z1[2],Z1[3],kS);c2=mix(Z2[2],Z2[3],kS);} float ax=abs(w.x); float aa=dep*.0011;
       float wet=n(vec2(w.x*.35,s*.06)); vec3 c=base*(.75+.6*n(vec2(w.x*6.,s*.5))); float a=mix(.62,.93,wet);
       ${PRO ? ASFALTO : ''}
       float L=3.15; float lx=abs(fract(w.x/L+.5+ .5)-.5)*L; float dash=step(fract(s/11.),.42);
@@ -148,10 +149,12 @@ function makeZona(name, s0, s1, off = 0) {
   if (name === ZB) tint.rail.push(rail);
   if (kind === 'hielo' || kind === 'lava') decorado(kind, put, side, lam, basic, tex);
   if (kind === 'neon') avenida(put, side, basic, lam, add, glowTex);
+  if (kind === 'acuario' && PRO) acuario(put, side, basic, lam, add, glowTex, U, TUN1 - TUN0);
   if (kind === 'costa') {
     if (!off) {
     const sun = new THREE.Mesh(new THREE.PlaneGeometry(210, 210), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: U, vertexShader: `varying vec2 u; void main(){u=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: `varying vec2 u; uniform float beat; void main(){ float r=length(u)*1.6; float k=smoothstep(1.,.985,r); float s=fract(u.y*7.); float cut=step(u.y,.12)*step(s,clamp(.12-u.y,.0,1.)*.95); vec3 c=mix(vec3(.75,.03,.2),vec3(.95,.38,.05),smoothstep(-.5,.55,u.y)); float g=exp(-max(0.,r-1.)*5.)*.45*(1.-k)*smoothstep(1.6,1.1,r); gl_FragColor=vec4(c*(.8+.12*beat),max(k*(1.-cut),g)); }` }));
     sun.position.set(0, 14, -420); sun.renderOrder = -5; sc.add(sun); soloCosta.push(sun); }
+    if (PRO) { litoral(put, basic, lam, add, glowTex, U); return items; }
     const trunk = lam({ color: '#4a2168' }), leaf = lam({ color: '#1fbf8e', side: THREE.DoubleSide });
     const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 0, 0], [.3, 4, 0], [1.1, 8, 0], [2.4, 11.5, 0]].map(p => new THREE.Vector3(...p))), 10, .34, 7);
     const lg = new THREE.PlaneGeometry(1.5, 6, 2, 6); { const p = lg.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) + 3, x = p.getX(i) * Math.sin(Math.PI * cl(y / 6 * .93 + .07)); p.setXYZ(i, x, -.085 * y * y + .55 * y - Math.abs(x) * .4, y); } lg.computeVertexNormals(); }
@@ -198,7 +201,7 @@ const boca = (() => {
   const roca = lam({ vertexColors: true, side: THREE.DoubleSide, transparent: true }); g.add(new THREE.Mesh(geo, roca));
   const arcoG = (r0, r1, d, z, mat) => { const f = new THREE.Shape(); f.absarc(0, 0, r1, 0, Math.PI, false); f.absarc(0, 0, r0, Math.PI, 0, true); const q = new THREE.ExtrudeGeometry(f, { depth: d, bevelEnabled: false, curveSegments: 40 }); q.translate(0, 0, z); const m = new THREE.Mesh(q, mat); g.add(m); return m; };
   arcoG(19.3, 24.5, 7, -4.5, lam({ color: '#5a4390' })); arcoG(19.2, 20.4, .8, 2.6, basic({ color: '#ffd23a', fog: false })); arcoG(23.3, 24.5, .8, 2.6, basic({ color: '#35e6ff', fog: false }));
-  const t = tex(1024, 256, (x, w, h) => { x.fillStyle = '#150a2c'; x.beginPath(); x.roundRect(8, 8, w - 16, h - 16, 40); x.fill(); x.strokeStyle = '#ffd23a'; x.lineWidth = 14; x.stroke(); x.fillStyle = '#ffd23a'; x.font = '170px Russo'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TÚNEL', w / 2, h / 2 + 10); });
+  const t = tex(1024, 256, (x, w, h) => { x.fillStyle = '#150a2c'; x.beginPath(); x.roundRect(8, 8, w - 16, h - 16, 40); x.fill(); x.strokeStyle = '#ffd23a'; x.lineWidth = 14; x.stroke(); x.fillStyle = '#ffd23a'; x.font = '170px Russo'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (PRO) { x.font = '104px Russo'; x.fillText('BAJO EL MAR', w / 2, h / 2 + 8); } else x.fillText('TÚNEL', w / 2, h / 2 + 10); });
   const l = new THREE.Mesh(new THREE.PlaneGeometry(20, 5), basic({ map: t, transparent: true, fog: false })); l.position.set(0, 28, 3.2); g.add(l); sc.add(g); return { g, roca };
 })();
 const fondo = new THREE.Mesh(new THREE.CircleGeometry(20.6, 40), basic({ color: '#1a0730' })); sc.add(fondo); // fondo oscuro del tunel mientras no se ve la salida
@@ -229,6 +232,10 @@ const reflejo = PRO ? entorno(gl) : null, cars = [...Array(8)].map(() => PRO ? a
 
 const rt = new THREE.WebGLRenderTarget(W * ES, H * ES, { type: THREE.HalfFloatType, samples: 4 });
 const comp = new EffectComposer(gl, rt), rp = new RenderPass(new THREE.Scene(), cam), bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .5, .55, .82);
+// mundos nuevos: mar, faro, ballena, espuma y los haces que marcan a los dos autos al final
+const L3 = PRO ? { mar: oceano(sc, U, PISTA, TUN1 + 4, VUELTA), faro: faro(sc, add, glowTex), ballena: ballena(sc, U), espuma: rompientes(sc, glowTex, [4, 9.5, 14, 17, 21.5].map(b => plan.eventT + b * plan.segs.find(q => q.evento).beat)), t0: inicio(ZT), haces: plan.par.map((_, n) => { const g = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 2.5, 30, 30, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(plan.duo[n]) }, a: { value: 0 }, time: U.time }, vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 c; uniform float a,time; varying vec2 u; void main(){ float v=pow(1.-u.y,1.3)*smoothstep(.05,.3,u.y); float q=.6+.4*sin(u.x*44.+time*2.); gl_FragColor=vec4(mix(c,vec3(1.),.25)*v*q*a,1.); }' })); g.renderOrder = 6; g.visible = false; sc.add(g); return g; }) } : null;
+// la electricidad del paseo: parpadea y se corta con el primer trueno; vuelve al revelar
+const corriente = t => t < plan.eventT ? 1 : t < plan.revealT + .5 ? Math.max(.045, 1 - (t - plan.eventT) / .1, t < plan.eventT + .9 && Math.sin((t - plan.eventT) * 47) > .55 ? .6 : 0) : t < plan.revealT + 1.2 && Math.sin(t * 53) > .1 ? .25 : 1;
 const puerta = PRO ? portal(sc, U) : null, vel_ = PRO ? new ShaderPass(Velocidad) : null; comp.addPass(rp); if (vel_) comp.addPass(vel_); comp.addPass(bloom); comp.addPass(new OutputPass());
 
 /* ---------- fisica de la carrera ---------- */
@@ -280,7 +287,7 @@ function drawHud(r, t, P) {
   if (MARCHA && t >= r.goT && t < r.goT + .5) { h.fillStyle = `rgba(60,255,130,${.16 * (1 - (t - r.goT) / .5)})`; h.fillRect(0, 0, W, H); }
   if (!MARCHA && t < r.goT + .5) { const n = Math.min(3, Math.floor(t + 1e-6)), ya = t >= r.goT, u = ya ? 1 - (t - r.goT) / .5 : Math.exp(-(t - n) * 3) * (n > 0) * .6 + n * .13; h.fillStyle = `rgba(4,2,16,${ya ? .16 * u : .16})`; h.fillRect(0, 0, W, H); const q = h.createRadialGradient(W / 2, 600, 60, W / 2, 600, 1150), c = ya ? '60,255,130' : '255,30,40'; q.addColorStop(0, `rgba(${c},${.2 * u})`); q.addColorStop(1, `rgba(${c},0)`); h.globalCompositeOperation = 'lighter'; h.fillStyle = q; h.fillRect(0, 0, W, H); h.globalCompositeOperation = 'source-over'; }
   if (LB && !MARCHA) { h.fillStyle = `rgba(4,2,16,${.16 * sm((u - .6) / 2)})`; h.fillRect(0, 0, W, H); }
-  if (t >= r.eventT && t < r.stopT) { const k = (.5 + .5 * Math.cos((t - r.eventT) * 9)) * Math.exp(-(t - r.eventT) * .55) * .75 + .1, q = h.createRadialGradient(W / 2, H / 2, 560, W / 2, H / 2, 1120); q.addColorStop(0, 'rgba(255,40,20,0)'); q.addColorStop(1, `rgba(255,40,20,${k})`); h.fillStyle = q; h.fillRect(0, 0, W, H); const z = HIELO ? 0 : rayoAt(t); if (HIELO) { const z = rayoAt(t); if (z > .03) { h.fillStyle = `rgba(255,120,40,${z * .13})`; h.fillRect(0, 0, W, H); } } if (z > .03) { h.fillStyle = `rgba(215,230,255,${z * .16})`; h.fillRect(0, 0, W, H); const n = rayos.filter(q => q <= t).length, R = rng(n * 31), dibuja = (x, y, fin, g) => { h.beginPath(); h.moveTo(x, y); while (y < fin) { x += (R() - .5) * 90; y += 24 + R() * 34; h.lineTo(x, y); if (g > 5 && R() < .16) { const X = x, Y = y; h.stroke(); dibuja(x, y, y + 150, 3); h.lineWidth = g; h.beginPath(); h.moveTo(X, Y); } } h.lineWidth = g; h.stroke(); }; if (z > .2) { h.save(); h.globalAlpha = Math.min(1, z * 1.3); h.strokeStyle = '#f2f6ff'; h.shadowColor = '#7fa8ff'; h.shadowBlur = 40; h.lineJoin = 'round'; h.lineWidth = 8; dibuja(n % 2 ? 170 : 900, -10, 560, 8); h.restore(); } } }
+  if (t >= r.eventT && t < r.stopT) { const k = (.5 + .5 * Math.cos((t - r.eventT) * 9)) * Math.exp(-(t - r.eventT) * .55) * (PRO ? .35 : .75) + (PRO ? 0 : .1), q = h.createRadialGradient(W / 2, H / 2, 560, W / 2, H / 2, 1120); q.addColorStop(0, 'rgba(255,40,20,0)'); q.addColorStop(1, `rgba(255,40,20,${k})`); h.fillStyle = q; h.fillRect(0, 0, W, H); const z = HIELO ? 0 : rayoAt(t); if (HIELO) { const z = rayoAt(t); if (z > .03) { h.fillStyle = `rgba(255,120,40,${z * .13})`; h.fillRect(0, 0, W, H); } } if (z > .03) { h.fillStyle = `rgba(215,230,255,${z * .16})`; h.fillRect(0, 0, W, H); const n = rayos.filter(q => q <= t).length, R = rng(n * 31), dibuja = (x, y, fin, g) => { h.beginPath(); h.moveTo(x, y); while (y < fin) { x += (R() - .5) * 90; y += 24 + R() * 34; h.lineTo(x, y); if (g > 5 && R() < .16) { const X = x, Y = y; h.stroke(); dibuja(x, y, y + 150, 3); h.lineWidth = g; h.beginPath(); h.moveTo(X, Y); } } h.lineWidth = g; h.stroke(); }; if (z > .2) { h.save(); h.globalAlpha = Math.min(1, z * 1.3); h.strokeStyle = '#f2f6ff'; h.shadowColor = '#7fa8ff'; h.shadowBlur = 40; h.lineJoin = 'round'; h.lineWidth = 8; dibuja(n % 2 ? 170 : 900, -10, 560, 8); h.restore(); } } }
   const bt = beatAt(plan, t), pulse = Math.sin((bt.b + bt.f) * Math.PI);
   for (const c of r.cues) { const o = pop(t, c.a, c.b); if (o) c.ve.forEach((l, i) => txt(l, W / 2, 372 + i * 96, c.z, '#fff', MARCHA && c.a === 0 ? { k: 1, a: o.a } : o)); if (o && c.vis) llamado(c.vis, t - c.a, o.a); }
   // flechas del comienzo: apuntan a los dos autos mientras suena la pregunta (y ya estan en el ultimo cuadro, para el bucle)
@@ -289,23 +296,23 @@ function drawHud(r, t, P) {
   // anillo objetivo
   if (t < r.drain || u > 1.5) for (const i of r.par || [r.target]) { const p = P[i], o = pista(p[1]), c = proj(p[0] + o[0], .8 + o[1], p[1]), e = proj(p[0] + o[0] + 1.6, .8 + o[1], p[1]), rad = (e[0] - c[0]) * (1.05 + .07 * pulse) * (PRO ? 1 + 1.6 * Math.exp(-Math.max(0, t - 2.95 - .5 * r.par.indexOf(i)) * 9) : 1), a = PRO ? cl((r.drain - t) / .25) * cl((t - 2.95 - .5 * r.par.indexOf(i)) / .1) * !LB : LB ? sm((u - 1.5) / .7) : cl((r.drain - t) / .25), cA = PRO ? r.duo[r.par.indexOf(i)] : '#fff'; if (PRO) { h.globalAlpha = a * .10; h.fillStyle = cA; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.fill(); } h.globalAlpha = a; if (PRO) { h.lineWidth = 17; h.strokeStyle = cA; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.stroke(); } h.lineWidth = PRO ? 6 : 9; h.strokeStyle = '#fff'; h.beginPath(); h.arc(c[0], c[1], rad, 0, 7); h.stroke(); const by = c[1] - rad - 24 - 12 * Math.abs(pulse); h.fillStyle = cA; if (PRO) { h.strokeStyle = '#fff'; h.lineWidth = 10; h.lineJoin = 'round'; } h.beginPath(); h.moveTo(c[0] - 26, by - 34); h.lineTo(c[0] + 26, by - 34); h.lineTo(c[0], by); if (PRO) { h.closePath(); h.stroke(); } h.fill(); h.globalAlpha = 1; }
   // numeros
-  const nt = r.stopT + r.stopD * .8; if (t > nt && u < .35) P.forEach((p, i) => { const num = r.numberOf[i], k = back((t - nt - num * .035) / .2); if (t < nt + num * .035) return; const o = pista(p[1]), c = proj(p[0] + o[0], 1.3 + o[1], p[1] + .5), win = t >= r.revealT && i === r.target; const dim = t >= r.revealT && !win; txt(String(num), c[0], c[1] - (win ? 95 * sm((t - r.revealT) / .2) : 0), win ? 128 : 64, win ? '#ffd84a' : '#fff', { k: win ? back((t - r.revealT) / .25) : k, a: (dim ? .4 : 1) * (LB ? 1 - sm(u / .35) : 1) }); });
+  const nt = r.stopT + r.stopD * .8; if (t > nt && u < .35) P.forEach((p, i) => { const num = r.numberOf[i], k = back((t - nt - num * .035) / .2); if (t < nt + num * .035) return; const o = pista(p[1]), c = proj(p[0] + o[0], 1.3 + o[1], p[1] + .5), el = r.par ? r.par.indexOf(i) : i === r.target ? 0 : -1, win = t >= r.revealT + (r.par ? .12 + .25 * el : 0) && el >= 0, tw = t - r.revealT - (r.par ? .12 + .25 * el : 0); const dim = t >= r.revealT && !win; txt(String(num), c[0], c[1] - (win ? (r.par ? 70 : 95) * sm(tw / .2) : 0), win ? (r.par ? 142 : 128) : 64, win ? (r.par ? ['#ff4a4a', '#ffd21f'][el] : '#ffd84a') : '#fff', { k: win ? back(tw / .25) : k, a: (dim ? .4 : 1) * (LB ? 1 - sm(u / .35) : 1) }); });
   if (t >= r.guessT && t < r.revealT) {
     const q = r.revealT - t, left = Math.ceil(q), f = 1 - (q % 1 || 1), y = 1540, k = back((t - r.guessT) / .25);
     h.save(); h.translate(W / 2, y); h.scale(k, k); h.lineWidth = 20; h.strokeStyle = 'rgba(10,6,24,.8)'; h.fillStyle = 'rgba(10,6,24,.75)'; h.beginPath(); h.arc(0, 0, 104, 0, 7); h.fill(); h.stroke(); h.strokeStyle = '#ffd23a'; h.lineCap = 'round'; h.beginPath(); h.arc(0, 0, 104, -Math.PI / 2, -Math.PI / 2 + 6.283 * cl(q / r.guessD)); h.stroke(); h.restore();
     txt(left > 3 ? '?' : String(left), W / 2, y + 4, 120, '#fff', { k: 1 + .4 * (1 - sm(f * 3)) });
   }
   if (t >= r.revealT) {
-    const R = rng(9), u = t - r.revealT, p = P[r.target], o = pista(p[1]), c = proj(p[0] + o[0], 1.5 + o[1], p[1]);
-    for (let i = 0; i < 90; i++) { const a = R() * 6.283, s = 300 + R() * 900, x = c[0] + Math.cos(a) * s * (1 - Math.exp(-2.5 * u)) * .7, y = c[1] + Math.sin(a) * s * (1 - Math.exp(-2.5 * u)) * .7 + 420 * u * u - 160 * u; h.save(); h.translate(x, y); h.rotate(a + u * 7 * (R() - .5)); h.globalAlpha = cl(2.4 - u); h.fillStyle = ['#ffd84a', '#ff4d85', '#3df5c6', '#7f9bff', '#fff'][i % 5]; h.fillRect(-11, -7 * Math.cos(u * 9 + i), 22, 14 * Math.cos(u * 9 + i)); h.restore(); }
-  }
+    for (const i of r.par || [r.target]) { const R = rng(9 + i), u = t - r.revealT, p = P[i], o = pista(p[1]), c = proj(p[0] + o[0], 1.5 + o[1], p[1]);
+    for (let i = 0; i < (r.par ? 60 : 90); i++) { const a = R() * 6.283, s = 300 + R() * 900, x = c[0] + Math.cos(a) * s * (1 - Math.exp(-2.5 * u)) * .7, y = c[1] + Math.sin(a) * s * (1 - Math.exp(-2.5 * u)) * .7 + 420 * u * u - 160 * u; h.save(); h.translate(x, y); h.rotate(a + u * 7 * (R() - .5)); h.globalAlpha = cl(2.4 - u); h.fillStyle = ['#ffd84a', '#ff4d85', '#3df5c6', '#7f9bff', '#fff'][i % 5]; h.fillRect(-11, -7 * Math.cos(u * 9 + i), 22, 14 * Math.cos(u * 9 + i)); h.restore(); }
+  } }
   // destello en los cortes
   for (const [q, a] of [...r.segs.filter(m => m.fase === 'mix').map(m => [m.t, m.evento ? .3 : .1]), [r.revealT, .6]]) if (t >= q && t < q + .22) { h.fillStyle = `rgba(255,255,255,${a * (1 - (t - q) / .22)})`; h.fillRect(0, 0, W, H); }
 }
 
 // llamados a la accion: compartir y seguir
 function llamado(que, u, a) {
-  if (MARCHA) { logoHud.h.clearRect(0, 0, W, H); logoHud.llamado(que, u, a); h.drawImage(logoHud.hud, 0, 0); return; }   // version con el logo de la marca
+  if (MARCHA) { logoHud.h.clearRect(0, 0, W, H); logoHud.llamado(que, u, a); h.drawImage(logoHud.hud, 0, PRO && que === 'compartir' ? 100 : 0); return; }   // version con el logo de la marca
   const y = 655; h.save(); h.translate(W / 2, y); h.globalAlpha = a;
   if (que === 'compartir') {
     const k = back((u - .12) / .28), g = 1 + .07 * Math.max(0, Math.sin((u - .5) * 9)) * (u > .5); if (u < .12) { h.restore(); return; }
@@ -327,26 +334,32 @@ function llamado(que, u, a) {
 let kCam = 0; const col = new THREE.Color(), col2 = new THREE.Color(), c3 = new THREE.Color();
 // el sol de siempre, al fondo de la avenida y de la costa, con su reflejo en la pista
 const soles = PRO ? soloCosta.filter(o => o.geometry.parameters.width === 210) : []; if (PRO) { soles[0].scale.setScalar(.8); suelo.material.opacity = .62; suelo.material.needsUpdate = true; }
-function solPro(D, kS) { soloCosta.forEach(o => { o.visible = o !== soles[0] ? D > TUN1 - 200 && t_ < plan.bucleT : true; }); soles[0].position.set(cl(pista(-230)[0] * 1.25, -150, 150), 34 - 40 * kS, -420); }
+function solPro(D, kS) { const c = D > TUN1 - 200 && t_ < plan.bucleT; soles[0].visible = D < TUN0 - 6 || D > TUN1 - 170; soles[0].position.set(c ? 42 + pista(-300)[0] * .12 : cl(pista(-230)[0] * 1.25, -150, 150), c ? 30 - 210 * (1 - sm((D - TUN1 + 165) / 150)) - 190 * kS : 34, -420); }
 let t_ = 0;
 function frame(t, solo) { t_ = t;
   const r = plan; let gi = 0; r.segs.forEach((q, i) => { if (t >= q.t - 1e-6) gi = i; }); while (!r.segs[gi].env) gi--; const sg = r.segs[gi], ev = !!sg.evento;
   const D = distAt(r, t), v = speedAt(r, t), vn = v / r.segs[0].v, bf = beatAt(r, t).f, beat = Math.exp(-bf * 5), stop = t >= r.stopT, rayo = ev ? rayoAt(t) : 0;
   const LB = t >= r.bucleT, u = t - r.bucleT, tl = t - r.duration, kL = LB ? sm((u - .1) / 2.2) : 0, DL = LB ? D - FIN : D, tt = MARCHA && LB ? tl : t, vaiven = (f, g = 0) => lerp(Math.sin(t * f + g), Math.sin(tl * f + g), kL);
   U.dist.value = D; U.time.value = LB ? tl : t; U.beat.value = beat;
-  const kT = sm((D - TUN0 + 45) / 62), kC = sm((D - TUN1 + 42) / 60), kS = sm((t - r.eventT) / 1.5), cT = sm((D - TUN0 - 18) / 30), cC = sm((D - TUN1 + 330) / 70), E = ENV;
+  const kT = sm((D - TUN0 + 45) / 62), kC = sm((D - TUN1 + 42) / 60), kS = sm((t - r.eventT) / 1.5) * (PRO ? 1 - sm((t - r.revealT - .15) / 1.5) : 1), cT = sm((D - TUN0 - 18) / 30), cC = PRO ? sm((D - TUN1 + 120) / 100) : sm((D - TUN1 + 330) / 70), E = ENV;
   const mez = (o, k, a = kT, b = kC) => o.set(E[ZA][k]).lerp(c3.set(E[ZT][k]), a).lerp(c3.set(E[ZB][k]), b).lerp(c3.set(E[ZE][k]), kS).lerp(c3.set(E[ZA][k]), kL);
   mez(sc.fog.color, 'fog'); road.material.uniforms.fogc.value.copy(sc.fog.color); road.material.uniforms.kS.value = kS; if (piso) { piso.uniforms.fogc.value.copy(sc.fog.color); piso.uniforms.kE.value = kS * (1 - kL) * (.75 + .5 * rayo); } else mez(suelo.material.color, 'road');
   if (volcan) { const q = volcan.material.uniforms, sale = LB ? 1 - sm((u - .2) / 2) : 1; volcan.visible = D > TUN1 - 150 && sale > 0; volcan.scale.setScalar(.5); volcan.position.set(pista(-150)[0] * .35, 62 + pista(-300)[1] * .3 - 150 * (1 - sale), -425); q.alfa.value = sm((D - TUN1 + 150) / 60); q.kE.value = kS; q.eT.value = Math.max(0, t - r.eventT); cielo.material.uniforms.au.value = LB ? kL : 1 - cT; } mez(hemi.color, 'amb'); mez(hemi.groundColor, 'road'); mez(dirL.color, 'sun'); mez(rimL.color, 'edge');
   const cu = cielo.material.uniforms; mez(cu.a.value, 'top', cT, cC); mez(cu.b.value, 'mid', cT, cC); mez(cu.c.value, 'low', cT, cC); cu.st.value = lerp(lerp(.5, 1, cC), .5, kL); if (PRO) solPro(D, kS * (1 - kL)); else soloCosta.forEach((o, i) => { o.visible = D < TUN0 + 22 || kL > 0; if (!i) o.position.y = 14 - 190 * (LB ? 1 - sm((u - .2) / 2.5) : 0); });
   { const k = LB ? sm((u - .1) / 1.5) : 0; tint.casa.forEach(m => { m.color.setScalar(lerp(.12, 1, k)); m.emissiveIntensity = lerp(.1, .45, k); }); tint.palma.forEach(([m, c]) => m.color.set(c).multiplyScalar(lerp(.2, 1, k))); }
+  if (PRO) {
+    const M = L3.mar, on = D > TUN1 - 330 && (!LB || D < VUELTA + 60), z = -250, u3 = (t - L3.t0 - 1.9) / 4.9, k = corriente(t); M.m.visible = on; M.u.fogc.value.copy(sc.fog.color); mez(M.u.alto.value, 'mid'); mez(M.u.bajo.value, 'low'); M.u.kS.value = kS; M.u.sol.value = soles[0].position.x;
+    const F = L3.faro; F.g.visible = D > TUN1 - 150 && (!LB || u < 1.6); F.g.position.set(74 + pista(z)[0] * .18, pista(z)[1] * .4 - 60 * (1 - sm((D - TUN1 + 150) / 130)) - 70 * (LB ? sm((u - .1) / 1.4) : 0), z); F.haz.rotation.y = t * 1.15; F.haz.children.forEach(q => { q.children[0].material.opacity = .16 + .5 * kS; }); F.halo.material.opacity = .45 + .4 * kS;
+    const b = L3.ballena; b.visible = u3 > 0 && u3 < 1; if (b.visible) { const px = lerp(1.75, -1.75, u3), py = .60 + .05 * Math.sin(u3 * 5), q = new THREE.Vector3(px, py, .5).unproject(cam).sub(cam.position).normalize(); b.position.copy(cam.position).addScaledVector(q, 112); b.scale.setScalar(1.18); b.rotation.set(-.12 + .08 * Math.cos(u3 * 5), Math.PI / 2 + .3, .22 + .12 * Math.sin(u3 * 4), 'YXZ'); }
+    focosCosta.forEach(([m, c]) => m.color.copy(c).multiplyScalar(k)); if (t > r.eventT - .1 && t < r.guessT + 1) L3.espuma(t, D, q => distAt(r, q), pista); else L3.espuma(-9, D, null, pista);
+  }
   tint.rail.forEach(m => { m.color.set(E[ZB].edge).lerp(c3.set(E[ZE].edge), kS); if (PRO) m.color.multiplyScalar(NEON); }); tint.ventana.forEach(m => m.color.setScalar(lerp(1, E[ZE].dim ?? 1, kS))); tint.arco.forEach(([m, a, b]) => m.color.set(a).lerp(c3.set(b), kS));
-  { const S = Math.max(D + 238, TUN0 + 30); fondo.visible = S < TUN1 - 4; fondo.position.z = D - S; }
+  { const S = Math.max(D + 238, TUN0 + 30); fondo.visible = !PRO && S < TUN1 - 4; fondo.position.z = D - S; }
   { const z = D - TUN0; boca.g.visible = z > -430 && z < 24; boca.g.position.z = z; boca.roca.opacity = cl((z + 430) / 90); }
   const curva = (rumbo(-S0 - 12)[0] - rumbo(-S0 + 12)[0]) * 1.0, o17 = pista(17), mira = pista(-26), tv = ev && !stop ? .11 + .5 * Math.exp(-(t - r.eventT) * 3) : .035;
   cam.fov = 58 + 5.5 * cl(vn - 1, 0, 1.2) - .9 * beat * cl(vn) + (t > r.revealT ? -3.5 * sm((t - r.revealT) / .4) * (LB ? 1 - sm(u / .9) : 1) : 0);
   cam.position.set(o17[0] * .8 + vaiven(.6) * .5 + Math.sin(tt * 37) * tv * vn, 14.2 + o17[1] * .9 + vaiven(.45) * .5 + Math.sin(tt * 43 + 1) * tv * vn, 17.2);
-  const asoma = sm((D - TUN0 + 250) / 110) * (1 - sm((D - TUN0 + 20) / 60)) + .6 * sm((D - TUN1 + 200) / 100) * (1 - sm((D - TUN1 + 10) / 60)) + (HIELO ? .95 * sm((t - r.eventT + .5) / .6) * (1 - sm((t - r.eventT - 1.5) / .9)) + .55 * sm((D - TUN1 - 10) / 60) * (1 - sm((t - r.stopT) / .8)) : 0);
+  const asoma = sm((D - TUN0 + 250) / 110) * (1 - sm((D - TUN0 + 20) / 60)) + .6 * sm((D - TUN1 + 200) / 100) * (1 - sm((D - TUN1 + 10) / 60)) + (PRO ? .55 * sm((t - L3.t0 - 1.7) / .9) * (1 - sm((t - L3.t0 - 5.2) / 1)) : 0) + (HIELO ? .95 * sm((t - r.eventT + .5) / .6) * (1 - sm((t - r.eventT - 1.5) / .9)) + .55 * sm((D - TUN1 - 10) / 60) * (1 - sm((t - r.stopT) / .8)) : 0);
   if (PRO) { // entra a ras de pista entre los dos autos y sube hasta la vista de juego; al final baja y empalma
     const k = LB ? sm((u - .5) / (r.duration - r.bucleT - .9)) : 1 - sm((t - 1.35) / 2.1), [A, B] = r.par.map(i => carAt(r, i, t)), mx = (A[0] + B[0]) / 2, mz = Math.max(A[1], B[1]), ab = Math.max(0, Math.abs(A[0] - B[0]) - 3) + .4 * Math.max(0, Math.abs(A[1] - B[1]) - 4), lej = 8.2 + 1.35 * ab, q = pista(mz + lej);
     cam.position.lerp(new THREE.Vector3(mx + q[0] + .5 * Math.sin(tt * .9), 2.55 + .55 * ab + q[1] + .04 * Math.sin(tt * 31), mz + lej), k); const o = pista(-20), a = [lerp(mira[0] * .55, mx * .8 + o[0] * .5, k), lerp(mira[1] * .55 + 2.9 + 3 * asoma, 2.5 + o[1] * .5, k), lerp(-17.5, -20, k)]; cam.fov += 6 * k; cam.lookAt(...a); kCam = k;
@@ -360,7 +373,7 @@ function frame(t, solo) { t_ = t;
   for (const q of w.streaks) { const u = q.userData, z = 14 - (((u.z - (MARCHA ? DL : D) * 1.5) % 160) + 160) % 160, o = pista(z); q.position.set(u.x + o[0], u.y + o[1], z); q.scale.y = .2 + vn * 1.1; q.material.opacity = .4 * cl(vn - .1); q.visible = vn > .1; }
   w.barreras.forEach((b, i) => { const q = r.obs[i], z = -13 + D - q.D; b.g.visible = z > -230 && z < 22; const o = pista(z), a = rumbo(z); b.g.position.set(q.x + o[0], o[1], z); b.g.rotation.set(Math.atan(a[1]), -Math.atan(a[0]), 0); b.hl.material.opacity = .35 + .45 * (Math.sin(t * 22) > 0 ? 1 : 0); });
   w.luz.intensity = previa ? luces * .9 : ev ? rayo * 2.2 : t >= r.goT && t < r.goT + .8 ? (MARCHA ? 1.2 : 3) * (1 - (t - r.goT) / .8) : 0; w.luz.color.set(previa ? '#ff2030' : ev ? (HIELO ? '#ff9a50' : '#dfe9ff') : '#40ff90');
-  const kR = kS * (LB ? 1 - sm(u / 1.5) : 1); w.lluvia.visible = kR > 0 && !HIELO; if (lava) lava(t, D, q => distAt(r, q), pista, kR); w.lluvia.material.opacity = .75 * kR; if (kS > 0 && !HIELO) { const { base } = w.lluvia.userData, a = w.lluvia.geometry.attributes.position; base.forEach(([x, y, z], i) => { const yy = ((y - t * 34) % 24 + 24) % 24, zz = 14 - (((z - D * .75) % 95) + 95) % 95, k = .045 * (.3 + v * .75) * .5; a.setXYZ(i * 2, x, yy, zz); a.setXYZ(i * 2 + 1, x + .12, yy + 1.5, zz - k); }); a.needsUpdate = true; }
+  const kR = kS * (LB && !PRO ? 1 - sm(u / 1.5) : 1); w.lluvia.visible = kR > 0 && !HIELO; if (lava) lava(t, D, q => distAt(r, q), pista, kR); w.lluvia.material.opacity = (PRO ? .5 : .75) * kR; if (kS > 0 && !HIELO) { const { base } = w.lluvia.userData, a = w.lluvia.geometry.attributes.position; base.forEach(([x, y, z], i) => { const yy = ((y - t * 34) % 24 + 24) % 24, zz = 14 - (((z - D * .75) % 95) + 95) % 95, k = .045 * (.3 + v * .75) * .5; a.setXYZ(i * 2, x, yy, zz); a.setXYZ(i * 2 + 1, x + .12, yy + 1.5, zz - k); }); a.needsUpdate = true; }
   const vel = (i, t) => { const a = carAt(r, i, t - .04), b = carAt(r, i, t + .04); return [(b[0] - a[0]) / .08, (b[1] - a[1]) / .08]; };
   const P = r.T.map((_, i) => carAt(r, i, t)), k0 = sg.fase === 'mix' ? gi * 2 + Math.floor((t - sg.t + 1e-6) / (sg.beat * 8)) : 0, common = PRO && t < r.drain + 1.9 ? CYCLE[0] : stop ? SAME[0] : CYCLE[(k0 + 4) % CYCLE.length === 0 || k0 < 3 ? 0 : k0 % CYCLE.length];
   let nh = 0; const gz = PRO ? -24 + D - distAt(r, r.drain) : 0; if (puerta) { const o = pista(gz), a = rumbo(gz); puerta.c.value = cl((12 - gz) / 14) * .8; puerta.g.visible = !LB && gz > -235 && gz < 24; puerta.g.position.set(o[0], o[1], gz); puerta.alto.position.y = 46 * cl((gz + 16) / 38) ** 1.7; puerta.g.rotation.set(Math.atan(a[1]) * .3, -Math.atan(a[0]), 0); }
@@ -379,6 +392,7 @@ function frame(t, solo) { t_ = t;
     // humo de derrape: cada bocanada nace donde el auto derrapo y se queda atras
     for (let k = 1; k <= 9; k++) { const m = w.humo[nh++], q = t - (k - 1 + (t * 28 % 1)) / 28, u = t - q, [hx] = q > 0 ? vel(i, q) : [0], lat = cl((Math.abs(hx) - 5) / 6) + (q > r.stopT && q < r.stopT + r.stopD * .6 ? .8 : 0) + (q > r.goT - .5 && q < r.goT + .8 ? .9 : 0) + (q > r.bucleT + .05 && q < r.bucleT + 1 ? .9 : 0) + (q > r.duration - 1.5 && q < r.duration - .5 ? .7 * cl((r.duration - .5 - q) / .3) : 0); if (lat <= .02 || q <= 0) { m.visible = false; continue; } const b = carAt(r, i, q), z = b[1] + 1.3 + (D - distAt(r, q)) * .55, oo = pista(z); m.visible = z < 13; m.position.set(b[0] + oo[0] + Math.sin(k * 7 + i) * .3, .45 + u * 2 + oo[1], z); m.scale.setScalar(.9 + u * 7.5); m.material.opacity = .34 * cl(lat) * cl(1 - u / .32); m.material.color.set(HIELO ? (D > TUN1 && !LB ? '#c9a49a' : '#e6f6ff') : ev ? '#9fb6dd' : '#e9dcff'); }
   });
+  if (PRO) L3.haces.forEach((q, n) => { const c = P[r.par[n]], o = pista(c[1]), a = sm((t - r.revealT - .05 - .25 * n) / .3) * (LB ? 1 - sm(u / .7) : 1); q.visible = a > 0; q.position.set(c[0] + o[0], 15 + o[1], c[1]); q.scale.set(1 - .25 * a, 1, 1 - .25 * a); q.material.uniforms.a.value = a * (.42 + .1 * beat); });
   if (solo) return cars.map((c, i) => { const q = pista(P[i][1]), f = [-1, 1].map(k => proj(P[i][0] + q[0] + k, .8 + q[1], P[i][1])); return [f[0][0], f[1][0], f[0][1]]; });
   rp.scene = sc; bloom.strength = (.42 + .14 * beat) * (PRO ? NEON : 1); comp.render(1 / 60); drawHud(r, t, P);
 }

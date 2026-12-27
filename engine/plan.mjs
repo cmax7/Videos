@@ -68,7 +68,7 @@ const AM = ['AMARILLO', '#ffd21f'], A8 = {
 };
 // Dos autos a la vez, el rojo y el amarillo de los videos anteriores. Misma estetica de neon con la puesta en escena nueva (pro: engine/pro.mjs).
 const A9 = {
-  id: 'autos-09', cars: 8, cols: 4, seed: 9, seeds: 40, marcha: true, pro: true, duo: ['#ff1420', '#ffcf00'], auto: { hex: '#ff1a24', comunes: ['#dfe6ff', '#39f0d0', '#ff6fd0', '#9d7bff', '#7dff6a'] }, musica: 0,
+  id: 'autos-09', cars: 8, cols: 4, seed: 9, seeds: 40, marcha: true, pro: true, duo: ['#ff1420', '#ffcf00'], auto: { hex: '#ff1a24', comunes: ['#dfe6ff', '#39f0d0', '#ff8fdc', '#7fdcff', '#8dff7a'] }, musica: 0,
   fases: [
     { fase: 'intro', bars: 4, bpm: 124, env: 'neon', v: 58, f: .8 },
     { fase: 'show', bars: 1, bpm: 124, env: 'neon', v: 60, f: 1.0 },
@@ -87,6 +87,14 @@ const A9 = {
     { s: 0, c: 3.52, di: 'Listo... ¡ya!', w: 'listo', vs: 6.91, ve: [[['Listo...']]], z: 130, dura: .46 },
     { s: 1, c: 0, di: '', ve: [[['¡YA!', '#5dff8f']]], z: 230, dura: .5 },
     { s: 2, c: .1, di: '¡Ahora todos son iguales!', w: 'iguales', vs: .3, ve: [[['¡Ahora todos']], [['son '], ['IGUALES', '#ffffff'], ['!']]], z: 92, dura: .95 },
+    { s: 4, c: .55, di: '¿Todavía los tienes a los dos?', w: 'tienes', vs: 1.05, ve: [[['¿Todavía los tienes']], [['A LOS DOS', Y_], ['?']]], z: 84, dura: 1.2 },
+    { s: 5, c: .45, di: '¡Se fue la luz! ¡No los pierdas!', w: 'apagon', vs: .8, ve: [[['¡SE FUE LA LUZ!', '#ffb02e']], [['No los pierdas']]], z: 92, dura: 1.45 },
+    { s: 6, c: .95, di: '¿Dónde quedaron? Comenta tus dos números.', w: 'donde', vs: 1.55, ve: [[['¿Dónde quedaron?']]], z: 100, dura: 1.05 },
+    { s: 7, c: 0, di: '', ve: [[['Comenta', Y_], [' tus']], [['DOS NÚMEROS']]], z: 96, dura: 1.98 },
+    { s: 8, c: .1, di: 'El rojo, en el {n}. El amarillo, en el {m}.', w: 'revela', vs: .4, ve: [[['Rojo: ', '#ff5a5a'], ['{#}']], [['Amarillo: ', '#ffd21f'], ['{##}']]], z: 104, dura: 1.62 },
+    { s: 8, c: 1.8, ...cierre('autos-09').reta, w: 'manda', vs: 3.62, dura: 1.6, vis: 'compartir' },
+    { s: 8, c: 3.5, ...cierre('autos-09').sigue, w: 'sigue', vs: 6.95, dura: 1.45, vis: 'seguir' },
+    { s: 9, c: .8, ...cierre('autos-09').bucle, w: 'bucle', vs: 1.8, dura: 1.2 },
   ],
 };
 export const VIDEOS = Object.fromEntries([A7, A8, A9].map(v => [v.id, v])), VIDEO = VIDEOS[globalThis.process?.env?.VIDEO || 'autos-07']; if (!VIDEO) throw new Error('No existe ese video');

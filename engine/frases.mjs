@@ -18,6 +18,7 @@ export const CIERRES = {
   'vasos-02': { reta: ['Envíaselo al amigo que dice que todo es fácil.', [[['Envíaselo '], ['al amigo', Y], [' que']], [['dice que todo es fácil']]], 72], sigue: ['Sígueme para el siguiente desafío.', [[['Sígueme', Y], [' para el']], [['siguiente desafío']]], 80], bucle: BUCLE },
   // retos de buscar: el comentario pide los segundos, y el bucle es el reto a compartir, que se completa con la pregunta del comienzo
   'letras-01': { comenta: ['Comenta en cuántos segundos encontraste el seis, sin mentir.', [[['Comenta', Y], [' en cuántos segundos']], [['encontraste el 6, '], ['sin mentir', Y]]], 76], sigue: ['Sígueme, que el próximo te va a costar más.', [[['Sígueme', Y], [', el próximo']], [['te va a costar más']]], 76], reta: ['Compártelo con ese amigo que tiene vista de águila, y pregúntale...', [[['Compártelo con '], ['ese amigo', Y]], [['que tiene '], ['vista de águila', Y]]], 76] },
+  'autos-09': { reta: ['Mándaselo a quien dice que puede hacer dos cosas a la vez.', [[['Mándaselo a '], ['quien dice', Y]], [['que hace dos cosas a la vez']]], 66], sigue: ['Sígueme, que mañana hay más.', [[['Sígueme', Y], [', que']], [['mañana hay más']]], 84], bucle: BUCLE },
   'pedales-01': { reta: ['Envíaselo al que nunca acepta perder.', [[['Envíaselo '], ['al que nunca', Y]], [['acepta perder']]], 80], sigue: ['Sígueme, que ya viene la próxima carrera.', [[['Sígueme', Y], [', ya viene']], [['la próxima carrera']]], 76], bucle: BUCLE_HABIL },
 };
 // Ideas sin usar para "reta" (1.2 a 1.5 s de voz). Al usar una, borrarla de aqui.
