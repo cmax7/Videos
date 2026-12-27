@@ -113,3 +113,36 @@ Comenta cuántos contaste y sígueme para el próximo.
 **TikTok**
 Reto visual 🚂 Suma los que suben al tren y resta los que bajan. ¿Cuántos pasajeros quedan? Pon a prueba tu agilidad mental y mándaselo a ese amigo que se distrae con todo.
 #retovisual #juegosmentales #agilidadmental #concentracion #trenes
+
+## Autos 09 (BORRADOR, espera aprobación)
+Título de YouTube: Reto visual: ¿puedes seguir dos autos a la vez?
+
+**YouTube**
+Reto visual de atención y agilidad mental: sigue al auto rojo y al amarillo al mismo tiempo, incluso cuando pierden su color.
+
+Al principio es fácil. Después los ocho autos quedan iguales, se cruzan sin parar bajo el mar, por la costa y en plena tormenta, y tú tienes que saber dónde va cada uno.
+
+Este juego mental pone a prueba tu concentración y tu memoria visual. Hazlo sin pausar el video y sin seguirlos con el dedo.
+
+Comenta en qué números quedaron el rojo y el amarillo, y mándaselo a quien dice que puede hacer dos cosas a la vez.
+
+En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para desafiar tu mente. Sígueme y no te pierdas el próximo.
+
+#retovisual #juegosmentales #agilidadmental
+
+**Instagram**
+Reto visual: ¿puedes seguir dos autos a la vez? 🚗
+
+Mándaselo a quien dice que puede hacer dos cosas a la vez, a ver si es verdad.
+
+Sigue al rojo y al amarillo. De pronto pierden su color, los ocho autos quedan iguales y llega la tormenta.
+
+Un juego mental de atención, concentración y memoria visual: sin pausar y sin usar el dedo.
+
+Comenta tus dos números y sígueme para el próximo.
+
+#retovisual #juegosmentales #agilidadmental #concentracion #autos
+
+**TikTok**
+Reto visual 🚗 Sigue al auto rojo y al amarillo a la vez, aunque pierdan su color. ¿En qué números quedaron? Pon a prueba tu agilidad mental y mándaselo a quien dice que puede hacer dos cosas a la vez.
+#retovisual #juegosmentales #agilidadmental #concentracion #autos
