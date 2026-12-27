@@ -13,7 +13,7 @@ Actualizado: sábado 26 de diciembre de 2026, 22:30 (Chile). Comprobar siempre l
 | Ritmo con los pies | `engine/pies` | Publicado: sábado 26, 22:00 |
 | Sigue al pingüino | `engine/pinguinos` | Programado: domingo 27, 13:00 |
 | Dos tableros de vasos | `engine/dobles` | Programado: domingo 27, 21:00 en Instagram y TikTok. YouTube sigue a las 22:00 (sin créditos): falta que la persona lo cambie en YouTube Studio |
-| Karting neón | `engine/pedales` | Programado: lunes 28, 13:00 en YouTube e Instagram. TikTok: falta aprobar su texto |
+| Karting neón | `engine/pedales` | Programado: lunes 28, 13:00 en las tres redes |
 | Encuentra la N entre las M | `engine/letras` | En reserva, terminado |
 | Números del 1 al 25 | `engine/cerebro` | Programado: lunes 28, 21:00 en Instagram y TikTok. YouTube: borrador listo, se programa el domingo 27 a las 05:12 al renovarse el cupo (tarea programada) |
 | ¿Qué se robó? (mapache), versión 1 de 43,5 s | commit `ac3269a` | En reserva, terminado. No borrar |
@@ -58,7 +58,7 @@ Desde el martes 29 no hay nada programado. Los archivos finales están en Drive,
 ## Pendientes
 1. Mover los videos en Drive de "2 Programados" a "1 Publicados" cuando salgan, y comprobar que salieron en las tres redes.
 2. Los créditos de vidIQ se renuevan el lunes 28 cerca de las 17:20: revisar estadísticas (5 créditos por consulta).
-3. Escribir los textos de letras y la versión de TikTok del karting (`docs/TEXTOS.md`).
+3. Aprobar los textos de letras y del mapache versión 2 (`docs/TEXTOS.md`) y programarlos para el martes 29.
 
 ## Ideas a futuro
 - Página web donde la gente juegue estos mismos juegos, con botones. Cuando los videos demuestren que funcionan.

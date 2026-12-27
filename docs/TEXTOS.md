@@ -8,7 +8,7 @@
 ## Números del 1 al 25 (aprobado)
 Ver `engine/cerebro/textos.md`.
 
-## Karting (YouTube e Instagram aprobados; TikTok propuesto)
+## Karting (aprobado)
 Título: ¿Puedes llegar a la meta sin fallar un paso?
 
 **YouTube**
@@ -22,13 +22,29 @@ En Nejo Shorts hacemos juegos visuales para desafiar tu mente. Sígueme y no te 
 Reto visual de atención y concentración: usa tus pies como pedales y aguanta de 100 a 300 km/h. Comenta si lo lograste y desafía al que nunca acepta perder.
 #retovisual #ejerciciomental #concentracion #ritmo #juegos
 
-**TikTok (propuesto, sin aprobar)**
+**TikTok**
 ¿Puedes llegar a la meta sin fallar un paso? 🏎️
 Test de atención y ritmo: usa tus pies como pedales y aguanta de 100 a 300 km/h. ¿Lo lograste? Desafía al que nunca acepta perder.
 #testdeatencion #retovisual #coordinacion #ritmo #reto
 
-## Letras (por escribir)
+## Letras (propuesto, sin aprobar)
 Título: ¿Puedes encontrar la N entre todas estas M?
+
+**YouTube**
+Hay una sola N escondida entre cientos de M, y tienes 10 segundos. Después viene lo difícil: un solo 6 entre cientos de 9.
+Comenta en cuántos segundos encontraste el 6, sin mentir, y mándaselo a ese amigo que dice que tiene buena vista.
+En Nejo Shorts hacemos juegos visuales para desafiar tu mente. Sígueme y no te pierdas el próximo.
+#retovisual #ejerciciomental #shorts
+
+**Instagram**
+¿Puedes encontrar la N entre todas estas M?
+Reto visual de atención y concentración: encuentra la N y después el 6, con 10 segundos para cada uno. Comenta en cuántos segundos encontraste el 6, sin mentir, y mándaselo a ese amigo que dice que tiene buena vista.
+#retovisual #ejerciciomental #concentracion #agudezavisual #juegos
+
+**TikTok**
+¿Puedes encontrar la N entre todas estas M? 👀
+Test de atención: una N entre cientos de M y un 6 entre cientos de 9. ¿En cuántos segundos los encontraste? Mándaselo a ese amigo que dice que tiene buena vista.
+#testdeatencion #retovisual #concentracion #agudezavisual #reto
 
 ## Mapache, versión 2 (propuestos, sin aprobar)
 Título: ¿Qué tan buena es tu memoria?
