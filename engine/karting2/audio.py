@@ -10,6 +10,8 @@ def frase(n):   # "listo" y "facil" traen dos partes con una pausa larga: se usa
     parte = {'listo': ('listo', 0), 'ya': ('listo', 1), 'facil': ('facil', 0), 'comenta': ('facil', 1)}.get(n); x, r = lee(parte[0] if parte else n)
     if parte:
         h = r // 100; q = np.flatnonzero(np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x), h)]) > .008); j = max(range(len(q) - 1), key=lambda i: q[i + 1] - q[i]); x = x[:(q[j] + 4) * h] if parte[1] == 0 else x[max(0, (q[j + 1] - 2) * h):]
+    if n == 'manda':   # la risa y la frase van seguidas: la espera del medio se acorta, la voz no se toca
+        h = r // 100; q = np.flatnonzero(np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x), h)]) > .008); j = max(range(len(q) - 1), key=lambda i: q[i + 1] - q[i]); x = np.concatenate([x[:(q[j] + 9) * h], x[max(0, (q[j + 1] - 9) * h):]]); print('risa hasta', round(q[j] / 100, 2), 'frase desde', round((q[j] + 18) / 100, 2))
     x = sg.resample_poly(x, SR // 300, r // 300); x = fl(x, 85, 'high'); x = x + .22 * fl(x, [2500, 7000], 'band'); e = np.sqrt(sg.sosfiltfilt(so(12, 'low', 1), x ** 2).clip(1e-9)); x = x / np.maximum(e, .03) ** .4; f = 300; x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
     return np.tanh(x / np.sqrt((x[abs(x) > .05 * abs(x).max()] ** 2).mean()) * .20 * 1.05)
 fin = 0; dicho = []

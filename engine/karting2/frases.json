@@ -5,8 +5,8 @@
 ["listo", "Listo... ¡ya!", "'Listo' contenido y con suspenso, medio segundo de espera, y '¡ya!' como una orden explosiva, con mucha energía."],
 ["rapido", "¡Ahora más rápido!", "Emoción y urgencia en plena carrera, casi gritando de entusiasmo. Muy ágil."],
 ["ultimo", "¡Último tramo!", "Épico, con urgencia y adrenalina, como un narrador de carreras en la recta final. Muy ágil."],
-["manda", "Mándaselo a ese amigo que tiene dos pies izquierdos.", "Cómplice y divertido, aguantando la risa, recordando a un amigo torpe. Marca 'dos pies izquierdos'. De corrido."],
-["facil", "¿Fue muy fácil? Comenta si quieres que el próximo sea más difícil.", "Primero provoca, con ironía simpática en '¿Fue muy fácil?', y luego invita con cercanía. Marca 'comenta' y 'más difícil'. De corrido, con una pausa mínima entre las dos frases."],
-["sigue", "Sígueme para no perdértelo.", "Cálido y directo, sonriendo. Marca 'sígueme'. De corrido."],
+["manda", "¡Mándaselo a ese amigo que tiene dos pies izquierdos!", "Se está riendo de verdad mientras lo dice, porque se acaba de acordar de su amigo más torpe. Lento, saboreando cada palabra, con mucha sonrisa en la voz. Alarga un poco 'ese amigo' y remata 'dos pies izquierdos' con toda la gracia, como el final de un chiste."],
+["facil", "¿Fue muy fácil? ¡Comenta si quieres que el próximo sea más difícil!", "Provoca de verdad, con ironía y una ceja levantada en '¿Fue muy fácil?', alargando 'muy'. Después reta con entusiasmo y ganas reales: marca 'comenta' y 'más difícil' suena a amenaza divertida. Expresivo, sin apurarse."],
+["sigue", "¡Sígueme para no perdértelo!", "Con entusiasmo contagioso y calidez, sonriendo, como invitando a un amigo a algo que viene muy bueno. Marca 'sígueme'. Sin apurarse."],
 ["bucle", "Y si fallaste, dime...", "Intrigante y desafiante, la frase queda abierta hacia arriba porque sigue una pregunta. De corrido."]
 ]}

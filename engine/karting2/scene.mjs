@@ -141,7 +141,7 @@ const NA = 160, ast = inst(caja(.34, .1, .34, .04, 2), led('#ffffff', 1), NA, 0)
 const pinta = acabado(gl, sc, cam, W, H), out = document.createElement('canvas'); out.width = W; out.height = H; const o = out.getContext('2d', { alpha: false }), POR = { '-1': TODAS.filter(n => n.s < 0), 1: TODAS.filter(n => n.s > 0) };
 const pisa = (s, t) => { let v = 0; for (const n of POR[s]) { const f = Math.max(n.f, n.t + .09), a = n.t - .24, m = n.t - .07; let k = 0; if (t >= a && t < m) k = -.45 * sm((t - a) / .15); else if (t >= m && t < n.t) k = lerp(-.45, 1, sm((t - m) / .07)); else if (t >= n.t && t < f) k = 1; else if (t >= f && t < f + .22) k = 1 - sm((t - f) / .2); if (Math.abs(k) > Math.abs(v) || (k > 0 && v < 0)) v = k; } return v; };
 const HIT = [...new Set(P.notas.map(n => n.t))], combo = t => t > DUR - .55 ? 0 : HIT.filter(x => x <= t).length;
-const noche = t => (.6 * sm((t - P.partes[1] + 1.7) / 2.5) + .4 * sm((t - P.partes[2] + 1.6) / 2.3)) * (1 - sm((t - P.cierre - 7) / (DUR - P.cierre - 7.15))), TCO = K(0);
+const noche = t => (.6 * sm((t - P.partes[1] + 1.7) / 2.5) + .4 * sm((t - P.partes[2] + 1.6) / 2.3)) * (1 - sm((t - P.cierre - 8.4) / (DUR - P.cierre - 8.55))), TCO = K(0);
 const gol = t => P.partes.slice(0, 3).reduce((a, x) => t >= x ? a + Math.exp(-(t - x) * 3.2) : a, 0), tenso = t => P.partes.slice(1, 3).reduce((a, x) => a + (t < x ? sm((t - x + 1.5) / 1.4) : 0), 0);
 function frame(t) {
   const nn = noche(t), gp = gol(t), tn = tenso(t); NO.value = nn; sc.environmentIntensity = .62 - .24 * nn; sol.intensity = 1.9 - .75 * nn; contra.color.copy(TCO.set('#ff9a4e')).lerp(TCO.set('#7f9dff'), nn); contra.intensity = 1 - .2 * nn;
