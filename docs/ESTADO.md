@@ -30,7 +30,7 @@ Desde el jueves 31 a las 21:00 no hay nada programado. Los archivos finales est�
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
 ## Próximo: juego de memoria (concepto en curso desde el domingo 27)
-- Más simple que el mapache. Espacio libre: jueves 31, 21:00. Propuesto, SIN aprobar: el puente del templo perdido. Se iluminan las piedras seguras, se apagan, y hay que cruzar recordando el camino; las falsas se caen. Parte 1: 5 filas de 2 piedras. Parte 2: 6 filas de 3 piedras.
+- Más simple que el mapache. Espacio libre: jueves 31, 21:00. Concepto APROBADO: el puente del templo perdido (código en `engine/templo`). Gancho APROBADO: "¿Tu memoria te salvaría la vida? Memoriza las piedras que se iluminan, porque las demás se caen. Un error, y caes al vacío. Listo... ¡ya!" Dos imágenes de estética enviadas el domingo 27, ESPERAN APROBACIÓN (`node engine/boceto.mjs templo 1 20`): 1 = memorizar, 2 = cruzar. Noche de luna turquesa y fuego; el logo va tallado en cada piedra (sello); antorchas fijas en columnas en vez de una en la mano, para que nada viaje con la cámara. Pendiente técnico: cada cuadro suelto tarda cerca de 3,7 s; medir en la muestra y aligerar antes del video final (máximo 1 hora). Se iluminan las piedras seguras, se apagan, y hay que cruzar recordando el camino; las falsas se caen. Parte 1: 5 filas de 2 piedras. Parte 2: 6 filas de 3 piedras.
 
 ## Karting 2 (concepto en curso desde el domingo 27)
 - Pedido de la persona: otro de los pies como el karting (`engine/pedales`), con MÁS NIVEL y diciéndolo en el video, y con música clásica de Vivaldi adaptada a electrónica con bajo fuerte.
