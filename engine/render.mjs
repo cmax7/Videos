@@ -19,6 +19,11 @@ else if (mode === 'tramo') { // tramo desde hasta: rehace solo esos cuadros (60 
   for (let i = s; i < e; i++) if (!ff.stdin.write(Buffer.from(await p.evaluate(t => window.shot(t), i / 60), 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
 }
+else if (mode === 'muestra') { // muestra desde hasta [fps]: tramo liviano con su sonido (out/<id>.wav) en out/<id>-muestra.mp4. Con ESCALA=.66667 va mas rapido
+  const [s, e, f = 30] = a.map(Number), n = Math.round((e - s) * f), W = 4, t0 = Date.now(); let q = 0; const dir = path.join(out, 'muestra-' + VIDEO.id); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
+  await Promise.all([...Array(W)].map(async () => { const { b, p } = await open(); while (q < n) { const i = q++; fs.writeFileSync(path.join(dir, i + '.jpg'), Buffer.from(await p.evaluate(t => window.shot(t), s + i / f), 'base64')); } await b.close(); })); console.log(n, 'cuadros,', ((Date.now() - t0) / n).toFixed(0), 'ms/f');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(f), '-i', path.join(dir, '%d.jpg'), '-ss', String(s), '-t', String(e - s), '-i', path.join(out, VIDEO.id + '.wav'), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-af', `afade=t=out:st=${(e - s - 0.4).toFixed(2)}:d=0.4`, '-c:v', 'libx264', '-crf', '19', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', path.join(out, VIDEO.id + '-muestra.mp4')]); fs.rmSync(dir, { recursive: true, force: true });
+}
 else if (mode === 'trozos') { // trozos [workers] [cuadros por trozo]: video final en pedazos que se guardan al terminar; si se corta, repetir el comando y sigue donde iba
   const N = +(a[0] || 4), C = +(a[1] || 288), total = Math.round(P.duration * 60), dir = path.join(out, 'trozos-' + VIDEO.id), T = [...Array(Math.ceil(total / C)).keys()], nom = k => path.join(dir, String(k).padStart(3, '0') + '.mp4'); fs.mkdirSync(dir, { recursive: true });
   const cola = T.filter(k => !fs.existsSync(nom(k))), t0 = Date.now(); let done = 0; console.log('faltan', cola.length, 'de', T.length);

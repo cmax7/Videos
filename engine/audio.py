@@ -124,6 +124,9 @@ for r in T['rounds']:
     for s in mixes:
         if s['evento']: put('fx', impact(), s['t'] + .02, .6)
         put('fx', impact(), s['t'], .85); d = min(4 * s['beat'], 2.); put('fx', sweep(d, 300, 9000, True), s['t'] - d, .5)
+    if AUTOS and T.get('portal'):
+        g0 = T['portal']; put('fx', sweep(1.5, 200, 7000, True), g0 - 1.5, .7); put('fx', impact(), g0 + .05, .9); t = tt(1.1); put('fx', sum(np.sin(2 * np.pi * np.cumsum(fr * (1 - .55 * t / 1.1)) / SR) for fr in (1320, 1760, 2640)) * np.exp(-t * 4) * .2, g0 + .05, .9)
+        for k in range(8): put('fx', tone(1500 + 130 * k, .16, 26), g0 + .06 * k, .2, (-1) ** k * .5)
     for t, d, n, pan in r['passes']: put('fx', sweep(max(d * 1.05, .3), 380, 2400 + 400 * lv), t, .26 + .05 * n, float(np.clip(pan, -.8, .8)))
     if not AUTOS: exec(open(os.path.join(here, JUEGO, 'efectos.py')).read())
     # barreras: zumbido que pasa con efecto doppler
@@ -180,7 +183,10 @@ if VOZ != 'no':
             ini = .24 if min(abs(c['a'] - g) for g in golpes) < .01 else .06
             if abs(c['a'] - T['event']) < .01: ini = .6  # deja pasar el trueno
             if abs(c['a'] - T['go']) < .01 or abs(c['a'] - r['stop']) < .01: ini = .42
-            x = decir(c['di'], sig - c['a'] - ini - .06, VOZ); x = x * min(1.6, .27 / np.sqrt((x[np.abs(x) > .05] ** 2).mean())); dicho.append((int((c['a'] + ini) * SR), int((c['a'] + ini) * SR) + len(x))); put('voz', x, c['a'] + ini, 1.0 if c['a'] > T['go'] else .72); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
+            if c.get('w'):  # grabacion puesta en su segundo exacto
+                sr_, x = wf.read(os.path.join(here, '..', 'voces', 'Achird', 'autos09-' + c['w'] + '.wav')); x = sg.resample_poly(x / 32768., 147, 80); ini = c['va'] - c['a']
+            else: x = decir(c['di'], sig - c['a'] - ini - .06, VOZ)
+            x = x * min(1.6, .27 / np.sqrt((x[np.abs(x) > .05] ** 2).mean())); dicho.append((int((c['a'] + ini) * SR), int((c['a'] + ini) * SR) + len(x))); put('voz', x, c['a'] + ini, 1.0 if c['a'] > T['go'] or c.get('w') else .72); print(f"{c['a']:6.2f}s {len(x)/SR:4.2f}s  {c['di']}")
     for (_, j), (i, _) in zip(dicho, dicho[1:]): assert j <= i, 'dos frases se pisan'
 
 duck = np.ones(N); e = 1 - .62 * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
@@ -192,8 +198,8 @@ wet = sg.oaconvolve(bus['lead'] + .8 * bus['pad'] + .5 * bus['fx'], ir, axes=0)[
 mus = bus['drum'] * .82 + (bus['bass'] * .95 + bus['lead'] * 1.0 + bus['pad'] * .8 + wet * (.2 + .55 * tun)) * duck[:, None]
 # la musica empieza baja y apagada, y se abre poco a poco
 seg = {(s['fase'], i): s for i, s in enumerate(T['rounds'][0]['segs'])}; mz = [s for s in T['rounds'][0]['segs'] if s['fase'] == 'mix']; ts = np.arange(N) / SR
-px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['rounds'][0]['reveal'] + 1.2, next(c['a'] for c in T['rounds'][0]['cues'] if c['a'] > T['rounds'][0]['reveal'] + .1), T['bucle'], T['bucle'] + .3, T['bucle'] + 1.9, T['duration'] - .1]
-nivel = np.interp(ts, px, [.13, .24, .42, .54, .72, .8, .92, .92, .5, .5, .62, .45, .13]) * (.62 if JUEGO == 'dobles' else 1); brillo = np.interp(ts, px, [0, .06, .22, .5, .92, 1, 1, 1, .8, .8, .85, .4, 0])[:, None]
+px = [0, T['go'] - .3, T['go'], mz[0]['t'], mz[1]['t'], mz[2]['t'], mz[3]['t'], T['rounds'][0]['reveal'] + 1.2, next((c['a'] for c in T['rounds'][0]['cues'] if c['a'] > T['rounds'][0]['reveal'] + .1), T['bucle'] - 1), T['bucle'], T['bucle'] + .3, T['bucle'] + 1.9, T['duration'] - .1]
+nivel = np.interp(ts, px, [.30, .42, .50,] + [.54, .72, .8, .92, .92, .5, .5, .62, .45, .30] if T.get('portal') else [.13, .24, .42, .54, .72, .8, .92, .92, .5, .5, .62, .45, .13]) * (.62 if JUEGO == 'dobles' else 1); brillo = np.interp(ts, px, [.10, .22, .40, .5, .92, 1, 1, 1, .8, .8, .85, .4, .10] if T.get('portal') else [0, .06, .22, .5, .92, 1, 1, 1, .8, .8, .85, .4, 0])[:, None]
 mus = (filt(mus, 420, o=2) * (1 - brillo) * 1.15 + mus * brillo) * nivel[:, None]
 mus = np.tanh(mus * 1.05) + bus['fx'] * .62 * (1 - .8 * va)[:, None]
 def sobre(m):  # dB de la voz sobre la musica, en la banda donde se entiende el habla
