@@ -3,7 +3,7 @@
 import sys, json, functools, numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
 SR = 44100; BPM = 138; B = 60 / BPM; S = B / 4; rnd = np.random.default_rng(4); hz = lambda m: 440 * 2 ** ((m - 69) / 12); tt = lambda d: np.arange(int(d * SR)) / SR
 filt = lambda x, f, k='low', o=2: sg.sosfilt(sg.butter(o, f, k, fs=SR, output='sos'), x, axis=0)
-TEMPO = [138] * 14 + [146] * 9 + [154] * 9 + [154]; CB = np.concatenate([[0], np.cumsum([240 / b for b in TEMPO])]); COM = 32; N = int((CB[COM] + 2.2) * SR); bus = {k: np.zeros((N, 2)) for k in ('bat', 'bajo', 'cue', 'fx')}
+TEMPO = [138] * 12 + [146] * 9 + [154] * 10; CB = np.concatenate([[0], np.cumsum([240 / b for b in TEMPO])]); COM = 30; N = int((CB[COM] + 2.2) * SR); bus = {k: np.zeros((N, 2)) for k in ('bat', 'bajo', 'cue', 'fx')}
 def put(b, x, t, g=1., pan=0.):
     i = int(round(t * SR)); x = x[:max(0, N - i)]
     if x.ndim == 1: a = (pan + 1) * np.pi / 4; x = x[:, None] * np.array([np.cos(a), np.sin(a)]) * 1.414
@@ -49,53 +49,56 @@ ARP = [72, 84, 84, 79, 79, 75, 75, 72]; BAJA = [72, 84, 82, 80, 79, 77, 75, 74];
 def ritmo(c):
     global B, S
     B = 60 / TEMPO[c]; S = B / 4
-def pisa(t, voces, raiz, hasta, nivel, ambos=False):   # la melodia va en violas y chelos (una octava bajo la partitura); el violin original solo la perfila
+def pisa(t, voces, raiz, hasta, nivel, ambos=False, fin=0, otro=False):   # la melodia va en violas y chelos (una octava bajo la partitura); el violin original solo la perfila. fin: hasta cuando se mantiene
     global pie
-    for p in ((-1, 1) if ambos else (pie,)): pasos.append({'t': round(t, 4), 's': p, 'a': ambos})
-    bombo(t, 1.12); put('bat', golpe('caja'), t, (.34, .42, .5)[nivel - 1]); put('fx', campana(max(voces) - 12), t, .30, .3 * pie)
-    for m in voces: nota(m - 12, t, S * 1.7, 1.12, 5200); nota(m, t, S * 1.2, .34, 3600)
-    d = round(min(hasta - t, 2 * B) * .94, 4); put('bajo', bajo(raiz, round(min(d, B * .8), 4)) if nivel == 1 else grunido(raiz, d, (4 if d > B * .8 else 2) * (1 if nivel == 2 else 1.5), 0), t, .98)
-    if not ambos: pie = -pie
-def frase(c, k, A, Z, nivel):   # dos compases por acorde: A es el compas de vaiven, Z el que corre y frena
-    ritmo(c); hi, lo, co, pi = TEMA[k]; t = c0(c); u = c0(c + 1); L = [(t + b * B, hi, RAIZ[k][0]) for b in A] + [(u + b * B, co, RAIZ[k][1]) for b in Z]; en = lambda x: any(abs(x - y) < .01 for y, _, _ in L)
-    for n, (x, v, r) in enumerate(L): pisa(x, v, r, L[n + 1][0] if n + 1 < len(L) else c0(c + 2), nivel)
-    for q in range(8):
-        x = t + q * B / 2
-        if not en(x): [nota(m - 12, x, S * 1.2, .3, 3000) for m in lo]
-    for q in range(6):
-        if not en(u + B / 2 + q * S): [nota(m - 12, u + B / 2 + q * S, S * .8, .18 + .06 * q, 2200 + 600 * q) for m in co]   # la carrera empuja hacia la pisada del tercer tiempo
+    for p in ((-1, 1) if ambos else (pie,)): pasos.append({'t': round(t, 4), 's': p, 'a': ambos, 'f': round(fin or t, 4)})
+    bombo(t, .8 if otro else 1.12); put('bat', golpe('caja'), t, (.34, .42, .5)[nivel - 1]); put('fx', campana(max(voces) - 12), t, .30, .3 * pie)
+    for m in voces:
+        nota(m - 12, t, S * 1.7, 1.12, 5200); nota(m, t, S * 1.2, .34, 3600)
+        if fin: nota(m - 12, t + S * 1.5, fin - t - S * 1.5, .62, 3400)   # se mantiene: el arco no se levanta
+    d = round(min(hasta - t, 2 * B) * .94, 4)
+    if not otro: put('bajo', grunido(raiz, round(fin - t, 4), 4 if nivel < 3 else 6, 0) if fin else bajo(raiz, round(min(d, B * .8), 4)) if nivel == 1 or d < B * .8 else grunido(raiz, d, 4, 0), t, .98)
+    if fin: put('fx', sweep_(.12), fin - .06, .22)
+    if not (ambos or otro): pie = -pie
+def sweep_(d): x = tt(d); return filt(rnd.standard_normal(len(x)), [1500, 6000], 'band') * np.sin(np.pi * x / d)
+def frase(c, k, A, Z, nivel, toque=False):   # dos compases por acorde. A: el vaiven. Z: la frase famosa, "taaa (corre, corre) ta-ta-ta-ta": la larga se MANTIENE y despues vienen las cuatro
+    ritmo(c); hi, lo, co, pi = TEMA[k]; t = c0(c); u = c0(c + 1); fin = u + 1.72 * B; L = [(t + b * B, hi, RAIZ[k][0], 0, False) for b in A] + [(u, co, RAIZ[k][1], fin, False)] + ([(u + B, co, RAIZ[k][1], 0, True)] if toque else []) + [(u + b * B, co, RAIZ[k][1], 0, False) for b in Z]; en = lambda x: any(abs(x - y[0]) < .01 for y in L)
+    for n, (x, v, r, f, o) in enumerate(L): pisa(x, v, r, L[n + 1][0] if n + 1 < len(L) else c0(c + 2), nivel, False, f, o)
+    for q in range(16):   # el vaiven a la velocidad original de Vivaldi, por debajo de las pisadas
+        x = t + q * S
+        if not en(x): [nota(m - 12, x, S * .85, (.30 if q % 2 == 0 else .22) + .025 * nivel, 3600) for m in (lo if q % 2 else hi)]
+    for q in range(6): [nota(m - 12, u + B / 2 + q * S, S * .8, .34 + .07 * q, 2600 + 600 * q) for m in co]   # la carrera, mientras se mantiene
     for b in (2.5, 3.5):
-        if not en(u + b * B): [nota(m - 12, u + b * B, S * 1.2, .3, 3000) for m in co]
+        if not en(u + b * B): [nota(m - 12, u + b * B, S * 1.2, .34, 3000) for m in co]
     for q in range(32):   # movimiento suave por debajo: maraca en semicorcheas y contratiempo que rebota
         x = t + q * S; put('bat', golpe('hat'), x, (.05, .11, .08, .11)[q % 4] * (.8 + .25 * nivel), .4 * (-1) ** q)
-        if q % 4 == 2: put('bat', golpe('open'), x, .05 + .035 * nivel, .2); en(x) or put('bajo', bajo(RAIZ[k][q // 16] + 12, round(S * 1.1, 4)), x, .26)
+        if q % 4 == 2: put('bat', golpe('open'), x, .05 + .035 * nivel, .2); en(x) or u <= x < fin or put('bajo', bajo(RAIZ[k][q // 16] + 12, round(S * 1.1, 4)), x, .26)
     put('fx', golpe('plato'), t, .16 + .05 * nivel)
-    if k in (1, 3): [put('bat', golpe('caja'), u + (3.5 + i / 4) * B, .13 + .05 * i) for i in range(2)]; subida(u, 3.9 * B, .10)
-def cuenta(c, g=.8):   # cuatro golpes iguales antes de empezar, como una bateria que cuenta
-    ritmo(c)
-    for q in range(4): put('bat', golpe('caja'), c0(c) + q * B, g * (.6 + .13 * q)); put('fx', campana([53, 53, 53, 65][q] + 12), c0(c) + q * B, .55)
-# 0-3 comienzo: tiembla el frio, con pulso y rebote desde el primer segundo (aqui va la voz)
-VOZ4 = [53, 55, 61, 70]
-for c in range(4):
-    ritmo(c)
+    if k in (1, 3): subida(u, 3.9 * B, .10)
+# 0-1: la frase famosa suena entera desde el primer segundo (encima va la voz). 2: cuenta
+for c, (v, w, r) in enumerate((((80, 77), (72, 68), 29), ((73, 77), None, 34))):
+    ritmo(c); t = c0(c)
+    if w: [nota(m - 12, t + q * S, S * .85, (.95 if q % 4 == 0 else .6 if q % 2 == 0 else .42), 4600) for q in range(16) for m in (w if q % 2 else v)]
+    else:
+        for a, l in [(0, 2)] + [(2 + i, 1) for i in range(6)] + [(8 + 2 * i, 2) for i in range(4)]: [nota(m - 12, t + a * S, l * S * .82, .95 if a in (0, 8, 10, 12, 14) else .5 + .05 * a, 4600) for m in v]
     for q in range(4):
-        x = c0(c) + q * B
-        for m in VOZ4[:c + 1]: nota(m - (12 if m > 65 else 0), x, B * .45, .5 + .08 * c, 1700 + 600 * c); nota(m - (12 if m > 65 else 0), x + B / 2, B * .3, .26, 1500)
-        put('bajo', bajo(29, round(B * .42, 4)), x, .55); put('bajo', bajo(41, round(B * .3, 4)), x + B / 2, .34); bombo(x, .8); put('bat', golpe('open'), x + B / 2, .10 + .02 * c)
-        for i in range(4): put('bat', golpe('hat'), x + i * S, .06 + .02 * c, .3 * (-1) ** i)
-cuenta(4); subida(c0(4), 4 * B, .16); put('fx', golpe('boom'), c0(5), .5)
-R = (0, 1, 2, 3); Q = (0, 2, 3)
-for k in range(4): frase(5 + 2 * k, k, R, Q if k < 3 else R, 1)           # parte 1 (138): PUM PUM PUM PUM / PUM - PUM PUM
-ritmo(13); put('fx', golpe('boom'), c0(13), .8); [nota(m, c0(13) + i * S, S * .9, .95, 4200) for i, m in enumerate([m - 12 for m in ARP])]; subida(c0(13), 4 * B, .3)
-for q in (2, 3): put('bat', golpe('caja'), c0(13) + q * B, .8); put('fx', campana(65 + 12 * (q - 2)), c0(13) + q * B, .5)
-put('fx', golpe('boom'), c0(14), .9)
-for k in range(4): frase(14 + 2 * k, k, (0, 1, 2, 2.5, 3), Q if k < 3 else R, 2)   # parte 2 (146): PUM PUM pa-pa PUM / PUM - PUM PUM
-ritmo(22); put('fx', golpe('boom'), c0(22), 1.); viento(c0(22), [m - 12 for m in BAJA], 1.05, 5200, S); subida(c0(22), 4 * B, .36)
-for q in (2, 2.5, 3): put('bat', golpe('caja'), c0(22) + q * B, .6 + .25 * (q - 2)); put('fx', campana(65 + 12 * (q == 3)), c0(22) + q * B, .5)
-put('fx', golpe('boom'), c0(23), 1.1)
-for k in range(4): frase(23 + 2 * k, k, (0, 1, 1.5, 2, 3), (0, 1, 2, 2.5, 3) if k % 2 else Q, 3)   # parte 3 (154): PUM pa-pa PUM PUM
-F = c0(31); ritmo(31); put('fx', golpe('plato'), F, .4); put('fx', golpe('boom'), F, .9); pisa(F, (77, 80, 84), 29, F + 1.2, 1, True)
-json.dump({'tempo': TEMPO, 'compases': CB.tolist(), 'dura': N / SR, 'pasos': pasos, 'cuentas': [[c0(4) + i * 60 / 138 for i in range(4)]], 'partes': [c0(5), c0(14), c0(23), F]}, open(sys.argv[1].replace('.wav', '.json'), 'w'))
+        bombo(t + q * B, .85); put('bajo', bajo(r, round(B * .42, 4)), t + q * B, .6); put('bajo', bajo(r + 12, round(B * .3, 4)), t + (q + .5) * B, .34); put('bat', golpe('open'), t + (q + .5) * B, .12)
+        for i in range(4): put('bat', golpe('hat'), t + q * B + i * S, .08, .3 * (-1) ** i)
+ritmo(2); put('fx', golpe('boom'), c0(2), .6); subida(c0(2), 4 * B, .16)
+for q in range(4): put('bat', golpe('caja'), c0(2) + q * B, .5 + .12 * q); put('fx', campana(77 if q == 3 else 65), c0(2) + q * B, .55)
+R = (0, 1, 2, 3); D2 = (2, 3); D4 = (2, 2.5, 3, 3.5)
+put('fx', golpe('boom'), c0(3), .5)
+for k in range(4): frase(3 + 2 * k, k, R, D2 if k < 2 else D4, 1)            # parte 1 (138)
+ritmo(11); put('fx', golpe('boom'), c0(11), .8); [nota(m - 12, c0(11) + i * S, S * .9, .95, 4200) for i, m in enumerate(ARP)]; subida(c0(11), 4 * B, .3)
+for q in (2, 3): put('bat', golpe('caja'), c0(11) + q * B, .8); put('fx', campana(65 + 12 * (q - 2)), c0(11) + q * B, .5)
+put('fx', golpe('boom'), c0(12), .9)
+for k in range(4): frase(12 + 2 * k, k, (0, 1, 2, 2.5, 3), D4, 2)            # parte 2 (146)
+ritmo(20); put('fx', golpe('boom'), c0(20), 1.); viento(c0(20), [m - 12 for m in BAJA], 1.05, 5200, S); subida(c0(20), 4 * B, .36)
+for q in (2, 2.5, 3): put('bat', golpe('caja'), c0(20) + q * B, .6 + .25 * (q - 2)); put('fx', campana(65 + 12 * (q == 3)), c0(20) + q * B, .5)
+put('fx', golpe('boom'), c0(21), 1.1)
+for k in range(4): frase(21 + 2 * k, k, (0, .5, 1, 2, 2.5, 3) if k % 2 else (0, 1, 1.5, 2, 3), D4 if k < 3 else (2, 2.5, 3), 3, k % 2 == 1)   # parte 3 (154): ademas, mantener con un pie y pisar con el otro
+F = c0(29); ritmo(29); put('fx', golpe('plato'), F, .4); put('fx', golpe('boom'), F, .9); pisa(F, (77, 80, 84), 29, F + 1.2, 1, True)
+json.dump({'tempo': TEMPO, 'compases': CB.tolist(), 'dura': N / SR, 'pasos': pasos, 'cuentas': [[c0(2) + i * 60 / 138 for i in range(4)]], 'partes': [c0(3), c0(12), c0(21), F]}, open(sys.argv[1].replace('.wav', '.json'), 'w'))
 duck = np.ones(N); e = lambda g: 1 - .68 * min(1, g) * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for t, g in kicks: i = int(t * SR); q = e(g)[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
 def sala(d, k, hp): ir = rnd.standard_normal((int(d * SR), 2)) * np.exp(-tt(d) * k)[:, None]; ir = filt(filt(ir, 6500), hp, 'high'); return ir / np.sqrt((ir ** 2).sum(0))
@@ -103,5 +106,5 @@ wet = sg.oaconvolve(bus['cue'] + .35 * bus['fx'], sala(2.0, 3.2, 350), axes=0)[:
 mx = bus['bat'] * .60 + wb * .08 + bus['bajo'] * .46 * D + (bus['cue'] * 1.38 + wet * .30) * (.35 + .65 * D) + bus['fx'] * .5
 mx = filt(mx, 30, 'high'); mx = np.tanh(mx * .85); f = int(.4 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .80 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
 r = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(c0(a) * SR):int(c0(b) * SR)] ** 2).mean()) + 1e-9)
-for n, a, b in (('comienzo', 0, 4), ('parte 1', 5, 13), ('parte 2', 14, 22), ('parte 3', 23, 31)): print(n, f'{c0(a):.1f}s', 'mezcla %.1f | bat %.1f bajo %.1f cue %.1f' % (r(mx, a, b), r(bus['bat'] * .60, a, b), r(bus['bajo'] * .46 * D, a, b), r(bus['cue'] * 1.38, a, b)))
+for n, a, b in (('comienzo', 0, 2), ('parte 1', 3, 11), ('parte 2', 12, 20), ('parte 3', 21, 29)): print(n, f'{c0(a):.1f}s', 'mezcla %.1f | bat %.1f bajo %.1f cue %.1f' % (r(mx, a, b), r(bus['bat'] * .60, a, b), r(bus['bajo'] * .46 * D, a, b), r(bus['cue'] * 1.38, a, b)))
 print('dura', round(N / SR, 2))
