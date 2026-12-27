@@ -170,7 +170,7 @@ Mándaselo a ese amigo que tiene dos pies izquierdos, a ver si llega a la meta.
 
 Usa tus pies como pedales y pisa cada bloque cuando llegue al aro, al ritmo del Invierno de Vivaldi. Son 105 pisadas y cada vez va más rápido.
 
-Un juego mental de coordinación, concentración y agilidad mental.
+Un juego mental de coordinación y ritmo.
 
 ¿Fue muy fácil? Comenta si quieres que el próximo sea más difícil y sígueme para no perdértelo.
 
