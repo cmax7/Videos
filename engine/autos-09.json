@@ -1,5 +1,60 @@
-{"prefijo":"autos09","frases":[
-["pregunta", "¿Tu mente puede seguir dos autos a la vez?", "Pregunta directa y desafiante, con una media sonrisa, mirando a los ojos. Marca 'dos autos'. De corrido, sin pausas."],
-["explica", "Sigue al rojo y al amarillo. Cuando pierdan su color, no los sueltes.", "Explica el reto con intriga y energía de carrera. Marca 'rojo' y 'amarillo'. 'No los sueltes' suena a advertencia. De corrido."],
-["listo", "Listo... ¡ya!", "'Listo' contenido y con suspenso, medio segundo de espera, y '¡ya!' como una orden explosiva, con mucha energía."],
-["iguales", "¡Ahora todos son iguales!", "Sorpresa y urgencia, como si acabara de complicarse la carrera. De corrido."]]}
+{
+ "prefijo": "autos09",
+ "frases": [
+  [
+   "pregunta",
+   "¿Tu mente puede seguir dos autos a la vez?",
+   "Pregunta directa y desafiante, con una media sonrisa, mirando a los ojos. Marca 'dos autos'. De corrido, sin pausas."
+  ],
+  [
+   "explica",
+   "Sigue al rojo y al amarillo. Cuando pierdan su color, no los sueltes.",
+   "Explica el reto con intriga y energía de carrera. Marca 'rojo' y 'amarillo'. 'No los sueltes' suena a advertencia. De corrido."
+  ],
+  [
+   "listo",
+   "Listo... ¡ya!",
+   "'Listo' contenido y con suspenso, medio segundo de espera, y '¡ya!' como una orden explosiva, con mucha energía."
+  ],
+  [
+   "iguales",
+   "¡Ahora todos son iguales!",
+   "Sorpresa y urgencia, como si acabara de complicarse la carrera. De corrido."
+  ],
+  [
+   "tienes",
+   "¿Todavía los tienes a los dos?",
+   "Cómplice y desafiante, como un amigo al lado que te pilla dudando. Marca 'a los dos'. De corrido."
+  ],
+  [
+   "apagon",
+   "¡Se fue la luz! ¡No los pierdas!",
+   "Susto y urgencia de verdad, un trueno acaba de cortar la electricidad en plena carrera. Rápido, de corrido."
+  ],
+  [
+   "donde",
+   "¿Dónde quedaron? Comenta tus dos números.",
+   "Intriga y tensión: primero la pregunta, curiosa, y luego la invitación, cercana y firme. De corrido."
+  ],
+  [
+   "revela",
+   "El rojo, en el tres. El amarillo, en el cinco.",
+   "Revelación triunfal, con seguridad. Marca 'tres' y 'cinco'. De corrido."
+  ],
+  [
+   "manda",
+   "Mándaselo a quien dice que puede hacer dos cosas a la vez.",
+   "Pícaro, con una sonrisa y tono de rivalidad. De corrido."
+  ],
+  [
+   "sigue",
+   "Sígueme, que mañana hay más.",
+   "Cálido y entusiasta, como una promesa. De corrido."
+  ],
+  [
+   "bucle",
+   "Comenta si acertaste, y si no...",
+   "Cercano; termina con la voz en alto, en suspenso, como si siguiera otra frase. De corrido."
+  ]
+ ]
+}
