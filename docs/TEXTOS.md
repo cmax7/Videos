@@ -8,7 +8,7 @@
 ## Números del 1 al 25 (aprobado)
 Ver `engine/cerebro/textos.md`.
 
-## Karting (YouTube e Instagram aprobados; TikTok por escribir)
+## Karting (YouTube e Instagram aprobados; TikTok propuesto)
 Título: ¿Puedes llegar a la meta sin fallar un paso?
 
 **YouTube**
@@ -21,6 +21,11 @@ En Nejo Shorts hacemos juegos visuales para desafiar tu mente. Sígueme y no te 
 ¿Puedes llegar a la meta sin fallar un paso?
 Reto visual de atención y concentración: usa tus pies como pedales y aguanta de 100 a 300 km/h. Comenta si lo lograste y desafía al que nunca acepta perder.
 #retovisual #ejerciciomental #concentracion #ritmo #juegos
+
+**TikTok (propuesto, sin aprobar)**
+¿Puedes llegar a la meta sin fallar un paso? 🏎️
+Test de atención y ritmo: usa tus pies como pedales y aguanta de 100 a 300 km/h. ¿Lo lograste? Desafía al que nunca acepta perder.
+#testdeatencion #retovisual #coordinacion #ritmo #reto
 
 ## Letras (por escribir)
 Título: ¿Puedes encontrar la N entre todas estas M?

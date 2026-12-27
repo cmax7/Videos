@@ -13,18 +13,17 @@ Actualizado: sábado 26 de diciembre de 2026, 22:30 (Chile). Comprobar siempre l
 | Ritmo con los pies | `engine/pies` | Publicado: sábado 26, 22:00 |
 | Sigue al pingüino | `engine/pinguinos` | Programado: domingo 27, 13:00 |
 | Dos tableros de vasos | `engine/dobles` | Programado: domingo 27, 21:00 en Instagram y TikTok. YouTube sigue a las 22:00 (sin créditos): falta que la persona lo cambie en YouTube Studio |
-| Karting neón | `engine/pedales` | En reserva, terminado |
+| Karting neón | `engine/pedales` | Programado: lunes 28, 13:00 en YouTube e Instagram. TikTok: falta aprobar su texto |
 | Encuentra la N entre las M | `engine/letras` | En reserva, terminado |
-| Números del 1 al 25 | `engine/cerebro` | En reserva, terminado |
+| Números del 1 al 25 | `engine/cerebro` | Programado: lunes 28, 21:00 en Instagram y TikTok. YouTube: borrador listo, se programa el domingo 27 a las 05:12 al renovarse el cupo (tarea programada) |
 | ¿Qué se robó? (mapache), versión 1 de 43,5 s | commit `ac3269a` | En reserva, terminado. No borrar |
 | ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Muestra APROBADA el sábado 26; video final en proceso |
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
 
-Desde el lunes 28 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
+Desde el martes 29 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
 ## Decisiones de programación
-- No se programan los tres de reserva hasta tener más videos. La persona quiere 4 en reserva y luego programar uno para el lunes y otro para el martes.
-- Propuesta SIN responder: karting el lunes 28 a las 13:00 y letras el martes 29 a las 13:00, dejando números y mapache en reserva.
+- Decidido el sábado 26: dos de reserva para el lunes 28 (karting y números). Cuando esté el mapache versión 2, programar los otros dos (letras y mapache versión 2), propuestos para el martes 29.
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
 ## El mapache, versión 2 (pedida el sábado 26 en la noche)
