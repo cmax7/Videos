@@ -20,6 +20,16 @@ La única excepción: los videos terminados se suben solos a su Drive.
 ## Horarios de publicación
 Todos los videos salen a las 13:00 o a las 21:00, hora de Chile, en las tres redes.
 
+## Regla principal (aprobada por la persona, domingo 27)
+**El juego manda: todo lo demás ayuda a jugar o sale.** Está por encima de las reglas de puesta en escena. Antes de agregar algo, y antes de mostrar cualquier imagen, revisar el video completo con estas cinco preguntas:
+1. **¿Compite con el juego?** Nada llama la atención mientras la persona se concentra. Lo espectacular va en el comienzo, los cambios y el final.
+2. **¿Se entiende al instante?** Lo que hay que mirar se distingue por contraste y claridad, no por brillo.
+3. **¿Se ve lo que se dice?** Si la voz lo nombra, tiene que notarse en pantalla. Si no se nota, se cambia la frase.
+4. **¿Es creíble?** Nada flota, atraviesa ni sigue a la cámara.
+5. **¿Atrapa desde el primer segundo?** Con ritmo, movimiento y el reto claro.
+
+Calidad es que cada cosa esté bien hecha y tenga una razón para estar, no que haya más cosas. Cuando la persona pide un cambio, buscar la razón detrás y aplicarla a todo el video, no solo al punto que nombró.
+
 ## Reglas de los videos
 - 1080x1920, 60 fps, el mismo archivo para las tres redes, menos de 100 MB.
 - Escena 3D viva y continua, sin cortes; el final empalma con el comienzo. Nada de gráficos invertidos ni detalles descuidados. Referencia de calidad: `engine/pinguinos` (también letras y cerebro).
