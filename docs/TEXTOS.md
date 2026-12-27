@@ -5,6 +5,15 @@
 - **Instagram**: título; "Reto visual de atención y concentración: ..."; comentar y mandar; 5 etiquetas.
 - **TikTok**: título con emoji; "Test de atención: ..." con una pregunta; máximo 5 etiquetas, con `#testdeatencion #retovisual`.
 
+## Investigación del domingo 27 (fórmula nueva PROPUESTA, falta aprobar)
+Lo que dicen las fuentes (oficiales salvo donde se indica; varias páginas tienen años):
+- **YouTube**: en búsqueda pesa que título, descripción y video calcen con lo buscado, y cuánto engancha. Palabras importantes al comienzo de un título corto; 1 o 2 palabras principales en título y descripción. Las etiquetas internas (tags) casi no influyen. Se muestran hasta 3 hashtags. El feed de Shorts se mueve por cuántos eligen verlo y cuánto lo ven.
+- **Instagram**: para salir en búsqueda, palabras clave y hashtags en el texto, no en los comentarios. Máximo informado: 5 hashtags, específicos. Los hashtags no dan más alcance (Mosseri, según Buffer); lo dan el tiempo visto y los envíos por mensaje.
+- **TikTok**: en búsqueda pesa más que el contenido calce con lo escrito. Usar el texto para dar contexto. #fyp y #parati no ayudan. Máximo informado: 5 hashtags. La búsqueda aporta cerca del 5 % de las vistas (Metricool, 2026).
+- No encontramos datos de qué palabras se buscan más en español: falta medirlo con vidIQ (gasta créditos: pedir permiso).
+
+Fórmula: (1) primera línea = lo que la gente buscaría + la pregunta del juego; (2) qué hay que hacer, con palabras propias de ESE juego; (3) a quién mandárselo; (4) comentar; (5) hashtags: 2 del canal y 2 o 3 del juego.
+
 ## Números del 1 al 25 (aprobado)
 Ver `engine/cerebro/textos.md`.
 
