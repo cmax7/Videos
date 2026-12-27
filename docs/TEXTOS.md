@@ -27,7 +27,7 @@ Reto visual de atención y concentración: usa tus pies como pedales y aguanta d
 Test de atención y ritmo: usa tus pies como pedales y aguanta de 100 a 300 km/h. ¿Lo lograste? Desafía al que nunca acepta perder.
 #testdeatencion #retovisual #coordinacion #ritmo #reto
 
-## Letras (propuesto, sin aprobar)
+## Letras (aprobado)
 Título: ¿Puedes encontrar la N entre todas estas M?
 
 **YouTube**
@@ -46,7 +46,7 @@ Reto visual de atención y concentración: encuentra la N y después el 6, con 1
 Test de atención: una N entre cientos de M y un 6 entre cientos de 9. ¿En cuántos segundos los encontraste? Mándaselo a ese amigo que tiene vista de águila.
 #testdeatencion #retovisual #concentracion #agudezavisual #reto
 
-## Mapache, versión 2 (propuestos, sin aprobar)
+## Mapache, versión 2 (aprobado)
 Título: ¿Qué tan buena es tu memoria?
 
 **YouTube**
