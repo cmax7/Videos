@@ -5,13 +5,19 @@
 - **Instagram**: título; "Reto visual de atención y concentración: ..."; comentar y mandar; 5 etiquetas.
 - **TikTok**: título con emoji; "Test de atención: ..." con una pregunta; máximo 5 etiquetas, con `#testdeatencion #retovisual`.
 
-## Investigación del domingo 27 (fórmula APROBADA; falta medir el volumen de las palabras)
+## Investigación del domingo 27 (fórmula APROBADA; volumen medido)
 Lo que dicen las fuentes (oficiales salvo donde se indica; varias páginas tienen años):
 - **YouTube**: en búsqueda pesa que título, descripción y video calcen con lo buscado, y cuánto engancha. Palabras importantes al comienzo de un título corto; 1 o 2 palabras principales en título y descripción. Las etiquetas internas (tags) casi no influyen. Se muestran hasta 3 hashtags. El feed de Shorts se mueve por cuántos eligen verlo y cuánto lo ven.
 - **Instagram**: para salir en búsqueda, palabras clave y hashtags en el texto, no en los comentarios. Máximo informado: 5 hashtags, específicos. Los hashtags no dan más alcance (Mosseri, según Buffer); lo dan el tiempo visto y los envíos por mensaje.
 - **TikTok**: en búsqueda pesa más que el contenido calce con lo escrito. Usar el texto para dar contexto. #fyp y #parati no ayudan. Máximo informado: 5 hashtags. La búsqueda aporta cerca del 5 % de las vistas (Metricool, 2026).
 - **Lo que la gente escribe en español** (sugerencias de búsqueda en Chile, México, España y Argentina, `herramientas/sugerencias.py`; no dicen cuántas búsquedas hay): test de concentración / concentración visual; test de memoria / memoria visual; test de atención; test de reflejos; juegos mentales; cálculo mental; agilidad mental; encuentra la letra diferente; encuentra el diferente; "qué tan buena es tu memoria" y "qué tan buena es tu vista"; pon a prueba tu mente / tu memoria / tu cerebro; juego de ritmo; juegos con los pies.
 - YouTube no muestra sugerencias para nada que empiece por "reto", "desafío" o "gimnasia" en las pruebas hechas; Google sí. No significa que no se busquen: falta el volumen, que da vidIQ (5 créditos por consulta: pedir permiso).
+
+- **Volumen en YouTube, todos los países** (vidIQ, domingo 27, búsquedas al mes estimadas; no mide Instagram ni TikTok):
+  - Con demanda: juegos mentales 45 mil · reto visual 23 mil (poca competencia) · juegos de memoria 21 mil · test de memoria 20 mil · gimnasia cerebral 18 mil (la que menos compite, en baja) · agilidad mental 14 mil · juego mental 14 mil · prueba de memoria 13 mil · memoria visual 10 mil (subiendo) · juegos de memoria para adultos 9 mil (subiendo) · test de memoria visual 6 mil · reto mental 3,5 mil.
+  - Casi nadie las busca (menos de 750): test de concentración, retos mentales (plural), desafío visual, "qué tan buena es tu vista", entrena tu memoria.
+  - Uso: juegos en general = "reto visual" + "juegos mentales"; memoria = "test de memoria" + "memoria visual"; calcular o reaccionar = "agilidad mental".
+  - Sin medir: test de atención, cálculo mental, juego de ritmo.
 
 Fórmula: (1) primera línea = lo que la gente buscaría + la pregunta del juego; (2) qué hay que hacer, con palabras propias de ESE juego; (3) a quién mandárselo; (4) comentar; (5) hashtags: 2 del canal y 2 o 3 del juego.
 
