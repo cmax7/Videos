@@ -3,7 +3,7 @@
 import sys, hashlib, json, functools, os, subprocess, tempfile, mido,  numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
 SR = 44100; BPM = 138; B = 60 / BPM; S = B / 4; rnd = np.random.default_rng(4); hz = lambda m: 440 * 2 ** ((m - 69) / 12); tt = lambda d: np.arange(int(d * SR)) / SR
 filt = lambda x, f, k='low', o=2: sg.sosfilt(sg.butter(o, f, k, fs=SR, output='sos'), x, axis=0)
-TEMPO = [138] * 12 + [146] * 9 + [154] * 10; CB = np.concatenate([[0], np.cumsum([240 / b for b in TEMPO])]); COM = 30; N = int((CB[COM] + 4.6) * SR); bus = {k: np.zeros((N, 2)) for k in ('bat', 'bajo', 'cue', 'fx', 'epi')}
+TEMPO = [138] * 12 + [146] * 9 + [154] * 8 + [138] * 6; CB = np.concatenate([[0], np.cumsum([240 / b for b in TEMPO])]); COM = 35; N = int(round(CB[COM] * SR)); bus = {k: np.zeros((N, 2)) for k in ('bat', 'bajo', 'cue', 'fx', 'epi')}
 ORQ = []   # lo que toca la orquesta grabada (MuseScore General, licencia MIT/CC0): instrumento, tiempo, duracion, nota, fuerza
 def put(b, x, t, g=1., pan=0.):
     if isinstance(x, tuple): k, m, d = x; ORQ.append((k, t, d, m, g * (2.6 if k in ('coro', 'bronce') else 1.6))); x = {'coro': coro_s, 'bronce': bronce_s, 'timbal': lambda m, d: timbal_s(m)}[k](m, d); g *= .32
@@ -127,6 +127,13 @@ for k, d in enumerate(('I.I.DID./i...D.I.', 'DID.A.../d...IDI.', 'A.A.ID../i...D
 SUBE = 2; corte(20, BAJA + ARP, .4); put('fx', golpe('boom'), c0(21), 1.2)
 for k, d in enumerate(('I.DID.A./i.D.DIDI', 'D.D.IDI./d.I.I.A.', 'A.A.IDI./d.I.IDID', 'I.I.DID./a...IDI.')): frase(21 + 2 * k, k, d, 3)
 F = c0(29); ritmo(29); put('fx', golpe('plato'), F, .5); put('fx', golpe('boom'), F, 1.5); put('bat', golpe('cajon'), F, 1.); put('bajo', bajo(19, 2.4), F, .7); put('fx', golpe('plato'), F + .02, .5); pisa(F, (-1, 1), (79, 82, 86), 31, F + 1.2, 3); [put('epi', coro(m, 2.6), F, .42) for m in (55, 62, 67, 70, 74)]; [put('epi', bronce(m, 2.3), F, .36) for m in (43, 50, 55, 62)]; [toca(k, m, F, 2.5, 1.) for k, m in (('bajos', 31), ('bajos', 43), ('chelo', 55), ('viola', 62), ('viola', 67), ('violin', 74), ('violin', 79), ('trompa', 62), ('trompa', 67), ('trompeta', 70), ('campanas', 55))]; [toca('timbal', 43, F + .06 * i, .1, .75 * (1 - i / 30)) for i in range(1, 28)]
+# cierre (compases 30 a 34): el tema suave bajo la voz, y vuelve solo a fa menor para empezar de nuevo
+for c, (ac, rz, v) in enumerate((((55, 58, 63), 27, (75, 70)), ((53, 58, 61), 34, (77, 70)), ((53, 56, 61), 25, (77, 68)), ((52, 55, 60), 24, (76, 67)), ((52, 55, 58, 60), 24, (76, 70))), 30):
+    ritmo(c); t = c0(c); [put('epi', coro(m, round(3.9 * B, 4)), t, .30) for m in ac]
+    for q in range(4):
+        bombo(t + q * B, .55); put('bajo', bajo(rz + 12, round(B * .42, 4)), t + q * B, .5); put('bat', golpe('open'), t + (q + .5) * B, .08)
+        for i in range(4): put('bat', golpe('hat'), t + q * B + i * S, .06, .3 * (-1) ** i)
+    for q in range(16): nota(v[q % 2] - 12, t + q * S, S * .85, (.55 if q % 4 == 0 else .34 if q % 2 == 0 else .26), 2000)
 json.dump({'tempo': TEMPO, 'compases': CB.tolist(), 'dura': N / SR, 'pasos': pasos, 'cuentas': [[c0(2) + i * 60 / 138 for i in range(4)]], 'partes': [c0(3), c0(12), c0(21), F]}, open(sys.argv[1].replace('.wav', '.json'), 'w'))
 duck = np.ones(N); hueco = np.ones(N); e = lambda g: 1 - .68 * min(1, g) * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for t, g in kicks: i = int(t * SR); q = e(g)[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
@@ -158,8 +165,8 @@ wet = sg.oaconvolve(bus['cue'] + .5 * bus['epi'] + .35 * bus['fx'], sala(2.0, 3.
 D2 = D; bj = filt(bus['bajo'], 38, 'high') * D2
 golpe_ = bus['bat'] + .5 * filt(bus['bat'], [1800, 6000], 'band', 1) + .35 * filt(bus['bat'], [70, 130], 'band', 1)
 mx = golpe_ * .64 + wb * .08 + bj * .50 + (bus['cue'] * 1.0 + wet * .20) * (.35 + .65 * D) + bus['fx'] * .42 + bus['epi'] * .5 * H + orq + salon * .15
-tm = np.arange(N) / SR; vol = 10 ** (np.interp(tm, [0, c0(1), c0(2), c0(2) + 1.2, c0(3) - .02, c0(3), c0(11), c0(12), c0(20), c0(21), c0(29)], [-14, -9, -4, -2, -1, -2.2, -2.2, -1.1, -1.1, 0, 0]) / 20)[:, None]   # crece desde muy abajo, y cada parte es mas grande que la anterior
-mx = filt(mx, 30, 'high'); mx = np.tanh((mx + .08 * filt(mx, 5000, 'high', 1)) * .72) * vol; f = int(1.3 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .66 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
+tm = np.arange(N) / SR; vol = 10 ** (np.interp(tm, [0, c0(1), c0(2), c0(2) + 1.2, c0(3) - .02, c0(3), c0(11), c0(12), c0(20), c0(21), c0(29) + 1.2, c0(30), c0(35)], [-14, -9, -4, -2, -1, -2.2, -2.2, -1.1, -1.1, 0, 0, -6, -14]) / 20)[:, None]   # crece desde muy abajo, y cada parte es mas grande que la anterior
+mx = filt(mx, 30, 'high'); mx = np.tanh((mx + .08 * filt(mx, 5000, 'high', 1)) * .72) * vol; f = int(.01 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .66 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
 r = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(c0(a) * SR):int(c0(b) * SR)] ** 2).mean()) + 1e-9)
 for n, a, b in (('comienzo', 0, 2), ('parte 1', 3, 11), ('parte 2', 12, 20), ('parte 3', 21, 29)): print(n, f'{c0(a):.1f}s', 'mezcla %.1f | bat %.1f bajo %.1f sint %.1f orq %.1f |' % (r(mx, a, b), r(golpe_ * .70, a, b), r(bj * .46, a, b), r(bus['cue'], a, b), r(orq, a, b)), ' '.join('%s %.0f' % (k, r(OR[k] * INS[k][3] * GO, a, b)) for k in INS))
 if os.environ.get('CAPAS'): np.savez(os.environ['CAPAS'], **{k: OR[k].mean(1).astype('f4') for k in OR})
