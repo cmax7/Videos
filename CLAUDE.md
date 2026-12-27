@@ -34,6 +34,8 @@ Todos los videos salen a las 13:00 o a las 21:00, hora de Chile, en las tres red
 
 ## Puesta en escena (tan importante como el juego)
 La calidad tiene que superar a la de los demás canales. Un juego correcto con una escena plana NO está listo ni para mostrarlo como muestra. Antes de enseñar cualquier imagen, comparar con `engine/letras`, `engine/pinguinos` y `engine/mapache` y cumplir todo esto:
+- **Nada infantil:** estética para adultos, elegante y cinematográfica. Descartados: animalitos tiernos, juguetes, plastilina, papel recortado y mundos de cuento. El mapache se aceptó solo porque ya estaba hecho; no usarlo como referencia de estilo, solo de ritmo y acabado.
+- **Gancho visual sin exceso de efectos:** la primera imagen tiene que mostrar por sí sola que te retan a un juego mental.
 - **Un mundo, no un mueble:** escenario propio y llamativo, con profundidad (cielo, fondo vivo, primer plano), luz con intención y colores ricos. Nada café, oscuro o vacío.
 - **Entrada impactante:** en el primer segundo algo grande ya está pasando, con la cámara en vuelo.
 - **Cámara viva:** entra, persigue, se aleja y golpea; quieta solo mientras la persona juega.
