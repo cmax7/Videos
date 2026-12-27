@@ -22,7 +22,7 @@ Todos los videos salen a las 13:00 o a las 21:00, hora de Chile, en las tres red
 ## Reglas de los videos
 - 1080x1920, 60 fps, el mismo archivo para las tres redes, menos de 100 MB.
 - Escena 3D viva y continua, sin cortes; el final empalma con el comienzo. Nada de gráficos invertidos ni detalles descuidados. Referencia de calidad: `engine/pinguinos` (también letras y cerebro).
-- Gancho: pregunta directa y desafiante, con las piezas YA en movimiento. El cambio de mitad de video es teatral.
+- Gancho: pregunta directa que rete una capacidad mental de la persona (memoria, atención, concentración, reflejos), no que describa el juego. Ejemplo aprobado: "¿Qué tan buena es tu memoria? Si descubres qué se robó este mapache, tienes memoria fotográfica." Con las piezas YA en movimiento. El cambio de mitad de video es teatral.
 - Todo centrado en x=540. Libres la franja de abajo (desde y≈1550) y la columna derecha de botones.
 - El narrador interrumpe poco. La persona se siente acompañada hasta el final, y solo ahí se le pide comentar.
 - Decir "Sígueme", "Comenta" y "Mándaselo a..." (a quién, con rivalidad o cariño). Nunca "Síguenos", "escribe" ni "compártelo". Sin frases de felicitación.
