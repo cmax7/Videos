@@ -2,7 +2,7 @@
 
 Videos verticales de juegos, retos visuales y test de atención, hechos solo con código (three.js, ffmpeg, música sintetizada). Se publican en YouTube, Instagram y TikTok. Facebook está descartado.
 
-**Al empezar una sesión:** lee `docs/ESTADO.md` (qué está publicado, en reserva y pendiente). Antes de producir, `docs/PRODUCCION.md`. Antes de publicar, `docs/PUBLICAR.md` y `docs/TEXTOS.md`.
+**Al empezar una sesión:** lee `docs/ESTADO.md` (qué está publicado, en reserva y pendiente). Antes de producir, `docs/PRODUCCION.md`. Antes de publicar, `docs/PUBLICAR.md` y `docs/TEXTOS.md`. En Drive, carpeta "Videos Reto": "Nejo Shorts - datos privados" (identificadores y estadísticas) e "Historial de pedidos (privado).txt" (todo lo que ha pedido la persona, con sus palabras): leerlo antes de proponer algo nuevo.
 **Al terminar algo importante:** actualiza `docs/ESTADO.md`, y las reglas de aquí si cambió una decisión. Commit y push.
 **Cada pedido de cambio se anota en el momento:** si sirve para más de un video, va aquí; si es solo de ese video, en `docs/ESTADO.md`. Antes de mostrar una muestra, repasar estas reglas una por una (la persona preguntó el lunes 28 si se estaban anotando, y faltaban varias).
 

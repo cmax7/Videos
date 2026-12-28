@@ -5,6 +5,10 @@
     export NODE_PATH=$(npm root -g)      # Playwright y Chromium ya vienen instalados
 Para subir a Drive falta `puente.local.json`. Hay una copia en Drive, carpeta "Videos Reto", llamada "puente.local.json (NO COMPARTIR)": descargarla con el conector de Drive a la raíz del proyecto, sin mostrar su contenido.
 La clave de la voz ya está en el entorno `videos-reto` (la agrega el proxy). Con otro entorno, la voz no funciona.
+Para las canciones con orquesta (karting 2 y 3): `apt-get install -y fluidsynth musescore-general-soundfont` y `pip install mido numpy scipy soundfile`. El setup del entorno solo instala lo de Node.
+Los videos terminados no están en `out/` en una sesión nueva: bajarlos de Drive solo si hacen falta. Todo lo demás se rehace con el código.
+
+Medidas útiles: `herramientas/titileo.py` (parpadeo en movimiento), `herramientas/anticipacion.mjs` (cuánto antes se ve cada bloque) y `herramientas/tono_voz.py` (comparar tomas de voz).
 
 ## 1. Muestra
 Primero la puesta en escena (reglas en `CLAUDE.md`). Piezas reutilizables: `engine/reloj.mjs` (reloj de oro que cae, con barra) y `engine/mapache/efectos.mjs` (chispas, estelas, haces, rayos, confeti y número de oro).

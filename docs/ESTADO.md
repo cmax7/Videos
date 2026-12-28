@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: lunes 28 de diciembre de 2026, 14:45 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: lunes 28 de diciembre de 2026, 17:35 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -106,10 +106,13 @@ Desde el jueves 31 a las 21:00 no hay nada programado. Los archivos finales est�
 - Domingo 27, cerca de las 16:00: vasos, parte 1 (pregunta), con sticker ENCUESTA (no cuestionario) y opciones 1, 2, 3 y 4. Enseguida, parte 2 (respuesta: es el 4), con voz, logo y botón de seguir.
 - Los videos van en Drive, en "Videos Reto HD" > "Historias", con una carpeta por historia ("Historia 1", "Historia 2"...).
 
-## Pendientes
-1. Mover los videos en Drive de "2 Programados" a "1 Publicados" cuando salgan, y comprobar que salieron en las tres redes.
-2. Los créditos de vidIQ se renuevan el lunes 28 cerca de las 17:20: revisar estadísticas (5 créditos por consulta).
-3. Expreso: solo falta YouTube (lunes 28, 05:20). Próximo juego: autos 09 (dos autos).
+## Pendientes (lunes 28, 17:35)
+1. **Metricool:** TikTok ya entrega datos; Instagram y YouTube, vacíos. Seguir consultando (gratis) y terminar `docs/AUDITORIA.md`. Si al martes 29 siguen vacíos, proponer reconectarlos. La persona NO quiere usar vidIQ para esto.
+2. **Textos del templo y del karting 3: en pausa** hasta ver esos datos. Los dos videos siguen SIN programar.
+3. **TikTok va muy por debajo de Instagram y YouTube con los mismos videos.** Consejo dado: no crear otra cuenta; comparar el martes 5 de enero. Prueba ofrecida, sin respuesta: que suba a mano desde la app el de la N entre las M (martes 29, 13:00), cancelando solo ese en TikTok. Sin su sí, sale como está programado.
+4. **Historias:** probar con Metricool, con su sí. Quiere que las maneje Claude.
+5. A medida que salgan los videos: comprobarlos con `vidiq_social_post_status` (gratis; los postId están en el documento privado) y mover el archivo a "1 Publicados". Sigue: Números, lunes 28 a las 21:00.
+6. Al publicarse el templo, comparar su retención con los anteriores (formato de prueba, sin pregunta al inicio).
 
 ## Ideas a futuro
 - Página web donde la gente juegue estos mismos juegos, con botones. Cuando los videos demuestren que funcionan.

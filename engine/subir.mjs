@@ -4,7 +4,7 @@
 import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { createHash } from 'crypto';
 const root = path.resolve(import.meta.dirname, '..'), { url, clave } = JSON.parse(fs.readFileSync(path.join(root, 'puente.local.json')));
 const [file, nombre = path.basename(file)] = process.argv.slice(2), bytes = fs.statSync(file).size;
-const tipo = { '.mp4': 'video/mp4', '.zip': 'application/zip', '.jpg': 'image/jpeg', '.png': 'image/png', '.wav': 'audio/wav' }[path.extname(file)] || 'application/octet-stream';
+const tipo = { '.mp4': 'video/mp4', '.zip': 'application/zip', '.jpg': 'image/jpeg', '.png': 'image/png', '.wav': 'audio/wav', '.txt': 'text/plain' }[path.extname(file)] || 'application/octet-stream';
 const curl = (args, input) => execFileSync('curl', ['-sS', ...args], { input, maxBuffer: 1e7 }).toString();
 const raw = curl(['-L', '-m', '60', '-H', 'content-type: application/json', '--data-binary', '@-', url], JSON.stringify({ clave, nombre, tipo, bytes }));
 let r; try { r = JSON.parse(raw); } catch { throw new Error('El puente no devolvio JSON: ' + raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 300)); }
