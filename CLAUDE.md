@@ -41,6 +41,7 @@ Calidad es que cada cosa esté bien hecha y tenga una razón para estar, no que 
 - Decir "Sígueme", "Comenta" y "Mándaselo a..." (a quién, con rivalidad o cariño). Nunca "Síguenos", "escribe" ni "compártelo". Sin frases de felicitación.
 - "Test de atención", "reto mental" y otras palabras de búsqueda van SOLO en el texto de la publicación: nunca en la voz ni en pantalla.
 - En los videos de pies, la música enseña a pisar (pedido de la persona, domingo 27): lo fuerte (bombo, bajo y nota acentuada) cae SOLO en las pisadas, lo demás suena mucho más suave, y se cuenta "1, 2, 3, ¡ya!" antes de empezar. Con los ojos cerrados se tiene que saber cuándo pisar.
+- Música de fondo como la de un videojuego de verdad (pedido de la persona, domingo 27): una canción propia con la temática y el tono del video, que suena de principio a fin, serena, lenta y baja; acompaña como presencia y no reacciona a los golpes (en pies y ritmo sigue mandando la regla anterior).
 - Música tranquila y baja en memoria, búsqueda y concentración; enérgica en ritmo, pies y autos. Efectos claros. La voz del cierre, bien por encima de la música.
 - Siempre con la etiqueta de contenido generado por IA.
 - Descartado: "por cada seguidor pasa X", responder un video en otro video (en historias sí se puede) y saltos de normal a extremo cuando se pidió un solo nivel.
