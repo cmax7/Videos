@@ -77,4 +77,4 @@ function frame(t) {
   { const u = sm((t - Q.FLASH) / (Q.DUR - Q.FLASH - .03)); if (u > 0) { const g = h.createRadialGradient(540, 760, 40, 540, 760, 1500); g.addColorStop(0, `rgba(255,244,214,${Math.min(1, u * 1.6)})`); g.addColorStop(1, `rgba(255,190,90,${u})`); h.fillStyle = g; h.fillRect(0, 0, W, H); } }
   x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(gl.domElement, 0, 0); x.drawImage(hud, 0, 0, W * ES, H * ES);
 }
-window.shot = async (t, q = .95) => { frame(t); return o.toDataURL('image/jpeg', q).split(',')[1]; }; window.sc_ = sc; window.THREE_ = THREE; window.ready = true;
+window.shot = async (t, q = .95) => { frame(t); return o.toDataURL('image/jpeg', q).split(',')[1]; }; window.sc_ = sc; window.THREE_ = THREE; window.answers = [0]; window.ready = true;
