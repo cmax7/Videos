@@ -5,7 +5,7 @@ Video de PRUEBA de las propuestas de `docs/REFERENCIAS.md` (pedido de la persona
 - **Gancho:** "¿Cuánto aguanta tu atención sin perderse?" (recomendado; la persona no lo comentó)
 - **Qué hace quien mira:** sigue la luna roja entre cuatro que giran alrededor de un planeta y que quedan iguales.
 - **Cómo se gana:** decir si quedó en 1, 2, 3 o 4. El puesto final (3) es provisorio.
-- **Dificultad:** sube de forma pareja, con barra. Las lunas nunca chocan ni se esconden detrás del planeta.
+- **Dificultad:** sube de forma pareja, con barra. Las lunas saltan por toda la pantalla, siempre delante del planeta; la roja se cruza entre 1 y 2,5 veces por segundo, en cruces cortos.
 - **Se diferencia de lo anterior:** espacio, escenario simple y quieto, sin cambio de mundo.
 - **Cómo se mide (Instagram):** pasar de 64 % que siguen después de 3 s y de 23 s de tiempo medio, contra los seis de seguir.
 
@@ -36,16 +36,17 @@ Video de PRUEBA de las propuestas de `docs/REFERENCIAS.md` (pedido de la persona
 | lun 28 | "Me gusta la luna roja, prepara las imágenes" | Cuatro cuadros |
 | lun 28 | Aprueba la estética y el gancho: "como es un video de prueba no le quiero dar tanto detalle, tanto diseño" | No sumar más diseño; pasar a la muestra |
 | lun 28 | "Apruebo la muestra, graba el video final" | Final de 46,4 s en Drive, "3 En reserva" |
+| lun 28 | Rechazó el final: "está pésimo... no tiene dificultad... ni siquiera se mezclan entre sí" | Versión 2: recorridos nuevos desde cero, más rápidos y con cruces de verdad. La versión 1 de Drive no se publica |
 
 ## Técnica
-Recorridos: varias búsquedas con `ajuste.mjs <semilla> > out/ajN.json` y `elige.mjs` escribe la mejor. Hay que repetirlo si cambian los tiempos hasta "alto". `esquives` en `plan.mjs` aparta las lunas para que nunca se toquen.
+Recorridos: `trayecto-busca.mjs <semilla>` (cuatro a la vez, semillas 0 a 3), luego `elige.mjs` escribe `trayecto.mjs`. Repetir si cambian los tiempos o las velocidades de `plan.mjs`. La profundidad se calcula sola para que en cada cruce una pase por delante.
 En la grabación Google juntó dos frases y partió otra: se separaron cortando los silencios. Si se regraba, escuchar la transcripción de `donde`, `comenta` y `era`.
 
 ## Aprobaciones
 - [x] Concepto
 - [x] Gancho
 - [x] Imagen (estética)
-- [x] Muestra animada (lun 28)
+- [ ] Muestra animada (versión 2)
 - [ ] Video final
 - [ ] Textos
 - [ ] Fecha y redes
