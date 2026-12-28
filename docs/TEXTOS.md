@@ -181,3 +181,33 @@ Un reto visual y juego mental de coordinación y ritmo.
 **TikTok**
 Reto visual 👟 Usa tus pies como pedales y sigue el ritmo del Invierno de Vivaldi. ¿Llegaste a la meta sin fallar? Pon a prueba tu agilidad mental y mándaselo a ese amigo que tiene dos pies izquierdos.
 #retovisual #juegosmentales #agilidadmental #coordinacion #vivaldi
+
+## Karting 3 (propuesta, SIN aprobar)
+Título de YouTube: ¿Hasta qué nivel llega tu coordinación? #retovisual #juegosmentales
+
+**YouTube**
+Reto visual de coordinación en tres niveles: normal, difícil y extremo. Usa tus pies como pedales y pisa cada bloque justo cuando llegue al aro.
+
+Son 133 pisadas al ritmo de En la gruta del rey de la montaña, de Grieg. Partes en un fiordo bajo la aurora, entras a una caverna de cristales y llegas al salón de oro del rey. En el nivel extremo los carriles se cruzan, y tus pies también.
+
+Este juego mental pone a prueba tu concentración, tus reflejos y tu ritmo. Hazlo sin pausar el video.
+
+Comenta en qué nivel caíste, y mándaselo a ese amigo que jura que tiene ritmo.
+
+En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para desafiar tu mente. Sígueme y no te pierdas el próximo.
+
+#retovisual #juegosmentales #agilidadmental
+
+**Instagram**
+¿Hasta qué nivel llega tu coordinación? 👟
+
+Mándaselo a ese amigo que jura que tiene ritmo, a ver si pasa del nivel difícil.
+
+Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. Son tres niveles, y en el extremo hay que cruzar los pies.
+
+Un reto visual y juego mental de coordinación y ritmo.
+
+#retovisual #juegosmentales #agilidadmental #coordinacion #concentracion
+
+**TikTok**
+Reto visual de tres niveles: ¿hasta cuál llega tu coordinación? Usa los pies, y en el extremo, crúzalos 👟 #retovisual #juegosmentales #agilidadmental #coordinacion #concentracion

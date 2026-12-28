@@ -1,0 +1,12 @@
+{"prefijo": "karting3", "base": "Español latinoamericano neutro. Hombre adulto, narrador de un videojuego de carreras: voz viva, energía alta, sonrisa desafiante y pícara, ágil y muy clara. Reta con complicidad, sin sonar enojado ni agresivo. Frases de corrido, sin pausas dentro. ", "frases": [
+["pregunta", "¿Hasta qué nivel llega tu coordinación?", "Reto directo a la cara, con una ceja levantada; marca 'qué nivel'. Ágil."],
+["niveles", "¿Normal, difícil o extremo?", "Sube de intensidad en cada palabra: 'normal' tranquilo, 'difícil' más serio, 'extremo' con peligro y sonrisa. Rápido, sin pausas."],
+["explica", "Pisa cada bloque cuando llegue al aro.", "Última instrucción antes de partir, clara y con ganas. Marca 'aro'. Ágil."],
+["listo", "Listo... ¡ya!", "'Listo' contenido y con suspenso, medio segundo de espera, y '¡ya!' como una orden explosiva."],
+["dificil", "¡Nivel difícil!", "Anuncio de videojuego, con emoción y peligro. Corto y potente."],
+["extremo", "¡Extremo! ¡Cruza los pies!", "'¡Extremo!' épico y potente; enseguida '¡Cruza los pies!' como una orden urgente y divertida, muy clara."],
+["comenta", "¡Comenta en qué nivel caíste!", "Pícaro, con ganas reales de saberlo, sonriendo. Marca 'qué nivel'."],
+["manda", "¡Mándaselo a ese amigo que jura que tiene ritmo!", "Riéndose de verdad, acordándose de ese amigo que baila mal; remata 'jura que tiene ritmo' con toda la gracia."],
+["sigue", "¡Sígueme, que el próximo va más rápido!", "'¡Sígueme!' con fuerza y entusiasmo; el resto pícaro y vivo, como tentando a un amigo, termina arriba."],
+["bucle", "Y ahora dime...", "Intrigante y desafiante, queda abierta hacia arriba porque sigue una pregunta."]
+]}

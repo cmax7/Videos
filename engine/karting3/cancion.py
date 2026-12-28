@@ -70,14 +70,17 @@ def pisa(t, pies, voces, raiz, hasta, nivel, fin=0, otro=False):   # pies: (-1,)
     for p in pies: pasos.append({'t': round(t, 4), 's': p, 'a': len(pies) > 1, 'f': round(fin or t, 4)})
     dos = len(pies) > 1; pan = 0 if dos else .3 * pies[0]; bombo(t, .85 if otro else 1.12); put('bat', golpe('caja'), t, (.32, .42, .5)[nivel - 1] * (1.3 if dos else 1)); put('fx', campana(max(voces) - 12), t, .36, pan)
     if dos: put('bat', golpe('cajon'), t, .42 + .12 * nivel); put('fx', timbal(raiz + 12), t, .5)
-    for m in voces:
-        nota(m - 12, t, S * 1.7, 1.12, 5200, sint=1.5); nota(m, t, S * 1.3, (.30, .40, .55)[nivel - 1], 4200, sint=1.5)
+    for j, m in enumerate(voces):   # la primera voz es la melodia y manda; la segunda solo acompana
+        w = (1, .42, .42)[j]; nota(m - 12, t, S * 1.7, 1.18 * w, 5200, sint=1.5); nota(m, t, S * 1.3, (.30, .40, .55)[nivel - 1] * w, 4200, sint=1.5)
         if fin: nota(m - 12, t + S * 1.5, fin - t - S * 1.5, .5, 3400, sint=1.3)   # se mantiene: el arco no se levanta
     d = round(min(hasta - t, 2 * B) * .94, 4); otro or [toca('bajos', raiz + o, t, min(d, B * .9) if not fin else fin - t, .9 if o else .8) for o in (0, 12)]
     if nivel > 2 or dos: toca('taiko', 48, t, .5, .8 if dos else .5)
     if not otro: put('bajo', grunido(raiz, round((fin or t + d) - t, 4), 4 if nivel < 3 else 6, 0) if fin or (nivel > 1 and d > B * .8) else bajo(raiz, round(min(d, B * .8), 4)), t, 1.)
     if fin: put('fx', sweep_(.12), fin - .06, .22); [put('epi', bronce(raiz + o, round(fin - t, 4)), t, (.20, .27, .34)[nivel - 1]) for o in (12, 19, 24)]; put('fx', timbal(raiz + 12), t, .45)
 PIE = {'I': (-1,), 'D': (1,), 'A': (-1, 1)}; SUELTA = 2.4   # corcheas que se mantiene un bloque largo
+@functools.lru_cache(None)
+def guia(m, d, br):   # voz electronica que canta la melodia completa: pulso hueco con ataque claro
+    t = tt(d); n = len(t); f = hz(m); y = .5 * saw(f, n) - .5 * saw(f, n, .42) + .35 * saw(f * 2 * 1.003, n, .2); y = filt(y, [220, br], 'band', 1) + .5 * np.sin(2 * np.pi * f * t); return y * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .02) * (.45 + .55 * np.exp(-t * 9))
 def pareja(m, ac): b = [x + o for x in ac for o in (-12, 0, 12) if 2 < m - (x + o) < 10]; return (m + 12, (max(b) if b else m - 12) + 12)
 def frase(c, k, dib, nivel):   # un compas: la melodia entera se oye siempre; donde hay pisada golpea. I izquierdo, D derecho, A ambos; minuscula = mantener
     ritmo(c); t = c0(c); u = c0(c + 1); E = B / 2; H = ARM[k]; mel = {q: (m, l) for q, m, l in MEL[k]}; cual = lambda i: next(mel[q][0] for q in range(i, -1, -1) if q in mel)
@@ -85,17 +88,18 @@ def frase(c, k, dib, nivel):   # un compas: la melodia entera se oye siempre; do
     for n, (x, q, v, r, f, o) in enumerate(L): pisa(x, q, v, r, L[n + 1][0] if n + 1 < len(L) else u, nivel, f, o)
     for q, m, l in MEL[k]:
         x = t + q * E
-        if not en(x): nota(m, x, l * E * .8, .34 + .05 * nivel, 3600); toca('pizz', m, x, .2, .5)
-        if nivel > 1: toca('vuelo', m + 12, x, l * E * .85, (.20, .34)[nivel - 2])
+        put('fx', guia(m, round(l * E * .86, 4), 2200 + 700 * nivel), x, (.62, .74, .88)[nivel - 1] * (1.35 if en(x) else .78)); nivel > 1 and put('fx', guia(m + 12, round(l * E * .6, 4), 3600), x, (.16, .26)[nivel - 2])
+        if not en(x): nota(m, x, l * E * .8, .36 + .05 * nivel, 3600); toca('pizz', m, x, .2, .6)
+        if nivel > 1: toca('vuelo', m + 12, x, l * E * .85, (.30, .48)[nivel - 2])
     for q in range(4):   # el tic tac del original: bajo pizzicato en el tiempo y acorde a contratiempo, siempre suave
-        x = t + q * B; r, ac = H[q // 2]; toca('pizz', r + (12 if q % 2 == 0 else 19), x, .3, .55); [toca('pizz', m, x + E, .2, .30 + .06 * nivel) for m in ac]
+        x = t + q * B; r, ac = H[q // 2]; toca('pizz', r + (12 if q % 2 == 0 else 19), x, .3, .55); [toca('pizz', m, x + E, .2, .16 + .04 * nivel) for m in ac]
         put('bat', golpe('open'), x + E, .04 + .035 * nivel, .2)
     for q in range(16): put('bat', golpe('hat'), t + q * S, (.05, .10, .08, .10)[q % 4] * (.6 + .3 * nivel), .4 * (-1) ** q)
     for j in (0, 1):
         x = t + 2 * B * j; r, ac = H[j]; h = 2 * B * .97
-        [put('epi', coro(m, round(h, 4)), x, (.08, .22, .36)[nivel - 1]) for m in ac]
-        if nivel > 1: [toca('trompa', m - (12 if m > 62 else 0), x, h, (.5, .8)[nivel - 2]) for m in ac[:2]]
-        if nivel > 2: [put('epi', bronce(r + o, round(1.6 * B, 4)), x, .26) for o in (12, 19, 24)]; toca('trompeta', ac[2] + (12 if ac[2] < 62 else 0), x, h, .5); toca('campanas', r + 24, x, h, .4)
+        [put('epi', coro(m, round(h, 4)), x, (.06, .15, .25)[nivel - 1]) for m in ac]
+        if nivel > 1: [toca('trompa', m - (12 if m > 62 else 0), x, h, (.32, .5)[nivel - 2]) for m in ac[:2]]
+        if nivel > 2: [put('epi', bronce(r + o, round(1.6 * B, 4)), x, .17) for o in (12, 19, 24)]; toca('trompeta', ac[2] + (12 if ac[2] < 62 else 0), x, h, .5); toca('campanas', r + 24, x, h, .4)
     if k in ('A1', 'B1'): put('fx', golpe('plato'), t, .14 + .07 * nivel); put('fx', timbal(H[0][0] + 12), t, .3 + .1 * nivel)
     if k in ('A4', 'B4'): subida(t + 2 * B, 1.95 * B, .12 + .05 * nivel)
 def corte(c, n, g):   # cambio de nivel: el pulso no se pierde, un redoble sube paso a paso y calla el ultimo medio tiempo para que el golpe pegue
@@ -106,10 +110,11 @@ def corte(c, n, g):   # cambio de nivel: el pulso no se pierde, un redoble sube 
 # 0-2: la melodia de puntillas, como en el original (fagot y cuerdas pellizcadas); se reconoce al instante y encima va la voz
 for c, k in enumerate(('A1', 'A2', 'A3')):
     ritmo(c); t = c0(c)
-    for q, m, l in MEL[k]: nota(m, t + q * B / 2, l * B / 2 * .6, .80 if q % 2 == 0 else .55, 2000 + 700 * c, sint=.7); toca('pizz', m, t + q * B / 2, .25, 1.); toca('fagot', m - 12, t + q * B / 2, l * B / 2 * .6, .9)
+    for q, m, l in MEL[k]: nota(m, t + q * B / 2, l * B / 2 * .6, .80 if q % 2 == 0 else .55, 2000 + 700 * c, sint=.7); put('fx', guia(m, round(l * B / 2 * .8, 4), 1700 + 500 * c), t + q * B / 2, .34); toca('pizz', m, t + q * B / 2, .25, 1.); toca('fagot', m - 12, t + q * B / 2, l * B / 2 * .6, .9)
     for q in range(4):
         r, ac = ARM[k][q // 2]; bombo(t + q * B, .62 + .08 * c); put('bajo', bajo(r, round(B * .42, 4)), t + q * B, .55); [toca('pizz', m, t + (q + .5) * B, .2, .45) for m in ac]
         for i in range(4): put('bat', golpe('hat'), t + q * B + i * S, .07, .3 * (-1) ** i)
+for q in (1, 2, 3, 4): x = q * 60 / 138; bombo(x, .95); put('bat', golpe('caja'), x, .34 + .10 * (q == 4)); put('fx', campana(78 if q == 4 else 71), x, .40); q == 4 and put('bat', golpe('cajon'), x, .55)   # los cuatro golpes con que abre el video
 ritmo(3); subida(c0(3), 3.9 * B, .3)
 for q in range(4): put('bat', golpe('caja'), c0(3) + q * B, .5 + .14 * q); put('fx', campana(78 if q == 3 else 66), c0(3) + q * B, .55); put('fx', timbal(42), c0(3) + q * B, .4 + .1 * q)
 FR = ('A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4'); put('fx', golpe('boom'), c0(4), .7)
@@ -118,16 +123,16 @@ corte(12, 1, .3); put('fx', golpe('boom'), c0(13), 1.)
 for i, (k, d) in enumerate(zip(FR, ('I.D.IDI.', 'DID.IDI.', 'D.I.DIDI', 'D.I.a...', 'I.D.IDI.', 'A.I.A.D.', 'D.I.DID.', 'IDI.d...'))): frase(13 + i, k, d, 2)
 corte(21, 2, .4); put('fx', golpe('boom'), c0(23), 1.2)
 for i, (k, d) in enumerate(zip(FR[:4] + FR[4:] + FR[:4] + ('K',), ('I.D.I.D.', 'DID.I.I.', 'I.D.IDI.', 'A.A.....', 'I.D.IDI.', 'DID.IDI.', 'DIDIDID.', 'I.D.a...', 'IDIDIDI.', 'DID.IDI.', 'DIDIDIDI', 'D.I.A.A.', 'A...A.A.'))): frase(23 + i, k, d, 3)
-F = c0(36); ritmo(36); put('fx', golpe('plato'), F, .5); put('fx', golpe('boom'), F, 1.5); put('bat', golpe('cajon'), F, 1.); put('bajo', bajo(23, 2.4), F, .7); pisa(F, (-1, 1), (78, 83, 86), 35, F + 1.2, 3); [put('epi', coro(m, 2.6), F, .42) for m in (59, 62, 66, 71, 74)]; [put('epi', bronce(m, 2.3), F, .36) for m in (47, 54, 59, 62)]; [toca(k, m, F, 2.5, 1.) for k, m in (('bajos', 35), ('bajos', 47), ('chelo', 59), ('viola', 62), ('viola', 66), ('violin', 74), ('violin', 78), ('trompa', 59), ('trompa', 62), ('trompeta', 71), ('campanas', 59))]; [toca('timbal', 47, F + .06 * i, .1, .75 * (1 - i / 30)) for i in range(1, 28)]
+F = c0(36); ritmo(36); put('fx', golpe('plato'), F, .5); put('fx', golpe('boom'), F, 1.5); put('bat', golpe('cajon'), F, 1.); put('bajo', bajo(23, 2.4), F, .7); pisa(F, (-1, 1), (83, 78, 86), 35, F + 1.2, 3); [put('epi', coro(m, 2.6), F, .42) for m in (59, 62, 66, 71, 74)]; [put('epi', bronce(m, 2.3), F, .36) for m in (47, 54, 59, 62)]; [toca(k, m, F, 2.5, 1.) for k, m in (('bajos', 35), ('bajos', 47), ('chelo', 59), ('viola', 62), ('viola', 66), ('violin', 74), ('violin', 78), ('trompa', 59), ('trompa', 62), ('trompeta', 71), ('campanas', 59))]; [toca('timbal', 47, F + .06 * i, .1, .75 * (1 - i / 30)) for i in range(1, 28)]
 # cierre (compases 37 a 40): la melodia suave bajo la voz, y termina en la dominante para empezar de nuevo
 for c, k in enumerate(('A1', 'A2', 'A3', 'B4'), 37):
     ritmo(c); t = c0(c)
-    for q, m, l in MEL[k]: nota(m, t + q * B / 2, l * B / 2 * .7, .5 if q % 2 == 0 else .36, 2100); toca('pizz', m, t + q * B / 2, .25, .7)
+    for q, m, l in MEL[k]: nota(m, t + q * B / 2, l * B / 2 * .7, .5 if q % 2 == 0 else .36, 2100); put('fx', guia(m, round(l * B / 2 * .8, 4), 1900), t + q * B / 2, .40); toca('pizz', m, t + q * B / 2, .25, .7)
     for q in range(4):
         r, ac = ARM[k][q // 2]; bombo(t + q * B, .55); put('bajo', bajo(r, round(B * .42, 4)), t + q * B, .5); put('bat', golpe('open'), t + (q + .5) * B, .07); [toca('pizz', m, t + (q + .5) * B, .2, .4) for m in ac]
         for i in range(4): put('bat', golpe('hat'), t + q * B + i * S, .06, .3 * (-1) ** i)
     [put('epi', coro(m, round(1.95 * B, 4)), t + 2 * B * j, .26) for j in (0, 1) for m in ARM[k][j][1]]
-CR = [round(c0(21) + 1.9 * 60 / 164, 4), round(c0(26) + 3.1 * 30 / 164, 4)]   # cuando empiezan a cruzarse los carriles y cuando vuelven
+CR = [round(c0(21) + 2.7 * 60 / 164, 4), round(c0(26) + 3.1 * 30 / 164, 4)]   # cuando empiezan a cruzarse los carriles y cuando vuelven
 json.dump({'tempo': TEMPO, 'compases': CB.tolist(), 'dura': N / SR, 'pasos': pasos, 'cuentas': [[c0(3) + i * 60 / 138 for i in range(4)]], 'partes': [c0(4), c0(13), c0(23), F], 'cortes': [c0(12), c0(21)], 'cruces': CR}, open(sys.argv[1].replace('.wav', '.json'), 'w'))
 duck = np.ones(N); hueco = np.ones(N); e = lambda g: 1 - .68 * min(1, g) * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for t, g in kicks: i = int(t * SR); q = e(g)[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
