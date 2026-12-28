@@ -4,7 +4,7 @@ export const VIDEO = { id: 'templo-01', titulo: '¿Tu memoria te salvaría la vi
 export const P1 = [0, 1, 1, 0, 1], N = 5, FZ = -1.7, FP = 2.95, FX = 1.42, fila = i => FZ - i * FP, lado = k => (k ? 1 : -1) * FX;   // puente 1: 0 izquierda, 1 derecha
 export const P2 = [1, 0, 2, 2, 1, 0], N2 = 6, BX = 2.14, filaB = i => fila(4) - 3.45 - i * FP, ladoB = k => (k - 1) * BX;             // puente 2: 0 izquierda, 1 centro, 2 derecha
 export const CENTROS = P2.filter(k => k === 1).length, NUM = [1, 2, 3], ALTAR = filaB(6) - 5.6;                                             // la ultima trampa: cuantas veces fue el centro
-export const VOZ = [['gancho', .04], ['cruza', 10.02], ['giro', 18.79], ['cuidado', 30.28], ['casi', 34.90], ['centro', 37.85], ['comenta', 42.62], ['manda', 44.18], ['sigue', 46.95]];
+export const VOZ = [['gancho', .04], ['cruza', 10.02], ['giro', 18.79], ['cuidado', 30.28], ['casi', 34.90], ['centro', 37.85], ['comenta', 42.62], ['manda', 44.18], ['sigue', 46.88]];
 export const PISA = .30, QUIEBRA = .42, FRENA = 1.62, VUELTA = 2.24;
 export const PRENDE = i => 5.05 + i * .72, APAGA = 9.80, REV = i => [11.1, 12.72, 14.32, 15.86, 17.32][i], SALTO = [.18, .60];
 export const DESP = 18.32, OJOS = 18.62, ABRE = 19.52, PRENDE2 = i => 21.92 + i * .46, APAGA2 = 25.5, REV2 = i => [26.85, 28.35, 29.77, 31.72, 33.08, 34.36][i], ROCA = 30.74, ROCAF = 3, ROCAK = 1;

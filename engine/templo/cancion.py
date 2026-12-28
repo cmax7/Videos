@@ -1,4 +1,4 @@
-"""La musica del templo, como la de fondo de un videojuego de aventura: desafiante y con pulso, pero muy baja. No reacciona a los golpes.
+"""La musica del templo, como la de fondo de un videojuego de aventura: desafiante, energica y con pulso, pero muy baja. La energia crece por partes: explicar y memorizar < cruzar < cierre. No reacciona a los golpes.
 22 compases de 2,27 s (106 pulsos por minuto) = los 50 s justos, asi que el video se repite sin que se note el corte.
 Para que no suene triste ni a caja de musica: nada de melodia aguda y larga; mandan un ritmo de piano medio, cuerdas cortas y tambor de mano, con motivos cortos que terminan subiendo."""
 import random
@@ -23,6 +23,12 @@ def notas(q):
                 else: n(0,a[2],x,P*.32,50+f)
                 n(2,a[2] if e%4<3 else a[2]+(7 if e==3 else 0),x,P*.30,(66 if ac else 48)+f); ac and n(1,a[3],x,P*.35,46+f); n(3,a[2]+12*(e%2),x,P*.3,52 if ac else 38)
             for b,m,v in ((0,45,62),(1.5,50,46),(2,57,38),(3,50,52),(3.5,57,34)): n(4,m,t+b*P,P*.4,v-8*cal+f)
+            # el empuje: sonajero en semicorcheas, tambores graves y un golpe seco a contratiempo; las cuerdas corren cuando se juega
+            for e in range(16): n(9,82,t+e*P/4,P*.1,(58 if e%4==2 else 44 if e%2==0 else 32)-12*cal)
+            for b,m,v in ((0,41,88),(.75,41,58),(1.5,43,76),(2.5,41,72),(3,45,70),(3.5,43,64)): n(9,m,t+b*P,P*.3,v-22*cal+f)
+            if not cal:
+                [n(9,37,t+b*P,P*.2,60+f) for b in (1,3)]; [n(1,(a[2],a[3],a[2],a[4])[e%4],t+e*P/4,P*.17,(62 if e%4==0 else 44)+f) for e in range(16)]
+            if i>=18: [n(9,m,t+b*P,P*.3,v) for b,m,v in ((0,36,92),(1,36,60),(2,36,86),(3,36,60),(2,54,58))]; [n(1,m,t+b*P,P*.5,70) for b in (0,1.5,3) for m in (a[1],a[2],a[3],a[4])]
             i%4==3 and [n(5,55-3*k,t+(3+k*.25)*P,P*.2,34+6*k) for k in range(4)]
             for b,m,d in MEL.get(i,()): n(0,m,t+b*P,d*P,76+f); n(0,m-12,t+b*P,d*P,66+f); n(1,m,t+b*P,d*P*.8,44)
     return E

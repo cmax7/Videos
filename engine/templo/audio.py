@@ -60,7 +60,7 @@ def sala(x,d=1.9):   # eco pequeno de sala de piedra: dos rebotes que se alejan 
     h=np.zeros((N,2)); n=int(d*R); r=np.random.default_rng(5).normal(size=(n,2))*np.exp(-T(d)*3.4)[:,None]; r=sg.sosfilt(sg.butter(1,[250/(R/2),2600/(R/2)],'band',output='sos'),r,axis=0); h[int(.04*R):int(.04*R)+n]=r/np.sqrt((r**2).sum(0))*.50
     for k,(i,g) in enumerate(((.24,.34),(.48,.17),(.72,.08))): h[int(i*R),k%2]+=g; h[int((i+.013)*R),1-k%2]+=g*.7
     return x+np.fft.irfft(np.fft.rfft(x,axis=0)*np.fft.rfft(h,axis=0),N,axis=0)
-C=sala(C); C*=.0274/np.sqrt((C**2).mean()); C=np.concatenate([C,C[:len(M)-N]])   # volumen pedido por la persona: .046, un 30 % menos y otro 15 % menos
+C=sala(C); C*=.0274/np.sqrt((C**2).mean()); C*=(1+.22*np.clip((np.arange(N)/R-FI)/.6,0,1)*np.clip((D-np.arange(N)/R)/.4,0,1))[:,None]; C=np.concatenate([C,C[:len(M)-N]])   # volumen pedido por la persona: .046, un 30 % menos y otro 15 % menos
 # ---- lugar: agua lejana, viento de caverna y fuego
 t=np.arange(N)/R; w=ru(D,120,900)[:N]*(.6+.4*np.sin(t*.8)); F[:N]+=np.stack([w,np.roll(w,900)],1)*.075; w=ru(D,2500,7000)[:N]; F[:N]+=np.stack([w,np.roll(w,-1500)],1)*.012
 for _ in range(240): put(F,ru(.03,900,6000)*np.exp(-T(.03)*150),rng.random()*(D-.2),.05*rng.random(),rng.choice([-.6,.6]))
@@ -94,7 +94,7 @@ d=round(FI-.35-TR_,1); t=T(d); put(F,ru(d,60,420)*(.25+.75*(t/d)**2),TR_,.34); p
 derrumbe(FI,1.6,-.5,50); derrumbe(FI,1.4,.5,50); luz(1,FI+.02,1.7); salto(FI); put(F,aire(.6,350,3200),FI+.72,.26); put(F,golpe_piedra(.2,80),FI+1.32,.5)
 [put(F,camp(m,2.2,1.8),ID+.06*i,.12,(-1)**i*.4) for i,m in enumerate((74,78,81,86,90))]; put(F,bum(34,1.2,3),q['PEOR'],.7); t=T(.9); put(F,ru(.9,400,7000)*(t/.9)**2,FL-.45,.34); [put(F,camp(88,.5,8),x,.09) for x in (43.65,45.22,47.81)]; put(F,aire(.4,700,6000),44.69,.12)
 for n_,s in q['VOZ']:
-    r,x=wf.read(f'{A}/../../voces/Achird/templo-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s); print(n_,round(s,2),round(s+len(x)/R,2))
+    r,x=wf.read(f'{A}/../../voces/Achird/templo-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s,1.12 if n_=='sigue' else 1); print(n_,round(s,2),round(s+len(x)/R,2))
 M,F,L,C=M[:N],F[:N],L[:N],C[:N]; k=int(.05*R); [x.__setitem__(slice(-k,None),x[-k:]*np.linspace(1,0,k)[:,None]) for x in (M,F)]
 e=sg.sosfiltfilt(sg.butter(1,6/(R/2),output='sos'),abs(L[:,0])); h=np.clip(e/.05,0,1)[:,None]; du=1-.68*h; C=C*(1-.35*h); b=M*du+F*.78*(1-.63*h)+C   # con la voz, la cancion baja pero no desaparece
 rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); v=e>.05; print('voz sobre el resto:',round(rms(L[v])-rms(b[v]),1),'dB; cancion',round(rms(C),1),'orquesta',round(rms(M),1),'efectos',round(rms(F),1))

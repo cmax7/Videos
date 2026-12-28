@@ -68,7 +68,7 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 
 ## Voz
 **Regla de la persona (domingo 27): la voz lleva emoción de verdad, no suena apresurada y es coherente con la parte del video en que aparece.** Antes de grabar, escribir para cada frase qué está pasando en pantalla y qué siente el narrador (gancho: reto; explicación: complicidad clara; "¡ya!": explosión; cambios: urgencia; meta: euforia; "Mándaselo": risa y cariño; "Comenta": ganas reales). Reservar en el guion el tiempo que la frase pide dicha con calma, y ajustar los tiempos a la voz, no la voz a los tiempos. Grabar 2 o 3 tomas de las frases importantes, comparar y elegir. Ninguna frase "por decirla".
-Achird (Gemini TTS), natural y de corrido, sin pausas dentro de la frase y con pausas cortas entre frases (0,1 a 0,3 s). Se graba con `herramientas/grabar_voz.py`. Nunca doblar ni estirar la voz: si no cabe, se acorta la frase o se mueve el tiempo.
+Achird (Gemini TTS), natural y de corrido, sin pausas dentro de la frase y con pausas cortas entre frases (0,1 a 0,3 s). Se graba con `herramientas/grabar_voz.py`. Para una frase enérgica hay que cambiar también el carácter general (`"base"` en el JSON: potente, sin bajar la intensidad al final); con el de siempre sale apagada. "Sígueme" va siempre enérgica y termina arriba (pedido de la persona, domingo 27). Nunca doblar ni estirar la voz: si no cabe, se acorta la frase o se mueve el tiempo.
 
 ## Técnica
 - La grabación final de un video debe tardar como máximo cerca de 1 hora. Medir los ms por cuadro en la muestra; si se pasa, aligerar la escena (pelo, sombras) sin que se note ANTES de mostrarla. Dar tiempos medidos, no supuestos.
