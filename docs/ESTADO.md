@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: domingo 27 de diciembre de 2026, 22:50 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: lunes 28 de diciembre de 2026, 05:50 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -12,18 +12,18 @@ Actualizado: domingo 27 de diciembre de 2026, 22:50 (Chile). Comprobar siempre l
 | Sigue el as | `engine/cartas` | Publicado |
 | Ritmo con los pies | `engine/pies` | Publicado: sábado 26, 22:00 |
 | Sigue al pingüino | `engine/pinguinos` | Publicado: domingo 27, 13:00 en las tres redes (la persona confirmó que en YouTube está público) |
-| Dos tableros de vasos | `engine/dobles` | Programado: domingo 27, 21:00 en las tres redes (la persona cambió la hora en YouTube Studio) |
+| Dos tableros de vasos | `engine/dobles` | Publicado: domingo 27, 21:00 (comprobado en Instagram y TikTok; en YouTube la persona puso la misma hora) |
 | Karting neón | `engine/pedales` | Programado: lunes 28, 13:00 en las tres redes |
 | Encuentra la N entre las M | `engine/letras` | Programado: martes 29, 13:00 en Instagram y TikTok. YouTube: subido el domingo 27 y programado a la misma hora |
 | Números del 1 al 25 | `engine/cerebro` | Programado: lunes 28, 21:00 en Instagram y TikTok. YouTube: subido el domingo 27 y programado a la misma hora |
 | ¿Qué se robó? (mapache), versión 1 de 43,5 s | commit `ac3269a` | En reserva, terminado. No borrar |
 | ¿Qué se robó? (mapache), versión 2 de 56 s | `engine/mapache` | Terminado y revisado. Programado: martes 29, 21:00 en Instagram y TikTok. YouTube: subido el domingo 27 y programado a la misma hora |
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
-| El expreso de medianoche (contar pasajeros), 57,6 s | `engine/expreso` | Terminado y revisado. Programado: miércoles 30, 13:00 en Instagram y TikTok. YouTube: aprobado; se sube el lunes 28 a las 05:20 con una tarea programada, por el cupo diario |
-| Karting 2, Venecia, 60,3 s | `engine/karting2` | Terminado y aprobado. Programado: jueves 31, 13:00 en Instagram y TikTok. YouTube: aprobado; se sube el lunes 28 a las 05:20 con la misma tarea programada |
+| El expreso de medianoche (contar pasajeros), 57,6 s | `engine/expreso` | Terminado y revisado. Programado: miércoles 30, 13:00 en Instagram y TikTok. YouTube: subido el lunes 28 y programado a la misma hora |
+| Karting 2, Venecia, 60,3 s | `engine/karting2` | Terminado y aprobado. Programado: jueves 31, 13:00 en Instagram y TikTok. YouTube: subido el lunes 28 y programado a la misma hora |
 | Karting 3, la montaña del rey, 3 niveles, 65,9 s | `engine/karting3` | TERMINADO en la madrugada del lunes 28 y subido a "3 En reserva" (93 MB, 474 ms por cuadro, 31 min). La persona lo ve por primera vez al despertar: ESPERA REVISIÓN. Textos propuestos en `docs/TEXTOS.md`, sin aprobar. Sin programar |
 | El puente del templo perdido (memoria), 46 s | `engine/templo` | TERMINADO con todos los cambios pedidos (música de videojuego, cierre rápido, "Sígueme" pícaro, cruce 30 % más rápido) y subido a "3 En reserva" en la madrugada del lunes 28; la persona lo revisa al despertar. La versión de 55 s sigue en la misma carpeta con el nombre "ANTIGUA": preguntar si va a la papelera. En reserva en Drive, SIN programar por pedido de la persona ("otro día lo vemos"). Formato de prueba: gancho sin pregunta ("Acabas de morir en el segundo uno..."), giro a los 18 s y última trampa. Faltan los textos |
-| Rojo y amarillo a la vez (autos 09), 60,4 s | `engine/` (autos-09) | Terminado y aprobado. Programado: miércoles 30, 21:00 en Instagram y TikTok. YouTube: aprobado; se sube el lunes 28 a las 05:20 con la misma tarea programada |
+| Rojo y amarillo a la vez (autos 09), 60,4 s | `engine/` (autos-09) | Terminado y aprobado. Programado: miércoles 30, 21:00 en Instagram y TikTok. YouTube: subido el lunes 28 y programado a la misma hora |
 
 Desde el jueves 31 a las 21:00 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
