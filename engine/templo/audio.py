@@ -80,19 +80,19 @@ def latido(r,e,g): [(put(F,bum(50,.2,15),r-x,.36*g),put(F,bum(46,.2,15),r-x+.12,
 def temblor(t0,d,g): t=T(d); x=ru(d,32,240)*np.minimum(1,t*5)*np.minimum(1,(d-t)*3)*(.75+.25*np.sin(t*23)); put(F,x,t0,g); put(F,eco(rocas(d,int(26*d))[:int(d*R)],1.0,.3),t0+.05,.16*g/.5)
 for i,p in enumerate(q['pre']): luz(2*q['P1'][i],p,1.15)
 apagon(AP); [latido(x,(0,),.9+.15*i) for i,x in enumerate((8.45,8.95,9.4))]
-for i,r in enumerate(RV): k=2*q['P1'][i]; derrumbe(r,1.15+.06*i,.5 if k==0 else -.5); luz(k,r+.02,1.25); latido(r,(.8,.4),1+.1*i); salto(r)
+for i,r in enumerate(RV): k=2*q['P1'][i]; derrumbe(r,1.15+.06*i,.5 if k==0 else -.5); luz(k,r+.02,1.25); latido(r,(.5,.25),1+.1*i); salto(r)
 temblor(DE,3.6,.62); put(F,bum(34,1.6,2.4),DE,.8); put(F,aire(.4,300,4000),DE+.05,.3); put(F,ru(.5,700,6000)*np.exp(-T(.5)*7),OJ,.30); t=T(.9); put(F,np.sin(2*np.pi*np.cumsum(70+190*np.exp(-t*3))/R)*np.exp(-t*3),OJ,.35)
 put(F,bum(36,1.8,2.2),AB,.9); derrumbe(AB,1.5,0,70); derrumbe(AB+.7,1.0,.4,50); t=T(1.5); put(F,ru(1.5,70,700)*np.sin(np.pi*t/1.5)*(1+.5*np.sign(np.sin(2*np.pi*13*t))),AB+.1,.35)   # la piedra que se arrastra al abrirse
 [put(F,golpe_piedra(.2,75+8*i),AB+.35+.10*i+.80,.40) for i in range(6)]
 for i,p in enumerate(q['pre2']): luz(q['P2'][i],p,1.15)
-temblor(22.1,3.3,.16); apagon(AP2); [latido(x,(0,),1+.15*i) for i,x in enumerate((24.75,25.08,25.36))]; [put(F,golpe_piedra(.10,300),25.95+.27*i,.5) for i in range(3)]
-for i,r in enumerate(RV2): k=q['P2'][i]; derrumbe(r,1.15+.05*i,0,46); luz(k,r+.02,1.25); latido(r,(.6,.3),1.1+.1*i); salto(r)
+temblor(20.23,3.3,.16); apagon(AP2); [latido(x,(0,),1+.15*i) for i,x in enumerate((22.88,23.21,23.49))]; [put(F,golpe_piedra(.10,300),24.08+.27*i,.5) for i in range(3)]
+for i,r in enumerate(RV2): k=q['P2'][i]; derrumbe(r,1.15+.05*i,0,46); luz(k,r+.02,1.25); latido(r,(.42,.21),1.1+.1*i); salto(r)
 t=T(.8); put(F,np.sin(2*np.pi*np.cumsum(900*np.exp(-t*1.6))/R)*(t/.8)**1.5,RO-.8,.10); put(F,ru(.8,200,2500)*(t/.8)**2,RO-.8,.35); derrumbe(RO,1.9,0,80); put(F,bum(34,1.4,3),RO,1.0); put(F,ru(1.2,200,3000)*np.exp(-T(1.2)*3),RO,.4)
 temblor(TR_,1.5,.6); [put(F,golpe_piedra(.2,80+10*i),TR_+.62+.08*i,.55,(-.4,0,.4)[i]) for i in range(3)]; put(F,camp(56,1.6,2.4),TR_+.3,.12)
 for k,x in enumerate(q['LATIDOS']): latido(x,(0,),1.0+.09*k)
 d=round(FI-.35-TR_,1); t=T(d); put(F,ru(d,60,420)*(.25+.75*(t/d)**2),TR_,.34); put(F,ru(d,1500,6000)*(t/d)**4,TR_,.12)   # el aire se aprieta hasta el silencio
 derrumbe(FI,1.6,-.5,50); derrumbe(FI,1.4,.5,50); luz(1,FI+.02,1.7); salto(FI); put(F,aire(.6,350,3200),FI+.72,.26); put(F,golpe_piedra(.2,80),FI+1.32,.5)
-[put(F,camp(m,2.2,1.8),ID+.06*i,.12,(-1)**i*.4) for i,m in enumerate((74,78,81,86,90))]; put(F,bum(34,1.2,3),q['PEOR'],.7); t=T(.9); put(F,ru(.9,400,7000)*(t/.9)**2,FL-.45,.34); [put(F,camp(88,.5,8),x,.09) for x in (43.65,45.22,47.81)]; put(F,aire(.4,700,6000),44.69,.12)
+[put(F,camp(m,2.2,1.8),ID+.06*i,.12,(-1)**i*.4) for i,m in enumerate((74,78,81,86,90))]; put(F,bum(34,1.2,3),q['PEOR'],.7); t=T(.9); put(F,ru(.9,400,7000)*(t/.9)**2,FL-.45,.34); [put(F,camp(88,.5,8),x,.09) for x in (39.65,41.22,43.79)]; put(F,aire(.4,700,6000),40.69,.12)
 for n_,s in q['VOZ']:
     r,x=wf.read(f'{A}/../../voces/Achird/templo-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s,1.12 if n_=='sigue' else 1); print(n_,round(s,2),round(s+len(x)/R,2))
 M,F,L,C=M[:N],F[:N],L[:N],C[:N]; k=int(.05*R); [x.__setitem__(slice(-k,None),x[-k:]*np.linspace(1,0,k)[:,None]) for x in (M,F)]
