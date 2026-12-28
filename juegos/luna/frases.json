@@ -1,12 +1,16 @@
-{"prefijo": "luna", "base": "Español latinoamericano neutro. Hombre adulto, narrador de un videojuego: voz viva, energía alta, sonrisa desafiante y pícara, ágil y muy clara. Reta con complicidad, sin sonar enojado ni agresivo. Frases de corrido, sin pausas dentro. ", "frases": [
-["pregunta", "¿Cuánto aguanta tu atención sin perderse?", "Qué pasa: la piedra brilla frente a quien mira. Siente: reto directo, con una ceja levantada."],
-["explica", "Sigue la que esconde la luz, sin perderla.", "Qué pasa: se ve cuál es. Siente: complicidad, muy claro. Marca 'esconde la luz'."],
+{"prefijo": "luna", "base": "Español latinoamericano neutro. Hombre adulto, presentador de un reto de videojuego en pleno juego: voz muy viva y expresiva, energía alta, sonrisa que se escucha, curva melódica marcada. Desafía con picardía, nunca plano ni neutro, nunca enojado. Frases de corrido, sin pausas dentro. ", "frases": [
+["pregunta2", "¿Cuánto aguanta tu atención sin perderse?", "Provocador y entusiasmado, como quien apuesta a que no lo logras. Sube con fuerza en 'tu atención' y remata con picardía."],
+["explica2", "Sigue la luna roja.", "Con energía y complicidad, dando la pista clave. Golpea 'roja'."],
+["facil2", "Parece fácil, pero no lo es.", "Muy pícaro: 'parece fácil' como burlándose, 'pero no lo es' con advertencia divertida."],
+["iguales2", "¡Ahora todas son iguales!", "Sorpresa alegre y traviesa, se está divirtiendo con la trampa. Nada de enojo."],
+["giro2", "¡Y ahora, al revés!", "Grito travieso y emocionado, como activando una trampa."],
+["comenta2", "¡Comenta antes de verla!", "Pícaro y urgente, tentando a atreverse."],
 ["listo", "Listo...", "Contenido, con suspenso."],
 ["ya", "¡Ya!", "Una orden explosiva."],
-["giro", "¡Más rápido!", "Qué pasa: el cielo se enciende. Siente: urgencia."],
-["cual", "¿Dónde quedó?", "Tensión, casi un susurro con ganas de saber."],
-["comenta", "¡Comenta en qué número quedó!", "Pícaro, con ganas reales de saberlo."],
-["manda", "¡Mándaselo a ese amigo que parpadea demasiado!", "Riéndose de verdad, acordándose de ese amigo."],
-["sigue", "¡Sígueme, que la próxima tiene cinco!", "'¡Sígueme!' con fuerza; el resto pícaro y vivo, termina arriba."],
-["bucle", "Y ahora dime...", "Intrigante, queda abierta hacia arriba: sigue la pregunta del comienzo."]
+["rapido", "¡Más rápido, aguanta!", "Urgencia y ánimo, como alentando a alguien que está por lograrlo."],
+["alto", "¡Alto!", "Orden seca y potente."],
+["donde", "¿Dónde está? ¿La uno, la dos, la tres o la cuatro?", "Tensión con ganas de saber; nombra cada número claro y a ritmo parejo, sube en 'la cuatro'."],
+["era", "¡Era la dos!", "Revelación, triunfo y sorpresa."],
+["sigue", "¡Sígueme, que la próxima vez son seis!", "'¡Sígueme!' con fuerza y entusiasmo; el resto pícaro y vivo, tentando. Termina arriba."],
+["manda2", "¡Mándaselo a ese amigo que vive en la luna!", "Cómplice y divertido, casi contando un secreto, con una risa a punto de salir."]
 ]}

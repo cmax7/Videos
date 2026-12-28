@@ -1,23 +1,36 @@
-// GUION. Cuatro lunas giran alrededor de un planeta; hay que seguir la roja cuando todas quedan iguales. Tiempos PROVISORIOS hasta grabar la voz.
+// GUION. Cuatro lunas giran alrededor de un planeta; hay que seguir la roja cuando todas quedan iguales. A mitad de camino frenan y parten al reves.
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
-export const VIDEO = { id: 'luna-01', titulo: '¿Cuánto aguanta tu atención sin perderse?' }, DUR = 48;
+export const VIDEO = { id: 'luna-01', titulo: '¿Cuánto aguanta tu atención sin perderse?' }, DUR = 46.4;
 const Y = '#ffd27a', R = '#ff5a52';
-export const T = { explica: 2.7, facil: 4.3, listo: 6.7, ya: 7.7, iguales: 9.6, rapido: 17, parpadees: 24, alto: 32, pregunta: 33.2, comenta: 36.4, cuenta: 38.2, respuesta: 40.8, manda: 42, sigue: 44.6, bucle: 47 };
-export const PREFIJO = 'luna', VOZ = [];
-// materiales de las lunas: 0 roca (roja o blanca), 1 hielo, 2 lava, 3 oro, 4 cristal, 5 jade, 6 perla. Cambian todas juntas
-export const MATS = [[T.iguales, 1], [11, 3], [12.3, 4], [13.6, 5], [14.9, 1], [16, 3], [T.rapido, 2], [18, 4], [19, 1], [20, 3], [21, 5], [22, 4], [23, 2], [T.parpadees, 1], [24.8, 3], [25.6, 4], [26.4, 5], [27.2, 2], [28, 3], [28.8, 1], [29.6, 4], [30.4, 2], [31.2, 3], [T.alto, 6]];
-export const material = t => { let a = 0, b = 0, u = 1; for (const [s, m] of MATS) if (t >= s) { a = b; b = m; u = sm((t - s) / .22); } return [a, b, u]; };
+export const T = { explica: 2.5, facil: 3.86, listo: 5.94, ya: 6.85, iguales: 8.5, giro: 16.7, rapido: 24.2, alto: 30.8, pregunta: 32, comenta: 35.5, cuenta: 37, respuesta: 39.4, manda: 40.72, sigue: 43.45 };
+export const PREFIJO = 'luna', VOZ = [['pregunta2', .04, '¿Cuánto aguanta tu atención sin perderse?'], ['explica2', T.explica, 'Sigue la luna roja.'], ['facil2', T.facil, 'Parece fácil, pero no lo es.'], ['listo', T.listo, 'Listo...'], ['ya', T.ya, '¡Ya!'],
+  ['iguales2', T.iguales, '¡Ahora todas son iguales!'], ['giro2', T.giro, '¡Y ahora, al revés!'], ['rapido', T.rapido, '¡Más rápido, aguanta!'], ['alto', T.alto, '¡Alto!'],
+  ['donde', T.pregunta, '¿Dónde está? ¿La uno, la dos, la tres o la cuatro?'], ['comenta2', T.comenta, '¡Comenta antes de verla!'], ['era', T.respuesta, '¡Era la dos!'], ['manda2', T.manda, '¡Mándaselo a ese amigo que vive en la luna!'], ['sigue', T.sigue, '¡Sígueme, que la próxima vez son seis!']];
+// materiales de las lunas: 0 roca (roja o blanca), 1 hielo, 2 lava, 3 oro, 4 cristal, 5 jade, 6 perla. Cambian las cuatro a la vez, cada vez mas seguido
+export const MATS = (() => { const L = [], ciclo = [1, 3, 4, 5, 2]; let t = T.iguales + .35, i = 0; while (t < T.alto - .3) { L.push([+t.toFixed(3), ciclo[i++ % 5]]); t += lerp(1.45, .85, (t - T.iguales) / (T.alto - T.iguales)); } L.push([T.alto + .3, 6]); return L; })();
+export const material = t => { if (t >= T.respuesta) return [6, 0, sm((t - T.respuesta) / .3)]; let a = 0, b = 0, u = 1; for (const [s, m] of MATS) if (t >= s) { a = b; b = m; u = sm((t - s) / .22); } return [a, b, u]; };
 export const dificultad = t => t < T.ya ? 0 : lerp(.04, 1, cl((t - T.ya) / (T.alto - T.ya)));
-// movimiento: cada luna recorre un aro inclinado que tambien va girando. La velocidad sube de forma pareja
-const vel = t => 1.25 + .75 * sm((t - T.ya) / (T.alto - T.ya)), fase = (() => { const L = [0]; for (let i = 1; i <= DUR * 60; i++) L.push(L[i - 1] + vel(i / 60) / 60); return t => { const x = cl(t, 0, DUR - .02) * 60, i = Math.floor(x); return lerp(L[i], L[i + 1], x - i); }; })();
-export const ARO = /*ARO*/[[0.941,0.782,6.129,-1],[-1.507,0.782,4.656,-1],[-1.072,0.756,3.714,-1],[-0.676,0.795,5.112,-1]]/*FIN*/; // giro del aro, cuanto se abre, partida, sentido (elegidos con ajuste.mjs: nunca chocan y la roja se ve entera en el comienzo)
-export const RADIO = 2.08, PLANETA = 1.12, LUNA0 = 0, LUGAR = [2, 0, 3, 1], RESPUESTA = LUGAR[LUNA0] + 1;   // LUGAR: puesto final de cada luna, provisorio
-export function luna(i, t) {
-  const [g, ab, f, s] = ARO[i], w = f + s * fase(t), gi = g + .13 * fase(t), x0 = Math.cos(w) * RADIO, y0 = Math.sin(w) * RADIO * ab, z = Math.sin(w) * RADIO * Math.sqrt(1 - ab * ab) * -1;
-  const p = [x0 * Math.cos(gi) - y0 * Math.sin(gi), (x0 * Math.sin(gi) + y0 * Math.cos(gi)) , z], u = sm((t - T.alto - .15) / .9) * (1 - sm((t - T.sigue) / 1.8)), q = [(LUGAR[i] - 1.5) * 1.17, -2.25, 1.4]; return p.map((v, k) => lerp(v, q[k], u));
+// movimiento: cada luna recorre un aro inclinado y el conjunto entero va rodando. Acelera parejo, frena, sigue al reves y frena en "alto"
+const V0 = 1.3, HZ = 120, vel = t => { const s = 1 - 2 * sm((t - T.giro - .1) / 1.1), v = t < T.giro ? lerp(V0, 1.8, sm((t - T.ya) / (T.giro - T.ya))) : lerp(1.8, 2.65, sm((t - T.giro) / (T.rapido + 1.5 - T.giro))); return s * v * (1 - sm((t - T.alto) / .5)); };
+const suma = f => { const L = [0]; for (let i = 1; i <= DUR * HZ + 1; i++) L.push(L[i - 1] + f(i / HZ) / HZ); return t => { const x = cl(t, 0, DUR) * HZ, i = Math.min(L.length - 2, Math.floor(x)); return lerp(L[i], L[i + 1], x - i); }; }, fase = suma(vel), rueda = suma(t => .13 * Math.abs(vel(t)));
+export const ARO = /*ARO*/[[2.3755,0.6738,7.0252,-0.9411,1.0119],[2.5066,0.86,1.2237,-0.9532,0.92],[1.5657,0.6737,2.8421,-0.964,0.9653],[3.2,0.7194,5.45,-1.0397,0.9516]]/*FIN*/; // giro del aro, cuanto se abre, partida, velocidad con su sentido, tamano (elegidos con ajuste.mjs)
+export const RADIO = 2.08, PLANETA = 1.12, LUNA0 = 0, RESPUESTA = 2, BAJA = [T.alto + .4, .85], SUBE = [T.sigue, DUR - T.sigue - .25];
+const aro = (i, fa, ru) => { const [g, ab, f, s, m = 1] = ARO[i], RA = RADIO * m, w = f + s * fa, gi = g + ru, x = Math.cos(w) * RA, y = Math.sin(w) * RA * ab; return [x * Math.cos(gi) - y * Math.sin(gi), x * Math.sin(gi) + y * Math.cos(gi), -Math.sin(w) * RA * Math.sqrt(1 - ab * ab)]; };
+let LG; export function lugares() { if (!LG) { const X = [0, 1, 2, 3].map(i => aro(i, fase(BAJA[0]), rueda(BAJA[0]))[0]); LG = X.map(x => X.filter(y => y < x).length); } return LG; }   // puesto final: de izquierda a derecha segun donde frenaron
+export function base(i, t) {
+  const q = [(lugares()[i] - 1.5) * 1.17, -2.08, 1.4], mez = (p, u) => p.map((v, k) => lerp(v, q[k], u));
+  if (t < T.sigue) return mez(aro(i, fase(t), rueda(t)), sm((t - BAJA[0] - .05 * lugares()[i]) / BAJA[1]));
+  return mez(aro(i, V0 * (t - DUR), .13 * V0 * (t - DUR)), 1 - sm((t - SUBE[0]) / SUBE[1]));   // vuelven al aro justo a tiempo para el comienzo
 }
+// esquives: cuando dos lunas se acercan demasiado, cada una se aparta un poco, antes y despues, para que nunca se toquen. El conjunto es periodico: empalma
+const DM = .97, AN = .34; let EQ; export const esquives = () => { const E = [[], [], [], []], n = Math.round(DUR * 30), suma3 = (i, t) => { const p = [0, 0, 0]; for (const [c, v] of E[i]) { let d = t - c; d -= DUR * Math.round(d / DUR); if (Math.abs(d) < 1.2) { const g = Math.exp(-((d / AN) ** 2)); for (let k = 0; k < 3; k++) p[k] += v[k] * g; } } return p; }, B = [0, 1, 2, 3].map(i => Array.from({ length: n }, (_, k) => base(i, k / 30)));
+  for (let v = 0; v < 14; v++) { const P = B.map((b, i) => b.map((q, k) => { const o = suma3(i, k / 30); return q.map((x, j) => x + o[j]); })); let hay = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < i; j++) { const d = k => { k = (k + n) % n; return Math.hypot(P[i][k][0] - P[j][k][0], P[i][k][1] - P[j][k][1], P[i][k][2] - P[j][k][2]); }; for (let k = 0; k < n; k++) { const x = d(k); if (x < DM && x <= d(k - 1) && x < d(k + 1)) { hay++; let u = P[i][k].map((q, m) => q - P[j][k][m]); u[2] += (u[2] < 0 ? -1 : 1) * .25; const l = Math.hypot(...u), f = (DM - x) * .56 + .015; u = u.map(q => q / l * f); E[i].push([k / 30, u]); E[j].push([k / 30, u.map(q => -q)]); } } } if (!hay) break; } return (i, t) => suma3(i, ((t % DUR) + DUR) % DUR); };
+export const luna = (i, t) => { EQ ??= esquives(); const o = EQ(i, t); return base(i, t).map((x, k) => x + o[k]); }, rehaz = () => { EQ = null; LG = null; };
 export const cues = [
-  { a: 0, b: 2.6, ve: [[['¿Cuánto aguanta '], ['tu atención', Y]], [['sin perderse?']]], z: 82 }, { a: T.explica, b: 4.2, ve: [[['Sigue la '], ['luna roja', R]]], z: 96 },
-  { a: T.facil, b: 6.6, ve: [[['Parece fácil...']], [['pero no lo es', Y]]], z: 88 }, { a: T.listo, b: T.ya - .04, ve: [[['Listo...']]], z: 104 }, { a: T.ya, b: T.ya + .7, ve: [[['¡YA!', Y]]], z: 150 },
-  { a: T.pregunta, b: T.comenta - .04, ve: [[['¿Dónde está']], [['la '], ['luna roja', R], ['?']]], z: 96 }, { a: T.comenta, b: T.cuenta - .04, ve: [[['Comenta', Y], [' antes de verla']]], z: 88 }];
+  { a: 0, b: T.explica - .06, ve: [[['¿Cuánto aguanta '], ['tu atención', Y]], [['sin perderse?']]], z: 82 }, { a: T.explica, b: T.facil - .06, ve: [[['Sigue la '], ['luna roja', R]]], z: 96 },
+  { a: T.facil, b: T.listo - .06, ve: [[['Parece fácil...']], [['pero no lo es', Y]]], z: 88 }, { a: T.listo, b: T.ya - .04, ve: [[['Listo...']]], z: 104 }, { a: T.ya, b: T.ya + .7, ve: [[['¡YA!', Y]]], z: 150 },
+  { a: T.iguales, b: T.iguales + 1.8, ve: [[['Todas '], ['iguales', Y]]], z: 70, y: 376 }, { a: T.giro, b: T.giro + 1.5, ve: [[['¡Al '], ['revés', Y], ['!']]], z: 78, y: 376 }, { a: T.rapido, b: T.rapido + 1.6, ve: [[['¡Más '], ['rápido', R], ['!']]], z: 78, y: 376 },
+  { a: T.alto, b: T.pregunta - .06, ve: [[['¡ALTO!', Y]]], z: 140 }, { a: T.pregunta, b: T.comenta - .06, ve: [[['¿Dónde está']], [['la '], ['luna roja', R], ['?']]], z: 96 }, { a: T.comenta, b: T.respuesta - .06, ve: [[['Comenta', Y]], [['antes de verla']]], z: 96 },
+  { a: T.respuesta, b: T.manda - .06, ve: [[['¡Era la '], [String(RESPUESTA), Y], ['!']]], z: 130 }, { a: T.manda, b: T.sigue - .06, ve: [[['Mándaselo a '], ['ese amigo', Y]], [['que vive en la luna']]], z: 72, vis: 'compartir', texto: 'casco', k: 1.3 }, { a: T.sigue, b: DUR - .3, ve: [[['Sígueme', Y], [', que la próxima']], [['vez son '], ['seis', R]]], z: 72, vis: 'seguir', k: 1.15 }];
+export const NOMBRA = [.75, 1.37, 2.13, 2.81].map(x => T.pregunta + x);   // cuando la voz dice cada numero
 export const plan = () => ({ duration: DUR, dur: DUR, answer: RESPUESTA, cues, voces: VOZ, prefijo: PREFIJO, momentos: T });
