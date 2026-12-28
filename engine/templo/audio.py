@@ -97,7 +97,7 @@ derrumbe(FI,1.6,-.5,50); derrumbe(FI,1.4,.5,50); luz(1,FI+.02,1.7); salto(FI); p
 for n_,s in q['VOZ']:
     r,x=wf.read(f'{A}/../../voces/Achird/templo-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s); print(n_,round(s,2),round(s+len(x)/R,2))
 M,F,L,C=M[:N],F[:N],L[:N],C[:N]; k=int(.05*R); [x.__setitem__(slice(-k,None),x[-k:]*np.linspace(1,0,k)[:,None]) for x in (M,F,C)]
-e=sg.sosfiltfilt(sg.butter(1,6/(R/2),output='sos'),abs(L[:,0])); h=np.clip(e/.05,0,1)[:,None]; du=1-.68*h; C=C*(1-.28*h); b=M*du+F*.78*(1-.63*h)+C   # con la voz, la cancion baja pero no desaparece
+e=sg.sosfiltfilt(sg.butter(1,6/(R/2),output='sos'),abs(L[:,0])); h=np.clip(e/.05,0,1)[:,None]; du=1-.68*h; C=C*(1-.50*h); b=M*du+F*.78*(1-.63*h)+C   # con la voz, la cancion baja pero no desaparece
 rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); v=e>.05; print('voz sobre el resto:',round(rms(L[v])-rms(b[v]),1),'dB; cancion',round(rms(C),1),'orquesta',round(rms(M),1),'efectos',round(rms(F),1))
 x=np.tanh((b+L)*1.15); g=.84/abs(x).max(); x*=g; wf.write(sys.argv[1],R,(x*32767).astype('i2'))
 if len(sys.argv)>2: [wf.write(f'{sys.argv[2]}-{n}.wav',R,(np.clip(y*g*1.15,-1,1)*32767).astype('i2')) for n,y in (('cancion',C),('resto',b-C+L))]   # pistas separadas para medir

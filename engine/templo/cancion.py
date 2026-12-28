@@ -45,7 +45,7 @@ def notas(q):
         def tema(T,desde,hasta,ini,p,v,oct=0,c=0,armonia=False):
             for b,m,d in T:
                 if desde<=b<hasta: x=ini+(b-desde)*p; n(c,m+oct,x,min(d,hasta-b)*p*.98,v+(4 if b%4==0 else 0)); armonia and n(c,m+oct-12,x,d*p*.95,v-14)
-        if modo=='memoria': tema(TEMA,0,6,ini,p,60)          # se presenta y calla cuando se enciende la primera piedra
+        if modo=='memoria': tema(TEMA,0,6,ini,p,46)          # se presenta y calla cuando se enciende la primera piedra
         if modo=='cruce': tema(TEMA,0,16,ini+2*p,p,68,0,0,True)
         if modo=='memoria2': tema(TEMA,0,4.6,ini,p,66,0,0,True)
         if modo=='cruce2': tema(TEMA,0,8,ini,p,74,0,0,True); tema([(0,74,1),(1,79,1),(2,82,1.5),(3.5,81,.5)],0,4,ini+8*p,p,78,0,0,True)
