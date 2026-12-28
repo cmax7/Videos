@@ -55,7 +55,12 @@ def toca(ev,pr,nom,rev,ref=None,ini=0):
 M+=toca(EV,PR,'templo',90,0.0937)*.062
 # ---- la musica del juego: serena, baja y pareja; piano apagado (sin brillo) con la resonancia de una sala de piedra
 C=toca([e for t,c,m,d,v in ca.notas(q) for e in ((t,1,c,m,v),(t+d,0,c,m,0))],ca.PROG,'templo-cancion',110,None,D)
-C=sg.sosfilt(sg.butter(1,3200/(R/2),output='sos'),sg.sosfilt(sg.butter(2,80/(R/2),'high',output='sos'),C,axis=0),axis=0); C*=.046/np.sqrt((C[:N]**2).mean())
+C=sg.sosfilt(sg.butter(1,3200/(R/2),output='sos'),sg.sosfilt(sg.butter(2,80/(R/2),'high',output='sos'),C,axis=0),axis=0); C=C[:N]/np.sqrt((C[:N]**2).mean())
+def sala(x,d=1.9):   # eco pequeno de sala de piedra: dos rebotes que se alejan y una cola corta y oscura. Da la vuelta, para que el final siga sonando en el comienzo
+    h=np.zeros((N,2)); n=int(d*R); r=np.random.default_rng(5).normal(size=(n,2))*np.exp(-T(d)*3.4)[:,None]; r=sg.sosfilt(sg.butter(1,[250/(R/2),2600/(R/2)],'band',output='sos'),r,axis=0); h[int(.04*R):int(.04*R)+n]=r/np.sqrt((r**2).sum(0))*.50
+    for k,(i,g) in enumerate(((.24,.34),(.48,.17),(.72,.08))): h[int(i*R),k%2]+=g; h[int((i+.013)*R),1-k%2]+=g*.7
+    return x+np.fft.irfft(np.fft.rfft(x,axis=0)*np.fft.rfft(h,axis=0),N,axis=0)
+C=sala(C); C*=.0322/np.sqrt((C**2).mean()); C=np.concatenate([C,C[:len(M)-N]])   # .0322: un 30 % menos que la version anterior, pedido de la persona
 # ---- lugar: agua lejana, viento de caverna y fuego
 t=np.arange(N)/R; w=ru(D,120,900)[:N]*(.6+.4*np.sin(t*.8)); F[:N]+=np.stack([w,np.roll(w,900)],1)*.075; w=ru(D,2500,7000)[:N]; F[:N]+=np.stack([w,np.roll(w,-1500)],1)*.012
 for _ in range(240): put(F,ru(.03,900,6000)*np.exp(-T(.03)*150),rng.random()*(D-.2),.05*rng.random(),rng.choice([-.6,.6]))
