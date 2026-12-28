@@ -44,7 +44,7 @@ En la grabación Google juntó dos frases y partió otra: se separaron cortando 
 - [x] Concepto
 - [x] Gancho
 - [x] Imagen (estética)
-- [ ] Muestra animada
+- [x] Muestra animada (lun 28)
 - [ ] Video final
 - [ ] Textos
 - [ ] Fecha y redes

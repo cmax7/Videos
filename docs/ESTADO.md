@@ -22,7 +22,7 @@ Actualizado: lunes 28 de diciembre de 2026, 18:15 (Chile). Aquí va solo lo vige
 **Archivos finales:** Drive, "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
 ## En curso: reglas nuevas a partir de la pelota roja
-Desglose hecho el lunes 28 en `docs/REFERENCIAS.md`. Las propuestas de ahí NO son reglas todavía: la persona quiere probarlas primero en un video (lunes 28) y decidir después. Video elegido: `juegos/luna` (seguir la luna roja). Estética y gancho aprobados el lunes 28; muestra animada enviada, falta su respuesta.
+Desglose hecho el lunes 28 en `docs/REFERENCIAS.md`. Las propuestas de ahí NO son reglas todavía: la persona quiere probarlas primero en un video (lunes 28) y decidir después. Video elegido: `juegos/luna` (seguir la luna roja). Estética y gancho aprobados el lunes 28; muestra aprobada el lunes 28; grabando el final con `final.sh luna`.
 
 ## Pendientes
 1. **Metricool:** TikTok e Instagram ya entregan datos (Instagram desde el lunes 28, 18:07; copia en el documento privado). YouTube lista los videos pero sin cifras (lunes 28, 18:13): volver a consultar. Falta analizarlos con la persona y terminar la parte 2 de `docs/AUDITORIA.md`, sin cifras en el repositorio. La persona NO quiere usar vidIQ para esto.
