@@ -1,7 +1,55 @@
-{"prefijo": "templo3", "frases": [
-["casi", "Casi lo logras... pero una última pregunta.", "Un guardián antiguo que se burla en voz baja. 'Casi lo logras' con falsa admiración, lento; luego 'pero' cargado de peligro y 'una última pregunta' grave y amenazante, saboreándolo."],
-["centro", "¿Cuántas veces pisaste el centro?", "Tenso, casi susurrado, muy cerca del oído, como si de la respuesta dependiera la vida. Marca 'cuántas veces' y 'el centro'. Sin apuro."],
-["comenta", "Comenta en qué fila caíste.", "Relajado y pícaro, sonriendo, con curiosidad real por la respuesta. Marca 'qué fila'. Sin apuro."],
-["manda", "Mándaselo a ese amigo que se olvida hasta de tu cumpleaños.", "Riéndose de verdad, con cariño, acordándose de ese amigo. Lento y sabroso; remata 'hasta de tu cumpleaños' con toda la gracia, como el final de un chiste."],
-["sigue", "Sígueme, que el próximo templo es peor.", "Cálido en 'sígueme', como invitando; luego baja la voz, misterioso y amenazante en 'es peor', con media sonrisa. Sin apuro."]
-]}
+{
+"prefijo": "templo4",
+"frases": [
+[
+"casiA",
+"¡Casi lo logras, pero una última pregunta!",
+"Animador de concurso que te reta: energía alta, sonrisa de desafío; 'pero' frena en seco y 'una última pregunta' empuja con fuerza. Rápido y de corrido."
+],
+[
+"centroA",
+"¿Cuántas veces pisaste el centro?",
+"Desafío directo a la cara, con mucha energía y urgencia, como 'a ver si puedes'. Golpea 'cuántas veces' y 'el centro'. Rápido, firme, nada susurrado."
+],
+[
+"comentaA",
+"¡Comenta en qué fila caíste!",
+"Enérgico y pícaro, retando a que lo confiese. Golpea 'qué fila'. Ágil."
+],
+[
+"mandaA",
+"¡Mándaselo a ese amigo que se olvida hasta de tu cumpleaños!",
+"Enérgico, riéndose, con ganas de picar al amigo; ágil, remata fuerte 'hasta de tu cumpleaños'."
+],
+[
+"sigueA",
+"¡Sígueme, que el próximo templo es peor!",
+"Enérgico y desafiante, casi una amenaza divertida; sube en 'sígueme' y golpea 'es peor'. Ágil."
+],
+[
+"casiB",
+"¡Casi lo logras, pero una última pregunta!",
+"Animador de concurso que te reta: energía alta, sonrisa de desafío; 'pero' frena en seco y 'una última pregunta' empuja con fuerza. Rápido y de corrido. Todavía con más fuerza y desafío que la primera vez."
+],
+[
+"centroB",
+"¿Cuántas veces pisaste el centro?",
+"Desafío directo a la cara, con mucha energía y urgencia, como 'a ver si puedes'. Golpea 'cuántas veces' y 'el centro'. Rápido, firme, nada susurrado. Todavía con más fuerza y desafío que la primera vez."
+],
+[
+"comentaB",
+"¡Comenta en qué fila caíste!",
+"Enérgico y pícaro, retando a que lo confiese. Golpea 'qué fila'. Ágil. Todavía con más fuerza y desafío que la primera vez."
+],
+[
+"mandaB",
+"¡Mándaselo a ese amigo que se olvida hasta de tu cumpleaños!",
+"Enérgico, riéndose, con ganas de picar al amigo; ágil, remata fuerte 'hasta de tu cumpleaños'. Todavía con más fuerza y desafío que la primera vez."
+],
+[
+"sigueB",
+"¡Sígueme, que el próximo templo es peor!",
+"Enérgico y desafiante, casi una amenaza divertida; sube en 'sígueme' y golpea 'es peor'. Ágil. Todavía con más fuerza y desafío que la primera vez."
+]
+]
+}

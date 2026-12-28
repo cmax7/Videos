@@ -38,7 +38,7 @@ cruce(RV2,62,5)
 acorde(6,(32,38,44),RO,.7,120); nota(2,31,RO,.9,127); acorde(5,(56,62,68),RO,.9,100)
 # falsa victoria y trampa
 acorde(0,(50,57,62,69),RV2[-1]+.65,2.1,84); acorde(5,(62,69),RV2[-1]+.65,2.0,76); acorde(6,(50,57,62),RV2[-1]+.65,.8,80)
-acorde(6,(26,38,44),TR_,.9,116); nota(2,31,TR_,.8,127); acorde(1,(61,62),TR_+.3,FI-TR_-.65,60); acorde(7,(26,27),TR_+.4,FI-TR_-.75,84); acorde(1,(67,68),41.5,FI-41.85,48); acorde(1,(73,74),43.4,FI-43.75,58); acorde(5,(56,62),43.0,FI-43.35,70)
+acorde(6,(26,38,44),TR_,.9,116); nota(2,31,TR_,.8,127); acorde(1,(61,62),TR_+.3,FI-TR_-.65,60); acorde(7,(26,27),TR_+.4,FI-TR_-.75,84); PG=q['PREG']; acorde(1,(67,68),PG+.5,FI-PG-.85,52); acorde(1,(73,74),FI-1.9,1.55,60); acorde(5,(56,62),FI-2.2,1.85,72)
 for k,t in enumerate(q['LATIDOS']): nota(2,36,t,.2,min(122,60+5*k)); nota(2,43,t+.13,.12,min(110,44+5*k))
 for i in range(12): nota(1,56+i,FI-1.3+i/12,.1,54+5*i)
 # el idolo
@@ -92,7 +92,7 @@ temblor(TR_,1.5,.6); [put(F,golpe_piedra(.2,80+10*i),TR_+.62+.08*i,.55,(-.4,0,.4
 for k,x in enumerate(q['LATIDOS']): latido(x,(0,),1.0+.09*k)
 d=round(FI-.35-TR_,1); t=T(d); put(F,ru(d,60,420)*(.25+.75*(t/d)**2),TR_,.34); put(F,ru(d,1500,6000)*(t/d)**4,TR_,.12)   # el aire se aprieta hasta el silencio
 derrumbe(FI,1.6,-.5,50); derrumbe(FI,1.4,.5,50); luz(1,FI+.02,1.7); salto(FI); put(F,aire(.6,350,3200),FI+.72,.26); put(F,golpe_piedra(.2,80),FI+1.32,.5)
-[put(F,camp(m,2.2,1.8),ID+.06*i,.12,(-1)**i*.4) for i,m in enumerate((74,78,81,86,90))]; put(F,bum(34,1.2,3),q['PEOR'],.7); t=T(.9); put(F,ru(.9,400,7000)*(t/.9)**2,FL-.45,.34); [put(F,camp(88,.5,8),x,.09) for x in (48.0,50.0,53.05)]; put(F,aire(.4,700,6000),49.35,.12)
+[put(F,camp(m,2.2,1.8),ID+.06*i,.12,(-1)**i*.4) for i,m in enumerate((74,78,81,86,90))]; put(F,bum(34,1.2,3),q['PEOR'],.7); t=T(.9); put(F,ru(.9,400,7000)*(t/.9)**2,FL-.45,.34); [put(F,camp(88,.5,8),x,.09) for x in (43.65,45.22,47.81)]; put(F,aire(.4,700,6000),44.69,.12)
 for n_,s in q['VOZ']:
     r,x=wf.read(f'{A}/../../voces/Achird/templo-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s); print(n_,round(s,2),round(s+len(x)/R,2))
 M,F,L,C=M[:N],F[:N],L[:N],C[:N]; k=int(.05*R); [x.__setitem__(slice(-k,None),x[-k:]*np.linspace(1,0,k)[:,None]) for x in (M,F)]
