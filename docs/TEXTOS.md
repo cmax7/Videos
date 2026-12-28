@@ -207,7 +207,42 @@ Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. Son tres nive
 
 Un reto visual y juego mental de coordinación y ritmo.
 
+Comenta en qué nivel caíste y sígueme para el próximo.
+
 #retovisual #juegosmentales #agilidadmental #coordinacion #concentracion
 
 **TikTok**
 Reto visual de tres niveles: ¿hasta cuál llega tu coordinación? Usa tus pies como pedales y sigue el ritmo 👟 #retovisual #juegosmentales #agilidadmental #coordinacion #concentracion
+
+## Templo perdido (propuesta, SIN aprobar)
+Título de YouTube: ¿Tu memoria te salvaría la vida? #testdememoria #juegosmentales
+
+**YouTube**
+Test de memoria visual: memoriza las piedras que se iluminan y cruza el puente sin equivocarte, porque las demás se caen al abismo.
+
+Primero hay dos caminos. Después el templo despierta, los caminos son tres y tienes menos tiempo. Y cuando crees que ya llegaste, falta una última pregunta.
+
+Este juego mental pone a prueba tu memoria y tu concentración. Hazlo sin pausar el video.
+
+Comenta en qué fila caíste, y mándaselo a ese amigo que se olvida hasta de tu cumpleaños.
+
+En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para desafiar tu mente. Sígueme y no te pierdas el próximo.
+
+#testdememoria #juegosmentales #memoriavisual
+
+**Instagram**
+¿Tu memoria te salvaría la vida? 🗿
+
+Mándaselo a ese amigo que se olvida hasta de tu cumpleaños, a ver si cruza el puente.
+
+Memoriza las piedras que se iluminan, porque las demás se caen. Después el templo despierta y los caminos son tres.
+
+Un test de memoria visual y juego mental de concentración: sin pausar el video.
+
+Comenta en qué fila caíste y sígueme para el próximo.
+
+#testdememoria #juegosmentales #memoriavisual #concentracion #retovisual
+
+**TikTok**
+Test de memoria 🗿 Memoriza las piedras que se iluminan y cruza el puente: las demás se caen. ¿En qué fila caíste? Mándaselo a ese amigo que se olvida hasta de tu cumpleaños.
+#testdememoria #juegosmentales #memoriavisual #retovisual #concentracion
