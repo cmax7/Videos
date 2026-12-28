@@ -30,7 +30,7 @@ Actualizado: lunes 28 de diciembre de 2026, 18:15 (Chile). Aquí va solo lo vige
 - Proponer las reglas nuevas en el chat, diciendo cuáles chocan con las de `CLAUDE.md`. Se anotan ahí solo después de su sí. No es para copiarlo.
 
 ## Pendientes
-1. **Metricool:** TikTok ya entrega datos; Instagram y YouTube, vacíos. Seguir consultando (gratis) y terminar `docs/AUDITORIA.md`. Si el martes 29 siguen vacíos, proponer reconectarlos. La persona NO quiere usar vidIQ para esto.
+1. **Metricool:** TikTok e Instagram ya entregan datos (Instagram desde el lunes 28, 18:07; copia en el documento privado). YouTube, volver a consultar. Falta analizarlos con la persona y terminar la parte 2 de `docs/AUDITORIA.md`, sin cifras en el repositorio. La persona NO quiere usar vidIQ para esto.
 2. **Textos del templo y del karting 3, en pausa** hasta ver esos datos: quiere decidir si se sigue con este estilo. NO programarlos.
 3. **TikTok va muy por debajo de Instagram y YouTube con los mismos videos.** Consejo dado: no crear otra cuenta y comparar el martes 5 de enero. Prueba ofrecida, sin respuesta: que suba a mano desde la app el de la N entre las M, cancelando solo ese en TikTok. Sin su sí, sale como está programado.
 4. **Historias de Instagram:** probar con Metricool, con su sí. Quiere que las maneje Claude.

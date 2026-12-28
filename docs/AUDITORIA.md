@@ -12,8 +12,8 @@ Hojas de cuadros en `out/audit/` (se rehacen desde los finales).
 - **Infantil:** los pies con cara.
 - Los programados y nuevos (letras, mapache, expreso, karting 2 y 3, templo) ya corrigen buena parte: juegos distintos, mundo propio, giro a mitad.
 
-## Parte 2: datos (esperando que Metricool los cargue)
-- **Metricool conectado el lunes 28** (plan gratis, sin créditos) con las tres cuentas correctas: @nejoshorts en Instagram y TikTok, y el canal de YouTube. Recién conectado devuelve todo vacío: todavía no carga el historial; volver a consultar.
+## Parte 2: datos (Instagram y TikTok ya cargan; falta el análisis)
+- **Metricool conectado el lunes 28** (plan gratis, sin créditos) con las tres cuentas correctas: @nejoshorts en Instagram y TikTok, y el canal de YouTube. Tardó varias horas en cargar el historial. En Instagram la retención completa (IGRE27) llega vacía: usar 28 y 30.
 - Herramientas: `getBrandSettings` (da el id de la marca), `getAnalyticsDataByMetrics`. Métricas útiles por video:
   - Instagram: IGRE02 fecha, 03 texto, 23 vistas, 11 alcance, 24 tiempo medio, 27 retención, 30 los que se van antes de 3 s, 28 los que siguen después de 3 s, 21 compartidos, 12 guardados, 10 me gusta, 07 comentarios. Historias: IGST02 a 13.
   - TikTok: TKPO02 fecha, 05 texto, 07 vistas, 11 alcance, 13 porcentaje que lo ve entero, 15 tiempo medio, 10 compartidos (puede que algunas solo lleguen con cuenta de empresa).
