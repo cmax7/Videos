@@ -35,6 +35,7 @@ Video de PRUEBA de las propuestas de `docs/REFERENCIAS.md` (pedido de la persona
 |---|---|---|
 | lun 28 | "Me gusta la luna roja, prepara las imágenes" | Cuatro cuadros |
 | lun 28 | Aprueba la estética y el gancho: "como es un video de prueba no le quiero dar tanto detalle, tanto diseño" | No sumar más diseño; pasar a la muestra |
+| lun 28 | "Apruebo la muestra, graba el video final" | Final de 46,4 s en Drive, "3 En reserva" |
 
 ## Técnica
 Recorridos: varias búsquedas con `ajuste.mjs <semilla> > out/ajN.json` y `elige.mjs` escribe la mejor. Hay que repetirlo si cambian los tiempos hasta "alto". `esquives` en `plan.mjs` aparta las lunas para que nunca se toquen.
