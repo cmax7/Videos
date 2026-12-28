@@ -12,6 +12,11 @@ Hojas de cuadros en `out/audit/` (se rehacen desde los finales).
 - **Infantil:** los pies con cara.
 - Los programados y nuevos (letras, mapache, expreso, karting 2 y 3, templo) ya corrigen buena parte: juegos distintos, mundo propio, giro a mitad.
 
-## Parte 2: datos (falta)
-- Propuesto: conector **Metricool** (directorio oficial de Claude, `directoryUuid` 70ba6d62-7e98-4ef4-9073-d161d900a95f). Según su ayuda: sirve en el plan gratis, con 20 publicaciones programadas al mes, 1 marca y 30 días de historial. Historias automáticas solo SIN stickers; con encuesta avisa al teléfono y se termina a mano. Sin comprobar: qué métricas entrega de cada red y cómo recibe el video.
+## Parte 2: datos (esperando que Metricool los cargue)
+- **Metricool conectado el lunes 28** (plan gratis, sin créditos) con las tres cuentas correctas: @nejoshorts en Instagram y TikTok, y el canal de YouTube. Recién conectado devuelve todo vacío: todavía no carga el historial; volver a consultar.
+- Herramientas: `getBrandSettings` (da el id de la marca), `getAnalyticsDataByMetrics`. Métricas útiles por video:
+  - Instagram: IGRE02 fecha, 03 texto, 23 vistas, 11 alcance, 24 tiempo medio, 27 retención, 30 los que se van antes de 3 s, 28 los que siguen después de 3 s, 21 compartidos, 12 guardados, 10 me gusta, 07 comentarios. Historias: IGST02 a 13.
+  - TikTok: TKPO02 fecha, 05 texto, 07 vistas, 11 alcance, 13 porcentaje que lo ve entero, 15 tiempo medio, 10 compartidos (puede que algunas solo lleguen con cuenta de empresa).
+  - YouTube: YTVP02 fecha, 17 título, 06 vistas, 08 duración media, 09 me gusta, 11 comentarios, 12 compartidos. No trae la curva de retención.
+- **Historias:** `createScheduledPost` acepta Instagram tipo STORY con video y etiqueta de IA, publicada sola; con encuesta, `autoPublish: False` avisa en la app de Metricool y la persona la termina. El video tiene que estar en un enlace público, o en Drive si la persona vincula su Drive en Metricool. Sin probar. Límite gratis: 20 publicaciones al mes, así que solo para historias. Siempre con un sí explícito antes.
 - Con los datos, contrastar cada hipótesis de arriba: retención, envíos y guardados por video.
