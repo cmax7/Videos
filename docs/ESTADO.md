@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: lunes 28 de diciembre de 2026, 18:10 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
+Actualizado: lunes 28 de diciembre de 2026, 18:15 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
 
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
@@ -21,13 +21,22 @@ Actualizado: lunes 28 de diciembre de 2026, 18:10 (Chile). Aquí va solo lo vige
 **Auto verde:** descartado. NUNCA publicar.
 **Archivos finales:** Drive, "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
+## Lo primero de la próxima sesión (pedido de la persona, lunes 28)
+**Desglosar una referencia que funciona muy bien en TikTok y proponer reglas nuevas a partir de ella.** Es el video "¿Eres capaz de seguir la pelota roja hasta el final...?", subido el lunes 28 a la carpeta "Referencia" de su Drive (el identificador está al final de "Historial de pedidos (privado).txt").
+- Verlo completo: cuadros seguidos, transcripción con tiempos y mediciones del sonido. No basta con unas capturas.
+- Desglosarlo segundo a segundo: qué se dice y por qué, qué provoca cada frase en quien mira, qué se muestra mientras tanto, cómo parte, cómo sube la tensión, cómo termina y si empalma con el comienzo. También ritmo, cortes, textos, voz, música, duración y texto de la publicación.
+- Comparar con las demás referencias de esa carpeta y con nuestros videos: qué hace ese que los nuestros no.
+- Separar lo que se ve en el video de lo que es suposición: un solo video no demuestra por qué funcionó.
+- Proponer las reglas nuevas en el chat, diciendo cuáles chocan con las de `CLAUDE.md`. Se anotan ahí solo después de su sí. No es para copiarlo.
+
 ## Pendientes
 1. **Metricool:** TikTok ya entrega datos; Instagram y YouTube, vacíos. Seguir consultando (gratis) y terminar `docs/AUDITORIA.md`. Si el martes 29 siguen vacíos, proponer reconectarlos. La persona NO quiere usar vidIQ para esto.
 2. **Textos del templo y del karting 3, en pausa** hasta ver esos datos: quiere decidir si se sigue con este estilo. NO programarlos.
 3. **TikTok va muy por debajo de Instagram y YouTube con los mismos videos.** Consejo dado: no crear otra cuenta y comparar el martes 5 de enero. Prueba ofrecida, sin respuesta: que suba a mano desde la app el de la N entre las M, cancelando solo ese en TikTok. Sin su sí, sale como está programado.
 4. **Historias de Instagram:** probar con Metricool, con su sí. Quiere que las maneje Claude.
-5. **Cuando salga cada video:** comprobarlo con `vidiq_social_post_status` (gratis; los postId están en el documento privado) y mover su archivo a "1 Publicados".
-6. **Cuando se publique el templo:** comparar su retención con los anteriores.
+5. **Hoy lunes 28, pasadas las 21:00:** comprobar que salió Números. Los recordatorios de la sesión anterior se cancelaron: si hacen falta, la sesión nueva crea los suyos.
+6. **Cuando salga cada video:** comprobarlo con `vidiq_social_post_status` (gratis; los postId están en el documento privado) y mover su archivo a "1 Publicados".
+7. **Cuando se publique el templo:** comparar su retención con los anteriores.
 
 ## Decisiones vigentes
 - Instagram es la vara principal. Un video aprobado queda en reserva hasta que la persona pida programarlo.
