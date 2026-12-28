@@ -64,6 +64,8 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 - **Los momentos grandes tienen peso:** se preparan (temblor, silencio), golpean y dejan consecuencia. La voz ahí va con emoción de verdad, nunca plana.
 - **Las 5 de la captura (pedido de la persona, domingo 27), en cada plano de los próximos videos:** (1) empieza con la acción ya en marcha; (2) siempre algo cerca, algo en medio y algo al fondo; (3) que se note el material: huellas, rayas, vetas, escarcha, óxido o reflejos (sin caer en la plastilina ni en lo infantil); (4) la cámara nunca se queda quieta del todo: mientras la persona juega, un movimiento lento y mínimo que no estorbe; (5) la luz cuenta la hora y el lugar, con una fuente que se vea (un faro, una ventana, la luna).
 - **Nada flota ni viaja pegado a la cámara (pedido de la persona, domingo 27):** cada elemento queda fijo en el mundo y se acerca con él (salvo cielo, sol y lluvia). Si hay muchos elementos, reducir la cantidad, no el nivel de detalle.
+- **Nada titila a velocidad (pedido de la persona, lunes 28):** lo que pasa rápido no lleva franjas ni manchas finas muy contrastadas (nieve sobre ramas, roca punteada, ladrillos chicos). Pocos elementos, grandes y con degradados suaves; el desenfoque de movimiento de `engine/karting3/post.mjs`. Medirlo en tres cuadros seguidos antes de mostrar.
+- **Sacudidas de cámara muy suaves (pedido de la persona, lunes 28):** al pisar o cambiar de nivel se notan, pero apenas: nunca toscas. Cada golpe entra y sale con curva.
 - **El espectáculo nunca tapa el juego:** al buscar o memorizar, todo se lee limpio.
 
 ## Voz

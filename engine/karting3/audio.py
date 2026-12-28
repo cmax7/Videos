@@ -1,4 +1,4 @@
-"""Audio completo del karting 3: la cancion (cancion.py) mas la voz, el aire de la montana, los llamados del cierre y los fuegos artificiales. python3 engine/karting3/audio.py out/karting-03.wav"""
+"""Audio completo del karting 3: la cancion (cancion.py) mas la voz, el aire de la montana y los llamados del cierre. python3 engine/karting3/audio.py out/karting-03.wav"""
 import json, os, subprocess, sys, numpy as np, scipy.io.wavfile as wf, scipy.signal as sg
 A = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(A, '..', '..'); M = os.path.join(R, 'out', 'montana.wav'); SR = 44100; rnd = np.random.default_rng(3)
 if not os.path.exists(M) or os.path.getmtime(M) < os.path.getmtime(os.path.join(A, 'cancion.py')): subprocess.run([sys.executable, os.path.join(A, 'cancion.py'), M], check=True, stdout=subprocess.DEVNULL)
@@ -21,8 +21,6 @@ tono = lambda f, d, k: np.sin(2 * np.pi * f * tt(d)) * np.exp(-tt(d) * k); soplo
 C = {c['vis']: c['a'] for c in P['cues'] if c.get('vis')}; s = C['compartir']; put(soplo(.35, 700, 4000), s + .48, .35); [put(tono(f, .3, 12), s + .92 + .06 * i, .12) for i, f in enumerate((1320, 1580, 1980))]
 s = C['escribir']; [put(tono(2600, .03, 160), s + .25 + .055 * i, .10, .1) for i in range(10)]; put(tono(1760, .35, 11), s + .95, .14); s = C['seguir']; put(tono(2100, .12, 30), s + .79, .2); put(tono(2800, .3, 12), s + .86, .14)
 for c in (P['partes'][1], P['salida']): put(soplo(1.1, 90, 1400), c - .55, .8)   # el aire al entrar y salir de la montana
-for b in range(10):   # fuegos artificiales: lejanos, por debajo de la voz
-    t = P['salida'] + .12 + b * .40; x = tt(1.1); y = np.sin(2 * np.pi * np.cumsum(46 + 60 * np.exp(-x * 18)) / SR) * np.exp(-x * 5.5) + .35 * fl(rnd.standard_normal(len(x)), 1400) * np.exp(-x * 7); y[int(.35 * SR):] += .10 * (fl(rnd.standard_normal(len(x)), 3500, 'high') * (rnd.random(len(x)) > .985) * np.exp(-x * 3) * 6)[int(.35 * SR):]; put(y, t, .16 if b < 2 else .09, .6 * (-1) ** b)
 ir = rnd.standard_normal(int(.5 * SR)) * np.exp(-tt(.5) * 11); ir = fl(fl(ir, 5000), 400, 'high'); ir /= np.sqrt((ir ** 2).sum()); v = voz + .05 * sg.oaconvolve(voz, ir)[:N]
 mus = mus / np.abs(mus).max(); q = lambda x: fl(fl(x, 300, 'high'), 4000); act = sg.sosfiltfilt(so(4, 'low', 1), np.convolve(abs(voz) > .02, np.ones(3000) / 3000, 'same')).clip(0, 1); g = np.ones(N)
 base = mus * .92; V = q(v); Mm = q(base.mean(1)); meta = {'dificil': 8, 'extremo': 8, 'ya': 2.5}

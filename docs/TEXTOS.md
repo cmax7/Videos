@@ -188,7 +188,7 @@ Título de YouTube: ¿Hasta qué nivel llega tu coordinación? #retovisual #jueg
 **YouTube**
 Reto visual de coordinación en tres niveles: normal, difícil y extremo. Usa tus pies como pedales y pisa cada bloque justo cuando llegue al aro.
 
-Son 142 golpes al ritmo de En la gruta del rey de la montaña, de Grieg. Partes en un fiordo bajo la aurora, entras a una caverna de cristales y llegas al salón de oro del rey. Cada nivel es más rápido, y el extremo es pura velocidad.
+Son 142 golpes al ritmo de En la gruta del rey de la montaña, de Grieg. Partes en un fiordo nevado, entras a una caverna de cristales y llegas al salón de oro del rey. Cada nivel es más rápido, y el extremo es pura velocidad.
 
 Este juego mental pone a prueba tu concentración, tus reflejos y tu ritmo. Hazlo sin pausar el video.
 
