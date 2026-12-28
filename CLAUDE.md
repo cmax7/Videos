@@ -54,7 +54,7 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 - **Guiños:** esconder detalles que la gente reconozca de otras historias (idea de la persona: una esfera del dragón). Hacerlos inspirados, no copias de personajes o logos.
 - **Gancho visual sin exceso de efectos:** la primera imagen tiene que mostrar por sí sola que te retan a un juego mental.
 - **Un mundo, no un mueble:** escenario propio y llamativo, con profundidad (cielo, fondo vivo, primer plano), luz con intención y colores ricos. Nada café, oscuro o vacío.
-- **Entrada impactante:** en el primer segundo algo grande ya está pasando, con la cámara en vuelo.
+- **El primer segundo emociona (reiterado por la persona el domingo 27):** el video abre con algo que ya le está pasando a quien mira (peligro, tensión, duda, ganas de jugar), no con un paisaje bonito ni una cámara que llega. Ejemplo: en el templo, la piedra se rompe, caes al vacío y el tiempo retrocede. El resto del juego, con ritmo: si algo se siente lento, acortar esperas.
 - **Cámara viva:** entra, persigue, se aleja y golpea; casi quieta solo mientras la persona juega.
 - **Cada momento importante tiene su espectáculo:** reloj que cae, revelación, cambio de mitad y final, con objetos 3D de oro, ondas, chispas, polvo de luz, haces y temblores.
 - **El cambio de mitad transforma el escenario entero,** no solo la luz.

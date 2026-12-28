@@ -30,11 +30,12 @@ Desde el jueves 31 a las 21:00 no hay nada programado. Los archivos finales est�
 - Instagram es la vara principal para medir; TikTok sigue igual. Revisar TikTok cerca del jueves 31.
 
 ## Próximo: juego de memoria (concepto en curso desde el domingo 27)
-- Más simple que el mapache. Espacio libre: jueves 31, 21:00. Concepto APROBADO: el puente del templo perdido (código en `engine/templo`). Gancho APROBADO: "¿Tu memoria te salvaría la vida? Memoriza las piedras que se iluminan, porque las demás se caen. Un error, y caes al vacío. Listo... ¡ya!" Estética APROBADA el domingo 27. Noche de luna turquesa y fuego; logo tallado en cada piedra (sello); antorchas fijas en columnas.
+- Más simple que el mapache. Espacio libre: jueves 31, 21:00. Concepto APROBADO: el puente del templo perdido (código en `engine/templo`). Gancho APROBADO: "¿Tu memoria te salvaría la vida? Memoriza las piedras que se iluminan, porque las demás se caen. Listo... ¡ya!" Estética APROBADA el domingo 27. Noche de luna turquesa y fuego; logo tallado en cada piedra (sello); antorchas fijas en columnas.
 - Guion propuesto (cerca de 60 s): vuelo por un túnel hasta el puente; en "las demás se caen" se desploma una columna con su fuego, y en "caes al vacío" la cámara se asoma. Parte 1: 5 filas de 2. Los ojos de los guardianes se encienden, el templo se derrumba y aparece la parte 2: 6 filas de 3, con luz de fuego. Final en el ídolo; la puerta lleva de vuelta al túnel (bucle).
 - Voces por grabar cuando se apruebe: "¡El templo se derrumba! Ahora son tres caminos." / "Comenta si llegaste al ídolo, o en qué piedra te caíste." / "Sígueme, que el próximo templo es peor." / "Mándaselo a ese amigo que se olvida hasta de tu cumpleaños, y pregúntale..." (empalma con la pregunta del comienzo).
 - Cada lado tiene su nota (izquierda re, derecha la), al memorizar y al cruzar.
-- Muestra de 28,4 s: `python3 engine/templo/audio.py out/templo.wav` y `ESCALA=.66667 node engine/boceto.mjs templo`. ESPERA APROBACIÓN. Aligerada de 3,5 a 1,2 s por cuadro suelto (profundidad previa, manchas por vértice, reflejos solo en el metal).
+- Muestra 1: gustó, pero lenta y con apertura plana. Muestra 2 (20 s, ESPERA APROBACIÓN): abre cayendo al vacío con la pregunta, el tiempo retrocede, sale "Un error, y caes al vacío" (ya se ve) y el primer puente es más rápido fila a fila. Con ese ritmo el video completo queda cerca de 48 s. Desenfoque propio en `engine/templo/post.mjs`.
+- Muestra 1, de 28,4 s: `python3 engine/templo/audio.py out/templo.wav` y `ESCALA=.66667 node engine/boceto.mjs templo`. ESPERA APROBACIÓN. Aligerada de 3,5 a 1,2 s por cuadro suelto (profundidad previa, manchas por vértice, reflejos solo en el metal).
 
 ## Karting 2 (concepto en curso desde el domingo 27)
 - Pedido de la persona: otro de los pies como el karting (`engine/pedales`), con MÁS NIVEL y diciéndolo en el video, y con música clásica de Vivaldi adaptada a electrónica con bajo fuerte.
