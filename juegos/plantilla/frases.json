@@ -1,0 +1,12 @@
+{"prefijo": "plantilla", "base": "Español latinoamericano neutro. Hombre adulto, narrador de un videojuego: voz viva, energía alta, sonrisa desafiante y pícara, ágil y muy clara. Reta con complicidad, sin sonar enojado ni agresivo. Frases de corrido, sin pausas dentro. ", "frases": [
+["pregunta", "¿Tu vista es más rápida que esta piedra?", "Qué pasa: la piedra brilla frente a quien mira. Siente: reto directo, con una ceja levantada."],
+["explica", "Sigue la que esconde la luz, sin perderla.", "Qué pasa: se ve cuál es. Siente: complicidad, muy claro. Marca 'esconde la luz'."],
+["listo", "Listo...", "Contenido, con suspenso."],
+["ya", "¡Ya!", "Una orden explosiva."],
+["giro", "¡Más rápido!", "Qué pasa: el cielo se enciende. Siente: urgencia."],
+["cual", "¿Dónde quedó?", "Tensión, casi un susurro con ganas de saber."],
+["comenta", "¡Comenta en qué número quedó!", "Pícaro, con ganas reales de saberlo."],
+["manda", "¡Mándaselo a ese amigo que parpadea demasiado!", "Riéndose de verdad, acordándose de ese amigo."],
+["sigue", "¡Sígueme, que la próxima tiene cinco!", "'¡Sígueme!' con fuerza; el resto pícaro y vivo, termina arriba."],
+["bucle", "Y ahora dime...", "Intrigante, queda abierta hacia arriba: sigue la pregunta del comienzo."]
+]}

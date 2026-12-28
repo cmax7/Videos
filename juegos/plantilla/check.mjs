@@ -1,0 +1,5 @@
+// REGLAS PROPIAS DE ESTE JUEGO: que sea honesto y que la respuesta sea la real. Lo que vale para todos ya lo revisa herramientas/comprobar.mjs
+import * as Q from './plan.mjs'; let mal = 0; const ok = (n, v) => { console.log(v ? 'OK   ' : 'ERROR', n); mal += !v; };
+const fin = Q.piedra(Q.LUZ0, Q.T.respuesta); ok(`la respuesta es ${Q.RESPUESTA} y la piedra esta ahi`, Math.abs(fin[0] - (Q.RESPUESTA - 2) * 2.3) < .01); ok('la pantalla dice esa respuesta', JSON.stringify(Q.cues.find(c => c.a === Q.T.respuesta).ve).includes(`"${Q.RESPUESTA}"`));
+let cerca = 9; for (let t = 0; t < Q.T.sigue; t += 1 / 60) { const p = [0, 1, 2].map(i => Q.piedra(i, t)); for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) cerca = Math.min(cerca, Math.max(Math.abs(p[a][0] - p[b][0]) - 1.35, Math.abs(p[a][1] - p[b][1]) - 1.2)); } ok(`las piedras no se atraviesan (${cerca.toFixed(2)})`, cerca > 0);
+ok('los cambios no se pisan', Q.CAMBIOS.every((c, i, L) => !i || c[0] >= L[i - 1][0] + L[i - 1][1] - 1e-9)); ok('todo quieto antes de preguntar', Q.CAMBIOS.at(-1)[0] + Q.CAMBIOS.at(-1)[1] <= Q.T.pregunta); process.exit(mal ? 1 : 0);

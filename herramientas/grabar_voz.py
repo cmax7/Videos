@@ -2,7 +2,7 @@
 python3 herramientas/grabar_voz.py frases.json   con   {"prefijo": "mapache", "frases": [["hook", "Texto exacto.", "Como decirlo, de corrido."], ...]}
 Resultado: voces/Achird/<prefijo>-<id>.wav (24 kHz). Cada peticion gasta cupo diario ("base" opcional: el caracter general; la de siempre es calida y conversada, y APAGA las frases que piden energia); si nada cambio, usa la copia de .voz/."""
 import itertools, json, os, sys, numpy as np, scipy.io.wavfile as wf
-R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); os.environ['JUEGO'] = 'letras'; sys.path.insert(0, os.path.join(R, 'engine')); import voz_google as v, calido
+R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); os.environ['JUEGO'] = 'letras'; sys.path.insert(0, os.path.join(R, 'motor', 'comun', 'sonido')); import voz_google as v, calido
 v.BASE = 'Español latinoamericano neutro. Hombre adulto, voz cálida y cercana, narrador grabado muy cerca del micrófono. Habla como en una conversación real: palabras enlazadas, frases fluidas de principio a fin, sin pausas dentro de la frase, velocidad natural, ni lento ni apurado, con energía. '
 q = json.load(open(sys.argv[1])); F = q['frases']; v.BASE = q.get('base', v.BASE); it = itertools.cycle([e for _, _, e in F]); v.estilo = lambda f: v.BASE + next(it)   # cada toma con su propio estilo, aunque el texto se repita
 sr, P, corte, otro = v.cortar(v.pedir('Achird', [t for _, t, _ in F]), len(F)); print(f'corte menor {corte:.2f} s, siguiente {otro:.2f} s', '' if corte > otro + .1 else '<- REVISAR: las frases pueden estar mal separadas')

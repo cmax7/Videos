@@ -1,0 +1,20 @@
+// ESCENA. Solo dibujo: los tiempos y las reglas vienen de plan.mjs. Primero el mundo, despues el movimiento de cada segundo.
+import * as THREE from 'three'; import { escena, cielo, publica, respira, sacude, az, cl, sm } from '/motor/comun/escena.mjs'; import { V, K, piedra as roca, bloque, tex, malla, halo } from '/motor/comun/piedra.mjs'; import { h, txt } from '/motor/comun/hud.mjs'; import * as Q from './plan.mjs';
+const E = await escena({ fov: 52 }), { sc, cam } = E;
+// ---- luz: una fuente que se ve (la luna) y otra que cuenta el cambio (las antorchas)
+const C = cielo(E, '#0b2a3a', '#3f8f96', '#06161c', [['#d8f4ff', 5, 3, 8, -4, 4], ['#ffb060', 6, -6, 2, 5, 2]]), luna = new THREE.DirectionalLight('#bfe6ff', 3.2), hemi = new THREE.HemisphereLight('#8fcad4', '#14343c', .7); luna.position.set(7, 15, 6); luna.castShadow = true; luna.shadow.mapSize.set(2048, 2048); Object.assign(luna.shadow.camera, { left: -9, right: 9, top: 12, bottom: -9, near: 2, far: 40 }); luna.shadow.bias = -.0006; luna.shadow.normalBias = .05; luna.shadow.radius = 3; sc.add(luna, hemi); halo(sc, '#dff6ff', 1.1, 3.4, 11.5, -26, 11);
+// ---- lejos, medio y cerca: siempre los tres
+const suelo = malla(sc, tex(bloque(15, .8, 13, 3, 1.6, .1)), roca('#5d6f74'), false); suelo.position.set(0, -.4, -1.5); const gris = roca('#6f7f83', { esc: .2 });
+for (let i = 0; i < 10; i++) { const s = i % 2 ? 1 : -1, z = -3 - 3.4 * (i >> 1), a = 5 + 3 * az(i), m = malla(sc, tex(bloque(1.5, a, 1.5, i + 2, 1.6)), gris); m.position.set(s * (4.6 + .5 * az(i + 9)), a / 2, z); m.rotation.y = az(i + 4) * .4; }
+const FU = [-1, 1].map(s => { const p = malla(sc, tex(bloque(.7, 1.5, .7, 5 + s, 3)), gris); p.position.set(s * 3.7, .75, 1.7); const l = new THREE.PointLight('#ff8a34', 0, 13, 1.6); l.position.set(s * 3.6, 2.4, 1.8); sc.add(l); return { l, a: halo(sc, '#ff9a40', 1, s * 3.7, 2.1, 1.7, 2.4), b: halo(sc, '#ffd890', 1, s * 3.7, 1.95, 1.7, .9) }; });
+// ---- las piezas del juego: se distinguen por contraste, no por brillo
+const PI = [0, 1, 2].map(i => { const g = new THREE.Group(), m = malla(g, tex(bloque(1.35, 1.9, 1.2, 21 + i, 5)), roca('#c9bda4', { musgo: .12 })); m.position.y = .95; sc.add(g); return { g, m, b: halo(g, '#ffb648', 0, 0, 1.0, .75, 3.0) }; });
+const luzO = new THREE.PointLight('#ffb040', 0, 7, 1.7); sc.add(luzO);
+publica(E, Q.plan(), t => {
+  const f = Q.fuego(t), L = Q.luz(t); PI.forEach((p, i) => { const [x, z] = Q.piedra(i, t), si = i === Q.LUZ0 ? L * (.85 + .15 * Math.sin(t * 2 * Math.PI * 12 / Q.DUR)) : 0; p.g.position.set(x, 0, z); p.g.rotation.y = .12 * z; p.m.material.userData.u.calor.value = 3.2 * si; p.b.material.uniforms.i.value = .5 * si; p.b.visible = si > .01; if (i === Q.LUZ0) { luzO.position.set(x, 1.4, z + 1.2); luzO.intensity = 13 * si; } });
+  C.colores.a.value.set('#0b2a3a').lerp(K('#2a0c10'), f); C.colores.b.value.set('#3f8f96').lerp(K('#b0481e'), f); luna.intensity = 3.2 - 1.6 * f; hemi.intensity = .7 - .25 * f; FU.forEach(({ l, a, b }, i) => { const v = f * (.85 + .15 * Math.sin(t * 17 + i * 2)); l.intensity = 34 * v; a.material.uniforms.i.value = .8 * v; b.material.uniforms.i.value = 1.3 * v; a.visible = b.visible = f > .01; });
+  // camara: entra cerca, se aleja para jugar, quieta (casi) mientras se busca y se acerca a la respuesta
+  const lejos = sm((t - 1.2) / 3.4) * (1 - sm((t - Q.T.sigue) / 2.6)), res = sm((t - Q.T.respuesta) / .5) * (1 - sm((t - Q.T.manda) / 1.2)), rx = (Q.RESPUESTA - 2) * 2.3; cam.position.set(.9 * (1 - lejos) + .5 * rx * res, 2.7 + 1.5 * lejos - .5 * res, 7.6 + 2.9 * lejos - 2.3 * res); cam.lookAt(.5 * rx * res, 1.75, 0); respira(cam, t, Q.DUR); sacude(cam, t, Q.GOLPES); return 0;
+}, (h, t) => { // numeros, solo cuando se pregunta
+  const a = sm((t - Q.T.pregunta) / .2) * (1 - sm((t - Q.T.comenta) / .2)); if (a > 0) [0, 1, 2].forEach(i => { const v = V((i - 1) * 2.3, 2.35, .6).project(cam); txt(String(i + 1), 540 + v.x * 540, 960 - v.y * 960, 92, t > Q.T.respuesta && i + 1 === Q.RESPUESTA ? '#ffd27a' : '#fff', { a }); });
+});

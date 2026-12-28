@@ -1,5 +1,5 @@
 // Con cuanta anticipacion se ve cada bloque en los juegos de pisar. node herramientas/anticipacion.mjs karting3
-import fs from 'fs'; const J = process.argv[2], R = import.meta.dirname + '/../engine/' + J + '/'; const { plan } = await import(R + 'guion.mjs'), C = await import(R + 'camino.mjs'); const P = plan(), D = C.camino(P), SL = C.LARGO, W2 = n => 6.2831853 * n / SL;
+import fs from 'fs'; const J = process.argv[2], R = import.meta.dirname + '/../juegos/' + J + '/'; const { plan } = await import(R + 'guion.mjs'), C = await import(R + 'camino.mjs'); const P = plan(), D = C.camino(P), SL = C.LARGO, W2 = n => 6.2831853 * n / SL;
 const src = fs.readFileSync(R + 'scene.mjs', 'utf8'); const ky = eval(src.match(/ky = (s => [^,]+?\)),/)?.[1] ?? src.match(/ky = (.*?), rumbo/)[1]);
 const pend = s0 => { let y = 0, b = 0; const Y = [0]; for (let i = 0; i < 48; i++) { const s = s0 + (i + .5) * 6; b += ky(s) * 3; y += b * 6; b += ky(s) * 3; Y.push(y); } return Y; };
 const an = (Y, z) => { const d = Math.min(47.9, z / 6), i = Math.floor(d), y = Y[i] + (Y[i + 1] - Y[i]) * (d - i); return Math.atan2(y - 5.75, z + 12.4); };

@@ -24,7 +24,7 @@ Lo que dicen las fuentes (oficiales salvo donde se indica; varias páginas tiene
 Fórmula: (1) primera línea = lo que la gente buscaría + la pregunta del juego; (2) qué hay que hacer, con palabras propias de ESE juego; (3) a quién mandárselo; (4) comentar; (5) hashtags: 2 del canal y 2 o 3 del juego.
 
 ## Números del 1 al 25 (aprobado)
-Ver `engine/cerebro/textos.md`.
+Ver `juegos/cerebro/textos.md`.
 
 ## Karting (aprobado)
 Título: ¿Puedes llegar a la meta sin fallar un paso?

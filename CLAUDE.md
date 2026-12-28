@@ -36,7 +36,7 @@ Calidad es que cada cosa esté bien hecha y tenga una razón para estar, no que 
 
 ## Reglas de los videos
 - 1080x1920, 60 fps, el mismo archivo para las tres redes, menos de 100 MB.
-- Escena 3D viva y continua, sin cortes; el final empalma con el comienzo. Nada de gráficos invertidos ni detalles descuidados. Referencia de calidad: `engine/pinguinos` (también letras y cerebro).
+- Escena 3D viva y continua, sin cortes; el final empalma con el comienzo. Nada de gráficos invertidos ni detalles descuidados. Referencia de calidad: `juegos/pinguinos` (también letras y cerebro).
 - Gancho: la primera frase es SIEMPRE una pregunta, sin excepción (reiterado por la persona el domingo 27; nada de afirmaciones ni apuestas). Pregunta directa que rete una capacidad mental de la persona (memoria, atención, concentración, reflejos), no que describa el juego. Ejemplo aprobado: "¿Qué tan buena es tu memoria? Si descubres qué se robó este mapache, tienes memoria fotográfica." Otras del estilo aprobado: "¿Tu mente puede hacer dos cosas a la vez?" / "¿Quién manda, tu mente o tu dedo?" / "¿Tu memoria te salvaría la vida?" (elegido el domingo 27 como el mejor: une la capacidad mental con algo que está en juego) Con las piezas YA en movimiento. El cambio de mitad de video es teatral.
 - Orden del comienzo: (1) pregunta que reta, (2) explicación desafiante de lo que la persona tiene que hacer, (3) arranque tipo "Listo... ¡ya!". Nunca pasar del gancho al juego sin explicar. Ejemplo dado por la persona: "¿Qué tan buena es tu concentración? Cuenta los animales del tren: suma los que suben y resta los que bajan, sin equivocarte. Listo... ¡ya!"
 - Todo centrado en x=540. Libres la franja de abajo (desde y≈1550) y la columna derecha de botones.
@@ -48,17 +48,17 @@ Calidad es que cada cosa esté bien hecha y tenga una razón para estar, no que 
 - Música tranquila y baja en memoria, búsqueda y concentración; enérgica en ritmo, pies y autos. Efectos claros. La voz del cierre, bien por encima de la música.
 - Siempre con la etiqueta de contenido generado por IA.
 - Descartado: "por cada seguidor pasa X", responder un video en otro video (en historias sí se puede) y saltos de normal a extremo cuando se pidió un solo nivel. También: cruzar los pies en los juegos de pisar (lunes 28).
-- **Dificultad que se pueda seguir:** tiene que costar, pero alguien atento debe lograrlo. Memoria: un poco más simple que el mapache versión 2. Pisar: la velocidad del extremo de `engine/karting3` es el techo. Decir la dificultad al comienzo.
+- **Dificultad que se pueda seguir:** tiene que costar, pero alguien atento debe lograrlo. Memoria: un poco más simple que el mapache versión 2. Pisar: la velocidad del extremo de `juegos/karting3` es el techo. Decir la dificultad al comienzo.
 - **Aire entre los elementos** (pedido repetido en autos, pingüinos y pies): nada apretado; elementos algo más chicos y con espacio para moverse, sin que cueste verlos en el teléfono.
 - **Los cambios de escenario se ven venir:** el túnel, la caverna o la tormenta aparecen a lo lejos y se llega a ellos; nunca un salto de golpe.
 - **Velocidad real:** en carreras y pisar, avanza la persona por el mundo; los bloques están quietos en la pista y no caen hacia la cámara.
 - **Una sola pregunta de respuesta, al final.** Sin pausas en la mitad para preguntar.
-- **El cierre no se alarga ni se atropella:** desde la respuesta hasta el final, frases cortas y con ritmo. Las frases de cierre no se repiten entre videos (`engine/frases.mjs`).
+- **El cierre no se alarga ni se atropella:** desde la respuesta hasta el final, frases cortas y con ritmo. Las frases de cierre no se repiten entre videos (`motor/comun/frases.mjs`).
 - La música suena desde el primer segundo; puede partir suave y crecer. En los de pisar, variar los pasos (no siempre izquierda y derecha) e incluir pisadas que se mantienen.
 - Relojes y contadores: centrados y discretos, nunca encima del juego.
 
 ## Puesta en escena (tan importante como el juego)
-La calidad tiene que superar a la de los demás canales. Un juego correcto con una escena plana NO está listo ni para mostrarlo como muestra. Antes de enseñar cualquier imagen, comparar con `engine/letras`, `engine/pinguinos` y `engine/mapache` y cumplir todo esto:
+La calidad tiene que superar a la de los demás canales. Un juego correcto con una escena plana NO está listo ni para mostrarlo como muestra. Antes de enseñar cualquier imagen, comparar con `juegos/letras`, `juegos/pinguinos` y `juegos/mapache` y cumplir todo esto:
 - **Cada juego es un mundo propio:** estética distinta en cada uno, pensada para ese juego. No repetir la del anterior.
 - **Sello del canal en todos:** pocos elementos pequeños que siempre son iguales (logo, contador y otros detalles), para que se reconozca Nejo Shorts en cualquier mundo.
 - **Nada infantil:** elegante, con proporciones creíbles y luz de película. Descartado: juguetes, plastilina, papel recortado, madera pintada y mundos de cuento. El mapache se aceptó porque ya estaba hecho, pero su estética también resultó infantil.
@@ -75,7 +75,7 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 - **Los momentos grandes tienen peso:** se preparan (temblor, silencio), golpean y dejan consecuencia. La voz ahí va con emoción de verdad, nunca plana.
 - **Las 5 de la captura (pedido de la persona, domingo 27), en cada plano de los próximos videos:** (1) empieza con la acción ya en marcha; (2) siempre algo cerca, algo en medio y algo al fondo; (3) que se note el material: huellas, rayas, vetas, escarcha, óxido o reflejos (sin caer en la plastilina ni en lo infantil); (4) la cámara nunca se queda quieta del todo: mientras la persona juega, un movimiento lento y mínimo que no estorbe; (5) la luz cuenta la hora y el lugar, con una fuente que se vea (un faro, una ventana, la luna).
 - **Nada flota ni viaja pegado a la cámara (pedido de la persona, domingo 27):** cada elemento queda fijo en el mundo y se acerca con él (salvo cielo, sol y lluvia). Si hay muchos elementos, reducir la cantidad, no el nivel de detalle.
-- **Nada titila a velocidad (pedido de la persona, lunes 28):** lo que pasa rápido no lleva franjas ni manchas finas muy contrastadas (nieve sobre ramas, roca punteada, ladrillos chicos). Pocos elementos, grandes y con degradados suaves; el desenfoque de movimiento de `engine/karting3/post.mjs`. Medirlo en tres cuadros seguidos antes de mostrar.
+- **Nada titila a velocidad (pedido de la persona, lunes 28):** lo que pasa rápido no lleva franjas ni manchas finas muy contrastadas (nieve sobre ramas, roca punteada, ladrillos chicos). Pocos elementos, grandes y con degradados suaves; el desenfoque de movimiento de `motor/comun/acabado-velocidad.mjs`. Medirlo en tres cuadros seguidos antes de mostrar.
 - **Sacudidas de cámara muy suaves (pedido de la persona, lunes 28):** al pisar o cambiar de nivel se notan, pero apenas: nunca toscas. Cada golpe entra y sale con curva.
 - **El espectáculo nunca tapa el juego:** al buscar o memorizar, todo se lee limpio.
 
@@ -85,7 +85,7 @@ Achird (Gemini TTS), natural y de corrido, sin pausas dentro de la frase y con p
 
 ## Técnica
 - La grabación final de un video debe tardar como máximo cerca de 1 hora. Medir los ms por cuadro en la muestra; si se pasa, aligerar la escena (pelo, sombras) sin que se note ANTES de mostrarla. Dar tiempos medidos, no supuestos.
-- El video final se graba SIEMPRE por partes que se van guardando: `JUEGO=x node engine/render.mjs trozos`. Si algo se corta, se repite el mismo comando y sigue donde iba, sin perder lo ya grabado.
+- El video final se graba SIEMPRE por partes que se van guardando: `JUEGO=x node motor/render.mjs trozos`. Si algo se corta, se repite el mismo comando y sigue donde iba, sin perder lo ya grabado.
 - Comandos rápidos en primer plano; los renders largos, en segundo plano. Un solo render a la vez: comparten archivos temporales en `out/`.
 - `out/`, `.voz/` y `puente.local.json` no están en git: se pierden con la sesión. Lo terminado se guarda en Drive y lo reutilizable, en el repositorio.
 - El repositorio es PÚBLICO: nunca subir claves, correos, identificadores de cuentas ni estadísticas. Eso va en el documento privado de Drive "Nejo Shorts - datos privados".
