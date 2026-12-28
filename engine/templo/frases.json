@@ -1,8 +1,8 @@
-{"prefijo": "templo", "frases": [
-["pregunta", "¿Tu memoria te salvaría la vida?", "Pregunta directa a los ojos, en voz baja e intensa, como quien está al borde de un precipicio y te desafía. Peligro e intriga. Marca 'memoria' y deja caer 'la vida' con peso. De corrido, sin apuro."],
-["pregunta2", "¿Tu memoria te salvaría la vida?", "Desafiante y con adrenalina, media sonrisa de aventurero, como retando a alguien que se cree muy bueno. Marca 'te salvaría la vida'. De corrido, ágil."],
-["explica", "Memoriza las piedras que se iluminan, porque las demás... se caen.", "Cómplice y claro, como un guía de expedición que ya cruzó y te da el único consejo que importa. Marca 'iluminan'. Antes de 'se caen' una pausa mínima, y lo dice más grave, con mala cara."],
-["error", "Un error, y caes al vacío.", "Grave, casi susurrado, con suspenso de verdad. 'Un error' seco; 'caes al vacío' lento, como mirando hacia abajo y sintiendo vértigo."],
-["listo", "Listo... ¡ya!", "'Listo' contenido, aguantando la respiración, medio segundo de espera, y '¡ya!' como una orden explosiva."],
-["cruza", "¡Ahora cruza!", "Urgente y decidido, animando a alguien a dar el primer salto. Marca 'cruza'. Breve."]
+{"prefijo": "templo2", "frases": [
+["gancho", "Acabas de morir en el segundo uno... y si no memorizas estas cinco piedras, vas a volver a caer.", "Voz grave, seria y amenazante, muy cerca del oído. 'Acabas de morir en el segundo uno' seco, como una sentencia. Luego acelera un poco, con urgencia real; marca 'cinco piedras'. 'Vas a volver a caer' baja el tono, como una advertencia que asusta. De corrido."],
+["gancho2", "Acabas de morir en el segundo uno... y si no memorizas estas cinco piedras, vas a volver a caer.", "Intenso y desafiante, con adrenalina, como si le hablaras a alguien que acaba de revivir. Ritmo ágil. 'Vas a volver a caer' como un reto."],
+["giro", "El templo despertó. Y ahora son tres caminos.", "Susurro alarmado que crece: 'El templo despertó' con miedo de verdad; 'ahora son tres caminos' con urgencia. De corrido."],
+["cuidado", "¡Cuidado!", "Grito de alarma, explosivo y corto."],
+["ultima", "Una última pregunta: ¿cuántas veces pisaste el centro?", "Calmado y malicioso, como un guardián que te tiende una trampa cuando creías haber ganado. Lento en 'una última pregunta', marca 'el centro'."],
+["comenta", "Comenta en qué fila caíste.", "Pícaro y desafiante, casi sonriendo, seguro de que la persona falló. Marca 'qué fila'. Breve."]
 ]}

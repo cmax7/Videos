@@ -1,7 +1,7 @@
-"""Sonido del templo: orquesta baja y tensa, agua, fuego, derrumbes y voz. Cada lado tiene su nota (izquierda re, derecha la), para que el oido tambien ayude a memorizar.
+"""Sonido del templo: orquesta baja y tensa, agua, fuego, derrumbes y voz. Cada lado tiene su nota (izquierda re, centro fa, derecha la), para que el oido tambien ayude a memorizar.
 Uso: python3 engine/templo/audio.py out/templo.wav   (necesita fluidsynth, musescore-general-soundfont y mido)"""
 import json,os,subprocess,sys,glob,numpy as np,scipy.signal as sg,scipy.io.wavfile as wf,mido
-A=os.path.dirname(os.path.abspath(__file__)); q=json.loads(subprocess.check_output(['node','--input-type=module','-e',f"import*as p from '{A}/plan.mjs';console.log(JSON.stringify({{...p,pre:p.P1.map((_,i)=>p.PRENDE(i)),rev:p.P1.map((_,i)=>p.REV(i)),pre0:p.PRENDE(0)}}))"]))
+A=os.path.dirname(os.path.abspath(__file__)); q=json.loads(subprocess.check_output(['node','--input-type=module','-e',f"import*as p from '{A}/plan.mjs';const N=[0,1,2,3,4],B=[0,1,2,3,4,5];console.log(JSON.stringify({{...p,pre:N.map(p.PRENDE),rev:N.map(p.REV),pre2:B.map(p.PRENDE2),rev2:B.map(p.REV2)}}))"]))
 R=48000; D=q['DUR']; N=int(D*R); rng=np.random.default_rng(11); M=np.zeros((N+4*R,2)); F=M.copy(); L=M.copy(); T=lambda d:np.arange(int(d*R))/R; P=lambda m:440*2**((m-69)/12)
 def put(b,x,t,g=1,pan=0): i=int(max(0,t)*R); pan=max(-.9,min(.9,pan)); x=np.stack([x*np.sqrt(1-pan),x*np.sqrt(1+pan)],1) if x.ndim==1 else x; x=x[:len(b)-i]; b[i:i+len(x)]+=x*g
 def ru(d,a,b): x=sg.sosfilt(sg.butter(2,[a/(R/2),b/(R/2)],'band',output='sos'),rng.normal(size=int(d*R))); return x/abs(x).max()
@@ -17,28 +17,43 @@ def rocas(d,n,g=1):   # cascada de golpes irregulares que cae y se aleja
 # ---- orquesta (grabada de verdad, por partes): re menor, muy baja mientras se memoriza
 SF=next(f for f in ('/usr/share/sounds/sf3/MuseScore_General_Full.sf3','/usr/share/sounds/sf3/MuseScore_General.sf3') if os.path.exists(f)); EV=[]; PR={0:48,1:44,2:116,3:108,4:77,5:52,6:58,7:43}
 def nota(c,m,t,d,v): EV.append((t,1,c,m,v)); EV.append((t+d,0,c,m,0))
-YA,AP,LL,OJ=q['YA'],q['APAGA'],q['LLEGA'],q['OJOS']; PI,QU,FR,VU,SE=q['PISA'],q['QUIEBRA'],q['FRENA'],q['VUELTA'],q['SECAEN']; RV=q['rev']
-for m in(38,50,57,62): nota(6,m,0,.26,104); nota(0,m,0,.30,96)            # salto: golpe de orquesta en el cuadro uno
-nota(2,36,0,.4,120); nota(2,31,PI,.5,127); [nota(6,m,PI,.16,112) for m in(38,44,50)]
-for i in range(16): t=QU+i*(FR-QU)/16; nota(1,62+i,t,.12,70+3*i); nota(1,56+i,t,.12,64+3*i)   # cuerdas que se disparan mientras caes
-for m in(56,61,62,67): nota(5,m,QU+.1,FR-QU-.1,96)
-for m in(38,45): nota(0,m,VU+.05,2.5,66)
-nota(4,74,VU+.25,.35,58); nota(4,77,VU+.62,.35,60); nota(4,81,VU+1.0,1.0,64); nota(1,50,VU+.1,2.3,56); nota(1,57,VU+.1,2.3,52)
-for m in(38,44,50): nota(1,m,SE,1.0,82); nota(6,m,SE,.5,84)              # la columna cae
-for i in range(4): nota(2,43,YA-.62+i*.155,.12,56+14*i)
-nota(2,43,YA,.6,116); nota(2,36,YA,.8,120); [nota(0,m,YA,.5,88) for m in(38,50,57)]
-for m in(38,45): nota(0,m,q['pre'][0]-.1,AP-q['pre'][0]+.1,56)         # memorizar: casi silencio
+AP,AP2=q['APAGA'],q['APAGA2']; PI,QU,FR,VU=q['PISA'],q['QUIEBRA'],q['FRENA'],q['VUELTA']; RV,RV2=q['rev'],q['rev2']; DE,OJ,AB,RO,TR_,FI,ID,FL=q['DESP'],q['OJOS'],q['ABRE'],q['ROCA'],q['TRAMPA'],q['FIN'],q['IDOLO'],q['FLASH']
+def acorde(c,ms,t,d,v): [nota(c,m,t,d,v) for m in ms]
+# caida
+acorde(6,(38,50,57,62),0,.26,104); acorde(0,(38,50,57,62),0,.30,96); nota(2,36,0,.4,120); nota(2,31,PI,.5,127); acorde(6,(38,44,50),PI,.12,112)
+for i in range(14): t=QU+i*(FR-QU)/14; nota(1,62+i,t,.12,70+3*i); nota(1,56+i,t,.12,64+3*i)
+acorde(5,(56,61,62,67),QU+.1,FR-QU-.1,96)
+# despues de volver: tension baja y un latido de tambor
+acorde(0,(38,45),VU+.05,2.7,62); acorde(1,(50,57),VU+.1,2.6,50); nota(4,74,VU+.3,.35,50); nota(4,77,VU+.7,.35,52); nota(4,76,VU+1.1,1.1,56); acorde(1,(56,62),4.1,.9,60); nota(2,31,4.55,.5,90)
+acorde(0,(38,45),q['pre'][0]-.1,AP-q['pre'][0]+.1,56); [nota(2,36,q['pre'][0]+i*.96,.2,40+5*i) for i in range(5)]
 nota(5,62,AP+.1,1.2,52); nota(2,36,AP+.02,.4,96)
-bor=[AP+.25]+RV                                                                    # cruce: cuatro pulsos por fila, cada fila mas corta y mas fuerte
-for f in range(5):
-    a,b=bor[f],bor[f+1]; be=(b-a)/4
-    for k in range(4):
-        t=a+k*be; nota(2,36 if k%2==0 else 43,t,.2,(66 if k%2==0 else 48)+7*f)
-        for e in(0,.5): nota(7,[38,38,41,43,45][f],t+e*be,be*.4,58+7*f); nota(1,[50,52,53,55,57][f],t+e*be,be*.45,46+7*f); f>1 and nota(1,[50,52,53,55,57][f]+12,t+e*be,be*.45,36+7*f)
-for i,r in enumerate(RV): [nota(0,m+[0,3,5,7,12][i],r,1.1,64+7*i) for m in(50,57)]; nota(2,31,r,.5,100+5*i); i>2 and [nota(6,m,r,.45,70+6*i) for m in(38,50+i)]
-for m in(50,57,62,65,69): nota(0,m,LL,.6,86); nota(6,m-12,LL,.4,80)
-for m in(26,38,44,50): nota(6,m,OJ,1.6,88); nota(1,m+12,OJ,1.7,74)
-nota(2,31,OJ,.8,124); nota(5,56,OJ,1.6,80); nota(5,62,OJ,1.6,80)
+def cruce(ini,R_,base,n8,v0,dv):   # cuatro pulsos por fila; cada fila sube y aprieta
+    bor=[ini]+R_
+    for f in range(len(R_)):
+        x,y=bor[f],bor[f+1]; np_=4; be=(y-x)/np_
+        for k in range(np_):
+            t=x+k*be; nota(2,36 if k%2==0 else 43,t,.2,min(120,(v0 if k%2==0 else v0-16)+dv*f)); n8>2 and nota(2,43,t+be*.5,.12,min(110,v0-22+dv*f))
+            for e in range(n8): t2=t+e*be/n8; nota(7,base[f]-12,t2,be/n8*.8,min(112,v0-8+dv*f)); nota(1,base[f],t2,be/n8*.9,min(105,v0-20+dv*f)); (f>1 or n8>2) and nota(1,base[f]+12,t2,be/n8*.9,min(100,v0-30+dv*f))
+    for i,r in enumerate(R_): acorde(0,(base[i],base[i]+7),r,1.0,min(112,v0+dv*i)); nota(2,31,r,.5,min(127,v0+36+4*i)); i>1 and acorde(6,(38,base[i]),r,.4,min(110,v0+4+5*i))
+cruce(AP+.3,RV,[50,52,53,55,57],2,64,7)
+# giro: el templo despierta
+acorde(6,(26,38,44,50),DE,.9,104); nota(2,31,DE,.8,127); acorde(1,(56,57,62,63),DE+.1,1.1,92); acorde(6,(38,44,51,56),OJ,.7,112); nota(2,36,OJ,.5,122)
+acorde(5,(50,56,62),AB,2.0,96); acorde(6,(26,33,38,45),AB,1.6,104); nota(2,31,AB,.9,127); [nota(2,43,AB+.3+i*.17,.12,60+5*i) for i in range(10)]; acorde(0,(38,45,53,57),AB+.1,1.9,86)
+# memorizar 2: mas inquieto
+n=int((AP2-23.4)/.24)
+for k in range(n): t=23.4+k*.24; nota(7,38 if k%8<6 else 39,t,.18,54+(k%4==0)*14); k%4==0 and nota(2,36,t,.15,58)
+acorde(1,(50,56),23.4,AP2-23.4,46); nota(2,36,AP2,.4,110)
+cruce(AP2+.35,RV2,[50,51,53,56,57,59],3,74,6)
+acorde(6,(32,38,44),RO,.7,120); nota(2,31,RO,.9,127); acorde(5,(56,62,68),RO,.9,100)
+# falsa victoria y trampa
+acorde(0,(50,57,62,66,69),RV2[-1]+.75,1.15,92); acorde(5,(62,66,69),RV2[-1]+.75,1.1,86); acorde(6,(50,57,62),RV2[-1]+.75,.9,84)
+acorde(6,(26,38,44),TR_,.9,116); nota(2,31,TR_,.8,127); acorde(1,(61,62),TR_+.3,FI-TR_-.35,58); acorde(7,(26,),TR_+.4,FI-TR_-.45,74)
+for k in range(9): t=41.0+k*.5; nota(2,36,t,.2,54+6*k); k>4 and nota(2,43,t+.25,.15,50+7*k)
+for i in range(12): nota(1,56+i,FI-1.0+i/12,.1,50+5*i)
+# el idolo
+nota(2,31,FI,.9,127); acorde(0,(38,50,57,62,66),FI,.8,110); acorde(6,(38,50,57,62),FI,.6,108); acorde(0,(43,55,59,62,67),FI+.72,.6,104)
+acorde(0,(38,50,57,62,66,69),ID,2.0,110); acorde(5,(62,66,69,74),ID,2.0,104); acorde(6,(38,50,57,62,66),ID,1.4,108); nota(2,36,ID,.8,120); [nota(3,m,ID+.08*i,.6,90) for i,m in enumerate((74,78,81,86,90))]
+for i in range(8): nota(2,43,FL-.1+i*.06,.08,60+8*i)
 mf=mido.MidiFile(ticks_per_beat=480); tr=mido.MidiTrack(); mf.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo',tempo=500000))
 for c,p in PR.items(): tr.append(mido.Message('program_change',channel=c,program=p)); tr.append(mido.Message('control_change',channel=c,control=91,value=90))
 u=0
@@ -47,7 +62,7 @@ mf.save('/tmp/templo.mid'); subprocess.run(['fluidsynth','-ni','-q','-g','.8','-
 _,o=wf.read('/tmp/templo.wav'); o=o.astype(float)/32768; o=o[:len(M)]; M[:len(o)]+=o/np.sqrt((o[abs(o).max(1)>.01]**2).mean())*.075
 # ---- lugar: agua lejana, viento de caverna y fuego
 t=np.arange(N)/R; w=ru(D,120,900)[:N]*(.6+.4*np.sin(t*.8)); F[:N]+=np.stack([w,np.roll(w,900)],1)*.075; w=ru(D,2500,7000)[:N]; F[:N]+=np.stack([w,np.roll(w,-1500)],1)*.012
-for _ in range(120): put(F,ru(.03,900,6000)*np.exp(-T(.03)*150),rng.random()*(D-.2),.05*rng.random(),rng.choice([-.6,.6]))
+for _ in range(210): put(F,ru(.03,900,6000)*np.exp(-T(.03)*150),rng.random()*(D-.2),.05*rng.random(),rng.choice([-.6,.6]))
 def derrumbe(t0,g,pan,n=38):
     put(F,ru(.16,700,8000)*np.exp(-T(.16)*28),t0,.42*g,pan); put(F,golpe_piedra(.3,85),t0+.02,.8*g,pan); put(F,eco(rocas(1.1,n),1.8,.4),t0+.10,.36*g,pan); put(F,ru(1.5,45,320)*np.exp(-T(1.5)*2.6),t0+.05,.55*g,pan)
 # salto, pisada en falso, caida y retroceso
@@ -56,23 +71,29 @@ put(F,aire(.36,300,5000),0,.40); put(F,bum(44,.8,6),PI,1.1); put(F,golpe_piedra(
 derrumbe(QU,1.5,-.2,60); d=FR-QU; t=T(d); put(F,ru(d,250,2200)*(t/d)**1.6,QU,1.0); put(F,ru(d,2000,9000)*(t/d)**2.4,QU,.5); put(F,np.sin(2*np.pi*np.cumsum(880*np.exp(-t*1.05))/R)*np.minimum(1,t*6)*.5,QU,.10); [put(F,bum(46,.2,14),QU+.2+i*.27,.6) for i in range(4)]
 F=f0; h_=G[:int(FR*R)].copy(); k=int(.02*R); h_[-k:]*=np.linspace(1,0,k)[:,None]; F[:len(h_)]+=h_
 d=VU-FR-.05; rev=sg.resample(h_[::-1],int(d*R)); rev*=np.linspace(.5,1,len(rev))[:,None]; put(F,rev,FR+.05,.62); t=T(d); put(F,np.sin(2*np.pi*np.cumsum(260+1500*(t/d)**2)/R)*np.sin(np.pi*t/d),FR+.05,.09); put(F,camp(50,.5,8),FR,.25); put(F,golpe_piedra(.2,80),VU+.02,.6); put(F,camp(74,1.4,3),VU+.02,.12)
-for i in range(5): put(F,camp(74+[0,3,5,7,12][i],1.2,3.6),q['BRILLAN']+i*.08,.085,(-1)**i*.4)
-derrumbe(SE,1.5,-.45,60)
-for x in(5.66,5.98): put(F,bum(48,.3,11),x,.6); put(F,bum(44,.3,11),x+.13,.4)
-put(F,bum(40,1.2,4),YA,.95); put(F,ru(.5,500,6000)*np.exp(-T(.5)*8),YA,.22)
-NOT={0:62,1:69}
-def luz(i,t0,g):   # izquierda re, derecha la: la misma nota al memorizar y al cruzar
-    k=q['P1'][i]; pa=-.55 if k==0 else .55; m=NOT[k]; put(F,eco(camp(m,1.8,2.6)+.5*camp(m+12,1.8,3.6),1.6,.25),t0,.20*g,pa); put(F,golpe_piedra(.12,120),t0,.22*g,pa)
-for i,p in enumerate(q['pre']): luz(i,p,1.15)
-put(F,aire(.55,200,2400),AP-.18,.42); put(F,bum(46,.8,6),AP,.45)
-for i,r in enumerate(q['rev']):
-    k=q['P1'][i]; derrumbe(r,1.15+.06*i,.5 if k==0 else -.5); luz(i,r+.02,1.25)
-    for e in(.62,.31): put(F,bum(50,.2,15),r-e,.36+.05*i); put(F,bum(46,.2,15),r-e+.12,.24+.04*i)   # latido antes de decidir
-    s=r+q['SALTO'][0]; put(F,aire(.44,350,3600),s,.24); put(F,golpe_piedra(.16,95),r+q['SALTO'][1]-.02,.55); put(F,bum(56,.4,10),r+q['SALTO'][1]-.02,.5)
-put(F,aire(.55,350,3200),LL-.42,.26); put(F,golpe_piedra(.2,80),LL+.18,.7); put(F,aire(.6,250,1800),LL+.25,.22)
-put(F,bum(34,1.6,2.2),OJ,.62); t=T(1.6); put(F,ru(1.6,35,260)*np.minimum(1,t*3),OJ,.42); put(F,eco(rocas(1.4,30),1.0,.3),OJ+.1,.20); put(F,ru(.5,700,5000)*np.exp(-T(.5)*7),OJ,.28)
+NOT={0:62,1:65,2:69}; PAN={0:-.55,1:0,2:.55}
+def luz(k,t0,g): m=NOT[k]; put(F,eco(camp(m,1.8,2.6)+.5*camp(m+12,1.8,3.6),1.6,.25),t0,.20*g,PAN[k]); put(F,golpe_piedra(.12,120),t0,.22*g,PAN[k])   # la misma nota al memorizar y al cruzar
+def apagon(t0): put(F,aire(.55,200,2400),t0-.18,.42); put(F,bum(46,.8,6),t0,.5)
+def salto(r): put(F,aire(.46,350,3600),r+q['SALTO'][0],.24); put(F,golpe_piedra(.16,95),r+q['SALTO'][1]-.02,.55); put(F,bum(56,.4,10),r+q['SALTO'][1]-.02,.5)
+def latido(r,e,g): [(put(F,bum(50,.2,15),r-x,.36*g),put(F,bum(46,.2,15),r-x+.12,.24*g)) for x in e]
+def temblor(t0,d,g): t=T(d); x=ru(d,32,240)*np.minimum(1,t*5)*np.minimum(1,(d-t)*3)*(.75+.25*np.sin(t*23)); put(F,x,t0,g); put(F,eco(rocas(d,int(26*d))[:int(d*R)],1.0,.3),t0+.05,.16*g/.5)
+for i,p in enumerate(q['pre']): luz(2*q['P1'][i],p,1.15)
+apagon(AP); [latido(x,(0,),.9+.15*i) for i,x in enumerate((8.45,8.95,9.4))]
+for i,r in enumerate(RV): k=2*q['P1'][i]; derrumbe(r,1.15+.06*i,.5 if k==0 else -.5); luz(k,r+.02,1.25); latido(r,(.8,.4),1+.1*i); salto(r)
+temblor(DE,3.6,.62); put(F,bum(34,1.6,2.4),DE,.8); put(F,aire(.4,300,4000),DE+.05,.3); put(F,ru(.5,700,6000)*np.exp(-T(.5)*7),OJ,.30); t=T(.9); put(F,np.sin(2*np.pi*np.cumsum(70+190*np.exp(-t*3))/R)*np.exp(-t*3),OJ,.35)
+put(F,bum(36,1.8,2.2),AB,.9); derrumbe(AB,1.5,0,70); derrumbe(AB+.7,1.0,.4,50); t=T(1.5); put(F,ru(1.5,70,700)*np.sin(np.pi*t/1.5)*(1+.5*np.sign(np.sin(2*np.pi*13*t))),AB+.1,.35)   # la piedra que se arrastra al abrirse
+[put(F,golpe_piedra(.2,75+8*i),AB+.35+.10*i+.80,.40) for i in range(6)]
+for i,p in enumerate(q['pre2']): luz(q['P2'][i],p,1.15)
+temblor(24.0,3.4,.16); apagon(AP2); [latido(x,(0,),1+.15*i) for i,x in enumerate((26.75,27.1,27.4))]; [put(F,golpe_piedra(.10,300),28.0+.27*i,.5) for i in range(3)]
+for i,r in enumerate(RV2): k=q['P2'][i]; derrumbe(r,1.15+.05*i,0,46); luz(k,r+.02,1.25); latido(r,(.6,.3),1.1+.1*i); salto(r)
+t=T(.8); put(F,np.sin(2*np.pi*np.cumsum(900*np.exp(-t*1.6))/R)*(t/.8)**1.5,RO-.8,.10); put(F,ru(.8,200,2500)*(t/.8)**2,RO-.8,.35); derrumbe(RO,1.9,0,80); put(F,bum(34,1.4,3),RO,1.0); put(F,ru(1.2,200,3000)*np.exp(-T(1.2)*3),RO,.4)
+temblor(TR_,1.1,.5); [put(F,golpe_piedra(.2,80+10*i),TR_+.62+.08*i,.55,(-.4,0,.4)[i]) for i in range(3)]; put(F,camp(56,1.6,2.4),TR_+.3,.12)
+for k in range(9): latido(41.2+k*(.47-.012*k),(0,),.9+.12*k)
+derrumbe(FI,1.6,-.5,50); derrumbe(FI,1.4,.5,50); luz(1,FI+.02,1.7); salto(FI); put(F,aire(.6,350,3200),FI+.72,.26); put(F,golpe_piedra(.2,80),FI+1.32,.5)
+[put(F,camp(m,2.2,1.8),ID+.06*i,.12,(-1)**i*.4) for i,m in enumerate((74,78,81,86,90))]; t=T(1.0); put(F,ru(1.0,400,7000)*(t/1.0)**2,FL-.5,.34)
 for n_,s in q['VOZ']:
     r,x=wf.read(f'{A}/../../voces/Achird/templo-{n_}.wav'); x=sg.resample_poly(x.astype(float)/32768,R//r,1); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.19; k=int(.012*R); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); put(L,np.tanh(x*1.15),s); print(n_,round(s,2),round(s+len(x)/R,2))
-M,F,L=M[:N],F[:N],L[:N]; e=sg.sosfiltfilt(sg.butter(1,6/(R/2),output='sos'),abs(L[:,0])); du=(1-.60*np.clip(e/.05,0,1))[:,None]; b=M*1.0*du+F*.85*(1-.55*(1-du)/.60)
+M,F,L=M[:N],F[:N],L[:N]; k=int(.05*R); M[-k:]*=np.linspace(1,0,k)[:,None]; F[-k:]*=np.linspace(1,0,k)[:,None]
+e=sg.sosfiltfilt(sg.butter(1,6/(R/2),output='sos'),abs(L[:,0])); du=(1-.60*np.clip(e/.05,0,1))[:,None]; b=M*1.0*du+F*.85*(1-.55*(1-du)/.60)
 rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); v=e>.05; print('voz sobre el resto:',round(rms(L[v])-rms(b[v]),1),'dB; musica',round(rms(M),1),'efectos',round(rms(F),1))
 x=np.tanh((b+L)*1.15); x*=.84/abs(x).max(); wf.write(sys.argv[1],R,(x*32767).astype('i2'))
