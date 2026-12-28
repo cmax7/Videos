@@ -1,4 +1,4 @@
-"""Audio completo del karting 3: la cancion (cancion.py) mas la voz, el viento de los cruces, los llamados del cierre y los fuegos artificiales. python3 engine/karting3/audio.py out/karting-03.wav"""
+"""Audio completo del karting 3: la cancion (cancion.py) mas la voz, el aire de la montana, los llamados del cierre y los fuegos artificiales. python3 engine/karting3/audio.py out/karting-03.wav"""
 import json, os, subprocess, sys, numpy as np, scipy.io.wavfile as wf, scipy.signal as sg
 A = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(A, '..', '..'); M = os.path.join(R, 'out', 'montana.wav'); SR = 44100; rnd = np.random.default_rng(3)
 if not os.path.exists(M) or os.path.getmtime(M) < os.path.getmtime(os.path.join(A, 'cancion.py')): subprocess.run([sys.executable, os.path.join(A, 'cancion.py'), M], check=True, stdout=subprocess.DEVNULL)
@@ -14,19 +14,18 @@ def frase(n):   # "listo" y "ya" son los del karting 2, que ya estaban aprobados
     return np.tanh(x / np.sqrt((x[abs(x) > .05 * abs(x).max()] ** 2).mean()) * .20 * 1.05)
 fin = 0; dicho = []
 for n, t in P['voces']:
-    x = frase(n); i = int(t * SR); print(f'{n:9s} {t:6.2f} - {t + len(x) / SR:6.2f}', '' if t >= fin - .01 else f'<- SE PISA {fin - t:.2f}', '' if t + len(x) / SR <= D else '<- SE CORTA'); fin = t + len(x) / SR; x = x[:N - i] * {'ya': 1.35, 'dificil': 1.12, 'extremo': 1.15, 'cruza': 1.15}.get(n, 1); voz[i:i + len(x)] += x; dicho.append((n, i, i + len(x)))
+    x = frase(n); i = int(t * SR); print(f'{n:9s} {t:6.2f} - {t + len(x) / SR:6.2f}', '' if t >= fin - .01 else f'<- SE PISA {fin - t:.2f}', '' if t + len(x) / SR <= D else '<- SE CORTA'); fin = t + len(x) / SR; x = x[:N - i] * {'ya': 1.35, 'dificil': 1.12, 'extremo': 1.2}.get(n, 1); voz[i:i + len(x)] += x; dicho.append((n, i, i + len(x)))
 def put(x, t, g=1., pan=0.):
     i = int(t * SR); x = x[:max(0, N - i)]; a = (pan + 1) * np.pi / 4; fx[i:i + len(x)] += g * (x[:, None] * [np.cos(a), np.sin(a)] * 1.414)
 tono = lambda f, d, k: np.sin(2 * np.pi * f * tt(d)) * np.exp(-tt(d) * k); soplo = lambda d, a, b: (lambda x: fl(rnd.standard_normal(len(x)), [a, b], 'band') * np.sin(np.pi * x / d) ** 2)(tt(d))
 C = {c['vis']: c['a'] for c in P['cues'] if c.get('vis')}; s = C['compartir']; put(soplo(.35, 700, 4000), s + .48, .35); [put(tono(f, .3, 12), s + .92 + .06 * i, .12) for i, f in enumerate((1320, 1580, 1980))]
 s = C['escribir']; [put(tono(2600, .03, 160), s + .25 + .055 * i, .10, .1) for i in range(10)]; put(tono(1760, .35, 11), s + .95, .14); s = C['seguir']; put(tono(2100, .12, 30), s + .79, .2); put(tono(2800, .3, 12), s + .86, .14)
-for c in P['cruces']: put(soplo(.8, 300, 5200), c, .55, -.5); put(soplo(.7, 500, 7000), c + .12, .45, .5)   # los carriles se cruzan
 for c in (P['partes'][1], P['salida']): put(soplo(1.1, 90, 1400), c - .55, .8)   # el aire al entrar y salir de la montana
 for b in range(10):   # fuegos artificiales: lejanos, por debajo de la voz
     t = P['salida'] + .12 + b * .40; x = tt(1.1); y = np.sin(2 * np.pi * np.cumsum(46 + 60 * np.exp(-x * 18)) / SR) * np.exp(-x * 5.5) + .35 * fl(rnd.standard_normal(len(x)), 1400) * np.exp(-x * 7); y[int(.35 * SR):] += .10 * (fl(rnd.standard_normal(len(x)), 3500, 'high') * (rnd.random(len(x)) > .985) * np.exp(-x * 3) * 6)[int(.35 * SR):]; put(y, t, .16 if b < 2 else .09, .6 * (-1) ** b)
 ir = rnd.standard_normal(int(.5 * SR)) * np.exp(-tt(.5) * 11); ir = fl(fl(ir, 5000), 400, 'high'); ir /= np.sqrt((ir ** 2).sum()); v = voz + .05 * sg.oaconvolve(voz, ir)[:N]
 mus = mus / np.abs(mus).max(); q = lambda x: fl(fl(x, 300, 'high'), 4000); act = sg.sosfiltfilt(so(4, 'low', 1), np.convolve(abs(voz) > .02, np.ones(3000) / 3000, 'same')).clip(0, 1); g = np.ones(N)
-base = mus * .92; V = q(v); Mm = q(base.mean(1)); meta = {'dificil': 8, 'extremo': 8, 'cruza': 9, 'ya': 2.5}
+base = mus * .92; V = q(v); Mm = q(base.mean(1)); meta = {'dificil': 8, 'extremo': 8, 'ya': 2.5}
 for n, i, j in dicho:   # la musica baja solo lo necesario para que cada frase quede clara
     d = 20 * np.log10(np.sqrt((V[i:j] ** 2).mean()) / np.sqrt((Mm[i:j] ** 2).mean() + 1e-12)); falta = float(np.clip(meta.get(n, 11) - d, 0, 11)); m = np.zeros(N); m[max(0, i - 1800):min(N, j + 1800)] = 1; g *= 10 ** (-falta * sg.sosfiltfilt(so(5, 'low', 1), m).clip(0, 1) / 20); print(f'{n:9s} voz sobre musica {d:5.1f} dB, musica baja {falta:.1f}')
 mx = base * g[:, None] + fx * .8 + v[:, None]; mx = fl(mx, 30, 'high'); mx = np.tanh(mx * 1.02); mx *= .75 / np.abs(mx).max(); f = int(.008 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16)); print('listo', round(D, 2))

@@ -3,7 +3,7 @@ La melodia es la original: ocho compases (cuatro en si menor y cuatro en fa sost
 import sys, hashlib, json, functools, os, subprocess, tempfile, mido,  numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
 SR = 44100; BPM = 138; B = 60 / BPM; S = B / 4; rnd = np.random.default_rng(4); hz = lambda m: 440 * 2 ** ((m - 69) / 12); tt = lambda d: np.arange(int(d * SR)) / SR
 filt = lambda x, f, k='low', o=2: sg.sosfilt(sg.butter(o, f, k, fs=SR, output='sos'), x, axis=0)
-TEMPO = [138] * 12 + [150] * 9 + [164] * 15 + [138] * 5; CB = np.concatenate([[0], np.cumsum([240 / b for b in TEMPO])]); COM = len(TEMPO); N = int(round(CB[COM] * SR)); bus = {k: np.zeros((N, 2)) for k in ('bat', 'bajo', 'cue', 'fx', 'epi')}
+TEMPO = [138] * 12 + [150] * 9 + [164] * 14 + [138] * 5; CB = np.concatenate([[0], np.cumsum([240 / b for b in TEMPO])]); COM = len(TEMPO); N = int(round(CB[COM] * SR)); bus = {k: np.zeros((N, 2)) for k in ('bat', 'bajo', 'cue', 'fx', 'epi')}
 ORQ = []   # lo que toca la orquesta grabada (MuseScore General, licencia MIT/CC0): instrumento, tiempo, duracion, nota, fuerza
 def put(b, x, t, g=1., pan=0.):
     if isinstance(x, tuple): k, m, d = x; ORQ.append((k, t, d, m, g * (2.6 if k in ('coro', 'bronce') else 1.6))); x = {'coro': coro_s, 'bronce': bronce_s, 'timbal': lambda m, d: timbal_s(m)}[k](m, d); g *= .32
@@ -121,19 +121,18 @@ FR = ('A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4'); put('fx', golpe('boom'), 
 for i, (k, d) in enumerate(zip(FR, ('I.D.I.D.', 'D.D.I.I.', 'I.D.I.D.', 'I.D.i...', 'D.I.D.I.', 'I.I.D.D.', 'D.I.D.I.', 'A...d...'))): frase(4 + i, k, d, 1)
 corte(12, 1, .3); put('fx', golpe('boom'), c0(13), 1.)
 for i, (k, d) in enumerate(zip(FR, ('I.D.IDI.', 'DID.IDI.', 'D.I.DIDI', 'D.I.a...', 'I.D.IDI.', 'A.I.A.D.', 'D.I.DID.', 'IDI.d...'))): frase(13 + i, k, d, 2)
-corte(21, 2, .4); put('fx', golpe('boom'), c0(23), 1.2)
-for i, (k, d) in enumerate(zip(FR[:4] + FR[4:] + FR[:4] + ('K',), ('I.D.I.D.', 'DID.I.I.', 'I.D.IDI.', 'A.A.....', 'I.D.IDI.', 'DID.IDI.', 'DIDIDID.', 'I.D.a...', 'IDIDIDI.', 'DID.IDI.', 'DIDIDIDI', 'D.I.A.A.', 'A...A.A.'))): frase(23 + i, k, d, 3)
-F = c0(36); ritmo(36); put('fx', golpe('plato'), F, .5); put('fx', golpe('boom'), F, 1.5); put('bat', golpe('cajon'), F, 1.); put('bajo', bajo(23, 2.4), F, .7); pisa(F, (-1, 1), (83, 78, 86), 35, F + 1.2, 3); [put('epi', coro(m, 2.6), F, .42) for m in (59, 62, 66, 71, 74)]; [put('epi', bronce(m, 2.3), F, .36) for m in (47, 54, 59, 62)]; [toca(k, m, F, 2.5, 1.) for k, m in (('bajos', 35), ('bajos', 47), ('chelo', 59), ('viola', 62), ('viola', 66), ('violin', 74), ('violin', 78), ('trompa', 59), ('trompa', 62), ('trompeta', 71), ('campanas', 59))]; [toca('timbal', 47, F + .06 * i, .1, .75 * (1 - i / 30)) for i in range(1, 28)]
-# cierre (compases 37 a 40): la melodia suave bajo la voz, y termina en la dominante para empezar de nuevo
-for c, k in enumerate(('A1', 'A2', 'A3', 'B4'), 37):
+corte(21, 1, .4); put('fx', golpe('boom'), c0(22), 1.2)   # extremo: rafagas, casi toda la melodia nota por nota
+for i, (k, d) in enumerate(zip(FR[:4] + FR[4:] + FR[:4] + ('K',), ('IDI.IDI.', 'DID.DID.', 'IDI.IDID', 'I.D.A.A.', 'IDIDIDI.', 'DID.IDI.', 'DIDIDID.', 'I.D.a...', 'IDIDIDI.', 'DID.IDI.', 'DIDIDIDI', 'D.I.A.A.', 'A...A.A.'))): frase(22 + i, k, d, 3)
+F = c0(35); ritmo(35); put('fx', golpe('plato'), F, .5); put('fx', golpe('boom'), F, 1.5); put('bat', golpe('cajon'), F, 1.); put('bajo', bajo(23, 2.4), F, .7); pisa(F, (-1, 1), (83, 78, 86), 35, F + 1.2, 3); [put('epi', coro(m, 2.6), F, .42) for m in (59, 62, 66, 71, 74)]; [put('epi', bronce(m, 2.3), F, .36) for m in (47, 54, 59, 62)]; [toca(k, m, F, 2.5, 1.) for k, m in (('bajos', 35), ('bajos', 47), ('chelo', 59), ('viola', 62), ('viola', 66), ('violin', 74), ('violin', 78), ('trompa', 59), ('trompa', 62), ('trompeta', 71), ('campanas', 59))]; [toca('timbal', 47, F + .06 * i, .1, .75 * (1 - i / 30)) for i in range(1, 28)]
+# cierre (compases 36 a 39): la melodia suave bajo la voz, y termina en la dominante para empezar de nuevo
+for c, k in enumerate(('A1', 'A2', 'A3', 'B4'), 36):
     ritmo(c); t = c0(c)
     for q, m, l in MEL[k]: nota(m, t + q * B / 2, l * B / 2 * .7, .5 if q % 2 == 0 else .36, 2100); put('fx', guia(m, round(l * B / 2 * .8, 4), 1900), t + q * B / 2, .40); toca('pizz', m, t + q * B / 2, .25, .7)
     for q in range(4):
         r, ac = ARM[k][q // 2]; bombo(t + q * B, .55); put('bajo', bajo(r, round(B * .42, 4)), t + q * B, .5); put('bat', golpe('open'), t + (q + .5) * B, .07); [toca('pizz', m, t + (q + .5) * B, .2, .4) for m in ac]
         for i in range(4): put('bat', golpe('hat'), t + q * B + i * S, .06, .3 * (-1) ** i)
     [put('epi', coro(m, round(1.95 * B, 4)), t + 2 * B * j, .26) for j in (0, 1) for m in ARM[k][j][1]]
-CR = [round(c0(21) + 2.7 * 60 / 164, 4), round(c0(26) + 3.1 * 30 / 164, 4)]   # cuando empiezan a cruzarse los carriles y cuando vuelven
-json.dump({'tempo': TEMPO, 'compases': CB.tolist(), 'dura': N / SR, 'pasos': pasos, 'cuentas': [[c0(3) + i * 60 / 138 for i in range(4)]], 'partes': [c0(4), c0(13), c0(23), F], 'cortes': [c0(12), c0(21)], 'cruces': CR}, open(sys.argv[1].replace('.wav', '.json'), 'w'))
+json.dump({'tempo': TEMPO, 'compases': CB.tolist(), 'dura': N / SR, 'pasos': pasos, 'cuentas': [[c0(3) + i * 60 / 138 for i in range(4)]], 'partes': [c0(4), c0(13), c0(22), F], 'cortes': [c0(12), c0(21)]}, open(sys.argv[1].replace('.wav', '.json'), 'w'))
 duck = np.ones(N); hueco = np.ones(N); e = lambda g: 1 - .68 * min(1, g) * np.exp(-tt(.3) * 11) * np.minimum(1, (.3 - tt(.3)) / .05)
 for t, g in kicks: i = int(t * SR); q = e(g)[:N - i]; duck[i:i + len(q)] = np.minimum(duck[i:i + len(q)], q)
 def sala(d, k, hp): ir = rnd.standard_normal((int(d * SR), 2)) * np.exp(-tt(d) * k)[:, None]; ir = filt(filt(ir, 6500), hp, 'high'); return ir / np.sqrt((ir ** 2).sum(0))
@@ -164,9 +163,9 @@ wet = sg.oaconvolve(bus['cue'] + .5 * bus['epi'] + .35 * bus['fx'], sala(2.0, 3.
 D2 = D; bj = filt(bus['bajo'], 38, 'high') * D2
 golpe_ = bus['bat'] + .5 * filt(bus['bat'], [1800, 6000], 'band', 1) + .35 * filt(bus['bat'], [70, 130], 'band', 1)
 mx = golpe_ * .64 + wb * .08 + bj * .50 + (bus['cue'] * 1.0 + wet * .20) * (.35 + .65 * D) + bus['fx'] * .42 + bus['epi'] * .5 * H + orq + salon * .15
-tm = np.arange(N) / SR; vol = 10 ** (np.interp(tm, [0, c0(1), c0(3), c0(3) + 1.2, c0(4) - .02, c0(4), c0(12), c0(13), c0(21), c0(23), F + 1.2, c0(37), c0(41)], [-9, -7, -4, -2, -1, -2.2, -2.2, -1.1, -1.1, 0, 0, -6, -10]) / 20)[:, None]   # crece desde muy abajo, y cada parte es mas grande que la anterior
+tm = np.arange(N) / SR; vol = 10 ** (np.interp(tm, [0, c0(1), c0(3), c0(3) + 1.2, c0(4) - .02, c0(4), c0(12), c0(13), c0(21), c0(22), F + 1.2, c0(36), c0(40)], [-9, -7, -4, -2, -1, -2.2, -2.2, -1.1, -1.1, 0, 0, -6, -10]) / 20)[:, None]   # crece desde muy abajo, y cada parte es mas grande que la anterior
 mx = filt(mx, 30, 'high'); mx = np.tanh((mx + .08 * filt(mx, 5000, 'high', 1)) * .72) * vol; f = int(.01 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; mx *= .66 / np.abs(mx).max(); wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16))
 r = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(c0(a) * SR):int(c0(b) * SR)] ** 2).mean()) + 1e-9)
-for n, a, b in (('comienzo', 0, 3), ('normal', 4, 12), ('dificil', 13, 21), ('extremo', 23, 36), ('cierre', 37, 41)): print(n, f'{c0(a):.1f}s', 'mezcla %.1f | bat %.1f bajo %.1f sint %.1f orq %.1f |' % (r(mx, a, b), r(golpe_ * .70, a, b), r(bj * .46, a, b), r(bus['cue'], a, b), r(orq, a, b)), ' '.join('%s %.0f' % (k, r(OR[k] * INS[k][3] * GO, a, b)) for k in INS))
+for n, a, b in (('comienzo', 0, 3), ('normal', 4, 12), ('dificil', 13, 21), ('extremo', 22, 35), ('cierre', 36, 40)): print(n, f'{c0(a):.1f}s', 'mezcla %.1f | bat %.1f bajo %.1f sint %.1f orq %.1f |' % (r(mx, a, b), r(golpe_ * .70, a, b), r(bj * .46, a, b), r(bus['cue'], a, b), r(orq, a, b)), ' '.join('%s %.0f' % (k, r(OR[k] * INS[k][3] * GO, a, b)) for k in INS))
 if os.environ.get('CAPAS'): np.savez(os.environ['CAPAS'], **{k: OR[k].mean(1).astype('f4') for k in OR})
 print('dura', round(N / SR, 2))

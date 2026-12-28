@@ -188,7 +188,7 @@ Título de YouTube: ¿Hasta qué nivel llega tu coordinación? #retovisual #jueg
 **YouTube**
 Reto visual de coordinación en tres niveles: normal, difícil y extremo. Usa tus pies como pedales y pisa cada bloque justo cuando llegue al aro.
 
-Son 133 pisadas al ritmo de En la gruta del rey de la montaña, de Grieg. Partes en un fiordo bajo la aurora, entras a una caverna de cristales y llegas al salón de oro del rey. En el nivel extremo los carriles se cruzan, y tus pies también.
+Son 142 golpes al ritmo de En la gruta del rey de la montaña, de Grieg. Partes en un fiordo bajo la aurora, entras a una caverna de cristales y llegas al salón de oro del rey. Cada nivel es más rápido, y el extremo es pura velocidad.
 
 Este juego mental pone a prueba tu concentración, tus reflejos y tu ritmo. Hazlo sin pausar el video.
 
@@ -203,11 +203,11 @@ En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para de
 
 Mándaselo a ese amigo que jura que tiene ritmo, a ver si pasa del nivel difícil.
 
-Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. Son tres niveles, y en el extremo hay que cruzar los pies.
+Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. Son tres niveles, cada uno más rápido que el anterior.
 
 Un reto visual y juego mental de coordinación y ritmo.
 
 #retovisual #juegosmentales #agilidadmental #coordinacion #concentracion
 
 **TikTok**
-Reto visual de tres niveles: ¿hasta cuál llega tu coordinación? Usa los pies, y en el extremo, crúzalos 👟 #retovisual #juegosmentales #agilidadmental #coordinacion #concentracion
+Reto visual de tres niveles: ¿hasta cuál llega tu coordinación? Usa tus pies como pedales y sigue el ritmo 👟 #retovisual #juegosmentales #agilidadmental #coordinacion #concentracion
