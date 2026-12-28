@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: lunes 28 de diciembre de 2026, 05:50 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: lunes 28 de diciembre de 2026, 14:45 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -13,7 +13,7 @@ Actualizado: lunes 28 de diciembre de 2026, 05:50 (Chile). Comprobar siempre la 
 | Ritmo con los pies | `engine/pies` | Publicado: sábado 26, 22:00 |
 | Sigue al pingüino | `engine/pinguinos` | Publicado: domingo 27, 13:00 en las tres redes (la persona confirmó que en YouTube está público) |
 | Dos tableros de vasos | `engine/dobles` | Publicado: domingo 27, 21:00 (comprobado en Instagram y TikTok; en YouTube la persona puso la misma hora) |
-| Karting neón | `engine/pedales` | Programado: lunes 28, 13:00 en las tres redes |
+| Karting neón | `engine/pedales` | Publicado: lunes 28, 13:00 (comprobado en Instagram y TikTok; YouTube tenía la misma hora, sin comprobar) |
 | Encuentra la N entre las M | `engine/letras` | Programado: martes 29, 13:00 en Instagram y TikTok. YouTube: subido el domingo 27 y programado a la misma hora |
 | Números del 1 al 25 | `engine/cerebro` | Programado: lunes 28, 21:00 en Instagram y TikTok. YouTube: subido el domingo 27 y programado a la misma hora |
 | ¿Qué se robó? (mapache), versión 1 de 43,5 s | commit `ac3269a` | En reserva, terminado. No borrar |
