@@ -42,7 +42,7 @@ export function camara(t) {
   if (t > APAGA2 + .1) { const c0 = A2.slice(); c0[2] -= .6; c = mez(c0, est2(0), sm((t - APAGA2 - .1) / .65)); for (let i = 0; i < N2; i++) c = salta(c, t, REV2(i), est2(i), est2(i + 1), (1 - P2[i]) * .04) ?? c;
     { const u = sm((t - 39.05) / .6) * (1 - sm((t - TRAMPA + .02) / .4)); c = mez(c, [0, 4.7, filaB(6) + 4.4, -.06, 0, 52, 0], u); }                      // cree que ya gano
     if (t > TRAMPA) c[2] -= .5 * sm((t - TRAMPA - .8) / 4.2);
-    if (t > FIN) { const a = est2(6); a[2] -= .5; c = salta(c, t, FIN, a, [0, 4.6, filaB(6) + 3.0, -.10, 0, 60, 0], 0) ?? c; const u = cl((t - FIN - .72) / .62); if (u > 0) { c = mez([0, 4.6, filaB(6) + 3.0, -.10, 0, 60, 0], [0, 3.55, ALTAR + 3.1, .02, 0, 56, 0], u * u * (3 - 2 * u)); c[1] += .6 * Math.sin(Math.PI * u); } const v = sm((t - IDOLO) / 1.6); c[2] -= .75 * v; c[4] += .10 * Math.sin((t - IDOLO) * 1.1) * v; } }
+    if (t > FIN) { const a = est2(6); a[2] -= .5; c = salta(c, t, FIN, a, [0, 4.6, filaB(6) + 3.0, -.10, 0, 60, 0], 0) ?? c; const u = cl((t - FIN - .72) / .62); if (u > 0) { c = mez([0, 4.6, filaB(6) + 3.0, -.10, 0, 60, 0], [0, 3.75, ALTAR + 3.3, .02, 0, 56, 0], u * u * (3 - 2 * u)); c[1] += .6 * Math.sin(Math.PI * u); } const v = sm((t - IDOLO) / 1.6); c[2] -= .75 * v; c[4] += .035 * Math.sin((t - IDOLO) * 1.1) * v; } }
   if (q < 0) { c[0] += .035 * Math.sin(t * .9); c[1] += .03 * Math.sin(t * 1.23 + 1); c[4] += .004 * Math.sin(t * .7); const s = tiembla(t) * .055; c[0] += s * Math.sin(t * 61); c[1] += s * Math.sin(t * 73 + 1); c[3] += s * .12 * Math.sin(t * 67 + 2); } return c;
 }
 export const plan = () => ({ dur: DUR });
