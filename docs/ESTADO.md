@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: domingo 27 de diciembre de 2026, 20:45 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
+Actualizado: domingo 27 de diciembre de 2026, 22:50 (Chile). Comprobar siempre la programación real con `vidiq_social_post_list` antes de afirmar algo.
 
 ## Videos
 
@@ -21,6 +21,7 @@ Actualizado: domingo 27 de diciembre de 2026, 20:45 (Chile). Comprobar siempre l
 | Auto verde | — | Descartado. NUNCA publicar (quedó privado en YouTube) |
 | El expreso de medianoche (contar pasajeros), 57,6 s | `engine/expreso` | Terminado y revisado. Programado: miércoles 30, 13:00 en Instagram y TikTok. YouTube: aprobado; se sube el lunes 28 a las 05:20 con una tarea programada, por el cupo diario |
 | Karting 2, Venecia, 60,3 s | `engine/karting2` | Terminado y aprobado. Programado: jueves 31, 13:00 en Instagram y TikTok. YouTube: aprobado; se sube el lunes 28 a las 05:20 con la misma tarea programada |
+| El puente del templo perdido (memoria), 55,2 s | `engine/templo` | Terminado y APROBADO el domingo 27. En reserva en Drive, SIN programar por pedido de la persona ("otro día lo vemos"). Formato de prueba: gancho sin pregunta ("Acabas de morir en el segundo uno..."), giro a los 18 s y última trampa. Faltan los textos |
 | Rojo y amarillo a la vez (autos 09), 60,4 s | `engine/` (autos-09) | Terminado y aprobado. Programado: miércoles 30, 21:00 en Instagram y TikTok. YouTube: aprobado; se sube el lunes 28 a las 05:20 con la misma tarea programada |
 
 Desde el jueves 31 a las 21:00 no hay nada programado. Los archivos finales están en Drive, carpeta "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
@@ -34,6 +35,7 @@ Desde el jueves 31 a las 21:00 no hay nada programado. Los archivos finales est�
 - Guion propuesto (cerca de 60 s): vuelo por un túnel hasta el puente; en "las demás se caen" se desploma una columna con su fuego, y en "caes al vacío" la cámara se asoma. Parte 1: 5 filas de 2. Los ojos de los guardianes se encienden, el templo se derrumba y aparece la parte 2: 6 filas de 3, con luz de fuego. Final en el ídolo; la puerta lleva de vuelta al túnel (bucle).
 - Voces por grabar cuando se apruebe: "¡El templo se derrumba! Ahora son tres caminos." / "Comenta si llegaste al ídolo, o en qué piedra te caíste." / "Sígueme, que el próximo templo es peor." / "Mándaselo a ese amigo que se olvida hasta de tu cumpleaños, y pregúntale..." (empalma con la pregunta del comienzo).
 - Cada lado tiene su nota (izquierda re, derecha la), al memorizar y al cruzar.
+- **Versión final: 55,2 s, 90 MB, grabada en 19 min (351 ms por cuadro).** Revisada: sin cuadros negros ni congelados, -14,2 LUFS; el final termina en un destello de oro y empalma con el salto del comienzo. Comandos: `node engine/templo/check.mjs`, `python3 engine/templo/audio.py out/templo-01.wav`, `JUEGO=templo node engine/render.mjs trozos`, `unir.sh templo-01`. Al publicarlo, comparar la retención con los videos anteriores.
 - **Prueba de 48 s (domingo 27 en la noche):** la muestra 2 no le convenció del todo; pidió SOLO PROBAR un guion de retención que pegó, con el video entero. LE CONVENCE y quiere probar el formato en publicación; pidió cambios (aplicados en la muestra de 55 s, APROBADA el domingo 27; pidió NO programarlo todavía: se guarda en reserva y otro día se ve): cruce un 17 % más rápido, "Casi lo logras... pero una última pregunta" con más tensión (luz roja, latidos, cuenta atrás) y cierre con calma con Comenta, Mándaselo y Sígueme. Abre "Acabas de morir en el segundo uno... y si no memorizas estas cinco piedras, vas a volver a caer" (es una excepción a la regla de la pregunta solo para esta prueba), giro a los 20 s (guardianes, el templo se abre), puente 2 de tres caminos, roca que rompe una piedra a los 33,9 s, falsa victoria y última trampa ("¿cuántas veces pisaste el centro?" con piedras 1, 2 y 3; respuesta 2 a los 45,0 s), ídolo y "Comenta en qué fila caíste". Código actual de `engine/templo`; la versión anterior está en el commit 2e9e37c. Voz: `python3 engine/templo/voz.py 48`.
 - Muestra 1: gustó, pero lenta y con apertura plana. Muestra 2 (20 s, ESPERA APROBACIÓN): abre cayendo al vacío con la pregunta, el tiempo retrocede, sale "Un error, y caes al vacío" (ya se ve) y el primer puente es más rápido fila a fila. Con ese ritmo el video completo queda cerca de 48 s. Desenfoque propio en `engine/templo/post.mjs`.
 - Muestra 1, de 28,4 s: `python3 engine/templo/audio.py out/templo.wav` y `ESCALA=.66667 node engine/boceto.mjs templo`. ESPERA APROBACIÓN. Aligerada de 3,5 a 1,2 s por cuadro suelto (profundidad previa, manchas por vértice, reflejos solo en el metal).
