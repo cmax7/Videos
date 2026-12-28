@@ -1,8 +1,7 @@
-{"prefijo": "templo2", "frases": [
-["gancho", "Acabas de morir en el segundo uno... y si no memorizas estas cinco piedras, vas a volver a caer.", "Voz grave, seria y amenazante, muy cerca del oído. 'Acabas de morir en el segundo uno' seco, como una sentencia. Luego acelera un poco, con urgencia real; marca 'cinco piedras'. 'Vas a volver a caer' baja el tono, como una advertencia que asusta. De corrido."],
-["gancho2", "Acabas de morir en el segundo uno... y si no memorizas estas cinco piedras, vas a volver a caer.", "Intenso y desafiante, con adrenalina, como si le hablaras a alguien que acaba de revivir. Ritmo ágil. 'Vas a volver a caer' como un reto."],
-["giro", "El templo despertó. Y ahora son tres caminos.", "Susurro alarmado que crece: 'El templo despertó' con miedo de verdad; 'ahora son tres caminos' con urgencia. De corrido."],
-["cuidado", "¡Cuidado!", "Grito de alarma, explosivo y corto."],
-["ultima", "Una última pregunta: ¿cuántas veces pisaste el centro?", "Calmado y malicioso, como un guardián que te tiende una trampa cuando creías haber ganado. Lento en 'una última pregunta', marca 'el centro'."],
-["comenta", "Comenta en qué fila caíste.", "Pícaro y desafiante, casi sonriendo, seguro de que la persona falló. Marca 'qué fila'. Breve."]
+{"prefijo": "templo3", "frases": [
+["casi", "Casi lo logras... pero una última pregunta.", "Un guardián antiguo que se burla en voz baja. 'Casi lo logras' con falsa admiración, lento; luego 'pero' cargado de peligro y 'una última pregunta' grave y amenazante, saboreándolo."],
+["centro", "¿Cuántas veces pisaste el centro?", "Tenso, casi susurrado, muy cerca del oído, como si de la respuesta dependiera la vida. Marca 'cuántas veces' y 'el centro'. Sin apuro."],
+["comenta", "Comenta en qué fila caíste.", "Relajado y pícaro, sonriendo, con curiosidad real por la respuesta. Marca 'qué fila'. Sin apuro."],
+["manda", "Mándaselo a ese amigo que se olvida hasta de tu cumpleaños.", "Riéndose de verdad, con cariño, acordándose de ese amigo. Lento y sabroso; remata 'hasta de tu cumpleaños' con toda la gracia, como el final de un chiste."],
+["sigue", "Sígueme, que el próximo templo es peor.", "Cálido en 'sígueme', como invitando; luego baja la voz, misterioso y amenazante en 'es peor', con media sonrisa. Sin apuro."]
 ]}

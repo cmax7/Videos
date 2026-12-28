@@ -1,14 +1,17 @@
-// El puente del templo perdido, version de 48 s (guion de retencion pedido por la persona). La version anterior esta en el commit 2e9e37c.
+// El puente del templo perdido, version larga (guion de retencion pedido por la persona). La version anterior esta en el commit 2e9e37c.
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
-export const VIDEO = { id: 'templo-01', titulo: '¿Tu memoria te salvaría la vida?' }, DUR = 48;
+export const VIDEO = { id: 'templo-01', titulo: '¿Tu memoria te salvaría la vida?' }, DUR = 55.2;
 export const P1 = [0, 1, 1, 0, 1], N = 5, FZ = -1.7, FP = 2.95, FX = 1.42, fila = i => FZ - i * FP, lado = k => (k ? 1 : -1) * FX;   // puente 1: 0 izquierda, 1 derecha
 export const P2 = [1, 0, 2, 2, 1, 0], N2 = 6, BX = 2.14, filaB = i => fila(4) - 3.45 - i * FP, ladoB = k => (k - 1) * BX;             // puente 2: 0 izquierda, 1 centro, 2 derecha
 export const CENTROS = P2.filter(k => k === 1).length, NUM = [1, 2, 3], ALTAR = filaB(6) - 5.6;                                             // la ultima trampa: cuantas veces fue el centro
-export const VOZ = [['gancho', .04], ['cruza', 10.02], ['giro', 20.62], ['cuidado', 33.42], ['ultima', 40.30], ['comenta', 45.62]];
+export const VOZ = [['gancho', .04], ['cruza', 10.02], ['giro', 18.79], ['cuidado', 30.28], ['casi', 35.20], ['centro', 40.45], ['comenta', 46.62], ['manda', 48.72], ['sigue', 52.20]];
 export const PISA = .30, QUIEBRA = .42, FRENA = 1.62, VUELTA = 2.24;
-export const PRENDE = i => 5.05 + i * .72, APAGA = 9.80, REV = i => [11.35, 13.35, 15.3, 17.2, 19.0][i], SALTO = [.24, .70];
-export const DESP = 20.15, OJOS = 20.45, ABRE = 21.35, PRENDE2 = i => 23.75 + i * .48, APAGA2 = 27.55, REV2 = i => [29.1, 30.95, 32.7, 35.1, 36.75, 38.3][i], ROCA = 33.85, ROCAF = 3, ROCAK = 1;
-export const TRAMPA = 39.95, FIN = 45.0, IDOLO = 45.95, FLASH = 47.55;
+export const PRENDE = i => 5.05 + i * .72, APAGA = 9.80, REV = i => [11.1, 12.72, 14.32, 15.86, 17.32][i], SALTO = [.18, .60];
+export const DESP = 18.32, OJOS = 18.62, ABRE = 19.52, PRENDE2 = i => 21.92 + i * .46, APAGA2 = 25.5, REV2 = i => [26.85, 28.35, 29.77, 31.72, 33.08, 34.36][i], ROCA = 30.74, ROCAF = 3, ROCAK = 1;
+export const TRAMPA = 37.55, FIN = 45.6, IDOLO = 46.55, PEOR = 54.05, FLASH = 54.75;
+// ultima pregunta: el corazon se acelera hasta la respuesta
+export const LATIDOS = (() => { const L = []; let t = 40.4, d = .62; while (t < FIN - .30) { L.push(t); t += d; d = Math.max(.24, d * .925); } return L; })(), late1 = t => { let l = -9; for (const x of LATIDOS) if (x <= t) l = x; return Math.exp(-(t - l) * 7); };
+export const tension = t => sm((t - TRAMPA) / 1.2) * (1 - sm((t - FIN) / .15));
 export const caida = t => t < FRENA ? t : t < VUELTA ? FRENA * (1 - sm((t - FRENA - .06) / (VUELTA - FRENA - .06))) : -1;
 export const peligro = t => { const q = caida(t); return q < 0 ? 0 : t < FRENA ? 1 : 1 - sm((t - FRENA - .3) / .3); };
 export const brasa = t => sm((t - ABRE + .3) / 1.5);   // la noche turquesa pasa a fuego
@@ -17,11 +20,11 @@ export function oro(i, k, t) { if (P1[i] !== k) return 0; return t < APAGA + .4 
 export function oro2(i, k, t) { if (i === 6) return k + 1 === CENTROS ? rev(t - FIN) : 0; if (P2[i] !== k) return 0; return t < APAGA2 + .4 ? mem(t - PRENDE2(i), t, APAGA2) : rev(t - REV2(i)); }
 export const rojo = (i, k, t) => { const q = caida(t); return i === 2 && k === 0 && q > PISA - .02 && q < QUIEBRA + .06 ? sm((q - PISA + .02) / .06) * 1.3 : 0; };
 const late = (t, a, b, w) => t > a && t < b ? sm((t - a) / .16) * (1 - sm((t - b + .07) / .07)) * (.62 + .38 * Math.sin((t - a) * w - 1.2)) : 0;
-export const duda = (i, t) => late(t, i ? REV(i - 1) + SALTO[1] : 10.55, REV(i), 8), duda2 = (i, t) => i === 6 ? late(t, TRAMPA + .9, FIN, 7) : late(t, i ? REV2(i - 1) + .62 : 28.0, REV2(i), 9.5);
+export const duda = (i, t) => late(t, i ? REV(i - 1) + SALTO[1] - .06 : 10.5, REV(i), 10), duda2 = (i, t) => i === 6 ? late(t, 40.3, FIN, 7) : late(t, i ? REV2(i - 1) + .54 : 25.9, REV2(i), 11);
 export const caeB = (i, k) => i === 6 ? (k + 1 === CENTROS ? 1e9 : FIN) : k === P2[i] ? 1e9 : i === ROCAF && k === ROCAK ? ROCA : REV2(i);
 export const sube = (i, t) => i === 6 ? 1 - sm((t - TRAMPA - .1) / .75) : 1 - sm((t - ABRE - .35 - i * .10) / .85);   // 1 = hundida en el abismo
 export const golpes = [...[0, 1, 2, 3, 4].map(i => [REV(i), .5 + .05 * i]), [DESP, 1.0], [ABRE, 1.3], ...[0, 1, 2, 3, 4, 5].map(i => [REV2(i), .6 + .06 * i]), [ROCA, 1.5], [TRAMPA + .15, .9], [FIN, 1.2]];
-export const tiembla = t => golpes.reduce((s, [g, f]) => t > g ? s + f * Math.exp(-(t - g) * 4) : s, 0) + .55 * sm((t - DESP) / .4) * (1 - sm((t - 23.0) / .6)) + (t > 28 && t < FIN ? .10 : 0);
+export const tiembla = t => golpes.reduce((s, [g, f]) => t > g ? s + f * Math.exp(-(t - g) * 4) : s, 0) + .55 * sm((t - DESP) / .4) * (1 - sm((t - 21.2) / .6)) + (t > 26 && t < FIN ? .10 : 0) + .55 * sm((t - 41) / 4.4) * (t < FIN ? 1 : 0);
 // camara: [x, y, z, inclinacion, giro, apertura, ladeo]
 const mez = (a, b, u) => a.map((v, i) => lerp(v, b[i], u)), A = [0, 6.0, 8.4, -.255, 0, 60, 0], est = i => [i ? lado(P1[i - 1]) * .22 : 0, 4.5, fila(i) + 7.2, -.27, 0, 60, 0];
 const A2 = [0, 6.7, filaB(0) + 10.6, -.265, 0, 62, 0], est2 = i => [i ? ladoB(P2[i - 1]) * .16 : 0, 5.2, filaB(i) + 8.5, -.285, 0, 62, 0];
@@ -38,11 +41,11 @@ export function camara(t) {
   if (t > APAGA + .1) { const c0 = [0, 5.9, 7.65, -.255, 0, 60, 0]; c = mez(c0, est(0), sm((t - APAGA - .1) / .8));
     for (let i = 0; i < N; i++) c = salta(c, t, REV(i), est(i), i < N - 1 ? est(i + 1) : [lado(P1[4]) * .3, 4.3, fila(4) + 4.4, -.20, 0, 60, 0], P1[i] ? -.035 : .035) ?? c; }
   if (t > DESP) { const g = sm((t - DESP - .08) / .32) * (1 - sm((t - ABRE + .12) / .38)); c = mez(c, A2, sm((t - ABRE + .05) / 1.25)); c[4] += .50 * g; c[3] += .16 * g; c[5] -= 19 * g; }   // el guardian abre los ojos y el templo se abre
-  if (t > 23.4) c[2] -= .6 * sm((t - 23.4) / 4);
+  if (t > 21.6) c[2] -= .6 * sm((t - 21.6) / 3.8);
   if (t > APAGA2 + .1) { const c0 = A2.slice(); c0[2] -= .6; c = mez(c0, est2(0), sm((t - APAGA2 - .1) / .65)); for (let i = 0; i < N2; i++) c = salta(c, t, REV2(i), est2(i), est2(i + 1), (1 - P2[i]) * .04) ?? c;
-    { const u = sm((t - 39.05) / .6) * (1 - sm((t - TRAMPA + .02) / .4)); c = mez(c, [0, 4.7, filaB(6) + 4.4, -.06, 0, 52, 0], u); }                      // cree que ya gano
-    if (t > TRAMPA) c[2] -= .5 * sm((t - TRAMPA - .8) / 4.2);
-    if (t > FIN) { const a = est2(6); a[2] -= .5; c = salta(c, t, FIN, a, [0, 4.6, filaB(6) + 3.0, -.10, 0, 60, 0], 0) ?? c; const u = cl((t - FIN - .72) / .62); if (u > 0) { c = mez([0, 4.6, filaB(6) + 3.0, -.10, 0, 60, 0], [0, 3.75, ALTAR + 3.3, .02, 0, 56, 0], u * u * (3 - 2 * u)); c[1] += .6 * Math.sin(Math.PI * u); } const v = sm((t - IDOLO) / 1.6); c[2] -= .75 * v; c[4] += .035 * Math.sin((t - IDOLO) * 1.1) * v; } }
+    { const u = sm((t - 35.0) / .7) * (1 - sm((t - TRAMPA + .02) / .45)); c = mez(c, [0, 4.7, filaB(6) + 4.4 - 1.0 * sm((t - 35.5) / 2), -.06, 0, 52, 0], u); }                      // cree que ya gano
+    if (t > TRAMPA) { c[2] -= .5 * sm((t - TRAMPA - .8) / 6); c[5] -= 3 * sm((t - 40.4) / 5) + .8 * tension(t) * late1(t); }
+    if (t > FIN) { const a = est2(6); a[2] -= .5; a[5] -= 3; c = salta(c, t, FIN, a, [0, 4.6, filaB(6) + 3.0, -.10, 0, 60, 0], 0) ?? c; const u = cl((t - FIN - .72) / .62); if (u > 0) { c = mez([0, 4.6, filaB(6) + 3.0, -.10, 0, 60, 0], [0, 3.80, ALTAR + 3.9, .13, 0, 56, 0], u * u * (3 - 2 * u)); c[1] += .6 * Math.sin(Math.PI * u); } if (t > IDOLO) { const e = t - IDOLO, a = .30 * Math.sin(e * .62) * sm(e / 1.5), r = 4.5 - .35 * sm(e / 7) - .8 * sm((t - PEOR) / .9); c[0] = r * Math.sin(a); c[2] = ALTAR - .6 + r * Math.cos(a); c[4] = a; c[3] -= .05 * sm((t - PEOR) / .9); } } }
   if (q < 0) { c[0] += .035 * Math.sin(t * .9); c[1] += .03 * Math.sin(t * 1.23 + 1); c[4] += .004 * Math.sin(t * .7); const s = tiembla(t) * .055; c[0] += s * Math.sin(t * 61); c[1] += s * Math.sin(t * 73 + 1); c[3] += s * .12 * Math.sin(t * 67 + 2); } return c;
 }
 export const plan = () => ({ dur: DUR });
