@@ -68,6 +68,7 @@ function frame(t) {
   T(18.78, 20.08, [[['El templo']], [['despertó', R]]], 108); T(20.14, 21.75, [[['Ahora son']], [['3 caminos', Y]]], 104);
   T(25.7, 26.75, [[['¡Más '], ['rápido', R], ['!']]], 116, 380); T(30.26, 31.15, [[['¡Cuidado!', R]]], 132, 390);
   T(35.20, 37.42, [[['Casi lo '], ['logras', Y], ['...']]], 108, 340); T(Q.TRAMPA, 40.30, [[['pero una']], [['última pregunta', R]]], 104); T(40.42, Q.FIN - .02, [[['¿Cuántas veces']], [['pisaste el '], ['centro', Y], ['?']]], 88);
+  T(Q.FIN + .02, 46.54, [[['Eran '], ['2', Y]]], 150, 350);
   if (te > 0) { const g = h.createRadialGradient(540, 960, 520, 540, 960, 1180); g.addColorStop(0, 'rgba(150,0,0,0)'); g.addColorStop(1, `rgba(150,8,0,${te * (.22 + .42 * Q.late1(t))})`); h.fillStyle = g; h.fillRect(0, 0, W, H); }
   // cierre con calma: comenta, manda, sigue
   { const F = [[46.60, 48.56, [[['Comenta', Y], [' en qué']], [['fila caíste']]], 92, 'escribir', 'Caí en la 4'], [48.68, 52.05, [[['Mándaselo a '], ['ese amigo', Y]], [['que se olvida hasta']], [['de tu cumpleaños']]], 72, 'compartir', 'torta'], [52.16, Q.FLASH + .05, [[['Sígueme', Y], [', que el próximo']], [['templo '], ['es peor', R]]], 80, 'seguir', '']]; for (const [a, b, L, z, que, tx] of F) { T(a, b, L, z, 262); const q = pop(t, a, b); if (q) { h.save(); h.translate(0, que === 'compartir' ? 62 : 30); llamado(que, (t - a) * (que === 'escribir' ? 1.35 : 1.1), q.a, tx); h.restore(); } } }
