@@ -12,7 +12,7 @@ export const RONDAS = (() => { const L = [
   { c: 6, f: 8, s: 5.6, lados: 8, col: '#8a3bff', rara: { col: '#a94dff' }, casa: 34 }]; let t = YA; L.forEach(r => { r.a = +t.toFixed(3); r.b = +(t + r.s).toFixed(3); r.fin = +(r.b + VE).toFixed(3); t = r.fin + CAMBIO; }); return L; })();
 const FIN = RONDAS.at(-1).fin;
 export const DEMO = { c: 3, f: 3, lados: 8, col: '#4a6bff', rara: { col: '#ffb01f' }, casa: 4, a: 0, b: YA - .62, fin: YA - CAMBIO };
-export const T = { explica: 1.72, listo: 4.42, ya: YA - .42, cuesta: RONDAS[1].b + .12, ultima: RONDAS[3].b + .15, abre: RONDAS[2].fin - .15, alto: RONDAS[4].b, comenta: FIN + .1, manda: FIN + 2.95, sigue: FIN + 5.75, vuelve: DUR - 1.0 };
+export const T = { explica: 1.36, listo: 4.42, ya: YA - .42, cuesta: RONDAS[1].b + .12, ultima: RONDAS[3].b + .15, abre: RONDAS[2].fin - .15, alto: RONDAS[4].b, comenta: FIN + .1, manda: FIN + 2.35, sigue: FIN + 4.5, vuelve: DUR - 1.0 };
 export const lugar = (r, i) => { const w = Math.min(5.0 / r.c, 5.8 / r.f), x = i % r.c, y = Math.floor(i / r.c); return [(x - (r.c - 1) / 2) * w, ((r.f - 1) / 2 - y) * w, w]; };
 export const PREFIJO = 'gemas', VOZ = [['pregunta', .04, '¿Tienes vista de águila?'], ['explica', T.explica, 'Encuentra la gema distinta antes de que se acabe el tiempo.'], ['listo', T.listo, 'Listo...'], ['ya', T.ya, '¡Ya!'], ['cuesta', T.cuesta, '¿La viste? Ahora cuesta más.'], ['ultima', T.ultima, '¡Última ronda!'],
   ['comenta', T.comenta, 'Comenta hasta qué ronda llegaste, sin mentir.'], ['manda', T.manda, 'Y mándaselo a un amigo, a ver si llega más lejos.'], ['sigue', T.sigue, '¡Sígueme y repítelo: ahora vas a llegar más lejos!']];

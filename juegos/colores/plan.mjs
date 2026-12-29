@@ -1,10 +1,10 @@
 // AGILIDAD MENTAL: di el COLOR, no la palabra (efecto Stroop), al pulso de la cancion. En el nivel 3 se apaga la luz: con la luz apagada se lee la palabra. Se entrena: cada vuelta sale mejor.
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
-export const VIDEO = { id: 'colores-01', titulo: '¿Quién manda, tus ojos o tu mente?' }, B = 1.92, P = B / 4, DUR = 23 * B;   // B: compas; P: pulso (125 por minuto)
+export const VIDEO = { id: 'colores-01', titulo: '¿Quién manda, tus ojos o tu mente?' }, B = 1.92, P = B / 4, DUR = 22 * B;   // B: compas; P: pulso (125 por minuto)
 const Y = '#ffd27a', R = '#ff6a5a';
 export const C = { ROJO: '#e8102c', AZUL: '#1450ff', VERDE: '#0cae3e', AMARILLO: '#ffc000', ROSA: '#ff43b4' }, NOM = Object.keys(C);
 const N1 = 3 * B, N2 = 7 * B, N3 = 12 * B, FIN = 18 * B;   // comienzo de cada nivel y final del juego
-export const T = { explica: 2.05, listo: 4.5, ya: N1 - .42, nivel2: N2, regla: N2 + 7.2 + .25, apaga: N2 + 7.2 + .9, nivel3: N3, alto: FIN, comenta: FIN + .55, manda: FIN + 3.1, sigue: FIN + 5.95, vuelve: DUR - 1.1 };
+export const T = { explica: 2.42, listo: 4.88, ya: N1 - .25, nivel2: N2, regla: N2 + 7.2 + .06, apaga: N2 + 7.2 + .82, nivel3: N3, alto: FIN, comenta: FIN + .35, manda: FIN + 2.3, sigue: FIN + 5.2, vuelve: DUR - 1.1 };
 // ---- las palabras: [segundo en que cae, palabra escrita, color con que esta pintada, luz (1 encendida: di el color; 0 apagada: lee la palabra)]
 const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const PALABRAS = (() => { const r = rng(29), L = []; let a = 'VERDE', b = 'ROJO', ult = '';

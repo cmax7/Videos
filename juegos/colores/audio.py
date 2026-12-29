@@ -3,7 +3,7 @@ import os, sys, numpy as np; A = os.path.dirname(os.path.abspath(__file__)); sys
 from mezcla import Mezcla, lee_plan, T as tt, R; from fondo import fondo, INSTRUMENTOS
 q = lee_plan(os.path.basename(A)); D, m, B = q['duration'], q['momentos'], q['B']; P = B / 4; Z = Mezcla(D); F = Z.F; FIN = m['alto']
 RI = [(0, 74, .4), (.75, 74, .3), (1.5, 77, .5), (2.5, 76, .3), (3, 74, .5)]; RE = [(0, 81, .6), (1, 79, .3), (1.5, 77, .5), (2.5, 74, .3), (3, 76, .7)]
-C = ['Dm', 'Bb', 'C', 'Dm', 'Dm', 'Bb', 'C', 'Dm', 'G', 'Bb', 'C', 'Dm', 'Dm', 'C', 'Bb', 'C', 'Dm', 'G', 'Dm', 'Bb', 'C', 'Dm', 'C']
+C = ['Dm', 'Bb', 'C', 'Dm', 'Dm', 'Bb', 'C', 'Dm', 'G', 'Bb', 'C', 'Dm', 'Dm', 'C', 'Bb', 'C', 'Dm', 'G', 'Dm', 'Bb', 'C', 'C']
 Z.cancion(fondo(D, C, motivos={3: RI, 5: RE, 7: RI, 9: RE, 12: RI, 14: RE, 16: RI, 19: RE}, calma={0, 1, 11, 18}, empuje=3), {**INSTRUMENTOS, 0: 4, 3: 28}, sube_desde=m['comenta'])
 def baja(d, a, b): t = tt(d); return np.sin(2 * np.pi * np.cumsum(a * (b / a) ** (t / d)) / R) * np.exp(-t * 2.2 / d) * np.minimum(1, t * 300)
 def sube(d, a, b): t = tt(d); u = t / d; return (np.sin(2 * np.pi * np.cumsum(a * (b / a) ** u) / R) * .5 + Z.ruido(d, 300, 6000) * .5) * u ** 2.2
