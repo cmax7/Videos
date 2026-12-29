@@ -32,7 +32,7 @@ Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y 
 Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no me gustaron", sin explicar por qué. No se publican ni se ofrecen de nuevo. El código sigue en `juegos/` hasta que diga si se borra. Sirven por separado `motor/comun/nivel.mjs`, `motor/comun/letras3d.mjs` y `herramientas/pausas.py`.
 
 ## Lo que viene
-**En curso:** `juegos/agua`, "¿Qué vaso se llena primero?" (tipo nuevo: deducción). Versión 1: le gustó el juego y pidió pulir la estética. Versión 2: acabado, mismo diseño. Versión 3 (zooms, sacudidas y animaciones) entregada el martes 29; falta su opinión. Final en `out/agua-01.mp4` (todavía no está en Drive).
+**En curso:** `juegos/agua`, "¿Qué vaso se llena primero?" (tipo nuevo: deducción). Versión 1: le gustó el juego y pidió pulir la estética. Versión 2: acabado, mismo diseño. Versión 3: zooms, sacudidas y animaciones. Versión 4 (5 segundos para pensar por nivel, 53,4 s) entregada el martes 29; falta su opinión. Pendiente menor: la sombra detrás de los textos (`textos()` en `escena.mjs`) aparece y desaparece de golpe; darle entrada y salida suaves en la próxima grabación. Final en `out/agua-01.mp4` (todavía no está en Drive).
 La bolita que salta (`juegos/bolita`) quedó aprobada y programada el martes 29. El viernes 1 en la mañana se miran juntos los resultados de la semana. Proceso nuevo desde el martes 29: la persona da una idea y recibe un video completo (orden `nuevo-video`). La votación en historias queda guardada hasta tener más formatos.
 
 ## Pendientes
