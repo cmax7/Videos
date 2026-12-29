@@ -64,6 +64,6 @@ Mándaselo a ese amigo que siempre dice que ya lo sabía.
 
 ## Aprobaciones
 - [x] Idea (la eligió la persona)
-- [ ] Video
+- [x] Video, versión 4, 53,4 s (martes 29). En Drive, "3 En reserva": "Que vaso se llena primero.mp4"
 - [ ] Textos
 - [ ] Fecha y redes

@@ -10,7 +10,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | colores, gemas, faroles | 1 cada uno | Rechazados, sin saber por qué |
 | La bolita salta | 5 | Aprobada y programada |
 | Los pies que saben frenar | 2 | Aprobado, en reserva. Primero con el proceso nuevo: solo cambió la música |
-| ¿Qué vaso se llena primero? | 4 | Le gustó el juego en la 1; la 2 fue de acabado, la 3 de zooms y animaciones, la 4 da 5 s para pensar. Esperando su opinión |
+| ¿Qué vaso se llena primero? | 4 | Aprobado, en reserva. El juego gustó desde la 1; las otras fueron acabado, movimiento y tiempo para pensar, que ya son regla |
 
 ## Cambios
 | Fecha | Video y versión | Qué dijo | Tipo | Causa de fondo | Qué se hace desde ahora |
@@ -50,6 +50,8 @@ La mayoría de las versiones de la bolita fueron por palabras, no por imagen. Pr
 - "¡Sígueme si te atreves con uno más difícil!" · "¡Sígueme si crees que puedes con el próximo!"
 - "¿Tus pies le hacen caso a tu mente?" · "Encoge los dedos cuando toque el botón, pero si viene rojo, ¡ni te muevas!" · "Son tres niveles, a ver si aguantas"
 - "Comenta en qué nivel te traicionaron los pies" · "Mándaselo a ese amigo que cree que controla todo"
+- "¿Tu mente es más rápida que el agua?" · "Elige el vaso que se llena primero antes de que caiga el agua" · "Comenta cuántos niveles acertaste, y sin trampa"
+- "Mándaselo a ese amigo que siempre dice que ya lo sabía" · "¡Sígueme, que el próximo te va a costar más!"
 
 **Rechazó** (no usarlas ni parecidas)
 - "Mándaselo a ese amigo que nunca parpadea" · "...que dice que no se le escapa nada"

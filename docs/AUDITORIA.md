@@ -38,7 +38,7 @@ Objetivo de la persona: descubrir los puntos débiles de las publicaciones (vide
 | Búsqueda visual | números del 1 al 25, la N entre las M | | gemas (rechazado) | 3 |
 | Memoria | | mapache | templo, faroles (rechazado) | 3 |
 | Cuenta mental | | expreso | | 1 |
-| Deducción | | | ¿Qué vaso se llena primero? (en curso) | 1 |
+| Deducción | | | ¿Qué vaso se llena primero? | 1 |
 | Freno mental | | | colores (rechazado) | 1 |
 
 El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún video: reflejos, encontrar diferencias, trampa visual y oído.

@@ -23,9 +23,10 @@
 | Memoria | `mapache` (qué falta) o `templo` (camino) | Un poco más simple que el mapache versión 2 |
 | Cuenta mental | `expreso` | Falta el título en `plan.mjs`: agregarlo |
 | Búsqueda visual | `letras`, o la plantilla | `letras` es antiguo: pide su cierre en `motor/comun/frases.mjs` |
+| Deducción (pensar y elegir) | `agua` | Las redes están en `NIVELES` de `plan.mjs` y el agua se calcula sola; `check.mjs` la vuelve a simular. Es el molde con cámara con pulso y piezas que reaccionan |
 | Tipo nuevo | sin `--molde` (plantilla) | Mundo nuevo: es lo que más tarda |
 
-Probados el martes 29 con otro nombre (dibujan y pasan el revisor): bolita, mapache, templo, expreso y karting3.
+Probados el martes 29 con otro nombre (dibujan y pasan el revisor): bolita, mapache, templo, expreso, karting3 y agua.
 
 ## Qué hay en cada carpeta
 - `motor/`: lo compartido por todos. `render.mjs` graba, `boceto.mjs` hace cuadros y muestras, `pagina.html` carga el juego.

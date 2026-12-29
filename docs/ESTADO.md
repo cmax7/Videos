@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: martes 29 de diciembre de 2026, 11:40 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
+Actualizado: martes 29 de diciembre de 2026, 20:45 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
 
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
@@ -11,6 +11,7 @@ Actualizado: martes 29 de diciembre de 2026, 11:40 (Chile). Aquí va solo lo vig
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
 | Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
 | Sin fecha | Los pies que saben frenar, El can-can, 46 s | `frena` | APROBADO martes 29 con sus textos, en reserva |
+| Sin fecha | ¿Qué vaso se llena primero?, 53,4 s | `agua` | APROBADO martes 29 (versión 4), en reserva. Textos propuestos en la ficha |
 | Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
 | Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
@@ -32,7 +33,8 @@ Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y 
 Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no me gustaron", sin explicar por qué. No se publican ni se ofrecen de nuevo. El código sigue en `juegos/` hasta que diga si se borra. Sirven por separado `motor/comun/nivel.mjs`, `motor/comun/letras3d.mjs` y `herramientas/pausas.py`.
 
 ## Lo que viene
-**En curso:** `juegos/agua`, "¿Qué vaso se llena primero?" (tipo nuevo: deducción). Versión 1: le gustó el juego y pidió pulir la estética. Versión 2: acabado, mismo diseño. Versión 3: zooms, sacudidas y animaciones. Versión 4 (5 segundos para pensar por nivel, 53,4 s) entregada el martes 29; falta su opinión. Pendiente menor: la sombra detrás de los textos (`textos()` en `escena.mjs`) aparece y desaparece de golpe; darle entrada y salida suaves en la próxima grabación. Final en `out/agua-01.mp4` (todavía no está en Drive).
+**En curso:** nada. Falta elegir la próxima idea.
+**Pendiente técnico:** la sombra detrás de los textos (`textos()` en `escena.mjs`) aparece y desaparece de golpe; darle entrada y salida suaves en el próximo video.
 La bolita que salta (`juegos/bolita`) quedó aprobada y programada el martes 29. El viernes 1 en la mañana se miran juntos los resultados de la semana. Proceso nuevo desde el martes 29: la persona da una idea y recibe un video completo (orden `nuevo-video`). La votación en historias queda guardada hasta tener más formatos.
 
 ## Pendientes
