@@ -38,6 +38,7 @@ Ocho pasos. No se pasa al siguiente sin cumplir la condición. Todo se corre des
     bash herramientas/final.sh glaciar                        # final completo; si se corta, repetir
 
 - Para corregir un momento de la muestra: `TRAMOS=11.2-14.2,18.9-20.6 node motor/boceto.mjs glaciar` (misma ESCALA y FPS).
+- `python3 herramientas/pausas.py <prefijo>` recorta las pausas largas dentro de las frases ya grabadas.
 - El cupo de voz es de unas 10 peticiones diarias y se renueva cerca de las 05:00. Una pausa larga dentro de una frase se recorta con un fundido corto.
 - Juegos de pisar: partir de `juegos/karting3` (`cancion.py` escribe los pasos; copiarlos a `pasos.json`). `herramientas/anticipacion.mjs` mide cuánto antes se ve cada bloque.
 - `herramientas/titileo.py` compara el parpadeo de dos videos y `herramientas/tono_voz.py` compara tomas de voz.

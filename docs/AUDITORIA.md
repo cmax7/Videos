@@ -33,13 +33,14 @@ Objetivo de la persona: descubrir los puntos débiles de las publicaciones (vide
 ## Tipos de reto (pedido de la persona, lunes 28). Contar cada video nuevo aquí
 | Tipo | Publicados | Programados | En reserva | Total |
 |---|---|---|---|---|
-| Seguir algo con la vista | auto rojo, auto amarillo, bolita, as de corazones, pingüino, dos tableros | dos autos a la vez | | 7 |
+| Seguir algo con la vista | auto rojo, auto amarillo, bolita, as de corazones, pingüino, dos tableros | dos autos a la vez | la bolita salta (sin aprobar) | 8 |
 | Coordinación y ritmo (pies) | ritmo con los pies, karting neón | karting Venecia | karting 3 | 4 |
-| Búsqueda visual | números del 1 al 25 | la N entre las M | | 2 |
-| Memoria | | mapache | templo | 2 |
+| Búsqueda visual | números del 1 al 25 | la N entre las M | gemas (sin aprobar) | 3 |
+| Memoria | | mapache | templo, faroles (sin aprobar) | 3 |
 | Cuenta mental | | expreso | | 1 |
+| Freno mental | | | colores (sin aprobar) | 1 |
 
-El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún video: reflejos, freno mental (hacer lo contrario de lo que se ve), encontrar diferencias, deducción o trampa visual, y oído.
+El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún video: reflejos, encontrar diferencias, deducción o trampa visual, y oído.
 
 ## Qué tenían los que funcionaron y sus repeticiones no (lunes 28; hipótesis, sin aislar una causa)
 - **Ritmo con los pies contra karting neón:** mismo juego. El primero tiene pies descalzos con cara (raros y graciosos), fondo oscuro y simple, y se juega encogiendo los dedos, incluso acostado. El karting suma volante, ciudad, velocímetro y combo: más bonito, pero con más cosas que mirar. Ojo: los pies con cara chocan con la regla "nada infantil".
