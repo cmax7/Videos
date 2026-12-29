@@ -28,7 +28,7 @@ La misma discoteca. Colores nuevos por nivel, sin rojos en el escenario: violeta
 | 30,9 | Más rápido; al final las dos cambian a la vez | Casi, casi | (callado) |
 | 37 | Comenta, mándaselo, sígueme | Risa y orgullo | Burlón, cariñoso, con fuerza |
 
-**Canción:** El can-can de Offenbach ("Galop infernal", 1858, dominio público), en re mayor, versión electrónica y orquestal propia (`cancion.py` con el motor `motor/comun/sonido/clasica.py`). 104, 120, 134, 148 y 158 pulsos, y cada nivel sube de tono. Los pasos caen en la melodía; en las rojas la nota desaparece y todo se corta un instante. Al final falta la última nota y llega con el gran acorde del cierre. Notas escritas de memoria: no se pudo abrir una partitura para cotejarlas; que la persona confirme que suena a El can-can.
+**Canción:** El can-can de Offenbach ("Galop infernal", 1858, dominio público), en re mayor, versión electrónica y orquestal propia (`cancion.py` con el motor `motor/comun/sonido/clasica.py`). 104, 120, 134, 148 y 158 pulsos, y cada nivel sube de tono. Los pasos caen en la melodía; en las rojas la nota desaparece y todo se corta un instante. Al final falta la última nota y llega con el gran acorde del cierre. Aprobada por la persona el martes 29: "se reconoce".
 
 ## Textos de la publicación (propuestos)
 **YouTube, título:** ¿Tus pies le hacen caso a tu mente? #retovisual #juegosmentales
@@ -65,6 +65,7 @@ Mándaselo a ese amigo que cree que controla todo.
 
 ## Aprobaciones
 - [x] Idea (la eligió la persona entre tres)
+- [x] Canción
 - [ ] Video
 - [ ] Textos
 - [ ] Fecha y redes
