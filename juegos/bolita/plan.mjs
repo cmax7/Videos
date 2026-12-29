@@ -16,7 +16,7 @@ export const VIDEO = {
     { fase: 'mix', bars: 3, bpm: 138, env: 'tarde', v: 20, nivel: 2, paso: 1, n: 3, fila: [3, .2, 3.6], salta: [[4.5, 1, 1.4], [9, 1, 1.4]] },
     { fase: 'mix', bars: 2, bpm: 146, env: 'dia', v: 23, paso: 1, n: 4, giro: [[.5, 4]], salta: [[5, 1, 1.4]] },
     { fase: 'mix', bars: 4, bpm: 160, env: 'apagon', v: 32, nivel: 3, paso: 1, n: 5, fila: [0, .2, 3.6], salta: [[4, 1, 1.5], [6, 2, 1.5]], giro: [[12, 16]], evento: true },
-    { fase: 'stop', bars: 1, bpm: 150 }, { fase: 'guess', bars: 1.5, bpm: 120 }, { fase: 'reveal', bars: 2.75, bpm: 124 },
+    { fase: 'stop', bars: 1, bpm: 150 }, { fase: 'guess', bars: 1.5, bpm: 120 }, { fase: 'reveal', bars: 3, bpm: 124 },
     { fase: 'bucle', bars: 2, bpm: 132, env: 'noche', v: 12, nivel: 1 }, // la bolita vuelve saltando a su lugar: el ultimo cuadro es igual al primero
   ],
   // s: fase; vs: segundo dentro de la fase en que suena w (voces/Achird/bolita-<w>.wav); dura: segundos del texto en pantalla. Solo se avisa el primer salto
@@ -33,9 +33,9 @@ export const VIDEO = {
     { s: 6, vs: .02, w: 'alto', di: '¡Alto!', ve: [[['¡ALTO!', Y_]]], z: 140, dura: .72 },
     { s: 6, vs: .78, w: 'donde', di: '¿Dónde quedó? ¡Comenta tu número!', ve: [[['¿Dónde quedó?']], [['¡Comenta', Y_], [' tu número!']]], z: 84, dura: 3.75 },
     { s: 8, vs: .04, w: 'era', di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: 1.0 },
-    { s: 8, vs: 1.1, w: 'perdiste', di: '¿Hasta qué nivel aguantaste? Comenta sin mentir.', ve: [[['¿Hasta qué '], ['nivel', Y_], [' aguantaste?']], [['Comenta', Y_], [' sin mentir']]], z: 70, dura: 2.98, vis: 'escribir', texto: 'Llegué al nivel 2...' },
-    { s: 8, vs: 4.18, w: 'manda', di: 'Y mándaselo a un amigo, a ver si le va mejor.', ve: [[['Mándaselo', Y_], [' a un amigo,']], [['a ver si le va mejor']]], z: 74, dura: 2.55, vis: 'compartir', texto: 'todo' },
-    { s: 8, vs: 6.82, w: 'sigue', di: '¡Sígueme, la próxima salta más!', ve: [[['Sígueme', Y_], [',']], [['la próxima '], ['salta más', N_[1]]]], z: 80, dura: 2.0, vis: 'seguir' },
+    { s: 8, vs: 1.1, w: 'perdiste', di: '¿Hasta qué nivel aguantaste? Comenta sin mentir.', ve: [[['¿Hasta qué '], ['nivel', Y_], [' aguantaste?']], [['Comenta', Y_], [' sin mentir']]], z: 70, dura: 2.5, vis: 'escribir', texto: 'Llegué al nivel 2...' },
+    { s: 8, vs: 3.65, w: 'manda', di: 'Y mándaselo a un amigo, a ver si le va mejor.', ve: [[['Mándaselo', Y_], [' a un amigo,']], [['a ver si le va mejor']]], z: 74, dura: 2.55, vis: 'compartir', texto: 'todo' },
+    { s: 8, vs: 6.4, w: 'sigue', di: '¡Sígueme si te atreves con uno más difícil!', ve: [[['Sígueme', Y_], [' si te atreves']], [['con uno '], ['MÁS DIFÍCIL', E_]]], z: 78, dura: 2.72, vis: 'seguir' },
   ],
 };
 const NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];

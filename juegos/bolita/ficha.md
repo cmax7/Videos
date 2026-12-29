@@ -5,7 +5,7 @@ La vuelta de `vasos`, el que mejor funcionó en YouTube, con **una sola novedad*
 - **Por qué:** se entiende sin explicación y despierta a la mitad, cuando la gente empieza a irse.
 - **Más corto:** 40 s (el original, 53 s). La novedad se ve en el primer segundo.
 
-## El juego (muestra 4, 38,5 s, con voz)
+## El juego (muestra 5, 39 s, con voz)
 | Segundo | Qué pasa | Qué siente el narrador |
 |---|---|---|
 | 0 | "¿Aguantarás los tres niveles?"; la bolita, grande y con flechas, ya salta | Reto pícaro |
@@ -20,8 +20,8 @@ La vuelta de `vasos`, el que mejor funcionó en YouTube, con **una sola novedad*
 | 25 | "¡Alto!" "¿Dónde quedó? ¡Comenta tu número!" | Apuro |
 | 29,6 | "¡Era el once!" | Triunfo |
 | 30,7 | "¿Hasta qué nivel aguantaste? Comenta sin mentir" | Burlón |
-| 33,7 | "Y mándaselo a un amigo, a ver si le va mejor" | Risa y cariño |
-| 36,4 | "¡Sígueme, la próxima salta más!"; vuelve a su lugar y empalma | Fuerza |
+| 33,2 | "Y mándaselo a un amigo, a ver si le va mejor" | Risa y cariño |
+| 36 | "¡Sígueme si te atreves con uno más difícil!"; vuelve a su lugar y empalma | Fuerza, desafío |
 
 El contador "SALTO 1" salió: competía con el anuncio de los niveles.
 
@@ -39,6 +39,7 @@ El contador "SALTO 1" salió: competía con el anuncio de los niveles.
 | mar 29 | No le gustó "ese amigo que dice que no se le escapa nada". Eligió "¿La perdiste? Mándaselo a un amigo, a ver si le va mejor" | Unida a la pregunta del salto para no repetir "¿la perdiste?" |
 | mar 29 | Muestra 2: "está bien, pero la bolita se nota mucho cuando se cambia de vaso; no es tan ágil y se percibe muy fácil dónde queda al final" | Muestra 3: se pasa en pleno cruce, en 0,6 s, a ras del tablero, sin estela ni pausas; seis saltos en vez de cuatro, amagos vacíos y más mezcla después del último |
 | mar 29 | "Incitar y desafiar al jugador diciendo aguantarás los 3 niveles" y anunciar cada cambio como nivel 1, 2 y 3 | Muestra 4: es el gancho, cada nivel se anuncia con voz y texto, y el cierre pregunta hasta qué nivel aguantó |
+| mar 29 | "Lo de la próxima salta más, nada que ver. El punto es que sea desafiante y difícil, un reto mental" | Cierre: "¡Sígueme si te atreves con uno más difícil!" |
 
 ## Aprobaciones
 - [x] Concepto
