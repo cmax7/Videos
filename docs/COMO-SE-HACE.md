@@ -19,7 +19,7 @@
 | Tipo | Molde | Ojo con |
 |---|---|---|
 | Seguir algo con la vista | `bolita` | Los tiempos salen de `fases`; el sonido, de `neon.py` y `efectos.py` |
-| Ritmo con los pies | `frena` (estilo del que mejor funcionó) o `karting3` | En `frena` los pasos son letras en `PARTES` y las voces se leen ya grabadas; en `karting3` los escribe `cancion.py` |
+| Ritmo con los pies | `frena` (estilo del que mejor funcionó) o `karting3` | En `frena` los pasos son letras en `PARTES`, sobre la melodía de `cancion.py`; en `karting3` los escribe `cancion.py` |
 | Memoria | `mapache` (qué falta) o `templo` (camino) | Un poco más simple que el mapache versión 2 |
 | Cuenta mental | `expreso` | Falta el título en `plan.mjs`: agregarlo |
 | Búsqueda visual | `letras`, o la plantilla | `letras` es antiguo: pide su cierre en `motor/comun/frases.mjs` |
@@ -31,7 +31,7 @@ Probados el martes 29 con otro nombre (dibujan y pasan el revisor): bolita, mapa
 - `motor/`: lo compartido por todos. `render.mjs` graba, `boceto.mjs` hace cuadros y muestras, `pagina.html` carga el juego.
   - `comun/escena.mjs`: el armazón (cámara, luz, textos, cierre, sacudida suave). `hud.mjs`: textos, logo y llamados. `acabado.mjs`: imagen final; `acabado-velocidad.mjs`: para juegos que avanzan rápido.
   - `comun/piedra.mjs` (piedra, halos, bloques), `formas.mjs` (mallas lisas y ruido), `reloj.mjs` (reloj de oro), `zapatilla.mjs` (pies), `frases.mjs` (cierres de los primeros videos).
-  - `comun/sonido/mezcla.py`: canción, efectos y voz con los volúmenes aprobados. `fondo.py`: canción de fondo. `neon.py`: música de los primeros videos. `voz_google.py` y `calido.py`: voz.
+  - `comun/sonido/mezcla.py`: canción, efectos y voz con los volúmenes aprobados. `fondo.py`: canción de fondo. `neon.py`: música de los primeros videos. `clasica.py`: piezas clásicas famosas para los juegos de ritmo (ejemplo, `juegos/frena/cancion.py`). `voz_google.py` y `calido.py`: voz.
 - `juegos/`: un video por carpeta. `plantilla/` es el punto de partida y funciona entera.
 - `herramientas/`: comandos sueltos. `docs/`: documentos. `voces/`: frases ya grabadas.
 

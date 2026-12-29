@@ -23,12 +23,12 @@ La misma discoteca. Colores nuevos por nivel, sin rojos en el escenario: violeta
 | 4,3 | Dos rojas: los pies tiemblan y aguantan | Tentación | Advertencia divertida |
 | 6,3 | "Son tres niveles, a ver si aguantas" "Listo... ¡ya!" | Ganas de jugar | Desafío |
 | 9,2 | Nivel 1 | Confianza | |
-| 17,8 | Nivel 2: "Un pie sí y el otro no" | Enredo | Travieso |
-| 27,6 | Nivel 3: "¡Cuidado, cambian de color!", túnel de luz | Urgencia | Alarma |
-| 34,9 | Más rápido; al final las dos cambian a la vez | Casi, casi | (callado) |
-| 40 | Comenta, mándaselo, sígueme | Risa y orgullo | Burlón, cariñoso, con fuerza |
+| 17,2 | Nivel 2: "Un pie sí y el otro no" | Enredo | Travieso |
+| 24,4 | Nivel 3: "¡Cuidado, cambian de color!", túnel de luz | Urgencia | Alarma |
+| 30,9 | Más rápido; al final las dos cambian a la vez | Casi, casi | (callado) |
+| 37 | Comenta, mándaselo, sígueme | Risa y orgullo | Burlón, cariñoso, con fuerza |
 
-La melodía suena solo cuando hay que pisar y calla en las rojas.
+**Canción:** El can-can de Offenbach ("Galop infernal", 1858, dominio público), en re mayor, versión electrónica y orquestal propia (`cancion.py` con el motor `motor/comun/sonido/clasica.py`). 104, 120, 134, 148 y 158 pulsos, y cada nivel sube de tono. Los pasos caen en la melodía; en las rojas la nota desaparece y todo se corta un instante. Al final falta la última nota y llega con el gran acorde del cierre. Notas escritas de memoria: no se pudo abrir una partitura para cotejarlas; que la persona confirme que suena a El can-can.
 
 ## Textos de la publicación (propuestos)
 **YouTube, título:** ¿Tus pies le hacen caso a tu mente? #retovisual #juegosmentales
@@ -61,6 +61,7 @@ Mándaselo a ese amigo que cree que controla todo.
 | Versión | Fecha | Qué cambió y por qué (el detalle, en `docs/CAMBIOS.md`) |
 |---|---|---|
 | 1 | mar 29 de diciembre | Primera versión completa |
+| 2 | mar 29 de diciembre | Música: El can-can en vez de la canción propia, con todos los pasos rehechos sobre su melodía y niveles más rápidos |
 
 ## Aprobaciones
 - [x] Idea (la eligió la persona entre tres)

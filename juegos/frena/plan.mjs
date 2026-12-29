@@ -3,12 +3,13 @@
 // q, w = nota normal que se vuelve roja en el camino (izquierda, derecha); Q = las dos; f = roja en la que el pie se equivoca (solo en el gancho)
 export const VIDEO = { id: 'frena-01', titulo: '¿Tus pies le hacen caso a tu mente?' };
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
+// Los pasos caen en notas de la melodia de El can-can (cancion.py): cada parte es una frase de cuatro compases, mas rapida y mas aguda que la anterior
 const PARTES = [
   { n: 1, bpm: 104, k: ['....f...', '....I.D.', '....X...', 'I...D...'] },                                   // gancho y explicacion, ya jugando
-  { n: 1, bpm: 112, k: ['I...D...', 'I.D.x...', 'D...I.D.', 'y.I.x.D.'] },
-  { n: 2, bpm: 122, k: ['I.D.A...', 'L...D.I.', 'R...D.L.', 'D.I...y.', 'I.R.X.A.'] },
-  { n: 3, bpm: 132, k: ['D.I.D...', 'D...q...', 'I...w.I.', 'A.y.q.D.'], cam: [1.65, 1.65] },
-  { n: 3, bpm: 140, final: true, k: ['I.D.I.w.', 'R.L.q.D.', 'I.D.Q...'], cam: [1.6, 1.45] },
+  { n: 1, bpm: 120, k: ['I...D.I.', 'D.x.I.D.', 'I.D.y.I.', 'D.x.A...'] },
+  { n: 2, bpm: 134, k: ['A...L.D.', 'R.I.D.L.', 'D.I.X.D.', 'I.L.A...'] },
+  { n: 3, bpm: 148, k: ['I...D.I.', 'D.q.I.D.', 'I.w.I.D.', 'IDI.w.I.'], cam: [1.75, 1.7] },
+  { n: 3, bpm: 158, final: true, k: ['A...q.D.', 'I.w.I.D.', 'R.I.D.q.', 'DID.Q...'], cam: [1.6, 1.5] },
   { n: 3, bpm: 104, cierre: true, k: ['........', '....I...', '....D...', '....I...'] }];
 const TIPO = { I: ['n', 0], D: [0, 'n'], A: ['n', 'n'], x: ['r', 0], y: [0, 'r'], X: ['r', 'r'], L: ['n', 'r'], R: ['r', 'n'], q: ['c', 0], w: [0, 'c'], Q: ['c', 'c'], f: ['f', 0], i: ['l', 0], d: [0, 'l'], a: ['l', 'l'] };
 export const pulso = (P, t) => { const s = P.seg.filter(q => t >= q.t).at(-1) || P.seg[0]; return s.b + (t - s.t) / s.d; };
@@ -27,7 +28,7 @@ export function build() {
     c('listo', 8.44, S1.t - .06, 'Listo...', [[['Listo...']]], 104), c('ya', S1.t, S1.t + .62, '¡Ya!', [[['¡YA!', V]]], 140),
     c('nivel1', S1.t + .72, S1.t + 1.75, '¡Nivel uno!', [[['¡NIVEL '], ['1', V], ['!']]], 124),
     c('nivel2', S2.t + .04, S2.t + 2.5, '¡Nivel dos! Un pie sí y el otro no.', [[['¡NIVEL '], ['2', '#ffd23a'], ['!']], [['Un pie '], ['sí', V], [' y el otro '], ['no', R]]], 78),
-    c('nivel3', S3.t + .04, S3.t + 2.3, '¡Nivel tres! ¡Cuidado, cambian de color!', [[['¡NIVEL '], ['3', R], ['!']], [['¡Cambian de '], ['COLOR', R], ['!']]], 78),
+    c('nivel3', S3.t + .04, S3.t + 2.2, '¡Nivel tres! ¡Cuidado, cambian de color!', [[['¡NIVEL '], ['3', R], ['!']], [['¡Cambian de '], ['COLOR', R], ['!']]], 78),
     c('comenta', Z.t + .35, Z.t + 2.52, 'Comenta en qué nivel te traicionaron los pies.', [[['Comenta', Y], [' en qué nivel']], [['te traicionaron los pies']]], 70, 'escribir', 'En el nivel 2...'),
     c('manda', Z.t + 2.62, Z.t + 5.36, 'Y mándaselo a ese amigo que cree que controla todo.', [[['Mándaselo', Y], [' a ese amigo']], [['que cree que controla todo']]], 66, 'compartir', 'todo'),
     c('sigue', Z.t + 5.46, Z.t + 7.75, '¡Sígueme si crees que puedes con el próximo!', [[['Sígueme', Y], [' si crees que']], [['puedes con '], ['el próximo', Y]]], 76, 'seguir')];

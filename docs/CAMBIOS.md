@@ -22,6 +22,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | mar 29 | bolita, v4 | "La próxima salta más, nada que ver. El punto es que sea desafiante y difícil" | Guion, GRANDE | La frase contaba un detalle del juego en vez de retar | Cada frase reta a la persona; el "Sígueme" invita a algo más difícil |
 | mar 29 | proceso | "Que a través de una idea me des un resultado completo, y recién iterar" | Proceso, GRANDE | Las aprobaciones intermedias la hacían trabajar de más | Proceso de `.claude/skills/nuevo-video` |
 | mar 29 | todos | "El ritmo de los pies invita y explica lo que hay que hacer... le da contexto a la persona en los primeros segundos" | Guion, GRANDE | Varias explicaciones decían qué mirar, pero no qué hacer ni con qué señal | Primeros 5 s: acción concreta + señal que se ve, y la imagen lo muestra a la vez |
+| mar 29 | frena, v1 | "Me gusta, pero le cambiaría el ritmo. Música famosa, clásica, conocida y con ritmo, como en el karting; quiero adaptar ese estilo a estos videos" | Sonido, GRANDE | La canción era propia y nadie la reconoce: no da ganas de seguirla ni se anticipa el golpe | En los de ritmo, una pieza clásica famosa de dominio público en versión electrónica y orquestal propia, con los pasos calzados a su melodía |
 
 ## Frases
 **Explicaciones por tipo de juego** (qué hacer + cuándo; adaptarlas, no copiarlas)
