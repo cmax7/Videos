@@ -19,7 +19,7 @@
 | Tipo | Molde | Ojo con |
 |---|---|---|
 | Seguir algo con la vista | `bolita` | Los tiempos salen de `fases`; el sonido, de `neon.py` y `efectos.py` |
-| Ritmo con los pies | `karting3` | `cancion.py` escribe los pasos. El que mejor funcionó fue `pies`, más simple: conservar su simpleza |
+| Ritmo con los pies | `frena` (estilo del que mejor funcionó) o `karting3` | En `frena` los pasos son letras en `PARTES` y las voces se leen ya grabadas; en `karting3` los escribe `cancion.py` |
 | Memoria | `mapache` (qué falta) o `templo` (camino) | Un poco más simple que el mapache versión 2 |
 | Cuenta mental | `expreso` | Falta el título en `plan.mjs`: agregarlo |
 | Búsqueda visual | `letras`, o la plantilla | `letras` es antiguo: pide su cierre en `motor/comun/frases.mjs` |

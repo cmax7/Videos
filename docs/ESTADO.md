@@ -32,6 +32,7 @@ Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y 
 Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no me gustaron", sin explicar por qué. No se publican ni se ofrecen de nuevo. El código sigue en `juegos/` hasta que diga si se borra. Sirven por separado `motor/comun/nivel.mjs`, `motor/comun/letras3d.mjs` y `herramientas/pausas.py`.
 
 ## Lo que viene
+**En curso:** `juegos/frena`, los pies que saben frenar (idea elegida el martes 29). Primer video con el proceso nuevo.
 La bolita que salta (`juegos/bolita`) quedó aprobada y programada el martes 29. El viernes 1 en la mañana se miran juntos los resultados de la semana. Proceso nuevo desde el martes 29: la persona da una idea y recibe un video completo (orden `nuevo-video`). La votación en historias queda guardada hasta tener más formatos.
 
 ## Pendientes
