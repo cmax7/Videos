@@ -8,7 +8,7 @@
 
 ## Concepto
 - **Gancho:** "¿Tu mente es más rápida que el agua?"
-- **Explicación (qué y cuándo):** "Elige el vaso que se llena primero antes de que caiga el agua. Pero ojo, que hay cañerías tapadas." En pantalla el agua ya corre, choca con un tapón y llena el otro vaso.
+- **Explicación (qué y cuándo):** "Elige el vaso que se llena primero antes de que caiga el agua. ¡Son tres niveles, y hay cañerías tapadas!" En pantalla el agua ya corre, choca con un tapón y llena el otro vaso.
 - **Respuestas:** nivel 1, el 2; nivel 2, el 3 (el 4 recibe el agua antes, pero se le escapa por la salida); nivel 3, el 1 (parece que se escapa, pero su salida está tapada).
 - **Tiempo para pensar:** 4,7, 6,1 y 7,2 segundos.
 
