@@ -6,8 +6,8 @@ export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { 
 const PARTES = [
   { n: 1, bpm: 104, k: ['....f...', '....I.D.', '....X...', 'I...D...'] },                                   // gancho y explicacion, ya jugando
   { n: 1, bpm: 112, k: ['I...D...', 'I.D.x...', 'D...I.D.', 'y.I.x.D.'] },
-  { n: 2, bpm: 122, k: ['I.D.A...', 'L...D.I.', 'R...D.L.', 'D.i...y.', 'I.R.X.A.'] },
-  { n: 3, bpm: 132, k: ['D...q...', 'I...w.I.', 'D.q.I.y.', 'A...w.I.'], cam: [2.3, 1.75] },
+  { n: 2, bpm: 122, k: ['I.D.A...', 'L...D.I.', 'R...D.L.', 'D.I...y.', 'I.R.X.A.'] },
+  { n: 3, bpm: 132, k: ['D.I.D...', 'D...q...', 'I...w.I.', 'A.y.q.D.'], cam: [1.65, 1.65] },
   { n: 3, bpm: 140, final: true, k: ['I.D.I.w.', 'R.L.q.D.', 'I.D.Q...'], cam: [1.6, 1.45] },
   { n: 3, bpm: 104, cierre: true, k: ['........', '....I...', '....D...', '....I...'] }];
 const TIPO = { I: ['n', 0], D: [0, 'n'], A: ['n', 'n'], x: ['r', 0], y: [0, 'r'], X: ['r', 'r'], L: ['n', 'r'], R: ['r', 'n'], q: ['c', 0], w: [0, 'c'], Q: ['c', 'c'], f: ['f', 0], i: ['l', 0], d: [0, 'l'], a: ['l', 'l'] };
