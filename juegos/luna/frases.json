@@ -3,7 +3,6 @@
 ["explica2", "Sigue la luna roja.", "Con energía y complicidad, dando la pista clave. Golpea 'roja'."],
 ["facil2", "Parece fácil, pero no lo es.", "Muy pícaro: 'parece fácil' como burlándose, 'pero no lo es' con advertencia divertida."],
 ["iguales2", "¡Ahora todas son iguales!", "Sorpresa alegre y traviesa, se está divirtiendo con la trampa. Nada de enojo."],
-["giro2", "¡Y ahora, al revés!", "Grito travieso y emocionado, como activando una trampa."],
 ["listo", "Listo...", "Contenido, con suspenso."],
 ["ya", "¡Ya!", "Una orden explosiva."],
 ["rapido", "¡Más rápido, aguanta!", "Urgencia y ánimo, como alentando a alguien que está por lograrlo."],
@@ -13,5 +12,6 @@
 ["nums3", "¡Uno, dos, tres o cuatro!", "Cantando las opciones con ritmo rápido y creciente, termina arriba en 'cuatro'."],
 ["comenta3", "¡Rápido, comenta tu número!", "Urgencia total y divertida, con ganas locas de que se atrevan."],
 ["era3", "¡Era la dos!", "Revelación explosiva, triunfo de gol."],
-["sigue3", "¡Sígueme, que la próxima vez son seis!", "'¡Sígueme!' con toda la fuerza; el resto pícaro, entusiasmado y arriba."]
+["sigue3", "¡Sígueme, que la próxima vez son seis!", "'¡Sígueme!' con toda la fuerza; el resto pícaro, entusiasmado y arriba."],
+["eclipse", "¡Cuidado, viene un eclipse!", "Aviso emocionado: algo enorme tapa el sol. Sorpresa y tensión divertida."]
 ]}

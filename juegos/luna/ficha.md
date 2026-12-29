@@ -15,23 +15,21 @@ Video de PRUEBA de las propuestas de `docs/REFERENCIAS.md` (pedido de la persona
 - **Cambio:** las cuatro lunas cambian juntas de material (hielo, lava, oro, cristal, jade); el fondo solo se entibia.
 - **Sello:** logo abajo a la izquierda. **Guiño:** losa negra perfecta en el horizonte (2001).
 
-## Coreografía (versión 3, 43,5 s; todo cae en el compás, `B` = 2,07 s)
-| Segundo | Figura | Qué pasa |
-|---|---|---|
-| 0 | calma | La roja marcada con aro; pasan cerca de la cámara |
-| 8,3 | órbita | Quedan iguales y giran en sentidos contrarios |
-| 10,4 | rebote | Caen y rebotan en el suelo helado, con polvo |
-| 12,4 | anillo | Se juntan y giran apretadas: tensión |
-| 14,5 | anillo + mundo al revés | "¡Al revés!": la cámara se da vuelta entera; estallan a los 15,7 |
-| 15,7 | infinito | Un 8 con cometas |
-| 18,6 | saltos | Pares que se lanzan de esquina a esquina, uno por pulso |
-| 20,7 | espiral | El planeta las traga y colapsa |
-| 22,8 | torbellino | Nace el agujero negro. "¡Más rápido, aguanta!" |
-| 24,9 | honda | Se acercan al centro y salen disparadas |
-| 26,9 | roza | Pasan rozando la cámara |
-| 29 | ¡ALTO! | Todo frena, el mundo se endereza y bajan a 1, 2, 3 y 4 |
-| 33,4 | comentario | Aparece la barra de texto y se escribe sola: "¡La seguí! Es la..." |
-| 37 | respuesta | Vuelve el planeta y la 2 es la roja |
+## El juego (versión 4, 43,5 s): los vasos, con lunas
+Cuatro lugares (1 2 / 3 4) alrededor del planeta. 25 cambios de lugar; la roja participa en 17. Los pasos están en `PASOS` de `plan.mjs`.
+- `par`: dos lunas orbitan entre sí y quedan cambiadas. `par3`: lo mismo con vuelta y media.
+- `honda`: dos se lanzan en diagonal rodeando el planeta. `ronda`: las cuatro avanzan un lugar. `trio`: tres se turnan.
+- `pozo`: el planeta las atrae en espiral, colapsa en agujero negro y las suelta al otro lado.
+| Segundo | Qué pasa |
+|---|---|
+| 0 | La roja enorme, cerca de la cámara, con dos flechas; se cambia de lugar |
+| 8,3 | Todas iguales |
+| 14,5 a 20,7 | Eclipse: se ve venir, tapa el sol y las lunas quedan con el borde encendido |
+| 20,7 a 23 | El planeta las atrae y nace el agujero negro |
+| 23 a 29 | "¡Más rápido, aguanta!" |
+| 29 | "¡Alto!"; los números aparecen en cada lugar |
+| 33,4 | Barra del comentario que se escribe sola |
+| 37 | "¡Era la dos!" |
 
 ## Decisiones de la persona
 | Fecha | Qué dijo | Qué se hizo |
@@ -41,16 +39,17 @@ Video de PRUEBA de las propuestas de `docs/REFERENCIAS.md` (pedido de la persona
 | lun 28 | "Apruebo la muestra, graba el video final" | Final de 46,4 s en Drive, "3 En reserva" |
 | lun 28 | Rechazó el final: "está pésimo... no tiene dificultad... ni siquiera se mezclan entre sí" | Versión 2: recorridos nuevos desde cero, más rápidos y con cruces de verdad. La versión 1 de Drive no se publica |
 | lun 28 | Rechazó la versión 2: "le falta más dinamismo... siguen un patrón muy flojo... no digo más difícil, pero sí más espectacular"; voz con más energía desde "alto"; al decir comenta, un pop-up con la barra de texto y el comentario | Versión 3: coreografía de nueve figuras, mundo al revés, agujero negro, voz nueva y barra de comentario |
+| lun 28 | Rechazó la versión 3: "las lunas deberían moverse como las bolitas porque representan el mismo juego... con variaciones, jugar con la gravedad"; "ahora al revés, cámbialo por otro formato"; gancho con flechitas y la roja más cerca | Versión 4: juego de los vasos con lunas, eclipse en vez de "al revés", comienzo pegado a la roja con dos flechas |
 
 ## Técnica
-Recorridos: cada figura es una función en `plan.mjs` (`ACTOS`). La profundidad se calcula sola para que en cada cruce una pase por delante.
+La profundidad se calcula sola para que en cada cruce una pase por delante.
 En la grabación Google juntó dos frases y partió otra: se separaron cortando los silencios. Si se regraba, escuchar la transcripción de `donde`, `comenta` y `era`.
 
 ## Aprobaciones
 - [x] Concepto
 - [x] Gancho
 - [x] Imagen (estética)
-- [ ] Muestra animada (versión 3)
+- [ ] Muestra animada (versión 4)
 - [ ] Video final
 - [ ] Textos
 - [ ] Fecha y redes

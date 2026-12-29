@@ -21,11 +21,11 @@ Objetivo de la persona: descubrir los puntos débiles de las publicaciones (vide
 3. **Los que mejor retienen al comienzo** (karting, auto amarillo y pies) abren con la acción ya en marcha y con lo que hay que hacer grande y evidente.
 4. **Textos:** los dos primeros (auto rojo y amarillo) hablan a la persona ("Dime la verdad: ¿en qué nivel lo perdiste?") y juntan casi todos los comentarios. Desde vasos se pasó a "Reto visual de atención y concentración..." y casi no hay.
 5. **Nadie en promedio llega a la respuesta:** el tiempo medio es menos de la mitad del video.
-6. **El ritmo con los pies está PRIVADO en YouTube** (o el que parece serlo, con un título que no escribimos): es el más visto en Instagram.
+6. **Ritmo con los pies** es el más visto en Instagram, pero en YouTube no rindió y la gente comentó que no entendía: la persona lo dejó privado a propósito. En YouTube el gancho tiene que explicar qué hacer.
 
 **Límites:** son 8 videos, con horas de publicación y antigüedad distintas; YouTube puede disparar uno por azar. Son pistas, no pruebas. TikTok no entrega retención. Las vistas de YouTube se leen gratis en la página pública del canal.
 
-**Propuesto, sin aprobar:** lista del gancho (una sola cosa que seguir, grande, con flechas, ya en movimiento y con texto desde el primer cuadro); volver a textos que le hablan a la persona; repetir dos tableros cambiando solo el gancho, como prueba limpia.
+**Aprobado por la persona (lunes 28):** lista del gancho (una sola cosa que seguir, grande, con flechas, ya en movimiento y con texto desde el primer cuadro); volver a textos que le hablan a la persona; repetir dos tableros cambiando solo el gancho, como prueba limpia.
 
 - Métricas útiles. Instagram: IGRE02 fecha, 03 texto, 23 vistas, 24 tiempo medio, 28 siguen después de 3 s, 21 compartidos, 12 guardados, 10 me gusta, 07 comentarios (la 27, retención, llega vacía). TikTok: TKPO02, 05, 07, 10. YouTube llega sin cifras.
 - **Historias:** `createScheduledPost` acepta Instagram tipo STORY con video y etiqueta de IA, publicada sola; con encuesta, `autoPublish: False` avisa en la app de Metricool y la persona la termina. El video tiene que estar en un enlace público, o en Drive si la persona vincula su Drive en Metricool. Sin probar. Límite gratis: 20 publicaciones al mes, así que solo para historias. Siempre con un sí explícito antes.

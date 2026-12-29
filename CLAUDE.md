@@ -13,6 +13,7 @@ Videos verticales de juegos, retos visuales y test de atención, hechos solo con
 - Avisar al terminar (pedido de la persona, domingo 27): cada vez que termine un trabajo pedido, mandar una notificación al teléfono con `PushNotification` y decir qué está listo y qué tiene que hacer. Al empezar algo largo, decir cuánto va a tardar.
 - Pasos pequeños con el nombre real de los botones. No vemos su pantalla: si algo no calza, pedir una captura.
 - Honestidad ante todo: no podemos escuchar audio, solo medirlo y transcribirlo; decirlo así. No afirmar que algo está listo sin comprobarlo.
+- **Primero el movimiento:** en un juego nuevo, mostrar un borrador rápido (baja resolución) antes de pulir. Los de seguir algo son "el juego de los vasos": lugares claros y cambios de lugar que se ven, con variaciones propias del mundo.
 - Conceptos y frases nuevas: dar opciones con una recomendación, y una muestra corta animada en el chat antes del video completo.
 - Cuando pide un cambio, buscar la razón detrás y aplicarla a todo el video, no solo al punto que nombró. Si pide mejorar una estética, tiene que notarse a simple vista: retoques chicos se sienten como "le cambiaste muy poco".
 - Mientras se graba un video, adelantar el concepto del siguiente.
@@ -37,11 +38,13 @@ Calidad es que cada cosa esté bien hecha y tenga una razón para estar, no que 
 - **Gancho:** la primera frase es SIEMPRE una pregunta directa que rete una capacidad mental (memoria, atención, concentración, reflejos), no que describa el juego. Nada de afirmaciones ni apuestas. ⚙️ Aprobadas: "¿Tu memoria te salvaría la vida?" (la mejor: une la capacidad con algo en juego), "¿Qué tan buena es tu memoria? Si descubres qué se robó este mapache, tienes memoria fotográfica.", "¿Tu mente puede hacer dos cosas a la vez?", "¿Quién manda, tu mente o tu dedo?"
 - **Orden del comienzo:** (1) pregunta, (2) explicación desafiante de lo que hay que hacer, (3) "Listo... ¡ya!". ⚙️ Nunca pasar del gancho al juego sin explicar. Ejemplo de la persona: "¿Qué tan buena es tu concentración? Cuenta los animales del tren: suma los que suben y resta los que bajan, sin equivocarte. Listo... ¡ya!"
 - **El primer segundo emociona:** abre con algo que ya le está pasando a quien mira (peligro, tensión, duda, ganas de jugar) y con las piezas en movimiento, no con un paisaje ni una cámara que llega. ⚙️
+- **Lista del gancho visual** (aprobada el lunes 28, sale de la auditoría): una sola cosa que mirar, **grande y cerca de la cámara**, con **dos flechas** que la señalan, **ya en movimiento** y con el texto en pantalla desde el primer cuadro. Se tiene que entender qué hacer sin leer ni escuchar.
 - **Un cambio teatral en la mitad** que transforma el escenario entero, no solo la luz. ⚙️
 - **Dificultad que se pueda seguir:** tiene que costar, pero alguien atento debe lograrlo. Memoria: un poco más simple que el mapache versión 2. Pisar: la velocidad del extremo de `juegos/karting3` es el techo. Decir la dificultad al comienzo. Sin saltos de normal a extremo si se pidió un solo nivel.
 - **Una sola pregunta de respuesta, al final.** Sin pausas en la mitad para preguntar. Ritmo: si algo se siente lento, acortar esperas.
 - **El narrador interrumpe poco.** La persona se siente acompañada hasta el final, y solo ahí se le pide comentar.
 - **Cierre** (máximo cerca de 10 s desde la respuesta ⚙️): ni alargado ni atropellado, con frases que no se repiten entre videos. ⚙️ Decir "Comenta", "Mándaselo a..." (a quién, con rivalidad o cariño) y "Sígueme". ⚙️ Nunca "Síguenos", "escribe" ni "compártelo". Sin frases de felicitación. El final empalma con el comienzo. ⚙️
+- **Textos de las publicaciones:** le hablan a la persona y la provocan a contestar (modelo: "Dime la verdad: ¿en qué nivel lo perdiste?"), no describen el video.
 - "Test de atención", "reto mental" y otras palabras de búsqueda van SOLO en el texto de la publicación: nunca en la voz ni en pantalla. ⚙️
 - Descartado: "por cada seguidor pasa X", responder un video en otro video (en historias sí se puede) y cruzar los pies en los juegos de pisar.
 
