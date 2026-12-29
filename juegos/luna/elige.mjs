@@ -1,2 +1,0 @@
-// Escribe en trayecto.mjs la mejor de las busquedas out/tra*.json
-import fs from 'fs'; let b = null; for (const i of [0, 1, 2, 3]) { const x = JSON.parse(fs.readFileSync(`out/tra${i}.json`)); if (x.W && (!b || x.costo < b.costo)) b = x; } fs.writeFileSync('juegos/luna/trayecto.mjs', '// Lo escribe elige.mjs: puntos por donde pasa cada luna\nexport const W = ' + JSON.stringify(b.W) + ';\n'); console.log('mejor', b.costo.toFixed(2));

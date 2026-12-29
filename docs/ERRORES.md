@@ -7,6 +7,7 @@ Cuando algo salga mal: anotarlo aquí con su causa y, si se puede medir, agregar
 |---|---|---|
 | "Se ve plano", "muy simple" (cartas, pingüinos, mapache, templo) | Se mostró el juego antes de tener un mundo | La plantilla ya trae cerca, medio, lejos y una luz que se ve. Repasar "Puesta en escena" antes de mostrar |
 | "Está pésimo, no tiene dificultad, ni siquiera se mezclan" (luna, versión 1) | Se exigió que las lunas nunca se acercaran y terminaron girando en fila, lentas (3 a 6 veces su tamaño por segundo; la referencia, 15 a 18). Se vio que la roja casi no se cruzaba y se mostró igual | En los de seguir: medir cruces de la pieza y velocidad contra la referencia, y que el `check.mjs` del juego lo exija (ver `juegos/luna`). Que sea justo no basta: tiene que costar |
+| "Siguen un patrón muy flojo" (luna, versión 2) | Movimiento al azar siempre igual: rápido, pero sin momentos | Coreografía por actos: una figura distinta cada compás o dos, con carga y golpe, calzada con la música. Más espectáculo no es más dificultad |
 | Elementos apretados (autos, pingüinos, pies) | Piezas grandes sin aire | Regla de aire entre elementos |
 | Parpadeos y glitches al ir rápido (karting 3) | Franjas y manchas finas de mucho contraste | Automático: titileo. Elementos grandes, degradados suaves y `acabado-velocidad.mjs` |
 | "Le cambiaste muy poco" | Se retocó el detalle y no lo que molestaba | Buscar la razón del pedido y que el cambio se note a simple vista |

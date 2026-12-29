@@ -5,7 +5,6 @@ Actualizado: lunes 28 de diciembre de 2026, 18:15 (Chile). Aquí va solo lo vige
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
 |---|---|---|---|
-| Lun 28, 21:00 | Números del 1 al 25 | `cerebro` | Programado en las tres |
 | Mar 29, 13:00 | La N entre las M | `letras` | Programado en las tres |
 | Mar 29, 21:00 | ¿Qué se robó? (mapache v2) | `mapache` | Programado en las tres |
 | Mié 30, 13:00 | El expreso de medianoche | `expreso` | Programado en las tres |
@@ -13,24 +12,23 @@ Actualizado: lunes 28 de diciembre de 2026, 18:15 (Chile). Aquí va solo lo vige
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
 | Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Idea: viernes 1, 21:00 |
 | Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Idea: sábado 2, 21:00 |
-| Sin fecha | La luna roja, 46,4 s (video de prueba) | `luna` | Versión 1 RECHAZADA (sin dificultad), no publicar. Versión 2 en etapa de muestra |
+| Sin fecha | La luna roja, 46,4 s (video de prueba) | `luna` | Versión 1 RECHAZADA (sin dificultad), no publicar. Versión 2 rechazada (patrón flojo). Versión 3 en etapa de muestra |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
 "Programado en las tres": en YouTube el video ya está subido y se hace público solo; esa hora no se puede comprobar gratis.
 
-**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) y karting neón (`pedales`, lunes 28, 13:00).
+**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) y números del 1 al 25 (`cerebro`, lunes 28, 21:00; en YouTube falta confirmarlo a la vista).
 **Auto verde:** descartado. NUNCA publicar.
 **Archivos finales:** Drive, "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
 ## En curso: reglas nuevas a partir de la pelota roja
-Desglose hecho el lunes 28 en `docs/REFERENCIAS.md`. Las propuestas de ahí NO son reglas todavía: la persona quiere probarlas primero en un video (lunes 28) y decidir después. Video elegido: `juegos/luna` (seguir la luna roja). Estética y gancho aprobados el lunes 28; versión 1 rechazada; versión 2 en muestra. Cuando se publique: comparar en Instagram con los seis de seguir (meta: más de 64 % que siguen después de 3 s y más de 23 s de tiempo medio).
+Desglose hecho el lunes 28 en `docs/REFERENCIAS.md`. Las propuestas de ahí NO son reglas todavía: la persona quiere probarlas primero en un video (lunes 28) y decidir después. Video elegido: `juegos/luna` (seguir la luna roja). Estética y gancho aprobados el lunes 28; versiones 1 y 2 rechazadas; versión 3 en muestra. Cuando se publique: comparar en Instagram con los seis de seguir (meta: más de 64 % que siguen después de 3 s y más de 23 s de tiempo medio).
 
 ## Pendientes
 1. **Metricool:** TikTok e Instagram ya entregan datos (Instagram desde el lunes 28, 18:07; copia en el documento privado). YouTube lista los videos pero sin cifras (lunes 28, 18:13): volver a consultar. Falta analizarlos con la persona y terminar la parte 2 de `docs/AUDITORIA.md`, sin cifras en el repositorio. La persona NO quiere usar vidIQ para esto.
 2. **Textos del templo y del karting 3, en pausa** hasta ver esos datos: quiere decidir si se sigue con este estilo. NO programarlos.
 3. **TikTok va muy por debajo de Instagram y YouTube con los mismos videos.** Consejo dado: no crear otra cuenta y comparar el martes 5 de enero. Prueba ofrecida, sin respuesta: que suba a mano desde la app el de la N entre las M, cancelando solo ese en TikTok. Sin su sí, sale como está programado.
 4. **Historias de Instagram:** probar con Metricool, con su sí. Quiere que las maneje Claude.
-5. **Hoy lunes 28, pasadas las 21:00:** comprobar que salió Números. Hay un recordatorio para las 21:12.
 6. **Cuando salga cada video:** comprobarlo con `vidiq_social_post_status` (gratis; los postId están en el documento privado) y mover su archivo a "1 Publicados".
 7. **Cuando se publique el templo:** comparar su retención con los anteriores.
 
