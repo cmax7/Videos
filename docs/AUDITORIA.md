@@ -38,9 +38,10 @@ Objetivo de la persona: descubrir los puntos débiles de las publicaciones (vide
 | Búsqueda visual | números del 1 al 25, la N entre las M | | gemas (rechazado) | 3 |
 | Memoria | | mapache | templo, faroles (rechazado) | 3 |
 | Cuenta mental | | expreso | | 1 |
+| Deducción | | | ¿Qué vaso se llena primero? (en curso) | 1 |
 | Freno mental | | | colores (rechazado) | 1 |
 
-El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún video: reflejos, encontrar diferencias, deducción o trampa visual, y oído.
+El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún video: reflejos, encontrar diferencias, trampa visual y oído.
 
 ## Qué tenían los que funcionaron y sus repeticiones no (lunes 28; hipótesis, sin aislar una causa)
 - **Ritmo con los pies contra karting neón:** mismo juego. El primero tiene pies descalzos con cara (raros y graciosos), fondo oscuro y simple, y se juega encogiendo los dedos, incluso acostado. El karting suma volante, ciudad, velocímetro y combo: más bonito, pero con más cosas que mirar. Ojo: los pies con cara chocan con la regla "nada infantil".
