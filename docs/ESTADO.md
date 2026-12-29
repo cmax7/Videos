@@ -5,7 +5,6 @@ Actualizado: martes 29 de diciembre de 2026, 11:40 (Chile). Aquí va solo lo vig
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
 |---|---|---|---|
-| Mar 29, 13:00 | La N entre las M | `letras` | Programado en las tres |
 | Mar 29, 21:00 | ¿Qué se robó? (mapache v2) | `mapache` | Programado en las tres |
 | Mié 30, 13:00 | El expreso de medianoche | `expreso` | Programado en las tres |
 | Mié 30, 21:00 | Dos autos a la vez (autos 09) | `autos` | Programado en las tres |
@@ -21,7 +20,7 @@ Actualizado: martes 29 de diciembre de 2026, 11:40 (Chile). Aquí va solo lo vig
 
 Vistas exactas de YouTube, gratis: `curl "https://www.youtube.com/feeds/videos.xml?channel_id=<id del canal>"` (el id está en el documento privado); la página pública solo muestra cifras redondeadas.
 
-**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) y números del 1 al 25 (`cerebro`, lunes 28, 21:00; confirmado en las tres).
+**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) números del 1 al 25 (`cerebro`, lunes 28, 21:00; confirmado en las tres) y la N entre las M (`letras`, martes 29, 13:00; confirmado en las tres).
 **Auto verde:** descartado. NUNCA publicar.
 **Archivos finales:** Drive, "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 

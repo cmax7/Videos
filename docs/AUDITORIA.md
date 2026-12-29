@@ -35,7 +35,7 @@ Objetivo de la persona: descubrir los puntos débiles de las publicaciones (vide
 |---|---|---|---|---|
 | Seguir algo con la vista | auto rojo, auto amarillo, bolita, as de corazones, pingüino, dos tableros | dos autos a la vez, la bolita salta |  | 8 |
 | Coordinación y ritmo (pies) | ritmo con los pies, karting neón | karting Venecia | karting 3 | 4 |
-| Búsqueda visual | números del 1 al 25 | la N entre las M | gemas (rechazado) | 3 |
+| Búsqueda visual | números del 1 al 25, la N entre las M | | gemas (rechazado) | 3 |
 | Memoria | | mapache | templo, faroles (rechazado) | 3 |
 | Cuenta mental | | expreso | | 1 |
 | Freno mental | | | colores (rechazado) | 1 |
