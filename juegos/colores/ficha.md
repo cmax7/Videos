@@ -23,6 +23,32 @@ Galería blanca con arcos: es el único video claro del canal. Las palabras son 
 | 23 | Nivel 3: 13 palabras; con luz, el color; sin luz, la palabra | (callado) |
 | 34,9 | Cierre: comenta, mándaselo, sígueme y repítelo | Burlón, cariño, ánimo |
 
+## Textos (propuestos, sin aprobar)
+Título de YouTube: ¿Quién manda, tus ojos o tu mente? #agilidadmental #juegosmentales
+
+**YouTube**
+Di en voz alta el color, no la palabra. Parece fácil hasta que tu boca se adelanta.
+
+Dime la verdad: ¿en qué nivel se te enredó la lengua? Y mándaselo a un amigo, a ver si no se enreda.
+
+Un juego mental de agilidad y concentración con tres niveles. Repítelo: la segunda vez sale mejor. Sígueme para entrenar con el próximo.
+
+#agilidadmental #juegosmentales #retovisual
+
+**Instagram**
+¿Quién manda, tus ojos o tu mente?
+
+Dime la verdad: ¿en qué nivel se te enredó la lengua? 😅
+
+Di en voz alta el color, no la palabra. Y si se apaga la luz, al revés. Repítelo y mira cuánto mejoras.
+
+Mándaselo a un amigo, a ver si no se enreda.
+
+#agilidadmental #juegosmentales #concentracion #retovisual #gimnasiacerebral
+
+**TikTok**
+¿En qué nivel se te enredó la lengua? 😅 Di el color, no la palabra, y si se apaga la luz, lee la palabra. Mándaselo a un amigo, a ver si no se enreda. #agilidadmental #juegosmentales #retovisual #concentracion #reto
+
 ## Aprobaciones
 - [ ] Concepto, gancho y estética (los eligió Claude por encargo; falta que la persona los vea)
 - [ ] Video
