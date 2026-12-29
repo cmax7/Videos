@@ -29,3 +29,14 @@ Objetivo de la persona: descubrir los puntos débiles de las publicaciones (vide
 
 - Métricas útiles. Instagram: IGRE02 fecha, 03 texto, 23 vistas, 24 tiempo medio, 28 siguen después de 3 s, 21 compartidos, 12 guardados, 10 me gusta, 07 comentarios (la 27, retención, llega vacía). TikTok: TKPO02, 05, 07, 10. YouTube llega sin cifras.
 - **Historias:** `createScheduledPost` acepta Instagram tipo STORY con video y etiqueta de IA, publicada sola; con encuesta, `autoPublish: False` avisa en la app de Metricool y la persona la termina. El video tiene que estar en un enlace público, o en Drive si la persona vincula su Drive en Metricool. Sin probar. Límite gratis: 20 publicaciones al mes, así que solo para historias. Siempre con un sí explícito antes.
+
+## Tipos de reto (pedido de la persona, lunes 28). Contar cada video nuevo aquí
+| Tipo | Publicados | Programados | En reserva | Total |
+|---|---|---|---|---|
+| Seguir algo con la vista | auto rojo, auto amarillo, bolita, as de corazones, pingüino, dos tableros | dos autos a la vez | | 7 |
+| Coordinación y ritmo (pies) | ritmo con los pies, karting neón | karting Venecia | karting 3 | 4 |
+| Búsqueda visual | números del 1 al 25 | la N entre las M | | 2 |
+| Memoria | | mapache | templo | 2 |
+| Cuenta mental | | expreso | | 1 |
+
+El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún video: reflejos, freno mental (hacer lo contrario de lo que se ve), encontrar diferencias, deducción o trampa visual, y oído.

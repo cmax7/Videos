@@ -56,6 +56,8 @@ Ocho pasos. No se pasa al siguiente sin cumplir la condición. Todo se corre des
 - `out/` empieza vacío: los videos terminados están en Drive y todo lo demás se rehace con el código.
 
 ## Historias
+**Adelanto de un video:** `node herramientas/adelanto.mjs <juego>` con `juegos/<juego>/historia.json` (ejemplo: `letras`). Muestra el reto, deja jugar unos segundos y corta antes de la respuesta, que queda en el perfil. Tarda medio minuto. La voz se graba con `herramientas/grabar_voz.py` usando la misma voz del video (`"voz": "Fenrir"` o la oficial).
+
 `juegos/historia` (pregunta y respuesta en dos videos): `bash herramientas/historia.sh pregunta` y luego `respuesta`. `node juegos/historia/ver.mjs` comprueba los vasos. Dejar libre y≈1340 a 1650 para el sticker de encuesta.
 
 ## Marca

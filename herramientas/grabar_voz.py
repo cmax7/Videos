@@ -4,9 +4,9 @@ Resultado: voces/Achird/<prefijo>-<id>.wav (24 kHz). Cada peticion gasta cupo di
 import itertools, json, os, sys, numpy as np, scipy.io.wavfile as wf
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); os.environ['JUEGO'] = 'letras'; sys.path.insert(0, os.path.join(R, 'motor', 'comun', 'sonido')); import voz_google as v, calido
 v.BASE = 'Español latinoamericano neutro. Hombre adulto, voz cálida y cercana, narrador grabado muy cerca del micrófono. Habla como en una conversación real: palabras enlazadas, frases fluidas de principio a fin, sin pausas dentro de la frase, velocidad natural, ni lento ni apurado, con energía. '
-q = json.load(open(sys.argv[1])); F = q['frases']; v.BASE = q.get('base', v.BASE); it = itertools.cycle([e for _, _, e in F]); v.estilo = lambda f: v.BASE + next(it)   # cada toma con su propio estilo, aunque el texto se repita
-sr, P, corte, otro = v.cortar(v.pedir('Achird', [t for _, t, _ in F]), len(F)); print(f'corte menor {corte:.2f} s, siguiente {otro:.2f} s', '' if corte > otro + .1 else '<- REVISAR: las frases pueden estar mal separadas')
+q = json.load(open(sys.argv[1])); VO = q.get('voz', 'Achird'); F = q['frases']; v.BASE = q.get('base', v.BASE); it = itertools.cycle([e for _, _, e in F]); v.estilo = lambda f: v.BASE + next(it)   # cada toma con su propio estilo, aunque el texto se repita
+sr, P, corte, otro = v.cortar(v.pedir(VO, [t for _, t, _ in F]), len(F)); print(f'corte menor {corte:.2f} s, siguiente {otro:.2f} s', '' if corte > otro + .1 else '<- REVISAR: las frases pueden estar mal separadas')
 d = calido.curva(np.concatenate(P), sr); h = sr // 100
 for (n, _, _), x in zip(F, P):
     k = np.flatnonzero(np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x), h)]) > .008); hue = [f'{(j - i) * 10} ms en {i / 100:.2f}' for i, j in zip(k, k[1:]) if j - i > 11]
-    y = calido.aplica(x, sr, d); y *= .8 / max(.8, abs(y).max()); wf.write(os.path.join(R, 'voces', 'Achird', f"{q['prefijo']}-{n}.wav"), sr, (y * 32767).astype('i2')); print(f'{n}: {len(x) / sr:.2f} s', ('pausas: ' + ', '.join(hue)) if hue else '')
+    y = calido.aplica(x, sr, d); y *= .8 / max(.8, abs(y).max()); wf.write(os.path.join(R, 'voces', VO, f"{q['prefijo']}-{n}.wav"), sr, (y * 32767).astype('i2')); print(f'{n}: {len(x) / sr:.2f} s', ('pausas: ' + ', '.join(hue)) if hue else '')

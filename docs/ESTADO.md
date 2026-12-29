@@ -27,13 +27,14 @@ Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y 
 1. **Auditoría:** hecha el lunes 28 en `docs/AUDITORIA.md`; cifras en el documento privado. Aprobó las cuatro propuestas (lista del gancho y estilo de textos ya en `CLAUDE.md`). La persona NO quiere usar vidIQ para esto.
 2. **Todos los textos se rehacen después de la auditoría** (pedido de la persona, lunes 28), incluidos los del templo y el karting 3. NO programarlos.
 3. **TikTok va muy por debajo de Instagram y YouTube con los mismos videos.** Consejo dado: no crear otra cuenta y comparar el martes 5 de enero. Prueba ofrecida, sin respuesta: que suba a mano desde la app el de la N entre las M, cancelando solo ese en TikTok. Sin su sí, sale como está programado.
-4. **Historias de Instagram:** probar con Metricool, con su sí. Quiere que las maneje Claude.
+4. **Historias de Instagram:** las maneja Claude por Metricool, cada una con su sí. La del reto de la N entre las M está hecha (`herramientas/adelanto.mjs letras`) y espera su aprobación para el martes 29, 13:15: sería la primera prueba. Falta un enlace público para el archivo: su Drive es privado.
 5. **Cuando salga cada video:** comprobarlo con `vidiq_social_post_status` (gratis; los postId están en el documento privado) y mover su archivo a "1 Publicados".
 6. **Cuando se publique el templo:** comparar su retención con los anteriores.
 7. **Ritmo con los pies está privado en YouTube A PROPÓSITO** (no rendía y la gente comentaba que no entendía). No hacerlo público. En YouTube los de pies necesitan otro gancho, que explique qué hacer sin leer.
 8. **Prueba limpia aprobada:** rehacer solo el comienzo de `dobles` (flechas, bolitas grandes y cerca) y volver a publicarlo.
 
 ## Decisiones vigentes
+- **Informe diario de números** a las 10:43 en el chat (tarea programada "Informe diario de Nejo Shorts", creada el lunes 28). Sin créditos; cifras solo en el documento privado.
 - Instagram es la vara principal. Un video aprobado queda en reserva hasta que la persona pida programarlo.
 - Historias: tener siempre una activa. Pregunta y respuesta se suben una seguida de la otra. Con encuesta (no cuestionario). Archivos en Drive, "Videos Reto HD" > "Historias".
 
