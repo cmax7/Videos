@@ -10,7 +10,7 @@ Se llena ANTES de programar y se actualiza con cada decisión. Es la memoria de 
 
 ## Concepto
 - **Gancho** (pregunta que reta una capacidad mental):
-- **Qué hace quien mira** (una frase):
+- **Explicación: QUÉ hacer y CUÁNDO** (primeros 5 s, y qué lo muestra en pantalla):
 - **Cómo se gana y cuál es la respuesta:**
 - **Dificultad** (que se pueda seguir):
 - **En qué se diferencia del video anterior** (juego, mundo y ritmo):

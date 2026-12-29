@@ -6,7 +6,7 @@
 |---|---|---|
 | 1. Idea | La da la persona, o elige una de tres | Se entiende y no repite algo rechazado |
 | 2. Investigación | Cambios anteriores, números, referencias | En la ficha: molde, qué UNA cosa cambia y qué puede salir mal |
-| 3. Guion | Todas las frases, momentos y textos de la publicación | Cada frase reta, incita o acompaña |
+| 3. Guion | Todas las frases, momentos y textos de la publicación | Cada frase reta, incita o acompaña, y la explicación dice qué hacer y cuándo |
 | 4. Movimiento | El juego sin decorar, mirado a 60 cuadros | Se entiende sin leer, se puede seguir y no se adivina |
 | 5. Sonido | Voz, canción y efectos | Se transcribe y dice lo correcto |
 | 6. Armado | Mundo y `comprobar` | 0 errores y `docs/CAMBIOS.md` repasado fila por fila |

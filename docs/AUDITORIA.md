@@ -44,5 +44,6 @@ El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún v
 
 ## Qué tenían los que funcionaron y sus repeticiones no (lunes 28; hipótesis, sin aislar una causa)
 - **Ritmo con los pies contra karting neón:** mismo juego. El primero tiene pies descalzos con cara (raros y graciosos), fondo oscuro y simple, y se juega encogiendo los dedos, incluso acostado. El karting suma volante, ciudad, velocímetro y combo: más bonito, pero con más cosas que mirar. Ojo: los pies con cara chocan con la regla "nada infantil".
+- **La explicación del ritmo con los pies** (observación de la persona, martes 29): "Encoge los dedos cuando toque el botón" dice qué hacer y cuándo. El karting usó "pisa cada bloque cuando llegue al aro" solo en las versiones 2 y 3. Ojo: la primera bolita no explicaba nada y funcionó, porque su pregunta ya era la instrucción.
 - **Bolita contra dos tableros:** misma estética. El primero tiene 6 vasos, una bolita y flechas; el segundo, 18 vasos y dos bolitas.
 - **En común:** los que funcionaron se entienden de un vistazo y piden una sola cosa.

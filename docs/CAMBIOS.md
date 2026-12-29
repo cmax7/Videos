@@ -21,8 +21,18 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | mar 29 | bolita, v3 | "Incitar y desafiar diciendo aguantarás los 3 niveles" y anunciar nivel 1, 2 y 3 | Guion, GRANDE | El comienzo no retaba y los niveles no se notaban | Desafío por niveles en el comienzo, los cambios y el final |
 | mar 29 | bolita, v4 | "La próxima salta más, nada que ver. El punto es que sea desafiante y difícil" | Guion, GRANDE | La frase contaba un detalle del juego en vez de retar | Cada frase reta a la persona; el "Sígueme" invita a algo más difícil |
 | mar 29 | proceso | "Que a través de una idea me des un resultado completo, y recién iterar" | Proceso, GRANDE | Las aprobaciones intermedias la hacían trabajar de más | Proceso de `.claude/skills/nuevo-video` |
+| mar 29 | todos | "El ritmo de los pies invita y explica lo que hay que hacer... le da contexto a la persona en los primeros segundos" | Guion, GRANDE | Varias explicaciones decían qué mirar, pero no qué hacer ni con qué señal | Primeros 5 s: acción concreta + señal que se ve, y la imagen lo muestra a la vez |
 
 ## Frases
+**Explicaciones por tipo de juego** (qué hacer + cuándo; adaptarlas, no copiarlas)
+| Tipo | Ejemplo |
+|---|---|
+| Ritmo | "Encoge los dedos cuando toque el botón" (la original) |
+| Seguir algo | "No le quites los ojos a la bolita cada vez que dos vasos se crucen" |
+| Memoria | "Mira qué piedras se encienden y crúzalas en el mismo orden" |
+| Búsqueda | "Encuentra la N y tócala antes de que llegue a cero" |
+| Cuenta mental | "Suma uno cada vez que alguien suba y resta cuando baje" |
+
 La mayoría de las versiones de la bolita fueron por palabras, no por imagen. Prueba para cada frase: **¿reta, incita o acompaña a quien juega?** Si solo describe el video, se cambia.
 
 **Le gustaron**
