@@ -7,6 +7,13 @@ Videos verticales de juegos, retos visuales y test de atención, hechos solo con
 **Al terminar algo importante:** actualizar `docs/ESTADO.md`. Commit y push.
 **Todo video nuevo parte con** `node herramientas/nuevo.mjs` **y pasa** `node herramientas/comprobar.mjs` **antes de mostrarse.** Las reglas con ⚙️ las revisa ese programa; el resto se repasa a ojo, una por una.
 
+## Para qué existe el canal (la persona, martes 29)
+La meta es **monetizar**: juntar vistas en las redes y llevarlas a una **página web propia con estos mismos juegos, para entrenar la mente**. Por eso cada video:
+- Es un juego que **se puede mejorar**: tiene un puntaje, ronda o nivel que la persona alcanza y puede superar.
+- **Invita a volver a intentarlo.** El final empalma con el comienzo y la segunda vuelta es el segundo intento.
+- **Acompaña a quien juega** mientras avanza (en qué nivel va, qué viene), de manera activa pero sin interrumpir ni tapar el juego.
+- No promete resultados de salud ni inventa porcentajes ("solo el 5 % lo logra"): decir que en este juego se mejora con la práctica, no que cura, sube el coeficiente ni previene nada.
+
 ## Trato con la persona
 - Español, respuestas cortas, lenguaje neutro en género. Trabaja desde el teléfono y vive en Chile: todas las horas son de Chile (`TZ=America/Santiago date`).
 - Formato de las respuestas (pedido de la persona): si hay más de un tema, cada uno con su encabezado grande (`##`) y una línea separadora entre temas, con pocas líneas cortas debajo. Lo que tiene que responder va siempre al final, bajo su propio encabezado. Si se alarga, recortar: con respuestas largas se pierde.

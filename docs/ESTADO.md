@@ -23,6 +23,9 @@ Actualizado: lunes 28 de diciembre de 2026, 23:00 (Chile). Aquí va solo lo vige
 ## Reglas nuevas a partir de la pelota roja (sin aprobar)
 Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y se borró completo a pedido de la persona (lunes 28): no volver a proponer esa idea. Las propuestas siguen sin ser reglas.
 
+## Encargo de la noche del martes 29 (la persona duerme; delegó la elección)
+Hacer **tres videos nuevos** con la premisa de entrenar la mente: uno de memoria, uno de agilidad visual y uno de agilidad mental. Los juegos los elige Claude, los de más posibilidades. Mostrarlos en la mañana: sin publicar, sin programar, sin créditos y sin avisos al teléfono de noche.
+
 ## En curso: la vuelta de la bolita (aprobado como próximo video, lunes 28)
 Una sola bolita, con la estética de `vasos` tal cual, y una sola novedad. Eligió "la bolita salta" (`juegos/bolita`, copia de `vasos`): muestra 2 con voz y los cinco cambios que aceptó, martes 29; espera su aprobación para grabar el final. El viernes 1 en la mañana se miran juntos los resultados de la semana. Después, alternar uno de lo que ya funcionó y uno de un tipo nuevo. La votación en historias queda guardada hasta tener más formatos.
 
