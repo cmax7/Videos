@@ -15,9 +15,9 @@ Actualizado: lunes 28 de diciembre de 2026, 18:15 (Chile). Aquí va solo lo vige
 | Sin fecha | La luna roja, 46,4 s (video de prueba) | `luna` | Versión 1 RECHAZADA (sin dificultad), no publicar. Versión 2 rechazada (patrón flojo). Versión 3 en etapa de muestra |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
-"Programado en las tres": en YouTube el video ya está subido y se hace público solo; esa hora no se puede comprobar gratis.
+"Programado en las tres": en YouTube el video ya está subido y se hace público solo; para saber si ya es público: `curl "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=ID"` da 200 si es público y 403 si sigue privado (gratis).
 
-**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) y números del 1 al 25 (`cerebro`, lunes 28, 21:00; en YouTube falta confirmarlo a la vista).
+**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) y números del 1 al 25 (`cerebro`, lunes 28, 21:00; confirmado en las tres).
 **Auto verde:** descartado. NUNCA publicar.
 **Archivos finales:** Drive, "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
