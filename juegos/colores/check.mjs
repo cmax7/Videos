@@ -1,0 +1,6 @@
+// REGLAS PROPIAS DE ESTE JUEGO: que ninguna palabra coincida con su color, que la respuesta mostrada sea la correcta y que de tiempo de decirla.
+import * as Q from './plan.mjs'; let mal = 0; const ok = (n, v) => { console.log(v ? 'OK   ' : 'ERROR', n); mal += !v; }, L = Q.PALABRAS, J = Q.JUEGO;
+ok('ninguna palabra coincide con su color', L.every(p => p.pal !== p.col)); ok('la respuesta es el color con luz y la palabra sin luz', L.every(p => p.dice === (p.luz ? p.col : p.pal)));
+ok('nunca se repite la respuesta anterior', J.every((p, i) => !i || p.dice !== J[i - 1].dice)); const d = L.map((p, i) => Q.hasta(i) - p.t); ok(`cada palabra dura lo que toma decirla (la mas corta ${Math.min(...d).toFixed(2)} s)`, Math.min(...d) >= .7);
+const n = {}; J.forEach(p => n[p.dice] = (n[p.dice] || 0) + 1); ok(`respuestas repartidas: ${JSON.stringify(n)}`, Math.max(...Object.values(n)) <= 9 && Object.keys(n).length === 5); ok(`${J.length} palabras en ${Q.TRAMOS.length} niveles; con la luz apagada ${J.filter(p => !p.luz).length}`, J.filter(p => !p.luz).length >= 5);
+ok('la luz calza con la regla cuando cae cada palabra', L.every(p => Math.abs(Q.luz(p.t + .1) - p.luz) < .01)); process.exit(mal ? 1 : 0);
