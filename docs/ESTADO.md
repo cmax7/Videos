@@ -12,7 +12,7 @@ Actualizado: lunes 28 de diciembre de 2026, 18:15 (Chile). Aquí va solo lo vige
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
 | Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Idea: viernes 1, 21:00 |
 | Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Idea: sábado 2, 21:00 |
-| Sin fecha | La luna roja, 46,4 s (video de prueba) | `luna` | Versión 1 RECHAZADA (sin dificultad), no publicar. Versiones 2 y 3 rechazadas. Versión 5 (anillo de lunas, la gravedad mezcla) en borrador |
+| Sin fecha | La luna roja, 46,4 s (video de prueba) | `luna` | Versión 1 RECHAZADA (sin dificultad), no publicar. Versiones 2 y 3 rechazadas. Versión 6 (anillo de lunas, ritmo de la referencia) en borrador |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
 "Programado en las tres": en YouTube el video ya está subido y se hace público solo; para saber si ya es público: `curl "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=ID"` da 200 si es público y 403 si sigue privado (gratis).
@@ -22,7 +22,7 @@ Actualizado: lunes 28 de diciembre de 2026, 18:15 (Chile). Aquí va solo lo vige
 **Archivos finales:** Drive, "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
 ## En curso: reglas nuevas a partir de la pelota roja
-Desglose hecho el lunes 28 en `docs/REFERENCIAS.md`. Las propuestas de ahí NO son reglas todavía: la persona quiere probarlas primero en un video (lunes 28) y decidir después. Video elegido: `juegos/luna` (seguir la luna roja). Estética y gancho aprobados el lunes 28; versiones 1, 2 y 3 rechazadas; versión 5 en borrador, en la sesión anterior: la persona volvió ahí y seguirá en ella. Cuando se publique: comparar en Instagram con los seis de seguir (meta: más de 64 % que siguen después de 3 s y más de 23 s de tiempo medio).
+Desglose hecho el lunes 28 en `docs/REFERENCIAS.md`. Las propuestas de ahí NO son reglas todavía: la persona quiere probarlas primero en un video (lunes 28) y decidir después. Video elegido: `juegos/luna` (seguir la luna roja). Estética y gancho aprobados el lunes 28; versiones 1, 2 y 3 rechazadas; versión 6 en borrador, en la sesión anterior: la persona volvió ahí y seguirá en ella. Cuando se publique: comparar en Instagram con los seis de seguir (meta: más de 64 % que siguen después de 3 s y más de 23 s de tiempo medio).
 
 ## Pendientes
 1. **Auditoría:** hecha el lunes 28 en `docs/AUDITORIA.md`; cifras en el documento privado. Aprobó las cuatro propuestas (lista del gancho y estilo de textos ya en `CLAUDE.md`). La persona NO quiere usar vidIQ para esto.

@@ -15,19 +15,20 @@ Video de PRUEBA de las propuestas de `docs/REFERENCIAS.md` (pedido de la persona
 - **Cambio:** las cuatro lunas cambian juntas de material (hielo, lava, oro, cristal, jade); el fondo solo se entibia.
 - **Sello:** logo abajo a la izquierda. **Guiño:** losa negra perfecta en el horizonte (2001).
 
-## El juego (versión 5, borrador del movimiento, 37,3 s)
-Las lunas van en un anillo inclinado alrededor del planeta: abajo pasan cerca de la cámara y arriba, lejos. El anillo nunca se detiene. Motor del movimiento en `plan.mjs` (`FASES`, `arma`); la mezcla se elige con `elige.mjs` (semilla) y la vigila `check.mjs`.
+## El juego (versión 6, borrador del movimiento, 28,8 s)
+Anillo inclinado de lunas alrededor del planeta que nunca se detiene. Motor en `plan.mjs` (`FASES`, `arma`); la semilla se elige con `elige.mjs` y la vigila `check.mjs` (velocidad incluida).
 - `par`: dos vecinas orbitan entre sí. `honda`: dos se lanzan alrededor del planeta. `salto`: una pasa por encima de dos.
-| Segundo | Qué pasa | Viene de `vasos` |
-|---|---|---|
-| 0 | La roja enorme, con dos flechas, cambiándose de lugar | Bolita grande con flechas |
-| 8,3 | Todas iguales, 6 lunas | 6 vasos |
-| 12,4 | El planeta atrapa dos lunas que llegan de lejos: 8 | Llegan más vasos |
-| 17,6 | Todo el sistema se inclina: lo lejano pasa a ser lo cercano | El tablero gira |
-| 22,8 | Eclipse | Apagón |
-| 26,1 | "¡Más rápido!", varias a la vez | Extremo |
-| 31,1 | "¡Alto!", números del 1 al 8; era la 2 | Igual |
-Falta, si se aprueba: voces de "llegan más lunas", "todo se inclina" y los números; el cierre (comenta con su barra, mándaselo, sígueme) y el empalme. "La próxima vez son seis" ya no sirve. La versión 4 está en git (commit 66c87fa).
+| Segundo | Qué pasa |
+|---|---|
+| 0 | La roja enorme, con dos flechas, cambiándose de lugar |
+| 4,2 | "¡Ya!" |
+| 5,4 | Todas iguales, 4 lunas |
+| 9 | Dos lunas pasan rozando la cámara y el planeta las atrapa: 6 |
+| 12,6 | Todo el sistema se inclina |
+| 16,2 | Eclipse |
+| 18,9 | "¡Más rápido!" |
+| 23,4 | "¡Alto!", números del 1 al 6; era la 2 |
+Falta, si se aprueba: voces de "llegan más" y "se inclina", el cierre (comenta con su barra, mándaselo, sígueme) y el empalme. Hay que cambiar "la próxima vez son seis".
 
 ## Decisiones de la persona
 | Fecha | Qué dijo | Qué se hizo |
@@ -40,6 +41,17 @@ Falta, si se aprueba: voces de "llegan más lunas", "todo se inclina" y los núm
 | lun 28 | Rechazó la versión 3: "las lunas deberían moverse como las bolitas porque representan el mismo juego... con variaciones, jugar con la gravedad"; "ahora al revés, cámbialo por otro formato"; gancho con flechitas y la roja más cerca | Versión 4: juego de los vasos con lunas, eclipse en vez de "al revés", comienzo pegado a la roja con dos flechas |
 
 | lun 28 | Volvió a la sesión anterior: los cambios de la otra eran "horribles", "no me entendía". No se sabe si alcanzó a ver la versión 4 | Diagnóstico de abajo. No seguir puliendo la versión 4 sin su sí |
+
+| lun 28 | Versión 5: "lo siento muy lento... el movimiento y el progreso... siento que estoy desperdiciando mi tiempo... no me está desafiando mentalmente... es buena la idea, pero la referencia impacta más" | Versión 6: ritmo rehecho midiendo contra la referencia (tabla de abajo) |
+
+## Medido: por qué la versión 5 era lenta
+| | Referencia | Versión 5 | Versión 6 |
+|---|---|---|---|
+| Velocidad típica de la pieza (diámetros por segundo) | 9 a 15 | 2 a 6 | 7, 9 y 12,6 |
+| Tiempo casi quieta | 23 a 31 % | 16 a 67 % según el tramo | 4 % |
+| Empieza el juego | 7,6 s | 6,8 s | 4,2 s |
+| Piezas | 3 | 6 a 8 | 4 a 6, más grandes |
+En la versión 6 todas se lanzan a la vez en cada golpe, la roja siempre incluida, y hay un suceso cada 2 a 3,6 s.
 
 ## Diagnóstico de la versión 4 frente a `vasos` (el que mejor funcionó de los de bolita)
 - `vasos` parte con 6 piezas y termina con 12, hasta 6 cambios encadenados, llegan filas nuevas, el tablero gira entero y se corta la luz. Las piezas viajan por un mundo.
