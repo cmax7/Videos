@@ -53,7 +53,7 @@ Un reto visual y un juego mental para poner a prueba tu atención. Hazlo sin pau
 
 Comenta tu número antes de ver la respuesta y mándaselo a un amigo, a ver si le va mejor.
 
-#retovisual #juegosmentales #agilidadmental
+#retovisual #juegosmentales #agilidadmental #short #shortvideo
 
 **Instagram**
 ¿Aguantarás los 3 niveles? 🔴
@@ -63,10 +63,10 @@ La bolita se cambia de vaso mientras todo se mueve. Un reto visual y un juego me
 
 Mándaselo a un amigo, a ver si le va mejor.
 
-#retovisual #juegosmentales #concentracion #agilidadmental #bolita
+#reels #retovisual #juegosmentales #agilidadmental #bolita
 
 **TikTok**
-¿Aguantarás los 3 niveles? 🔴 Dime la verdad: ¿en cuál la perdiste? Test de atención: la bolita se cambia de vaso mientras todo se mueve. #testdeatencion #retovisual #concentracion #juegosmentales #bolita
+¿Aguantarás los 3 niveles? 🔴 Dime la verdad: ¿en cuál la perdiste? Test de atención: la bolita se cambia de vaso mientras todo se mueve. #fyp #mindgame #retovisual #juegosmentales #testdeatencion
 
 Análisis con vidIQ (martes 29, 30 créditos, pedido por la persona): el título saca 81 de 100. El puntaje no distingue: el de la primera bolita saca 82 y el de dos tableros, que rindió mucho menos, 81. "Dónde está la bolita" tiene unas 3.800 búsquedas al mes y poca competencia (21); parte puede ser de magia u otros temas. "Juegos de concentración" y parecidas, menos de 750.
 
