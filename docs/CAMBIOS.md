@@ -1,0 +1,37 @@
+# Registro de cambios: lo que la persona corrigió y qué se hace distinto
+
+Se lee COMPLETO antes de empezar un video y otra vez antes de mostrarlo. Cada cambio se anota apenas lo pide. **GRANDE**: sirve para otros videos, así que pasa a `CLAUDE.md`, al molde o a `comprobar.mjs`. **chico**: solo de ese video.
+
+## Cuántas versiones tomó cada video
+La meta es que baje. Si no baja, el proceso no está aprendiendo.
+| Video | Versiones | Resultado |
+|---|---|---|
+| Idea descartada del lunes 28 | 7 | Descartada |
+| colores, gemas, faroles | 1 cada uno | Rechazados, sin saber por qué |
+| La bolita salta | 5 | Aprobada y programada |
+
+## Cambios
+| Fecha | Video y versión | Qué dijo | Tipo | Causa de fondo | Qué se hace desde ahora |
+|---|---|---|---|---|---|
+| lun 28 | idea descartada, v5 | "Muy lento, siento que desperdicio mi tiempo" | Ritmo, GRANDE | La pieza que se sigue descansaba | La pieza casi nunca se detiene; el juego parte cerca de los 4 s |
+| lun 28 | idea descartada, v6 | "Demasiado acelerado al final" | Ritmo, GRANDE | Velocidad sin techo | De 7 a 9 veces el tamaño de la pieza por segundo, con seis piezas |
+| lun 28 | karting | "Es el mismo juego con otro estilo, y el anterior servía" | Mundo, GRANDE | Se cambió el estilo que había funcionado | Al repetir un juego, conservar su estilo y cambiar una sola cosa |
+| mar 29 | bolita, v1 | "Mándaselo a tu amigo que no parpadea no tiene sentido" | Guion, GRANDE | Rasgo inventado, que nadie dice de un amigo | "A un amigo, a ver si...", o alguien que presume de esa habilidad |
+| mar 29 | bolita, v2 | "Es muy obvio dónde está el final porque se nota dónde se cambia" | Juego, GRANDE | Todo se detenía en la novedad y quien la perdía la recuperaba gratis | La novedad pasa dentro de la acción, sin pausa ni foco; después el juego sigue un buen rato |
+| mar 29 | bolita, v3 | "Incitar y desafiar diciendo aguantarás los 3 niveles" y anunciar nivel 1, 2 y 3 | Guion, GRANDE | El comienzo no retaba y los niveles no se notaban | Desafío por niveles en el comienzo, los cambios y el final |
+| mar 29 | bolita, v4 | "La próxima salta más, nada que ver. El punto es que sea desafiante y difícil" | Guion, GRANDE | La frase contaba un detalle del juego en vez de retar | Cada frase reta a la persona; el "Sígueme" invita a algo más difícil |
+| mar 29 | proceso | "Que a través de una idea me des un resultado completo, y recién iterar" | Proceso, GRANDE | Las aprobaciones intermedias la hacían trabajar de más | Proceso de `.claude/skills/nuevo-video` |
+
+## Frases
+La mayoría de las versiones de la bolita fueron por palabras, no por imagen. Prueba para cada frase: **¿reta, incita o acompaña a quien juega?** Si solo describe el video, se cambia.
+
+**Le gustaron**
+- "¿Aguantarás los 3 niveles?" · "¿Tu memoria te salvaría la vida?" · "¿Tu mente puede hacer dos cosas a la vez?" · "¿Quién manda, tu mente o tu dedo?"
+- "¿Hasta qué nivel aguantaste? Comenta sin mentir" · "Dime la verdad: ¿en qué nivel lo perdiste?"
+- "Mándaselo a un amigo, a ver si le va mejor"
+- "¡Sígueme si te atreves con uno más difícil!"
+
+**Rechazó** (no usarlas ni parecidas)
+- "Mándaselo a ese amigo que nunca parpadea" · "...que dice que no se le escapa nada"
+- "¡Sígueme, la próxima salta más!"
+- "Síguenos", "escribe", "compártelo", frases de felicitación y "por cada seguidor pasa X"

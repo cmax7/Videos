@@ -2,6 +2,12 @@
 
 Se llena ANTES de programar y se actualiza con cada decisión. Es la memoria de este video.
 
+## Investigación
+- **Molde:**
+- **Qué funcionó parecido y por qué:**
+- **La UNA cosa que cambia:**
+- **Qué puede salir mal y cómo se evita:**
+
 ## Concepto
 - **Gancho** (pregunta que reta una capacidad mental):
 - **Qué hace quien mira** (una frase):
@@ -33,14 +39,15 @@ Se llena ANTES de programar y se actualiza con cada decisión. Es la memoria de 
 - [ ] ¿Es creíble? Nada flota, atraviesa ni sigue a la cámara
 - [ ] ¿Atrapa desde el primer segundo?
 
-## Decisiones de la persona
-| Fecha | Qué dijo | Qué se hizo |
+## Textos de la publicación
+Título de YouTube (solo la pregunta y hashtags), YouTube, Instagram y TikTok: `docs/TEXTOS.md`.
+
+## Versiones
+| Versión | Fecha | Qué cambió y por qué (el detalle, en `docs/CAMBIOS.md`) |
 |---|---|---|
+| 1 | | |
 
 ## Aprobaciones
-- [ ] Concepto y gancho
-- [ ] Imagen (estética)
-- [ ] Muestra animada
-- [ ] Video final
+- [ ] Video
 - [ ] Textos
 - [ ] Fecha y redes

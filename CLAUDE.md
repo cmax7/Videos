@@ -2,8 +2,8 @@
 
 Videos verticales de juegos, retos visuales y test de atención, hechos solo con código (three.js, ffmpeg, música sintetizada). Se publican en YouTube, Instagram y TikTok. Facebook está descartado.
 
-**Al empezar una sesión:** `docs/ESTADO.md`. **Antes de producir:** `docs/COMO-SE-HACE.md` (los ocho pasos) y `docs/ERRORES.md`. **Antes de publicar:** `docs/PUBLICAR.md` y `docs/TEXTOS.md`. En Drive, carpeta "Videos Reto": "Nejo Shorts - datos privados" (identificadores y estadísticas) e "Historial de pedidos (privado).txt" (todo lo que ha pedido la persona, con sus palabras): leerlo antes de proponer algo nuevo o de preguntar.
-**Cada pedido se anota en el momento:** si sirve para más de un video, aquí; si es de uno solo, en `juegos/<juego>/ficha.md`; si fue un error, en `docs/ERRORES.md`.
+**Al empezar una sesión:** `docs/ESTADO.md`. **Antes de producir:** la orden `nuevo-video` (`.claude/skills/nuevo-video/SKILL.md`), `docs/CAMBIOS.md` y `docs/ERRORES.md`. **Antes de publicar:** `docs/PUBLICAR.md` y `docs/TEXTOS.md`. En Drive, carpeta "Videos Reto": "Nejo Shorts - datos privados" (identificadores y estadísticas) e "Historial de pedidos (privado).txt" (todo lo que ha pedido la persona, con sus palabras): leerlo antes de proponer algo nuevo o de preguntar.
+**Cada pedido se anota en el momento,** antes de tocar el video, en `docs/CAMBIOS.md` con su causa de fondo; si sirve para más de un video, también aquí; si fue un error técnico, en `docs/ERRORES.md`.
 **Al terminar algo importante:** actualizar `docs/ESTADO.md`. Commit y push.
 **Todo video nuevo parte con** `node herramientas/nuevo.mjs` **y pasa** `node herramientas/comprobar.mjs` **antes de mostrarse.** Las reglas con ⚙️ las revisa ese programa; el resto se repasa a ojo, una por una.
 
@@ -20,8 +20,9 @@ La meta es **monetizar**: juntar vistas en las redes y llevarlas a una **página
 - Avisar al terminar (pedido de la persona, domingo 27): cada vez que termine un trabajo pedido, mandar una notificación al teléfono con `PushNotification` y decir qué está listo y qué tiene que hacer. Al empezar algo largo, decir cuánto va a tardar.
 - Pasos pequeños con el nombre real de los botones. No vemos su pantalla: si algo no calza, pedir una captura.
 - Honestidad ante todo: no podemos escuchar audio, solo medirlo y transcribirlo; decirlo así. No afirmar que algo está listo sin comprobarlo.
-- **Primero el movimiento:** en un juego nuevo, mostrar un borrador rápido (baja resolución) antes de pulir. Los de seguir algo son "el juego de los vasos": lugares claros y cambios de lugar que se ven, con variaciones propias del mundo.
-- Conceptos y frases nuevas: dar opciones con una recomendación, y una muestra corta animada en el chat antes del video completo.
+- **De una idea a un video completo, y recién ahí iterar** (pedido de la persona, martes 29): no pedir aprobación de concepto, guion, imagen ni muestra. Se entrega la versión 1 terminada, con sus textos, y cada ronda de cambios se registra para que los siguientes partan mejor.
+- **Primero el movimiento, revisado por Claude:** en un juego nuevo, mirar un borrador rápido antes de decorar. Los de seguir algo son "el juego de los vasos": lugares claros y cambios de lugar que se ven, con variaciones propias del mundo.
+- Si no hay idea, proponer tres en una línea cada una, con una recomendación.
 - Cuando pide un cambio, buscar la razón detrás y aplicarla a todo el video, no solo al punto que nombró. Si pide mejorar una estética, tiene que notarse a simple vista: retoques chicos se sienten como "le cambiaste muy poco".
 - Mientras se graba un video, adelantar el concepto del siguiente.
 - Nunca pedir ni pegar contraseñas o claves en el chat.

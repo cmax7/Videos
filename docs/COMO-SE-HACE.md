@@ -1,17 +1,31 @@
 # Cómo se hace un video, de principio a fin
 
-Ocho pasos. No se pasa al siguiente sin cumplir la condición. Todo se corre desde la raíz del proyecto.
+**Una idea entra y sale un video completo; recién ahí se itera** (decisión de la persona, martes 29). El proceso paso a paso está en `.claude/skills/nuevo-video/SKILL.md` (orden `/nuevo-video`). Todo se corre desde la raíz del proyecto.
 
-| Paso | Qué se hace | Condición para seguir |
+| Paso | Qué se hace | Condición propia para seguir |
 |---|---|---|
-| 1. Concepto | Dos o tres opciones escritas, con una recomendación | La persona elige juego y gancho |
-| 2. Ficha | `node herramientas/nuevo.mjs glaciar "¿Pregunta?"` y llenar `juegos/glaciar/ficha.md` | Están las cinco preguntas y la tabla de momentos |
-| 3. Imagen | `scene.mjs`: el mundo. Dos o tres cuadros en el chat | La persona aprueba la estética |
-| 4. Voz | `frases.json`, 2 o 3 tomas de las importantes, y ajustar los tiempos de `plan.mjs` a lo grabado | Se transcribe y dice lo correcto |
-| 5. Muestra | Movimiento, sonido y `comprobar` sin errores. Video corto en el chat | La persona aprueba la muestra |
-| 6. Final | `bash herramientas/final.sh glaciar` en segundo plano | Todo OK y la hoja mirada completa |
-| 7. Entrega | Copia al chat; con su sí, a Drive "3 En reserva" | Video aprobado |
-| 8. Publicación | Textos y fecha en el chat; `docs/PUBLICAR.md` | Sí explícito a video, textos, fecha y redes |
+| 1. Idea | La da la persona, o elige una de tres | Se entiende y no repite algo rechazado |
+| 2. Investigación | Cambios anteriores, números, referencias | En la ficha: molde, qué UNA cosa cambia y qué puede salir mal |
+| 3. Guion | Todas las frases, momentos y textos de la publicación | Cada frase reta, incita o acompaña |
+| 4. Movimiento | El juego sin decorar, mirado a 60 cuadros | Se entiende sin leer, se puede seguir y no se adivina |
+| 5. Sonido | Voz, canción y efectos | Se transcribe y dice lo correcto |
+| 6. Armado | Mundo y `comprobar` | 0 errores y `docs/CAMBIOS.md` repasado fila por fila |
+| 7. Versión 1 | `final.sh`, video y textos en un solo mensaje | **La persona lo ve completo** |
+| 8. Iterar | Todos los cambios juntos en la versión siguiente | Cada cambio anotado en `docs/CAMBIOS.md` |
+| 9. Cierre | Drive, reserva; programar cuando lo pida; medir a las 24 h | Los cambios grandes ya son regla, molde o revisión automática |
+
+## Moldes por tipo de juego
+`node herramientas/nuevo.mjs <nombre> "¿Pregunta?" --molde <molde>` copia el juego entero con el nombre nuevo; después se cambia UNA cosa.
+| Tipo | Molde | Ojo con |
+|---|---|---|
+| Seguir algo con la vista | `bolita` | Los tiempos salen de `fases`; el sonido, de `neon.py` y `efectos.py` |
+| Ritmo con los pies | `karting3` | `cancion.py` escribe los pasos. El que mejor funcionó fue `pies`, más simple: conservar su simpleza |
+| Memoria | `mapache` (qué falta) o `templo` (camino) | Un poco más simple que el mapache versión 2 |
+| Cuenta mental | `expreso` | Falta el título en `plan.mjs`: agregarlo |
+| Búsqueda visual | `letras`, o la plantilla | `letras` es antiguo: pide su cierre en `motor/comun/frases.mjs` |
+| Tipo nuevo | sin `--molde` (plantilla) | Mundo nuevo: es lo que más tarda |
+
+Probados el martes 29 con otro nombre (dibujan y pasan el revisor): bolita, mapache, templo, expreso y karting3.
 
 ## Qué hay en cada carpeta
 - `motor/`: lo compartido por todos. `render.mjs` graba, `boceto.mjs` hace cuadros y muestras, `pagina.html` carga el juego.
