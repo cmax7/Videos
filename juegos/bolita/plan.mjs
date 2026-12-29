@@ -5,33 +5,36 @@ export const HZ = 120, S = 2.2, VASO = { r: .7, h: 1.5 }, BOLA = .46, ALTO = 2.4
 const Y_ = '#ffd84a', N_ = ['BOLITA', '#ff7a4d'], E_ = '#ff6a5a';
 
 export const VIDEO = {
-  id: ID, seed: 1, seeds: 6000, titulo: '¿Qué tan rápidos son tus ojos?',
+  id: ID, seed: 1, seeds: 6000, titulo: '¿Qué tan rápidos son tus ojos?', respuestas: [11],   // el numero que el narrador ya tiene grabado
+ 
   // Siempre salta de lado: hacia adelante o hacia atras la taparia el vaso levantado.
   // salta: [pulso en que parte, tipo de salto (1: al vaso de al lado, 2: largo, por encima de otro o en diagonal), pulsos que dura]
   fases: [
-    { fase: 'intro', bars: 2, bpm: 132, env: 'noche', v: 12, nivel: 1, paso: 1, n: 2, hasta: 6, salta: [[.5, 1, 1.7], [4, 1, 1.6]] },
-    { fase: 'show', bars: 1, bpm: 124, env: 'noche', v: 14, paso: 1, n: 1 },
-    { fase: 'mix', bars: 3, bpm: 124, env: 'noche', v: 16, paso: 1, n: 2, salta: [[5, 1, 2]] },
+    { fase: 'intro', bars: 2.5, bpm: 129, env: 'noche', v: 12, nivel: 1, paso: 1, n: 2, hasta: 8, salta: [[.5, 1, 1.6], [3.4, 1, 1.6], [6.3, 1, 1.6]] },
+    { fase: 'show', bars: .5, bpm: 124, env: 'noche', v: 14, paso: 1, n: 1 },
+    { fase: 'mix', bars: 2.5, bpm: 124, env: 'noche', v: 16, paso: 1, n: 2, salta: [[2, 1, 2]] },
     { fase: 'mix', bars: 3, bpm: 138, env: 'tarde', v: 20, nivel: 2, paso: 1, n: 3, fila: [3, .2, 3.6], salta: [[8, 2, 2]] },
     { fase: 'mix', bars: 2, bpm: 146, env: 'dia', v: 23, paso: 1, n: 4, giro: [[.5, 4]] },
-    { fase: 'mix', bars: 4, bpm: 160, env: 'apagon', v: 32, nivel: 3, paso: 1, n: 5, fila: [0, .2, 3.6], salta: [[7, 2, 2], [9, 1, 1.8]], giro: [[12, 15.6]], evento: true },
-    { fase: 'stop', bars: 1, bpm: 150 }, { fase: 'guess', bars: 1.5, bpm: 120 }, { fase: 'reveal', bars: 3, bpm: 124 },
-    { fase: 'bucle', bars: 2, bpm: 124, env: 'noche', v: 12, nivel: 1 }, // la bolita vuelve saltando a su lugar: el ultimo cuadro es igual al primero
+    { fase: 'mix', bars: 4, bpm: 160, env: 'apagon', v: 32, nivel: 3, paso: 1, n: 5, fila: [0, .2, 3.6], salta: [[7, 2, 2], [9, 1, 1.8]], giro: [[12, 16]], evento: true },
+    { fase: 'stop', bars: 1, bpm: 150 }, { fase: 'guess', bars: 1.5, bpm: 120 }, { fase: 'reveal', bars: 2.75, bpm: 124 },
+    { fase: 'bucle', bars: 2, bpm: 132, env: 'noche', v: 12, nivel: 1 }, // la bolita vuelve saltando a su lugar: el ultimo cuadro es igual al primero
   ],
-  voz: [ // borrador: solo textos, sin voz
-    { s: 0, c: 0, di: '', ve: [[['¿Qué tan rápidos']], [['son '], ['tus ojos', Y_], ['?']]], z: 88, dura: 1 },
-    { s: 0, c: 1.02, di: '', ve: [[['Sigue la '], N_]  , [['que ahora '], ['SALTA', Y_]]], z: 88, dura: .95 },
-    { s: 1, c: 0, di: '', ve: [[['¡YA!', '#5dff8f']]], z: 150, dura: .8 },
-    { s: 2, c: 1.2, di: '', ve: [[['¡SALTA!', Y_]]], z: 120, dura: .6 },
-    { s: 3, c: 0, di: '', ve: [[['¡Llegan '], ['más vasos', Y_], ['!']]], z: 88, dura: 1.2 },
-    { s: 4, c: 0, di: '', ve: [[['¡El tablero '], ['GIRA', Y_], ['!']]], z: 92, dura: 1.2 },
-    { s: 5, c: 0, di: '', ve: [[['¡APAGÓN!', E_]]], z: 112, dura: 1.4 },
-    { s: 6, c: 0, di: '', ve: [[['¡ALTO!', Y_]]], z: 140, dura: .9 },
-    { s: 7, c: 0, di: '', ve: [[['¿Dónde está la '], N_, ['?']], [['Comenta', Y_], [' tu número']]], z: 68, dura: 1.5 },
-    { s: 8, c: 0, di: '', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: .76 },
-    { s: 8, c: .82, di: '', ve: [[['Mándaselo a '], ['ese amigo', Y_]], [['que nunca pestañea']]], z: 72, dura: 1.05, vis: 'compartir' },
-    { s: 8, c: 1.92, di: '', ve: [[['Sígueme', Y_], [', el próximo']], [['salta más']]], z: 76, dura: 1.1, vis: 'seguir' },
-    { s: 9, c: 1.0, di: '', ve: [[['¿Otra '], ['ronda', Y_], ['?']]], z: 100, dura: 9 },
+  // s: fase; vs: segundo dentro de la fase en que suena w (voces/Achird/bolita-<w>.wav); dura: segundos del texto en pantalla. Solo se avisa el primer salto
+  voz: [
+    { s: 0, vs: .03, w: 'pregunta', di: '¿Qué tan rápidos son tus ojos?', ve: [[['¿Qué tan rápidos']], [['son '], ['tus ojos', Y_], ['?']]], z: 88, dura: 1.9 },
+    { s: 0, vs: 1.98, w: 'explica', di: 'Sigue la bolita, que ahora salta.', ve: [[['Sigue la '], N_], [['que ahora '], ['SALTA', Y_]]], z: 88, dura: 1.98 },
+    { s: 0, vs: 4.0, w: 'listo', di: 'Listo...', ve: [[['Listo...']]], z: 110, dura: .62 },
+    { s: 1, vs: 0, w: 'ya', di: '¡Ya!', ve: [[['¡YA!', '#5dff8f']]], z: 150, dura: .8 },
+    { s: 2, vs: .97, w: 'salta', di: '¡Salta!', ve: [[['¡SALTA!', Y_]]], z: 120, dura: .75 },
+    { s: 3, vs: .25, w: 'llegan', di: '¡Llegan más vasos!', ve: [[['¡Llegan '], ['más vasos', Y_], ['!']]], z: 88, dura: 1.5 },
+    { s: 4, vs: .1, w: 'gira', di: '¡El tablero gira!', ve: [[['¡El tablero '], ['GIRA', Y_], ['!']]], z: 92, dura: 1.5 },
+    { s: 5, vs: .55, w: 'luz', di: '¡Se cortó la luz!', ve: [[['¡SE CORTÓ '], ['LA LUZ', E_], ['!']]], z: 88, dura: 1.6 },
+    { s: 6, vs: .02, w: 'alto', di: '¡Alto!', ve: [[['¡ALTO!', Y_]]], z: 140, dura: .72 },
+    { s: 6, vs: .78, w: 'donde', di: '¿Dónde quedó? ¡Comenta tu número!', ve: [[['¿Dónde quedó?']], [['¡Comenta', Y_], [' tu número!']]], z: 84, dura: 3.75 },
+    { s: 8, vs: .04, w: 'era', di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: 1.0 },
+    { s: 8, vs: 1.1, w: 'perdiste', di: '¿La perdiste? Comenta en qué salto, sin mentir.', ve: [[['¿La perdiste? '], ['Comenta', Y_]], [['en qué salto, sin mentir']]], z: 70, dura: 2.98, vis: 'escribir', texto: 'En el salto 3...' },
+    { s: 8, vs: 4.18, w: 'manda', di: 'Y mándaselo a un amigo, a ver si le va mejor.', ve: [[['Mándaselo', Y_], [' a un amigo,']], [['a ver si le va mejor']]], z: 74, dura: 2.55, vis: 'compartir', texto: 'todo' },
+    { s: 8, vs: 6.82, w: 'sigue', di: '¡Sígueme, la próxima salta más!', ve: [[['Sígueme', Y_], [',']], [['la próxima '], ['salta más', N_[1]]]], z: 80, dura: 2.0, vis: 'seguir' },
   ],
 };
 const NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
@@ -103,7 +106,7 @@ export function build(video = VIDEO, log = () => {}) {
   // regreso de la bolita: salta de vaso en vaso hasta su lugar
   const ruta = [F.fin]; { let [c, k] = F.fin; while (c !== HOME[0] || k !== HOME[1]) { if (k === 0) k = 1; else if (k === 3) k = 2; else if (c !== HOME[0]) c += Math.sign(HOME[0] - c); else k += Math.sign(HOME[1] - k); ruta.push([c, k]); } }
   const b0 = segs[0].beat, salto = { a: P.bucleT + .4, b: t - 4 * b0, ruta };
-  const cues = video.voz.map(v => { const g = segs[v.s], a = g.t + v.c * 4 * g.beat; return { a, b: Math.min(g.fase === 'mix' ? st.t : g.t + g.d, a + v.dura * 4 * g.beat), di: v.di.replace('{n}', NUM[F.answer]), ve: v.ve.map(l => l.map(([x, k]) => [x.replace('{#}', F.answer), k])), z: v.z, vis: v.vis }; });
+  const cues = video.voz.map(v => { const g = segs[v.s], a = g.t + v.vs; return { a: a < .1 ? 0 : a, va: a, w: v.w, texto: v.texto, b: a + v.dura, di: v.di.replace('{n}', NUM[F.answer]), ve: v.ve.map(l => l.map(([x, k]) => [x.replace('{#}', F.answer), k])), z: v.z, vis: v.vis }; });
   const { filaOff: _, ...datos } = P; return { ...datos, dist, vueltas, target: F.target, fin: F.fin, answer: F.answer, numero: F.numero, pos: F.pos, T: F.T, brincos: F.brincos, pasos: F.pasos, salto, cues, resumen: { mios: F.mios, miosEv: F.miosEv, total: F.total, peor: F.peor, visitas: F.visitas } };
 }
 // Lecturas puras sobre el plan
