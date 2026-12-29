@@ -10,7 +10,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | colores, gemas, faroles | 1 cada uno | Rechazados, sin saber por qué |
 | La bolita salta | 5 | Aprobada y programada |
 | Los pies que saben frenar | 2 | Aprobado, en reserva. Primero con el proceso nuevo: solo cambió la música |
-| ¿Qué vaso se llena primero? | 1 entregada | Esperando su opinión |
+| ¿Qué vaso se llena primero? | 1 entregada, en la 2 | Le gustó el juego; pidió pulir la estética |
 
 ## Cambios
 | Fecha | Video y versión | Qué dijo | Tipo | Causa de fondo | Qué se hace desde ahora |
@@ -26,6 +26,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | mar 29 | todos | "El ritmo de los pies invita y explica lo que hay que hacer... le da contexto a la persona en los primeros segundos" | Guion, GRANDE | Varias explicaciones decían qué mirar, pero no qué hacer ni con qué señal | Primeros 5 s: acción concreta + señal que se ve, y la imagen lo muestra a la vez |
 | mar 29 | frena, v1 | "Me gusta, pero le cambiaría el ritmo. Música famosa, clásica, conocida y con ritmo, como en el karting; quiero adaptar ese estilo a estos videos" | Sonido, GRANDE | La canción era propia y nadie la reconoce: no da ganas de seguirla ni se anticipa el golpe | En los de ritmo, una pieza clásica famosa de dominio público en versión electrónica y orquestal propia, con los pasos calzados a su melodía |
 | mar 29 | frena, v2 | "Yo pude hacerlo sin fallar, así que me gustó, lo apruebo" | Juego, GRANDE | La persona, que ya conocía el juego, lo completó a la primera: el nivel 3 (2,5 toques por segundo, cambios de color con 0,57 s de aviso) se puede lograr | Esa es la medida de "difícil pero posible" en los de ritmo. El siguiente puede subir un poco |
+| mar 29 | agua, v1 | "Me gustó, pero se le puede dar una segunda vuelta de pulir su estética... corregir errores y elementos que pueden estar mejor. No que cambies el diseño, está bien, pero que lo hagan mejor" | Mundo, GRANDE | La v1 se entregó cuando el juego funcionaba y no tenía errores de reglas, sin una pasada de acabado a tamaño completo: materiales planos, contactos y detalles sin terminar | Antes de entregar, una pasada de acabado: mirar cuadros a tamaño completo, zona por zona, hacer la lista de defectos y arreglarlos |
 
 ## Frases
 **Explicaciones por tipo de juego** (qué hacer + cuándo; adaptarlas, no copiarlas)
