@@ -15,21 +15,19 @@ Video de PRUEBA de las propuestas de `docs/REFERENCIAS.md` (pedido de la persona
 - **Cambio:** las cuatro lunas cambian juntas de material (hielo, lava, oro, cristal, jade); el fondo solo se entibia.
 - **Sello:** logo abajo a la izquierda. **Guiño:** losa negra perfecta en el horizonte (2001).
 
-## El juego (versión 4, 43,5 s): los vasos, con lunas
-Cuatro lugares (1 2 / 3 4) alrededor del planeta. 25 cambios de lugar; la roja participa en 17. Los pasos están en `PASOS` de `plan.mjs`.
-- `par`: dos lunas orbitan entre sí y quedan cambiadas. `par3`: lo mismo con vuelta y media.
-- `honda`: dos se lanzan en diagonal rodeando el planeta. `ronda`: las cuatro avanzan un lugar. `trio`: tres se turnan.
-- `pozo`: el planeta las atrae en espiral, colapsa en agujero negro y las suelta al otro lado.
-| Segundo | Qué pasa |
-|---|---|
-| 0 | La roja enorme, cerca de la cámara, con dos flechas; se cambia de lugar |
-| 8,3 | Todas iguales |
-| 14,5 a 20,7 | Eclipse: se ve venir, tapa el sol y las lunas quedan con el borde encendido |
-| 20,7 a 23 | El planeta las atrae y nace el agujero negro |
-| 23 a 29 | "¡Más rápido, aguanta!" |
-| 29 | "¡Alto!"; los números aparecen en cada lugar |
-| 33,4 | Barra del comentario que se escribe sola |
-| 37 | "¡Era la dos!" |
+## El juego (versión 5, borrador del movimiento, 37,3 s)
+Las lunas van en un anillo inclinado alrededor del planeta: abajo pasan cerca de la cámara y arriba, lejos. El anillo nunca se detiene. Motor del movimiento en `plan.mjs` (`FASES`, `arma`); la mezcla se elige con `elige.mjs` (semilla) y la vigila `check.mjs`.
+- `par`: dos vecinas orbitan entre sí. `honda`: dos se lanzan alrededor del planeta. `salto`: una pasa por encima de dos.
+| Segundo | Qué pasa | Viene de `vasos` |
+|---|---|---|
+| 0 | La roja enorme, con dos flechas, cambiándose de lugar | Bolita grande con flechas |
+| 8,3 | Todas iguales, 6 lunas | 6 vasos |
+| 12,4 | El planeta atrapa dos lunas que llegan de lejos: 8 | Llegan más vasos |
+| 17,6 | Todo el sistema se inclina: lo lejano pasa a ser lo cercano | El tablero gira |
+| 22,8 | Eclipse | Apagón |
+| 26,1 | "¡Más rápido!", varias a la vez | Extremo |
+| 31,1 | "¡Alto!", números del 1 al 8; era la 2 | Igual |
+Falta, si se aprueba: voces de "llegan más lunas", "todo se inclina" y los números; el cierre (comenta con su barra, mándaselo, sígueme) y el empalme. "La próxima vez son seis" ya no sirve. La versión 4 está en git (commit 66c87fa).
 
 ## Decisiones de la persona
 | Fecha | Qué dijo | Qué se hizo |
@@ -46,7 +44,7 @@ Cuatro lugares (1 2 / 3 4) alrededor del planeta. 25 cambios de lugar; la roja p
 ## Diagnóstico de la versión 4 frente a `vasos` (el que mejor funcionó de los de bolita)
 - `vasos` parte con 6 piezas y termina con 12, hasta 6 cambios encadenados, llegan filas nuevas, el tablero gira entero y se corta la luz. Las piezas viajan por un mundo.
 - La luna tiene 4 piezas fijas en un cuadrado plano: 19 % del tiempo nada se mueve y solo en el 26 % se mueven más de dos. La gravedad se nombra, pero no mezcla nada.
-- Propuesta (sin aprobar): la gravedad es la que mezcla. 6 lunas en un disco inclinado alrededor del planeta, visto con profundidad; el planeta atrapa lunas nuevas que llegan de lejos (= la fila de vasos), el sistema entero se inclina (= el tablero que gira) y el eclipse es el apagón. Primero un borrador solo del movimiento.
+- Propuesta (la persona dijo "sí, haz el borrador", lunes 28): la gravedad es la que mezcla. 6 lunas en un disco inclinado alrededor del planeta, visto con profundidad; el planeta atrapa lunas nuevas que llegan de lejos (= la fila de vasos), el sistema entero se inclina (= el tablero que gira) y el eclipse es el apagón. Primero un borrador solo del movimiento.
 
 ## Técnica
 La profundidad se calcula sola para que en cada cruce una pase por delante.

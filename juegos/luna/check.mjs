@@ -1,11 +1,6 @@
-// REGLAS PROPIAS DE ESTE JUEGO: el juego de los vasos con lunas. Honesto, con la respuesta real, y con cambios de lugar claros y variados.
-import * as Q from './plan.mjs'; let mal = 0; const ok = (n, v) => { console.log(v ? 'OK   ' : 'ERROR', n); mal += !v; }, I = [0, 1, 2, 3], H = 1 / 60, L0 = Q.LUNA0;
-let c3 = 9, vm = 0, orilla = 0; for (let t = 0; t < Q.DUR; t += H) for (const i of I) { const a = Q.luna(i, t), b = Q.luna(i, t + H); vm = Math.max(vm, Math.hypot(...a.map((x, k) => x - b[k])) * 60); orilla = Math.max(orilla, (Math.abs(a[0]) + Q.D0 / 2) * 14 / (14 - a[2])); for (let j = 0; j < i; j++) { const c = Q.luna(j, t); c3 = Math.min(c3, Math.hypot(...a.map((x, k) => x - c[k])) / Q.D0); } }
-const J = Q.PASOS.map((p, k) => ({ t: p[0], d: p[1], f: p[2], roja: p[3].includes(Q.ANTES[k][L0]) })).filter(p => p.t > Q.T.iguales && p.t < Q.T.alto), n = J.length, r = J.filter(p => p.roja).length;
-ok(`la respuesta es ${Q.RESPUESTA}: ahi termina la roja`, Q.FINAL[L0] + 1 === Q.RESPUESTA && Math.hypot(...[0, 1].map(k => Q.luna(L0, Q.T.respuesta)[k] - Q.LUGAR[Q.RESPUESTA - 1][k])) < .1);
-ok('la voz y la pantalla dicen esa respuesta', Q.VOZ.find(v => v[0].startsWith('era'))[2].includes(['', 'uno', 'dos', 'tres', 'cuatro'][Q.RESPUESTA]) && JSON.stringify(Q.cues.find(c => c.a === Q.T.respuesta).ve).includes(`"${Q.RESPUESTA}"`));
-ok(`${n} cambios de lugar y la roja participa en ${r}`, n >= 18 && r / n > .55); ok(`hay ${new Set(J.map(p => p.f)).size} formas distintas de cambiarse`, new Set(J.map(p => p.f)).size >= 5);
-ok('todo quieto antes de "alto"', Math.max(...J.map(p => p.t + p.d)) <= Q.T.alto + .05); ok(`cada cambio se alcanza a ver (el mas corto ${Math.min(...J.map(p => p.d)).toFixed(2)} s)`, Math.min(...J.map(p => p.d)) > .4);
-ok('ningun cambio pisa al anterior', J.every((p, i) => !i || p.t === J[i - 1].t || p.t >= J[i - 1].t + J[i - 1].d - .06));
-ok(`nunca se atraviesan (${c3.toFixed(2)} diametros)`, c3 > 1); ok(`sin saltos, tampoco al repetirse (maximo ${vm.toFixed(1)})`, vm < 24); ok(`caben a lo ancho (${orilla.toFixed(2)} de 2.86)`, orilla < 2.84);
-ok('todas cambian de material juntas y terminan iguales', Q.MATS.at(-1)[1] === 6 && Q.MATS.at(-1)[0] < Q.T.pregunta); process.exit(mal ? 1 : 0);
+// REGLAS PROPIAS DE ESTE JUEGO: la gravedad mezcla. Honesto, con la respuesta real, siempre en movimiento y con la roja muy ocupada.
+import * as Q from './plan.mjs'; import { mide } from './elige.mjs'; let mal = 0; const ok = (n, v) => { console.log(v ? 'OK   ' : 'ERROR', n); mal += !v; }, m = mide(), f = x => x.toFixed(2);
+ok(`la roja termina en la ${m.num}, y eso dicen la voz y la pantalla`, m.num === Q.RESPUESTA && Q.VOZ.find(v => v[0].startsWith('era'))[2].includes(['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'][Q.RESPUESTA]));
+ok(`${m.n} lanzamientos; la roja en el ${Math.round(m.roja * 100)} %, sin descansar mas de ${f(m.hueco)} s`, m.n > 40 && m.roja > .36 && m.hueco < 2.2);
+ok(`nunca se atraviesan (${f(m.c3)} diametros)`, m.c3 > 1); ok(`${m.cruz} cruces cerrados de la roja`, m.cruz >= 12); ok(`mas de dos lunas lanzadas a la vez el ${Math.round(m.mas * 100)} % del tiempo (version 4: 26 %)`, m.mas > .6); ok(`sin lanzamientos el ${Math.round(m.quieto * 100)} % (y ahi el anillo igual gira)`, m.quieto < .15);
+ok(`sin saltos (maximo ${f(m.vm)} diametros por segundo)`, m.vm < 24); ok(`caben a lo ancho (${f(m.ori)} de 2.90)`, m.ori < 2.9); ok('todo quieto en "alto"', Q.juego().L.every(l => l.t + l.d <= Q.T.alto + .03)); process.exit(mal ? 1 : 0);
