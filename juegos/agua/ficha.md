@@ -20,12 +20,12 @@ Torre de agua mediterránea: muros de cal carmesí y lila al sol, cañerías de 
 |---|---|---|---|
 | 0 | El agua ya baja; flechas al vaso que se llena | Curiosidad | Reto pícaro |
 | 1,6 | "Elige el vaso..." mientras ese vaso se llena | "Ah, ya entendí" | Cómplice |
-| 4,7 | Flechas al tapón | Sospecha | Avisa la trampa |
-| 7,5 | Nivel 1, tres vasos | Confianza | Presentador |
-| 17,5 | Nivel 2, cuatro vasos: "Algunos vasos tienen salida" | Duda | Pista traviesa |
-| 28,6 | Nivel 3, cinco vasos frente al mar: "Ahora no te confíes" | Tensión, carrera entre el 1 y el 4 | Advertencia |
-| 38,6 | "¡Era el uno!" | "¡Lo sabía!" o "¿qué?" | Asombro |
-| 39,7 | Comenta, mándaselo, sígueme | Risa, orgullo | Burlón, cariñoso, con fuerza |
+| 4,6 | "Son tres niveles", y flechas al tapón | Sospecha | Avisa la trampa |
+| 8,1 | Nivel 1, tres vasos | Confianza | Presentador |
+| 18,1 | Nivel 2, cuatro vasos: "Algunos vasos tienen salida" | Duda | Pista traviesa |
+| 29,2 | Nivel 3, cinco vasos frente al mar: "Ahora no te confíes" | Tensión, carrera entre el 1 y el 4 | Advertencia |
+| 39,2 | "¡Era el uno!" | "¡Lo sabía!" o "¿qué?" | Asombro |
+| 40,3 | Comenta, mándaselo, sígueme | Risa, orgullo | Burlón, cariñoso, con fuerza |
 
 ## Textos de la publicación (propuestos)
 **YouTube, título:** ¿Tu mente es más rápida que el agua? #retovisual #juegosmentales
