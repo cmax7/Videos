@@ -7,15 +7,15 @@ const Y_ = '#ffd84a', N_ = ['BOLITA', '#ff7a4d'], E_ = '#ff6a5a';
 export const VIDEO = {
   id: ID, seed: 1, seeds: 6000, titulo: '¿Qué tan rápidos son tus ojos?', respuestas: [11],   // el numero que el narrador ya tiene grabado
  
-  // Siempre salta de lado: hacia adelante o hacia atras la taparia el vaso levantado.
-  // salta: [pulso en que parte, tipo de salto (1: al vaso de al lado, 2: largo, por encima de otro o en diagonal), pulsos que dura]
+  // En la presentacion salta de lado, a la vista. En el juego se pasa de vaso cuando dos se cruzan, sin que nada se detenga (pedido del martes 29: antes se notaba mucho).
+  // salta: [pulso en que parte, amagos (otros cruces que tambien se levantan, vacios), pulsos que dura]; en la presentacion, el segundo es la distancia
   fases: [
     { fase: 'intro', bars: 2.5, bpm: 129, env: 'noche', v: 12, nivel: 1, paso: 1, n: 2, hasta: 8, salta: [[.5, 1, 1.6], [3.4, 1, 1.6], [6.3, 1, 1.6]] },
     { fase: 'show', bars: .5, bpm: 124, env: 'noche', v: 14, paso: 1, n: 1 },
-    { fase: 'mix', bars: 2.5, bpm: 124, env: 'noche', v: 16, paso: 1, n: 2, salta: [[2, 1, 2]] },
-    { fase: 'mix', bars: 3, bpm: 138, env: 'tarde', v: 20, nivel: 2, paso: 1, n: 3, fila: [3, .2, 3.6], salta: [[8, 2, 2]] },
-    { fase: 'mix', bars: 2, bpm: 146, env: 'dia', v: 23, paso: 1, n: 4, giro: [[.5, 4]] },
-    { fase: 'mix', bars: 4, bpm: 160, env: 'apagon', v: 32, nivel: 3, paso: 1, n: 5, fila: [0, .2, 3.6], salta: [[7, 2, 2], [9, 1, 1.8]], giro: [[12, 16]], evento: true },
+    { fase: 'mix', bars: 2.5, bpm: 124, env: 'noche', v: 16, paso: 1, n: 2, salta: [[2, 0, 1.5]] },
+    { fase: 'mix', bars: 3, bpm: 138, env: 'tarde', v: 20, nivel: 2, paso: 1, n: 3, fila: [3, .2, 3.6], salta: [[4.5, 1, 1.4], [9, 1, 1.4]] },
+    { fase: 'mix', bars: 2, bpm: 146, env: 'dia', v: 23, paso: 1, n: 4, giro: [[.5, 4]], salta: [[5, 1, 1.4]] },
+    { fase: 'mix', bars: 4, bpm: 160, env: 'apagon', v: 32, nivel: 3, paso: 1, n: 5, fila: [0, .2, 3.6], salta: [[4, 1, 1.5], [6, 2, 1.5]], giro: [[12, 16]], evento: true },
     { fase: 'stop', bars: 1, bpm: 150 }, { fase: 'guess', bars: 1.5, bpm: 120 }, { fase: 'reveal', bars: 2.75, bpm: 124 },
     { fase: 'bucle', bars: 2, bpm: 132, env: 'noche', v: 12, nivel: 1 }, // la bolita vuelve saltando a su lugar: el ultimo cuadro es igual al primero
   ],
@@ -57,14 +57,17 @@ function simular(P, seed, completo) {
     while (t < fin - .3 * B) {
       if (llega && t >= llega - 1e-6) { at[g.fila[0]] = nueva[g.fila[0]]; k0 = Math.min(k0, g.fila[0]); k1 = Math.max(k1, g.fila[0]); llega = 0; }
       const sa = br.find(q => !q.ok && t >= q.t - 1e-6);
-      if (sa) { sa.ok = 1; let A; for (let k = k0; k <= k1; k++) at[k].forEach((v, c) => { if (v === target) A = [c, k]; }); const op = []; for (let k = k0; k <= k1; k++) for (let c = 0; c < 3; c++) { const x = Math.abs(c - A[0]), z = Math.abs(k - A[1]); if (z === 0 && x === sa.ty) op.push([c, k]); } if (!op.length) return null; const E = op[Math.floor(R() * op.length)], al = at[E[1]][E[0]], lejos = Math.max(Math.abs(E[0] - A[0]), Math.abs(E[1] - A[1])) === 2;
+      if (sa && demo) { sa.ok = 1; let A; for (let k = k0; k <= k1; k++) at[k].forEach((v, c) => { if (v === target) A = [c, k]; }); const op = []; for (let k = k0; k <= k1; k++) for (let c = 0; c < 3; c++) { const x = Math.abs(c - A[0]), z = Math.abs(k - A[1]); if (z === 0 && x === sa.ty) op.push([c, k]); } if (!op.length) return null; const E = op[Math.floor(R() * op.length)], al = at[E[1]][E[0]], lejos = Math.max(Math.abs(E[0] - A[0]), Math.abs(E[1] - A[1])) === 2;
         brincos.push({ a: t, b: t + sa.d, de: target, al, A, B: E, H: lejos ? 2.25 : sa.ty === 2 ? 1.5 : 1.15, demo }); pasos.push({ tipo: 'brinco', a: t, b: t + sa.d, m: [] }); if (lejos) largos++; target = al; t += sa.d; ultimo = ''; quieto = 0; continue; }
       const giro = giros.find(q => t >= q.a - .51 * B && t < q.b - 1e-6);
       if (giro) { pasos.push({ tipo: 'giro', a: giro.a, b: giro.b, zc: (celda(0, k0)[1] + celda(0, k1)[1]) / 2, m: at.flatMap((f, k) => f ? f.map((v, c) => [v, [c, k], [2 - c, k0 + k1 - k]]) : []) }); const c = at.map(f => f && [...f]); for (let k = k0; k <= k1; k++) for (let x = 0; x < 3; x++) at[k0 + k1 - k][2 - x] = c[k][x]; t = giro.b; ultimo = ''; continue; }
-      let d = Math.min(g.paso * B, fin - t); const sig = Math.min(...giros.filter(q => q.a > t + 1e-6).map(q => q.a), ...br.filter(q => !q.ok).map(q => q.t), llega || 1e9); if (t + d > sig + 1e-6) d = sig - t; if (fin - t - d < .3 * B) d = fin - t; if (demo && d < .7 * B) { pasos.push({ tipo: 'brinco', a: t, b: t + d, m: [] }); t += d; continue; }
+      let d = sa ? sa.d : Math.min(g.paso * B, fin - t); const sig = Math.min(...giros.filter(q => q.a > t + 1e-6).map(q => q.a), ...br.filter(q => !q.ok && q !== sa).map(q => q.t), llega || 1e9); if (!sa && t + d > sig - .5 * B) d = sig - t; if (!sa && fin - t - d < .3 * B) d = fin - t; if (demo && d < .7 * B) { pasos.push({ tipo: 'brinco', a: t, b: t + d, m: [] }); t += d; continue; }
       let ok = null; for (let intento = 0; intento < 40 && !ok; intento++) {
-        const libre = new Set(); for (let k = k0; k <= k1; k++) for (let c = 0; c < 3; c++) libre.add(c + ',' + k); const usa = cs => cs.every(e => libre.has(e + '')) && (cs.forEach(e => libre.delete(e + '')), true), mv = [];
-        if (k1 - k0 >= 2 && R() < (g.evento ? .2 : .16)) { const a = k1 - k0 === 3 && R() < .5 ? k0 + (R() < .5 ? 0 : 1) : k0, b = k1 - k0 === 3 && a === k0 && R() < .5 ? k1 : a + 2; mv.push(anillo(at, a, b, R() < .5 ? 1 : -1)); }
+        const libre = new Set(); for (let k = k0; k <= k1; k++) for (let c = 0; c < 3; c++) libre.add(c + ',' + k); const usa = cs => cs.every(e => libre.has(e + '')) && (cs.forEach(e => libre.delete(e + '')), true), mv = []; let cruce = null; const amagos = [];
+        if (sa) { // la bolita se pasa al vaso con el que se cruza: siempre uno de adelante o de atras, para que en el cruce queden lado a lado
+          let A; for (let k = k0; k <= k1; k++) at[k].forEach((v, c) => { if (v === target) A = [c, k]; }); const op = [-1, 1].map(q => [A[0], A[1] + q]).filter(e => e[1] >= k0 && e[1] <= k1), E = op[Math.floor(R() * op.length)]; usa([A, E]); mv.push(cambio(at, A, E, R() < .5 ? 1 : -1)); cruce = { al: at[E[1]][E[0]], A, B: E };
+          for (let q = 0; q < 30 && amagos.length < sa.ty; q++) { const c = Math.floor(R() * 3), k = k0 + Math.floor(R() * (k1 - k0)); if (usa([[c, k], [c, k + 1]])) { amagos.push(at[k][c], at[k + 1][c]); mv.push(cambio(at, [c, k], [c, k + 1], R() < .5 ? 1 : -1)); } } }
+        if (!sa && k1 - k0 >= 2 && R() < (g.evento ? .2 : .16)) { const a = k1 - k0 === 3 && R() < .5 ? k0 + (R() < .5 ? 0 : 1) : k0, b = k1 - k0 === 3 && a === k0 && R() < .5 ? k1 : a + 2; mv.push(anillo(at, a, b, R() < .5 ? 1 : -1)); }
         else for (let q = 0; q < 26 && mv.length < g.n; q++) {
           if (R() < .28) { const c = Math.floor(R() * 2), k = k0 + Math.floor(R() * (k1 - k0)), cs = [[c, k], [c + 1, k], [c + 1, k + 1], [c, k + 1]]; if (usa(cs)) mv.push(rueda(at, c, k, R() < .5 ? 1 : -1)); }
           else { const h = R() < .55, c = Math.floor(R() * (h ? 2 : 3)), k = k0 + Math.floor(R() * (k1 - k0 + (h ? 1 : 0))), b = h ? [c + 1, k] : [c, k + 1]; if (usa([[c, k], b])) mv.push(cambio(at, [c, k], b, R() < .5 ? 1 : -1)); }
@@ -72,14 +75,15 @@ function simular(P, seed, completo) {
         const M = mv.flat(), mov = new Set(M.map(m => m[0])), fijos = []; for (let k = k0; k <= k1; k++) at[k].forEach((v, c) => { if (!mov.has(v)) fijos.push(celda(c, k)); });
         const firma = M.map(m => m[0]).sort().join(); if (firma === ultimo || demo && !paseoOk(M.find(m => m[0] === target))) continue; // en la presentacion la bolita viaja siempre y por dentro del tablero
         let bien = true; for (let u = .05; u < 1 && bien; u += .05) { const p = M.map(m => m[1](u)); for (let i = 0; i < p.length && bien; i++) { for (const f of fijos) if (Math.hypot(p[i][0] - f[0], p[i][1] - f[1]) < 2 * VASO.r + .05) bien = false; for (let j = i + 1; j < p.length; j++) if (Math.hypot(p[i][0] - p[j][0], p[i][1] - p[j][1]) < 2 * VASO.r + .05) bien = false; } }
-        if (bien) ok = { M, firma };
+        if (bien) ok = { M, firma, cruce, amagos };
       }
       if (!ok) return null; ultimo = ok.firma; const mio = ok.M.find(m => m[0] === target); if (demo) { if (mio) paseo.add(mio[2] + ''); } else if (mio) { mios++; if (g.evento) miosEv++; quieto = 0; visitas.add(mio[2] + ''); } else { quieto++; peor = Math.max(peor, quieto); }
-      pasos.push({ tipo: 'mezcla', a: t, b: t + d, m: ok.M, mio: !!mio }); for (const [v, , e] of ok.M) at[e[1]][e[0]] = v; t += d;
+      pasos.push({ tipo: 'mezcla', a: t, b: t + d, m: ok.M, mio: !!mio }); for (const [v, , e] of ok.M) at[e[1]][e[0]] = v;
+      if (sa) { sa.ok = 1; brincos.push({ a: t, b: t + d, de: target, al: ok.cruce.al, A: ok.cruce.A, B: ok.cruce.B, H: .22, demo: false, amagos: ok.amagos }); target = ok.cruce.al; } t += d;
     }
   }
   let fin; at.forEach((f, k) => f.forEach((v, c) => { if (v === target) fin = [c, k]; })); const answer = fin[1] * 3 + fin[0] + 1, total = pasos.filter(p => p.tipo === 'mezcla').length;
-  const r = { target, largos, fin, answer, mios, miosEv, total, peor, visitas: visitas.size, paseo: paseo.size, nota: paseo.size * 6 + mios * 3 + miosEv * 2 + visitas.size * 4 - peor * 9 + largos * 12 };
+  const r = { target, largos, fin, answer, mios, miosEv, total, peor, visitas: visitas.size, paseo: paseo.size, nota: paseo.size * 6 + mios * 3 + miosEv * 2 + visitas.size * 4 - peor * 9 + new Set(brincos.filter(q => !q.demo).map(q => q.A[0])).size * 9 };
   if (!completo) return r;
   // trayectorias muestreadas [x, z, y]
   const n = 12, T = [...Array(n)].map(() => []), pos = [...Array(n)], N = Math.ceil(P.duration * HZ) + 8; [0, 1, 2].forEach(c => { pos[c] = [c, 1]; pos[c + 3] = [c, 2]; pos[c + 6] = [c, 3]; pos[c + 9] = [c, 0]; }); let ip = 0;
@@ -100,7 +104,7 @@ export function build(video = VIDEO, log = () => {}) {
   P.filaOff = (k, t) => filaOff(P, k, t);
   // velocidad del viaje: vuelve a la inicial y recorre un numero entero de vueltas del decorado
   const V = segs.map((s, i) => s.v ?? (s.fase === 'reveal' ? 13 : 10)), vel = t => { let v = V[0]; segs.forEach((s, i) => { if (i) v += (V[i] - V[i - 1]) * sm((t - s.t) / 1.2); }); return v; }; let D = 0; const dist = [0], N = Math.round(t * HZ); for (let k = 1; k <= N; k++) { D += (vel((k - 1) / HZ) + vel(k / HZ)) / 2 / HZ; dist.push(D); } const vueltas = Math.round(D / L), e = vueltas * L / D; dist.forEach((x, i) => dist[i] = +(x * e).toFixed(4)); for (let k = 1; k <= 8; k++) dist.push(vueltas * L + dist[k]);
-  let best = null, ok = 0; for (let k = 0; k < video.seeds; k++) { const s = simular(P, video.seed * 10000 + k); if (!s) continue; ok++; if (video.respuestas && !video.respuestas.includes(s.answer) || s.paseo < 2 || s.largos < 1 || [1, 3].includes(s.answer) || s.fin + '' === HOME + '' || s.peor > 2 || Math.abs(s.fin[0] - HOME[0]) + (s.fin[1] === 0 || s.fin[1] === 3 ? 1 : 0) + ([2, 3].includes(s.fin[1]) ? 1 : 0) < 2) continue; // la vuelta merece al menos dos saltos
+  let best = null, ok = 0; for (let k = 0; k < video.seeds; k++) { const s = simular(P, video.seed * 10000 + k); if (!s) continue; ok++; if (video.respuestas && !video.respuestas.includes(s.answer) || s.paseo < 2 || [1, 3].includes(s.answer) || s.fin + '' === HOME + '' || s.peor > 2 || Math.abs(s.fin[0] - HOME[0]) + (s.fin[1] === 0 || s.fin[1] === 3 ? 1 : 0) + ([2, 3].includes(s.fin[1]) ? 1 : 0) < 2) continue; // la vuelta merece al menos dos saltos
     if (!best || s.nota > best.nota) best = { ...s, semilla: k }; }
   if (!best) throw new Error('ninguna coreografia limpia'); log(`coreografias limpias ${ok}/${video.seeds}, elegida ${best.semilla}`); const F = simular(P, video.seed * 10000 + best.semilla, true);
   // regreso de la bolita: salta de vaso en vaso hasta su lugar
@@ -123,19 +127,22 @@ export const homeCup = p => p.pos.findIndex(e => e[0] === HOME[0] && e[1] === HO
 export const dueno = (p, t) => { let v = p.brincos[0].de; for (const q of p.brincos) if (t >= (q.a + q.b) / 2) v = q.al; return v; };
 export const brinco = (p, t) => p.brincos.find(q => t >= q.a && t < q.b);
 const sube = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2, SAL = .20, LLE = .74;   // parte del salto en que la bolita despega y aterriza
+const CRUCE = { alto: 1.3, a: .30, b: .74 };   // cuanto se levantan los vasos que se cruzan y en que parte del cruce se pasa la bolita
 const cae = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
 export function alzaAt(p, i, t) { // cuanto se levanta cada vaso
   const b = p.segs[0].beat, flota = .1 * Math.sin((t >= p.bucleT ? t - p.duration : t) * 2 * Math.PI / (4 * b)); let y = 0;
   if (t < p.bucleT) { 
     if (t < p.tapaT + b) { let w = i === p.brincos[0].de ? 1 : 0; for (const q of p.brincos) if (q.demo) { const u = (t - q.a) / (q.b - q.a); if (i === q.de) w *= 1 - cae((u - .55) / .4); if (i === q.al) w = Math.max(w, sube((u + .15) / .4)); } y = (ALTO + flota) * w * (1 - cae((t - p.tapaT - .05 * b) / (.75 * b))); }
-    else { const q = brinco(p, t); if (q && (i === q.de || i === q.al)) { const u = (t - q.a) / (q.b - q.a); y = (q.H + 1.12) * (i === q.de ? sube(u / .26) * (1 - cae((u - .52) / .30)) : sube((u - .14) / .28) * (1 - cae((u - .80) / .20))); } }
+    else { const q = brinco(p, t); if (q) { const u = (t - q.a) / (q.b - q.a), am = q.amagos.indexOf(i); if (i === q.de || i === q.al || am >= 0) y = CRUCE.alto * (i === q.de || am % 2 === 0 && am >= 0 ? cae((u - .06) / .22) * (1 - cae((u - .66) / .24)) : cae((u - .16) / .22) * (1 - cae((u - .76) / .22))); } }
     if (i === p.target && t >= p.revealT) { { const u = (t - p.revealT) / .42; y = ALTO * (u >= 1 ? 1 : 1 + 2.7 * (cl(u) - 1) ** 3 + 1.7 * (cl(u) - 1) ** 2) + .1 * Math.sin((t - p.revealT) * 2.6) * cl(u - 1); } } }
   else { const s = p.salto; if (i === p.target) y = (ALTO + .1 * Math.sin((t - p.revealT) * 2.6)) * (1 - cae((t - s.a - .62) / .4)) + .8 * Math.sin(Math.PI * cl((t - s.a + .15) / .8)); if (i === homeCup(p)) y = (ALTO + flota) * cae((t - s.b + .95) / .5) + .9 * Math.sin(Math.PI * cl((t - s.b + .8) / 1.1)); }
   return y;
 }
 export function bolaAt(p, t) { // [x, y, z, aplastado]; y = altura sobre el tablero
   const b = p.segs[0].beat, bote = (u, A) => { const f = Math.abs(Math.sin(Math.PI * u)); return [A * f, f < .22 ? 1 - f / .22 : 0]; };
-  const br = t < p.stopT && brinco(p, t); if (br) { const u = (t - br.a) / (br.b - br.a), f = cl((u - SAL) / (LLE - SAL)), A = celda(...br.A), B = celda(...br.B), q = u < SAL ? sm(u / SAL) * .8 : u > LLE ? Math.max(0, 1 - (u - LLE) / .12) : 0; return [A[0] + (B[0] - A[0]) * f, 4 * br.H * f * (1 - f), A[1] + (B[1] - A[1]) * f, q]; }
+  const br = t < p.stopT && brinco(p, t);
+  if (br && !br.demo) { const u = (t - br.a) / (br.b - br.a), f = sm((u - CRUCE.a) / (CRUCE.b - CRUCE.a)), A = vasoAt(p, br.de, t), B = vasoAt(p, br.al, t); return [A[0] + (B[0] - A[0]) * f, 4 * br.H * f * (1 - f), A[1] + (B[1] - A[1]) * f, 0]; }
+  if (br) { const u = (t - br.a) / (br.b - br.a), f = cl((u - SAL) / (LLE - SAL)), A = celda(...br.A), B = celda(...br.B), q = u < SAL ? sm(u / SAL) * .8 : u > LLE ? Math.max(0, 1 - (u - LLE) / .12) : 0; return [A[0] + (B[0] - A[0]) * f, 4 * br.H * f * (1 - f), A[1] + (B[1] - A[1]) * f, q]; }
   if (t < p.bucleT) { const v = vasoAt(p, dueno(p, t), t); let y = 0, q = 0; if (t < p.tapaT - .01) [y, q] = bote(t / b, .35); else if (t > p.revealT + .2) [y, q] = bote((t - p.revealT - .2) / .42, 1.05 * cl((t - p.revealT) * 1.5)); return [v[0], y + v[2], v[1], q]; }
   const s = p.salto, H = celda(...HOME); if (t >= s.b) { const [y, q] = bote((t - p.duration) / b, 1.05); return [H[0], y, H[1], q]; }
   const n = s.ruta.length - 1, A0 = celda(...s.ruta[0]); if (t < s.a) { const u = (s.a - t) / .42; const [y, q] = bote(u, 1.05 * Math.min(1, u)); return [A0[0], y, A0[1], q]; }

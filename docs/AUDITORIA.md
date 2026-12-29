@@ -35,10 +35,10 @@ Objetivo de la persona: descubrir los puntos débiles de las publicaciones (vide
 |---|---|---|---|---|
 | Seguir algo con la vista | auto rojo, auto amarillo, bolita, as de corazones, pingüino, dos tableros | dos autos a la vez | la bolita salta (sin aprobar) | 8 |
 | Coordinación y ritmo (pies) | ritmo con los pies, karting neón | karting Venecia | karting 3 | 4 |
-| Búsqueda visual | números del 1 al 25 | la N entre las M | gemas (sin aprobar) | 3 |
-| Memoria | | mapache | templo, faroles (sin aprobar) | 3 |
+| Búsqueda visual | números del 1 al 25 | la N entre las M | gemas (rechazado) | 3 |
+| Memoria | | mapache | templo, faroles (rechazado) | 3 |
 | Cuenta mental | | expreso | | 1 |
-| Freno mental | | | colores (sin aprobar) | 1 |
+| Freno mental | | | colores (rechazado) | 1 |
 
 El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún video: reflejos, encontrar diferencias, deducción o trampa visual, y oído.
 

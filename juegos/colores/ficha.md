@@ -49,6 +49,8 @@ Mándaselo a un amigo, a ver si no se enreda.
 **TikTok**
 ¿En qué nivel se te enredó la lengua? 😅 Di el color, no la palabra, y si se apaga la luz, lee la palabra. Mándaselo a un amigo, a ver si no se enreda. #agilidadmental #juegosmentales #retovisual #concentracion #reto
 
+**RECHAZADO por la persona el martes 29 de diciembre ("no me gustaron").**
+
 ## Aprobaciones
 - [ ] Concepto, gancho y estética (los eligió Claude por encargo; falta que la persona los vea)
 - [ ] Video

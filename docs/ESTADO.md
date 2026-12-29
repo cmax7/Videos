@@ -23,18 +23,11 @@ Actualizado: lunes 28 de diciembre de 2026, 23:00 (Chile). Aquí va solo lo vige
 ## Reglas nuevas a partir de la pelota roja (sin aprobar)
 Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y se borró completo a pedido de la persona (lunes 28): no volver a proponer esa idea. Las propuestas siguen sin ser reglas.
 
-## Encargo de la noche del martes 29: tres juegos para entrenar la mente
-La persona delegó la elección. Los tres están GRABADOS en calidad final y esperan que los vea; textos propuestos en cada ficha. Sin publicar, sin programar y sin subir a Drive.
-| Juego | Tipo | Dura | Archivo |
-|---|---|---|---|
-| `colores`: di el color, no la palabra | Agilidad mental | 42 s | out/colores-01.mp4 |
-| `gemas`: encuentra la distinta | Agilidad visual | 40 s | out/gemas-01.mp4 |
-| `faroles`: repite el orden de las luces | Memoria | 46 s | out/faroles-01.mp4 |
-
-Los tres comparten el sello de la serie (`motor/comun/nivel.mjs`: en qué nivel vas), la pregunta "¿hasta dónde llegaste?" y el cierre "repítelo: ahora sale mejor". Piezas nuevas reutilizables: `motor/comun/letras3d.mjs` (letras sólidas con la tipografía del canal) y `herramientas/pausas.py` (recorta pausas de la voz).
+## Rechazados el martes 29: colores, gemas y faroles
+Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no me gustaron", sin explicar por qué. No se publican ni se ofrecen de nuevo. El código sigue en `juegos/` hasta que diga si se borra. Sirven por separado `motor/comun/nivel.mjs`, `motor/comun/letras3d.mjs` y `herramientas/pausas.py`.
 
 ## En curso: la vuelta de la bolita (aprobado como próximo video, lunes 28)
-Una sola bolita, con la estética de `vasos` tal cual, y una sola novedad. Eligió "la bolita salta" (`juegos/bolita`, copia de `vasos`): muestra 2 con voz y los cinco cambios que aceptó, martes 29, ya en 1080 y 60 cuadros; espera su aprobación. El viernes 1 en la mañana se miran juntos los resultados de la semana. Después, alternar uno de lo que ya funcionó y uno de un tipo nuevo. La votación en historias queda guardada hasta tener más formatos.
+Una sola bolita, con la estética de `vasos` tal cual, y una sola novedad. Eligió "la bolita salta" (`juegos/bolita`, copia de `vasos`): la muestra 2 le pareció bien, salvo que "la bolita se nota mucho cuando se cambia de vaso". Muestra 3 (martes 29): se pasa al cruzarse dos vasos, sin que nada se detenga; espera su aprobación. El viernes 1 en la mañana se miran juntos los resultados de la semana. Después, alternar uno de lo que ya funcionó y uno de un tipo nuevo. La votación en historias queda guardada hasta tener más formatos.
 
 ## Pendientes
 1. **Auditoría:** hecha el lunes 28 en `docs/AUDITORIA.md`; cifras en el documento privado. Aprobó las cuatro propuestas (lista del gancho y estilo de textos ya en `CLAUDE.md`). La persona NO quiere usar vidIQ para esto.

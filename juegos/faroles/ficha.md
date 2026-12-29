@@ -41,6 +41,8 @@ Mándaselo a un amigo, a ver si recuerda más.
 **TikTok**
 ¿Hasta cuántas luces llegaste? 🏮 Mira el orden y repítelo con el dedo. Mándaselo a un amigo, a ver si recuerda más. #memoriavisual #juegosmentales #testdememoria #retovisual #reto
 
+**RECHAZADO por la persona el martes 29 de diciembre ("no me gustaron").**
+
 ## Aprobaciones
 - [ ] Concepto, gancho y estética (los eligió Claude por encargo; falta que la persona los vea)
 - [ ] Video

@@ -47,6 +47,8 @@ Mándaselo a un amigo, a ver si llega más lejos.
 **TikTok**
 ¿Hasta qué ronda llegaste? 👀 Encuentra la gema distinta: son cinco rondas y la última casi no se nota. Mándaselo a un amigo, a ver si llega más lejos. #retovisual #juegosmentales #agilidadvisual #concentracion #reto
 
+**RECHAZADO por la persona el martes 29 de diciembre ("no me gustaron").**
+
 ## Aprobaciones
 - [ ] Concepto, gancho y estética (los eligió Claude por encargo; falta que la persona los vea)
 - [ ] Video

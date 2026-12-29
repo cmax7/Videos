@@ -6,7 +6,8 @@ for k, x in enumerate(T['botes']): put('fx', boing(300 if x > T['go'] else 330),
 put('fx', sweep(.4, 2600, 500), T['tapa'] - .4, .35); put('fx', toque(420), T['tapa'], .8)
 for k, (a, b, n, pan) in enumerate(T['toques']):   # deslizamiento y golpecito al llegar, siempre a compas
     ev_ = a >= T['event']; put('fx', sweep((b - a) * 1.05, 500, 3200 if ev_ else 2400), a, .13 + .018 * n, float(np.clip(pan, -.7, .7))); put('fx', toque(560 + 40 * (k % 3)), b - .02, .26 + .02 * n, float(np.clip(pan, -.7, .7)))
-for a, b, pan, H in T['brincos']:   # la bolita salta: resorte al despegar, aire y golpe al caer
+for a, b, pan, H, demo in T['brincos']:   # la bolita salta: resorte al despegar, aire y golpe al caer
+    if not demo: put('fx', boing(400, .2), a, .3, float(np.clip(pan, -.7, .7))); put('fx', toque(430), b, .3); continue   # en el juego apenas se oye: no delata el momento
     put('fx', boing(300 + 90 * H, .34), a, .62, float(np.clip(pan, -.7, .7))); put('fx', sweep(b - a, 900, 5200), a, .22); put('fx', boing(420, .2), b, .45, float(np.clip(pan, -.7, .7))); put('fx', toque(380), b + .08, .5)
 for q in T['filas']: put('fx', sweep(q['b'] - q['a'], 200, 4200, True), q['a'], .42); put('fx', encaje(), q['b'] - .05, .95)
 for a, b in T['giros']: put('fx', sweep(b - a, 180, 1700), a, .8); put('fx', sweep((b - a) * .9, 700, 5200), a + .05, .28, -.4); put('fx', encaje(), b - .06, .55)
