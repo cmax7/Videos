@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: lunes 28 de diciembre de 2026, 23:00 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
+Actualizado: martes 29 de diciembre de 2026, 10:50 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
 
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
@@ -15,6 +15,8 @@ Actualizado: lunes 28 de diciembre de 2026, 23:00 (Chile). Aquí va solo lo vige
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
 "Programado en las tres": en YouTube el video ya está subido y se hace público solo; para saber si ya es público: `curl "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=ID"` da 200 si es público y 403 si sigue privado (gratis).
+
+Vistas exactas de YouTube, gratis: `curl "https://www.youtube.com/feeds/videos.xml?channel_id=<id del canal>"` (el id está en el documento privado); la página pública solo muestra cifras redondeadas.
 
 **Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) y números del 1 al 25 (`cerebro`, lunes 28, 21:00; confirmado en las tres).
 **Auto verde:** descartado. NUNCA publicar.
