@@ -1,8 +1,0 @@
-{
-  "video": "out/letras-01-final.mp4",
-  "tramos": [[1.95, 6.1333], [10.3, 20.5]],
-  "carta": 6.35,
-  "voz": [["voces/Fenrir/historia-letras-viste.wav", 0.15], ["voces/Fenrir/historia-letras-perfil.wav", 1.0]],
-  "titulo": "¿La viste?",
-  "abajo": [[["La "], ["respuesta", "#ffd84a"]], [["está en mi perfil"]]]
-}
