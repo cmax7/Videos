@@ -9,6 +9,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | Idea descartada del lunes 28 | 7 | Descartada |
 | colores, gemas, faroles | 1 cada uno | Rechazados, sin saber por qué |
 | La bolita salta | 5 | Aprobada y programada |
+| Los pies que saben frenar | 2 | Aprobado, en reserva. Primero con el proceso nuevo: solo cambió la música |
 
 ## Cambios
 | Fecha | Video y versión | Qué dijo | Tipo | Causa de fondo | Qué se hace desde ahora |
@@ -23,6 +24,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | mar 29 | proceso | "Que a través de una idea me des un resultado completo, y recién iterar" | Proceso, GRANDE | Las aprobaciones intermedias la hacían trabajar de más | Proceso de `.claude/skills/nuevo-video` |
 | mar 29 | todos | "El ritmo de los pies invita y explica lo que hay que hacer... le da contexto a la persona en los primeros segundos" | Guion, GRANDE | Varias explicaciones decían qué mirar, pero no qué hacer ni con qué señal | Primeros 5 s: acción concreta + señal que se ve, y la imagen lo muestra a la vez |
 | mar 29 | frena, v1 | "Me gusta, pero le cambiaría el ritmo. Música famosa, clásica, conocida y con ritmo, como en el karting; quiero adaptar ese estilo a estos videos" | Sonido, GRANDE | La canción era propia y nadie la reconoce: no da ganas de seguirla ni se anticipa el golpe | En los de ritmo, una pieza clásica famosa de dominio público en versión electrónica y orquestal propia, con los pasos calzados a su melodía |
+| mar 29 | frena, v2 | "Yo pude hacerlo sin fallar, así que me gustó, lo apruebo" | Juego, GRANDE | La persona, que ya conocía el juego, lo completó a la primera: el nivel 3 (2,5 toques por segundo, cambios de color con 0,57 s de aviso) se puede lograr | Esa es la medida de "difícil pero posible" en los de ritmo. El siguiente puede subir un poco |
 
 ## Frases
 **Explicaciones por tipo de juego** (qué hacer + cuándo; adaptarlas, no copiarlas)
@@ -40,7 +42,9 @@ La mayoría de las versiones de la bolita fueron por palabras, no por imagen. Pr
 - "¿Aguantarás los 3 niveles?" · "¿Tu memoria te salvaría la vida?" · "¿Tu mente puede hacer dos cosas a la vez?" · "¿Quién manda, tu mente o tu dedo?"
 - "¿Hasta qué nivel aguantaste? Comenta sin mentir" · "Dime la verdad: ¿en qué nivel lo perdiste?"
 - "Mándaselo a un amigo, a ver si le va mejor"
-- "¡Sígueme si te atreves con uno más difícil!"
+- "¡Sígueme si te atreves con uno más difícil!" · "¡Sígueme si crees que puedes con el próximo!"
+- "¿Tus pies le hacen caso a tu mente?" · "Encoge los dedos cuando toque el botón, pero si viene rojo, ¡ni te muevas!" · "Son tres niveles, a ver si aguantas"
+- "Comenta en qué nivel te traicionaron los pies" · "Mándaselo a ese amigo que cree que controla todo"
 
 **Rechazó** (no usarlas ni parecidas)
 - "Mándaselo a ese amigo que nunca parpadea" · "...que dice que no se le escapa nada"

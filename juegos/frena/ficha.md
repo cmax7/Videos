@@ -30,7 +30,7 @@ La misma discoteca. Colores nuevos por nivel, sin rojos en el escenario: violeta
 
 **Canción:** El can-can de Offenbach ("Galop infernal", 1858, dominio público), en re mayor, versión electrónica y orquestal propia (`cancion.py` con el motor `motor/comun/sonido/clasica.py`). 104, 120, 134, 148 y 158 pulsos, y cada nivel sube de tono. Los pasos caen en la melodía; en las rojas la nota desaparece y todo se corta un instante. Al final falta la última nota y llega con el gran acorde del cierre. Aprobada por la persona el martes 29: "se reconoce".
 
-## Textos de la publicación (propuestos)
+## Textos de la publicación (aprobados el martes 29)
 **YouTube, título:** ¿Tus pies le hacen caso a tu mente? #retovisual #juegosmentales
 
 **YouTube**
@@ -66,6 +66,6 @@ Mándaselo a ese amigo que cree que controla todo.
 ## Aprobaciones
 - [x] Idea (la eligió la persona entre tres)
 - [x] Canción
-- [ ] Video
-- [ ] Textos
+- [x] Video, versión 2, 46 s (martes 29). En Drive, "3 En reserva": "Los pies que saben frenar - El can-can.mp4"
+- [x] Textos
 - [ ] Fecha y redes

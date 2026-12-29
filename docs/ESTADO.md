@@ -10,6 +10,7 @@ Actualizado: martes 29 de diciembre de 2026, 11:40 (Chile). Aquí va solo lo vig
 | Mié 30, 21:00 | Dos autos a la vez (autos 09) | `autos` | Programado en las tres |
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
 | Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
+| Sin fecha | Los pies que saben frenar, El can-can, 46 s | `frena` | APROBADO martes 29 con sus textos, en reserva |
 | Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
 | Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
@@ -31,7 +32,7 @@ Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y 
 Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no me gustaron", sin explicar por qué. No se publican ni se ofrecen de nuevo. El código sigue en `juegos/` hasta que diga si se borra. Sirven por separado `motor/comun/nivel.mjs`, `motor/comun/letras3d.mjs` y `herramientas/pausas.py`.
 
 ## Lo que viene
-**En curso:** `juegos/frena`, los pies que saben frenar (idea elegida el martes 29). Primer video con el proceso nuevo. Versión 2 entregada el martes 29 a las 14:45, con El can-can (canción ya aprobada) y textos propuestos en su ficha; falta que apruebe el video. Siguiente candidata: "¿Qué vaso se llena primero?" (agua y cañerías).
+**Siguiente candidata:** "¿Qué vaso se llena primero?" (agua y cañerías; la persona la vio entre tres ideas y todavía no la elige).
 La bolita que salta (`juegos/bolita`) quedó aprobada y programada el martes 29. El viernes 1 en la mañana se miran juntos los resultados de la semana. Proceso nuevo desde el martes 29: la persona da una idea y recibe un video completo (orden `nuevo-video`). La votación en historias queda guardada hasta tener más formatos.
 
 ## Pendientes
