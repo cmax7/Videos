@@ -51,7 +51,7 @@ export const cues = [
   { a: 0, b: 1.56, ve: [[['¿Tu '], ['mente', Y], [' es más']], [['rápida que '], ['el agua', V], ['?']]], z: 88 },
   { a: T.explica, b: 4.56, ve: [[['Elige el vaso que se']], [['llena primero', Y]], [['antes de que caiga '], ['el agua', V]]], z: 68 },
   { a: T.ojo, b: 7.12, ve: [[['Son '], ['3 niveles', Y], [', y hay']], [['cañerías '], ['TAPADAS', R]]], z: 88 },
-  { a: T.listo, b: T.ya - .05, ve: [[['Listo...']]], z: 104 }, { a: T.ya, b: T.ya + .52, ve: [[['¡YA!', Y]]], z: 150 },
+  { a: T.listo, b: T.ya - .05, ve: [[['Listo...']]], z: 104 }, { a: T.ya, b: T.ya + .52, ve: [[['¡YA!', Y]]], z: 150, y: 345 },
   { a: N1 + .58, b: N1 + 1.55, ve: [[['¡NIVEL '], ['1', '#5dff9b'], ['!']]], z: 124, y: 345 }, C(1, r[1].gana),
   { a: N2 + .12, b: N2 + 2.65, ve: [[['¡NIVEL '], ['2', Y], ['!']], [['Hay vasos '], ['con salida', V]]], z: 84, y: 338 }, C(2, r[2].gana),
   { a: N3 + .12, b: N3 + 2.75, ve: [[['¡NIVEL '], ['3', R], ['!']], [['Ahora '], ['no te confíes', Y]]], z: 84, y: 338 }, C(3, r[3].gana),

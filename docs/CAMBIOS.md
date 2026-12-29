@@ -10,6 +10,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | colores, gemas, faroles | 1 cada uno | Rechazados, sin saber por qué |
 | La bolita salta | 5 | Aprobada y programada |
 | Los pies que saben frenar | 2 | Aprobado, en reserva. Primero con el proceso nuevo: solo cambió la música |
+| ¿Qué vaso se llena primero? | 1 entregada | Esperando su opinión |
 
 ## Cambios
 | Fecha | Video y versión | Qué dijo | Tipo | Causa de fondo | Qué se hace desde ahora |
