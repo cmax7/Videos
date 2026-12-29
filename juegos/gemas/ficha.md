@@ -5,17 +5,17 @@
 ## Concepto
 - **Gancho:** "¿Tienes vista de águila?" (expresión que la persona ya usó)
 - **Qué hace quien mira:** encuentra la gema distinta antes de que se acabe el tiempo.
-- **Por qué este:** se entiende sin leer, el formato de "encuentra el distinto" es muy conocido y cada ronda dura 3 a 6 segundos: siempre está pasando algo.
+- **Por qué este:** se entiende sin leer, el formato de "encuentra el distinto" es muy conocido y cada ronda dura 2 a 6 segundos: siempre está pasando algo.
 - **Se mejora:** cinco rondas; la pregunta es hasta cuál llegaste.
 - **Acompaña sin invadir:** el tiempo se ve en la barra de la ronda y la voz solo habla dos veces entre rondas.
 
 ## Rondas
 | Ronda | Gemas | Segundos | En qué se distingue |
 |---|---|---|---|
-| 1 | 12 | 3,3 | Color |
-| 2 | 20 | 3,7 | Forma |
-| 3 | 30 | 4,3 | Tono cercano |
-| 4 | 35 | 4,9 | Gira para el otro lado |
+| 1 | 12 | 2,3 | Color |
+| 2 | 20 | 3,1 | Forma |
+| 3 | 30 | 3,9 | Tono cercano |
+| 4 | 35 | 4,7 | Gira para el otro lado |
 | 5 | 48 | 5,6 | Tono casi igual |
 
 ## Mundo
