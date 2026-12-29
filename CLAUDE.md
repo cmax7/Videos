@@ -72,6 +72,7 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 - **Los momentos grandes tienen peso y espectáculo** (reloj que cae, revelación, cambio de mitad y final): se preparan (temblor, silencio), golpean y dejan consecuencia, con objetos 3D de oro, ondas, chispas, polvo de luz y haces. Si hay personaje, actúa: gestos, sorpresa y travesura.
 - **Cámara viva:** entra, persigue, se aleja y golpea en esos momentos.
 - **Nada flota ni viaja pegado a la cámara:** cada elemento queda fijo en el mundo y se acerca con él (salvo cielo, sol y lluvia). Si hay muchos, reducir la cantidad, no el nivel de detalle.
+- **Pasada de acabado antes de entregar** (pedido de la persona, martes 29): mirar cuadros a tamaño completo, zona por zona, y tiras del movimiento. Buscar materiales planos, piezas sin soporte, puntas cortadas, cosas que se atraviesan y textos que se pisan. Hacer la lista y arreglarla sin cambiar el diseño.
 - **Aire entre los elementos** (pedido repetido): nada apretado; algo más chicos y con espacio para moverse, sin que cueste verlos en el teléfono.
 - **Los cambios de escenario se ven venir:** el túnel o la tormenta aparecen a lo lejos y se llega a ellos; nunca un salto de golpe.
 - **Velocidad real:** en carreras y pisar, avanza la persona por el mundo; los bloques están quietos en la pista.
