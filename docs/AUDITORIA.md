@@ -33,7 +33,7 @@ Objetivo de la persona: descubrir los puntos débiles de las publicaciones (vide
 ## Tipos de reto (pedido de la persona, lunes 28). Contar cada video nuevo aquí
 | Tipo | Publicados | Programados | En reserva | Total |
 |---|---|---|---|---|
-| Seguir algo con la vista | auto rojo, auto amarillo, bolita, as de corazones, pingüino, dos tableros | dos autos a la vez | la bolita salta (sin aprobar) | 8 |
+| Seguir algo con la vista | auto rojo, auto amarillo, bolita, as de corazones, pingüino, dos tableros | dos autos a la vez | la bolita salta (en reserva) | 8 |
 | Coordinación y ritmo (pies) | ritmo con los pies, karting neón | karting Venecia | karting 3 | 4 |
 | Búsqueda visual | números del 1 al 25 | la N entre las M | gemas (rechazado) | 3 |
 | Memoria | | mapache | templo, faroles (rechazado) | 3 |

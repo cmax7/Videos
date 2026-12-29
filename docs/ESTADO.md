@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: martes 29 de diciembre de 2026, 10:50 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
+Actualizado: martes 29 de diciembre de 2026, 11:40 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
 
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
@@ -12,6 +12,7 @@ Actualizado: martes 29 de diciembre de 2026, 10:50 (Chile). Aquí va solo lo vig
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
 | Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Idea: viernes 1, 21:00 |
 | Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Idea: sábado 2, 21:00 |
+| Sin fecha | La bolita salta, tres niveles, 39 s | `bolita` | APROBADO martes 29, en reserva. Faltan textos y fecha |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
 "Programado en las tres": en YouTube el video ya está subido y se hace público solo; para saber si ya es público: `curl "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=ID"` da 200 si es público y 403 si sigue privado (gratis).
@@ -28,8 +29,8 @@ Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y 
 ## Rechazados el martes 29: colores, gemas y faroles
 Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no me gustaron", sin explicar por qué. No se publican ni se ofrecen de nuevo. El código sigue en `juegos/` hasta que diga si se borra. Sirven por separado `motor/comun/nivel.mjs`, `motor/comun/letras3d.mjs` y `herramientas/pausas.py`.
 
-## En curso: la vuelta de la bolita (aprobado como próximo video, lunes 28)
-Una sola bolita, con la estética de `vasos` tal cual, y una sola novedad. Eligió "la bolita salta" (`juegos/bolita`, copia de `vasos`): la muestra 2 le pareció bien, salvo que "la bolita se nota mucho cuando se cambia de vaso". Muestra 4 (martes 29): se pasa al cruzarse dos vasos, sin que nada se detenga, con el desafío "¿Aguantarás los 3 niveles?" y cada nivel anunciado; espera su aprobación. El viernes 1 en la mañana se miran juntos los resultados de la semana. Después, alternar uno de lo que ya funcionó y uno de un tipo nuevo. La votación en historias queda guardada hasta tener más formatos.
+## Lo que viene
+La bolita que salta (`juegos/bolita`) quedó aprobada el martes 29. El viernes 1 en la mañana se miran juntos los resultados de la semana. Después, alternar uno de lo que ya funcionó y uno de un tipo nuevo, mostrando primero borradores cortos. La votación en historias queda guardada hasta tener más formatos.
 
 ## Pendientes
 1. **Auditoría:** hecha el lunes 28 en `docs/AUDITORIA.md`; cifras en el documento privado. Aprobó las cuatro propuestas (lista del gancho y estilo de textos ya en `CLAUDE.md`). La persona NO quiere usar vidIQ para esto.

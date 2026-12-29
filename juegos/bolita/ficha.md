@@ -41,10 +41,36 @@ El contador "SALTO 1" salió: competía con el anuncio de los niveles.
 | mar 29 | "Incitar y desafiar al jugador diciendo aguantarás los 3 niveles" y anunciar cada cambio como nivel 1, 2 y 3 | Muestra 4: es el gancho, cada nivel se anuncia con voz y texto, y el cierre pregunta hasta qué nivel aguantó |
 | mar 29 | "Lo de la próxima salta más, nada que ver. El punto es que sea desafiante y difícil, un reto mental" | Cierre: "¡Sígueme si te atreves con uno más difícil!" |
 
+## Textos de la publicación (propuesta, sin aprobar)
+Título de YouTube: ¿Aguantarás los 3 niveles? #retovisual #juegosmentales
+
+**YouTube**
+Dime la verdad: ¿en qué nivel la perdiste?
+
+Sigue la bolita, pero ojo: esta vez se cambia de vaso mientras todo se mueve. En el nivel 2 llegan más vasos y en el 3 se corta la luz.
+
+Reto visual de atención y concentración. Hazlo sin pausar, y si la pierdes, inténtalo de nuevo: cada vuelta la sigues un poco más lejos.
+
+Comenta tu número antes de ver la respuesta y mándaselo a un amigo, a ver si le va mejor.
+
+#retovisual #juegosmentales #concentracion
+
+**Instagram**
+¿Aguantarás los 3 niveles? 🔴
+
+Dime la verdad: ¿en cuál la perdiste?
+La bolita se cambia de vaso mientras todo se mueve. Reto visual de atención y concentración, sin pausar.
+
+Mándaselo a un amigo, a ver si le va mejor.
+
+#retovisual #juegosmentales #concentracion #agilidadmental #bolita
+
+**TikTok**
+¿Aguantarás los 3 niveles? 🔴 Dime la verdad: ¿en cuál la perdiste? Test de atención: la bolita se cambia de vaso mientras todo se mueve. #testdeatencion #retovisual #concentracion #juegosmentales #bolita
+
 ## Aprobaciones
 - [x] Concepto
-- [x] Movimiento (borrador), con cambios
+- [x] Movimiento
 - [x] Gancho: "¿Aguantarás los 3 niveles?" (lo pidió la persona)
-- [ ] Voz y muestra
-- [ ] Video final
+- [x] Voz y video final, 39 s (martes 29, 11:32). En Drive, "3 En reserva": "La bolita salta - 3 niveles.mp4"
 - [ ] Textos, fecha y redes
