@@ -5,7 +5,7 @@ export const HZ = 120, S = 2.2, VASO = { r: .7, h: 1.5 }, BOLA = .46, ALTO = 2.4
 const Y_ = '#ffd84a', N_ = ['BOLITA', '#ff7a4d'], E_ = '#ff6a5a';
 
 export const VIDEO = {
-  id: ID, seed: 1, seeds: 6000, titulo: '¿Qué tan rápidos son tus ojos?', respuestas: [11],   // el numero que el narrador ya tiene grabado
+  id: ID, seed: 1, seeds: 6000, titulo: '¿Aguantarás los 3 niveles?', respuestas: [11],   // el numero que el narrador ya tiene grabado
  
   // En la presentacion salta de lado, a la vista. En el juego se pasa de vaso cuando dos se cruzan, sin que nada se detenga (pedido del martes 29: antes se notaba mucho).
   // salta: [pulso en que parte, amagos (otros cruces que tambien se levantan, vacios), pulsos que dura]; en la presentacion, el segundo es la distancia
@@ -21,18 +21,19 @@ export const VIDEO = {
   ],
   // s: fase; vs: segundo dentro de la fase en que suena w (voces/Achird/bolita-<w>.wav); dura: segundos del texto en pantalla. Solo se avisa el primer salto
   voz: [
-    { s: 0, vs: .03, w: 'pregunta', di: '¿Qué tan rápidos son tus ojos?', ve: [[['¿Qué tan rápidos']], [['son '], ['tus ojos', Y_], ['?']]], z: 88, dura: 1.9 },
-    { s: 0, vs: 1.98, w: 'explica', di: 'Sigue la bolita, que ahora salta.', ve: [[['Sigue la '], N_], [['que ahora '], ['SALTA', Y_]]], z: 88, dura: 1.98 },
+    { s: 0, vs: .03, w: 'pregunta', di: '¿Aguantarás los tres niveles?', ve: [[['¿Aguantarás']], [['los '], ['3 NIVELES', Y_], ['?']]], z: 100, dura: 1.72 },
+    { s: 0, vs: 1.8, w: 'explica', di: 'Sigue la bolita, que ahora salta.', ve: [[['Sigue la '], N_], [['que ahora '], ['SALTA', Y_]]], z: 88, dura: 2.1 },
     { s: 0, vs: 4.0, w: 'listo', di: 'Listo...', ve: [[['Listo...']]], z: 110, dura: .62 },
     { s: 1, vs: 0, w: 'ya', di: '¡Ya!', ve: [[['¡YA!', '#5dff8f']]], z: 150, dura: .8 },
+    { s: 1, vs: .82, w: 'nivel1', di: '¡Nivel uno!', ve: [[['¡NIVEL '], ['1', '#5dff8f'], ['!']]], z: 130, dura: 1.02 },
     { s: 2, vs: .97, w: 'salta', di: '¡Salta!', ve: [[['¡SALTA!', Y_]]], z: 120, dura: .75 },
-    { s: 3, vs: .25, w: 'llegan', di: '¡Llegan más vasos!', ve: [[['¡Llegan '], ['más vasos', Y_], ['!']]], z: 88, dura: 1.5 },
+    { s: 3, vs: .06, w: 'nivel2', di: '¡Nivel dos, más vasos!', ve: [[['¡NIVEL '], ['2', '#ffd23a'], ['!']], [['más vasos']]], z: 118, dura: 1.6 },
     { s: 4, vs: .1, w: 'gira', di: '¡El tablero gira!', ve: [[['¡El tablero '], ['GIRA', Y_], ['!']]], z: 92, dura: 1.5 },
-    { s: 5, vs: .55, w: 'luz', di: '¡Se cortó la luz!', ve: [[['¡SE CORTÓ '], ['LA LUZ', E_], ['!']]], z: 88, dura: 1.6 },
+    { s: 5, vs: .34, w: 'nivel3', di: '¡Nivel tres, sin luz!', ve: [[['¡NIVEL '], ['3', E_], ['!']], [['sin luz']]], z: 118, dura: 1.6 },
     { s: 6, vs: .02, w: 'alto', di: '¡Alto!', ve: [[['¡ALTO!', Y_]]], z: 140, dura: .72 },
     { s: 6, vs: .78, w: 'donde', di: '¿Dónde quedó? ¡Comenta tu número!', ve: [[['¿Dónde quedó?']], [['¡Comenta', Y_], [' tu número!']]], z: 84, dura: 3.75 },
     { s: 8, vs: .04, w: 'era', di: '¡Era el {n}!', ve: [[['¡Era el '], ['{#}', Y_], ['!']]], z: 124, dura: 1.0 },
-    { s: 8, vs: 1.1, w: 'perdiste', di: '¿La perdiste? Comenta en qué salto, sin mentir.', ve: [[['¿La perdiste? '], ['Comenta', Y_]], [['en qué salto, sin mentir']]], z: 70, dura: 2.98, vis: 'escribir', texto: 'En el salto 3...' },
+    { s: 8, vs: 1.1, w: 'perdiste', di: '¿Hasta qué nivel aguantaste? Comenta sin mentir.', ve: [[['¿Hasta qué '], ['nivel', Y_], [' aguantaste?']], [['Comenta', Y_], [' sin mentir']]], z: 70, dura: 2.98, vis: 'escribir', texto: 'Llegué al nivel 2...' },
     { s: 8, vs: 4.18, w: 'manda', di: 'Y mándaselo a un amigo, a ver si le va mejor.', ve: [[['Mándaselo', Y_], [' a un amigo,']], [['a ver si le va mejor']]], z: 74, dura: 2.55, vis: 'compartir', texto: 'todo' },
     { s: 8, vs: 6.82, w: 'sigue', di: '¡Sígueme, la próxima salta más!', ve: [[['Sígueme', Y_], [',']], [['la próxima '], ['salta más', N_[1]]]], z: 80, dura: 2.0, vis: 'seguir' },
   ],

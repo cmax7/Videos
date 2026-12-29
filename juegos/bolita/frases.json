@@ -1,16 +1,17 @@
 {"prefijo": "bolita", "base": "Español latinoamericano neutro. Hombre adulto, animador de un reto de videojuego: voz viva y muy expresiva, cercana, energía alta, sonrisa que se escucha. Nunca plano, nunca enojado. Cada frase de corrido, sin pausas dentro. ", "frases": [
-["pregunta", "¿Qué tan rápidos son tus ojos?", "Reto directo y pícaro, mirando a la persona; golpea 'tus ojos'."],
+["pregunta", "¿Aguantarás los tres niveles?", "Desafío directo y pícaro, incitando, como quien no le cree; golpea 'aguantarás'."],
 ["explica", "Sigue la bolita, que ahora salta.", "Cómplice, soltando la sorpresa; 'salta' con un brinco en la voz."],
 ["listo", "Listo...", "Contenido, con suspenso."],
 ["ya", "¡Ya!", "Una orden explosiva."],
+["nivel1", "¡Nivel uno!", "Anuncio de presentador de videojuego, seguro y con ganas."],
 ["salta", "¡Salta!", "Grito corto y sorprendido, divertido."],
-["llegan", "¡Llegan más vasos!", "Aviso emocionado, con prisa."],
+["nivel2", "¡Nivel dos, más vasos!", "Anuncio de presentador, más arriba que el anterior, con prisa y emoción; todo seguido."],
 ["gira", "¡El tablero gira!", "Asombro y vértigo divertido."],
-["luz", "¡Se cortó la luz!", "Susto divertido, tensión de golpe."],
+["nivel3", "¡Nivel tres, sin luz!", "Anuncio dramático y potente, susto divertido, el más intenso; todo seguido."],
 ["alto", "¡Alto!", "Grito potente que frena todo."],
 ["donde", "¿Dónde quedó? ¡Comenta tu número!", "Pregunta con ansiedad por saber y apuro divertido."],
 ["era", "¡Era el once!", "Revelación explosiva, triunfo de gol."],
-["perdiste", "¿La perdiste? Comenta en qué salto, sin mentir.", "Cómplice y burlón, sospechando que la perdió; 'sin mentir' con una sonrisa."],
+["perdiste", "¿Hasta qué nivel aguantaste? Comenta sin mentir.", "Cómplice y burlón, curiosidad de verdad; 'sin mentir' con una sonrisa."],
 ["manda", "Y mándaselo a un amigo, a ver si le va mejor.", "Pícaro y con cariño, con una risa a punto de salir; remata en 'mejor'."],
 ["sigue", "¡Sígueme, la próxima salta más!", "'¡Sígueme!' con toda la fuerza; el resto pícaro, arriba, desafiando con una sonrisa."]
 ]}
