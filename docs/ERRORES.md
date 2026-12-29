@@ -34,3 +34,4 @@ Cuando algo salga mal: anotarlo aquí con su causa y, si se puede medir, agregar
 | Pedidos de cambio que no quedaron anotados | Anotar en el momento: aquí, en `CLAUDE.md` o en la ficha |
 | Volver a preguntar algo ya respondido | Leer el historial de pedidos en Drive antes de preguntar |
 | Cuadros sueltos bonitos, video malo | Probar siempre en movimiento, a 60 cuadros |
+| "En la otra sesión no me entendía" (luna, lunes 28) | Sesión nueva: leyó las reglas, pero corregía la frase literal de cada queja y no comparaba con lo que ya le había gustado | Antes de cambiar algo, abrir el video aprobado más parecido y anotar qué tiene que al nuevo le falta. Tras dos rechazos seguidos, parar y replantear la idea, no hacer otra versión |
