@@ -49,7 +49,7 @@ Título de YouTube: ¿Aguantarás los 3 niveles? #retovisual #juegosmentales
 
 Síguela, pero ojo: esta vez se cambia de vaso mientras todo se mueve. En el nivel 2 llegan más vasos y en el 3 se corta la luz.
 
-Un reto visual y un juego mental para entrenar tu atención. Hazlo sin pausar, y si la pierdes, inténtalo de nuevo: cada vuelta la sigues un poco más lejos.
+Un reto visual y un juego mental para poner a prueba tu atención. Hazlo sin pausar, y si la pierdes, inténtalo de nuevo: cada vuelta la sigues un poco más lejos.
 
 Comenta tu número antes de ver la respuesta y mándaselo a un amigo, a ver si le va mejor.
 
