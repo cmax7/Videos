@@ -15,20 +15,22 @@ Video de PRUEBA de las propuestas de `docs/REFERENCIAS.md` (pedido de la persona
 - **Cambio:** las cuatro lunas cambian juntas de material (hielo, lava, oro, cristal, jade); el fondo solo se entibia.
 - **Sello:** logo abajo a la izquierda. **Guiño:** losa negra perfecta en el horizonte (2001).
 
-## El juego (versión 6, borrador del movimiento, 28,8 s)
-Anillo inclinado de lunas alrededor del planeta que nunca se detiene. Motor en `plan.mjs` (`FASES`, `arma`); la semilla se elige con `elige.mjs` y la vigila `check.mjs` (velocidad incluida).
+## El juego (versión 7, muestra completa, 36 s)
+Anillo inclinado de lunas alrededor del planeta que nunca se detiene. Motor en `plan.mjs` (`FASES`, `arma`); la semilla se elige con `elige.mjs` y la vigila `check.mjs`. Velocidad de la roja: 7,3, 8,1 y 8,5 diámetros por segundo.
 - `par`: dos vecinas orbitan entre sí. `honda`: dos se lanzan alrededor del planeta. `salto`: una pasa por encima de dos.
 | Segundo | Qué pasa |
 |---|---|
 | 0 | La roja enorme, con dos flechas, cambiándose de lugar |
 | 4,2 | "¡Ya!" |
 | 5,4 | Todas iguales, 4 lunas |
-| 9 | Dos lunas pasan rozando la cámara y el planeta las atrapa: 6 |
-| 12,6 | Todo el sistema se inclina |
+| 9 | "¡Llegan más lunas!": pasan rozando la cámara y quedan 6 |
+| 12,6 | "¡Todo se inclina!" |
 | 16,2 | Eclipse |
-| 18,9 | "¡Más rápido!" |
-| 23,4 | "¡Alto!", números del 1 al 6; era la 2 |
-Falta, si se aprueba: voces de "llegan más" y "se inclina", el cierre (comenta con su barra, mándaselo, sígueme) y el empalme. Hay que cambiar "la próxima vez son seis".
+| 18,9 | "¡Más rápido, aguanta!" |
+| 24,3 | "¡Alto!", números del 1 al 6 |
+| 26,3 | "¡Rápido, comenta tu número!", barra que se escribe sola y cuenta 3, 2, 1 |
+| 29 | "¡Era la dos!" |
+| 30 | Mándaselo; 32,8 Sígueme; las dos lunas se van, el anillo vuelve y la roja termina donde parte |
 
 ## Decisiones de la persona
 | Fecha | Qué dijo | Qué se hizo |
@@ -43,6 +45,7 @@ Falta, si se aprueba: voces de "llegan más" y "se inclina", el cierre (comenta 
 | lun 28 | Volvió a la sesión anterior: los cambios de la otra eran "horribles", "no me entendía". No se sabe si alcanzó a ver la versión 4 | Diagnóstico de abajo. No seguir puliendo la versión 4 sin su sí |
 
 | lun 28 | Versión 5: "lo siento muy lento... el movimiento y el progreso... siento que estoy desperdiciando mi tiempo... no me está desafiando mentalmente... es buena la idea, pero la referencia impacta más" | Versión 6: ritmo rehecho midiendo contra la referencia (tabla de abajo) |
+| lun 28 | Versión 6: el ritmo sí, pero "demasiado acelerado al final... está bien ese toque de aceleración, pero debe seguir pudiéndose entender". "Bajen la aceleración un 30 % después del nivel difícil" | Versión 7: el tramo final baja de 12,6 a 8,5 diámetros por segundo y se lanzan dos parejas en vez de tres; se agregan cierre y voces |
 
 ## Medido: por qué la versión 5 era lenta
 | | Referencia | Versión 5 | Versión 6 |

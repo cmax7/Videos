@@ -1,7 +1,6 @@
 {"prefijo": "luna", "base": "Español latinoamericano neutro. Hombre adulto, animador de un concurso en vivo en el momento decisivo: voz potente, eufórica y muy expresiva, energía altísima, casi sin aire de la emoción, sonrisa enorme que se escucha. Nunca plano, nunca enojado. Cada frase de corrido, sin pausas dentro. ", "frases": [
 ["pregunta2", "¿Cuánto aguanta tu atención sin perderse?", "Provocador y entusiasmado, como quien apuesta a que no lo logras. Sube con fuerza en 'tu atención' y remata con picardía."],
 ["explica2", "Sigue la luna roja.", "Con energía y complicidad, dando la pista clave. Golpea 'roja'."],
-["facil2", "Parece fácil, pero no lo es.", "Muy pícaro: 'parece fácil' como burlándose, 'pero no lo es' con advertencia divertida."],
 ["iguales2", "¡Ahora todas son iguales!", "Sorpresa alegre y traviesa, se está divirtiendo con la trampa. Nada de enojo."],
 ["listo", "Listo...", "Contenido, con suspenso."],
 ["ya", "¡Ya!", "Una orden explosiva."],
@@ -9,9 +8,10 @@
 ["manda2", "¡Mándaselo a ese amigo que vive en la luna!", "Cómplice y divertido, casi contando un secreto, con una risa a punto de salir."],
 ["alto3", "¡Alto!", "Grito potente y eufórico que frena todo de golpe."],
 ["donde3", "¡¿Dónde quedó la roja?!", "Pregunta lanzada con emoción enorme y ansiedad por saber."],
-["nums3", "¡Uno, dos, tres o cuatro!", "Cantando las opciones con ritmo rápido y creciente, termina arriba en 'cuatro'."],
 ["comenta3", "¡Rápido, comenta tu número!", "Urgencia total y divertida, con ganas locas de que se atrevan."],
 ["era3", "¡Era la dos!", "Revelación explosiva, triunfo de gol."],
-["sigue3", "¡Sígueme, que la próxima vez son seis!", "'¡Sígueme!' con toda la fuerza; el resto pícaro, entusiasmado y arriba."],
-["eclipse", "¡Cuidado, viene un eclipse!", "Aviso emocionado: algo enorme tapa el sol. Sorpresa y tensión divertida."]
+["eclipse", "¡Cuidado, viene un eclipse!", "Aviso emocionado: algo enorme tapa el sol. Sorpresa y tensión divertida."],
+["llegan", "¡Llegan más lunas!", "Sorpresa emocionada, como quien ve venir algo enorme encima."],
+["inclina", "¡Todo se inclina!", "Asombro y vértigo divertido, estirando un poco 'inclina'."],
+["sigue4", "¡Sígueme, que la próxima vez son ocho!", "'¡Sígueme!' con toda la fuerza; el resto pícaro y arriba, sin gritar, desafiando con una sonrisa."]
 ]}
