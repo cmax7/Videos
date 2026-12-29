@@ -23,6 +23,9 @@ Actualizado: lunes 28 de diciembre de 2026, 23:00 (Chile). Aquí va solo lo vige
 ## Reglas nuevas a partir de la pelota roja (sin aprobar)
 Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y se borró completo a pedido de la persona (lunes 28): no volver a proponer esa idea. Las propuestas siguen sin ser reglas.
 
+## En curso: la vuelta de la bolita (aprobado como próximo video, lunes 28)
+Una sola bolita, con la estética de `vasos` tal cual, y una sola novedad. Se le dieron tres opciones de novedad: falta que elija. No construir antes. El viernes 1 en la mañana se miran juntos los resultados de la semana. Después, alternar uno de lo que ya funcionó y uno de un tipo nuevo. La votación en historias queda guardada hasta tener más formatos.
+
 ## Pendientes
 1. **Auditoría:** hecha el lunes 28 en `docs/AUDITORIA.md`; cifras en el documento privado. Aprobó las cuatro propuestas (lista del gancho y estilo de textos ya en `CLAUDE.md`). La persona NO quiere usar vidIQ para esto.
 2. **Todos los textos se rehacen después de la auditoría** (pedido de la persona, lunes 28), incluidos los del templo y el karting 3. NO programarlos.

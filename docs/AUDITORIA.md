@@ -40,3 +40,8 @@ Objetivo de la persona: descubrir los puntos débiles de las publicaciones (vide
 | Cuenta mental | | expreso | | 1 |
 
 El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún video: reflejos, freno mental (hacer lo contrario de lo que se ve), encontrar diferencias, deducción o trampa visual, y oído.
+
+## Qué tenían los que funcionaron y sus repeticiones no (lunes 28; hipótesis, sin aislar una causa)
+- **Ritmo con los pies contra karting neón:** mismo juego. El primero tiene pies descalzos con cara (raros y graciosos), fondo oscuro y simple, y se juega encogiendo los dedos, incluso acostado. El karting suma volante, ciudad, velocímetro y combo: más bonito, pero con más cosas que mirar. Ojo: los pies con cara chocan con la regla "nada infantil".
+- **Bolita contra dos tableros:** misma estética. El primero tiene 6 vasos, una bolita y flechas; el segundo, 18 vasos y dos bolitas.
+- **En común:** los que funcionaron se entienden de un vistazo y piden una sola cosa.
