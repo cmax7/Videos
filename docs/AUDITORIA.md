@@ -12,12 +12,20 @@ Hojas de cuadros en `out/audit/` (se rehacen desde los finales).
 - **Infantil:** los pies con cara.
 - Los programados y nuevos (letras, mapache, expreso, karting 2 y 3, templo) ya corrigen buena parte: juegos distintos, mundo propio, giro a mitad.
 
-## Parte 2: datos (Instagram y TikTok ya cargan; falta el análisis)
-- **Metricool conectado el lunes 28** (plan gratis, sin créditos) con las tres cuentas correctas: @nejoshorts en Instagram y TikTok, y el canal de YouTube. Tardó varias horas en cargar el historial. En Instagram la retención completa (IGRE27) llega vacía: usar 28 y 30.
-- Herramientas: `getBrandSettings` (da el id de la marca), `getAnalyticsDataByMetrics`. Métricas útiles por video:
-  - Instagram: IGRE02 fecha, 03 texto, 23 vistas, 11 alcance, 24 tiempo medio, 27 retención, 30 los que se van antes de 3 s, 28 los que siguen después de 3 s, 21 compartidos, 12 guardados, 10 me gusta, 07 comentarios. Historias: IGST02 a 13.
-  - TikTok: TKPO02 fecha, 05 texto, 07 vistas, 11 alcance, 13 porcentaje que lo ve entero, 15 tiempo medio, 10 compartidos (puede que algunas solo lleguen con cuenta de empresa).
-  - YouTube: YTVP02 fecha, 17 título, 06 vistas, 08 duración media, 09 me gusta, 11 comentarios, 12 compartidos. No trae la curva de retención.
+## Parte 2: con datos (lunes 28 de diciembre, 21:40; sin cifras aquí, están en el documento privado de Drive)
+Objetivo de la persona: descubrir los puntos débiles de las publicaciones (videos, ganchos, textos). Su intuición: el gancho, porque la primera bolita (vasos) tiene flechas y se ve de cerca, y la segunda (dos tableros) no.
+
+**Lo que se vio, comparando los primeros 3 segundos (`out/aud`, se rehace desde el código):**
+1. **Vasos 1 contra dos tableros:** el primero abre con una bolita grande, sola, con dos flechas y 6 vasos. El segundo, con dos bolitas más chicas, sin flechas, medio tapadas y 18 vasos. El segundo es el peor en todo: se van antes y lo ven la mitad del tiempo. Apoya la intuición, pero cambian tres cosas a la vez (flechas, tamaño y cantidad).
+2. **Auto rojo contra auto amarillo:** mismo juego y misma marca (aro y flecha). El rojo está quieto en la partida 4 s; el amarillo ya corre. El amarillo retiene bastante más a los 3 s. Es la comparación más limpia: el movimiento desde el primer cuadro importa.
+3. **Los que mejor retienen al comienzo** (karting, auto amarillo y pies) abren con la acción ya en marcha y con lo que hay que hacer grande y evidente.
+4. **Textos:** los dos primeros (auto rojo y amarillo) hablan a la persona ("Dime la verdad: ¿en qué nivel lo perdiste?") y juntan casi todos los comentarios. Desde vasos se pasó a "Reto visual de atención y concentración..." y casi no hay.
+5. **Nadie en promedio llega a la respuesta:** el tiempo medio es menos de la mitad del video.
+6. **El ritmo con los pies está PRIVADO en YouTube** (o el que parece serlo, con un título que no escribimos): es el más visto en Instagram.
+
+**Límites:** son 8 videos, con horas de publicación y antigüedad distintas; YouTube puede disparar uno por azar. Son pistas, no pruebas. TikTok no entrega retención. Las vistas de YouTube se leen gratis en la página pública del canal.
+
+**Propuesto, sin aprobar:** lista del gancho (una sola cosa que seguir, grande, con flechas, ya en movimiento y con texto desde el primer cuadro); volver a textos que le hablan a la persona; repetir dos tableros cambiando solo el gancho, como prueba limpia.
+
+- Métricas útiles. Instagram: IGRE02 fecha, 03 texto, 23 vistas, 24 tiempo medio, 28 siguen después de 3 s, 21 compartidos, 12 guardados, 10 me gusta, 07 comentarios (la 27, retención, llega vacía). TikTok: TKPO02, 05, 07, 10. YouTube llega sin cifras.
 - **Historias:** `createScheduledPost` acepta Instagram tipo STORY con video y etiqueta de IA, publicada sola; con encuesta, `autoPublish: False` avisa en la app de Metricool y la persona la termina. El video tiene que estar en un enlace público, o en Drive si la persona vincula su Drive en Metricool. Sin probar. Límite gratis: 20 publicaciones al mes, así que solo para historias. Siempre con un sí explícito antes.
-- Con los datos, contrastar cada hipótesis de arriba: retención, envíos y guardados por video.
-- **Pregunta de la persona para los datos (lunes 28):** ¿seguimos con este estilo de textos o hay que cambiarlo? Comparar los textos ya publicados entre sí. Límite: el texto no se puede separar del todo del video; mirar búsqueda (TikTok TKPO21), alcance y compartidos, y si hace falta probar un cambio por vez. Los textos del templo y del karting 3 esperan esto.

@@ -25,12 +25,14 @@ Actualizado: lunes 28 de diciembre de 2026, 18:15 (Chile). Aquí va solo lo vige
 Desglose hecho el lunes 28 en `docs/REFERENCIAS.md`. Las propuestas de ahí NO son reglas todavía: la persona quiere probarlas primero en un video (lunes 28) y decidir después. Video elegido: `juegos/luna` (seguir la luna roja). Estética y gancho aprobados el lunes 28; versiones 1 y 2 rechazadas; versión 3 en muestra. Cuando se publique: comparar en Instagram con los seis de seguir (meta: más de 64 % que siguen después de 3 s y más de 23 s de tiempo medio).
 
 ## Pendientes
-1. **Metricool:** TikTok e Instagram ya entregan datos (Instagram desde el lunes 28, 18:07; copia en el documento privado). YouTube lista los videos pero sin cifras (lunes 28, 18:13): volver a consultar. Falta analizarlos con la persona y terminar la parte 2 de `docs/AUDITORIA.md`, sin cifras en el repositorio. La persona NO quiere usar vidIQ para esto.
-2. **Textos del templo y del karting 3, en pausa** hasta ver esos datos: quiere decidir si se sigue con este estilo. NO programarlos.
+1. **Auditoría:** hecha el lunes 28 en `docs/AUDITORIA.md`; cifras en el documento privado. Faltan sus respuestas (lista del gancho, estilo de textos, prueba con dos tableros). La persona NO quiere usar vidIQ para esto.
+2. **Todos los textos se rehacen después de la auditoría** (pedido de la persona, lunes 28), incluidos los del templo y el karting 3. NO programarlos.
 3. **TikTok va muy por debajo de Instagram y YouTube con los mismos videos.** Consejo dado: no crear otra cuenta y comparar el martes 5 de enero. Prueba ofrecida, sin respuesta: que suba a mano desde la app el de la N entre las M, cancelando solo ese en TikTok. Sin su sí, sale como está programado.
 4. **Historias de Instagram:** probar con Metricool, con su sí. Quiere que las maneje Claude.
 6. **Cuando salga cada video:** comprobarlo con `vidiq_social_post_status` (gratis; los postId están en el documento privado) y mover su archivo a "1 Publicados".
 7. **Cuando se publique el templo:** comparar su retención con los anteriores.
+
+8. **Ritmo con los pies está privado en YouTube** (video ICe3lyIOvsc, con un título que no escribimos). Preguntado a la persona; no tocarlo sin su sí.
 
 ## Decisiones vigentes
 - Instagram es la vara principal. Un video aprobado queda en reserva hasta que la persona pida programarlo.
