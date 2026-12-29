@@ -10,10 +10,12 @@ Actualizado: martes 29 de diciembre de 2026, 11:40 (Chile). Aquí va solo lo vig
 | Mié 30, 13:00 | El expreso de medianoche | `expreso` | Programado en las tres |
 | Mié 30, 21:00 | Dos autos a la vez (autos 09) | `autos` | Programado en las tres |
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
-| Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Idea: viernes 1, 21:00 |
-| Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Idea: sábado 2, 21:00 |
-| Sin fecha | La bolita salta, tres niveles, 39 s | `bolita` | APROBADO martes 29, en reserva. Faltan textos y fecha |
+| Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
+| Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
+| Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
+
+**No programar nada después del viernes 1** hasta que la persona lo pida ("hasta ahí lleguemos con los videos programados", martes 29).
 
 "Programado en las tres": en YouTube el video ya está subido y se hace público solo; para saber si ya es público: `curl "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=ID"` da 200 si es público y 403 si sigue privado (gratis).
 
@@ -30,7 +32,7 @@ Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y 
 Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no me gustaron", sin explicar por qué. No se publican ni se ofrecen de nuevo. El código sigue en `juegos/` hasta que diga si se borra. Sirven por separado `motor/comun/nivel.mjs`, `motor/comun/letras3d.mjs` y `herramientas/pausas.py`.
 
 ## Lo que viene
-La bolita que salta (`juegos/bolita`) quedó aprobada el martes 29. El viernes 1 en la mañana se miran juntos los resultados de la semana. Después, alternar uno de lo que ya funcionó y uno de un tipo nuevo, mostrando primero borradores cortos. La votación en historias queda guardada hasta tener más formatos.
+La bolita que salta (`juegos/bolita`) quedó aprobada y programada el martes 29. El viernes 1 en la mañana se miran juntos los resultados de la semana. Después, alternar uno de lo que ya funcionó y uno de un tipo nuevo, mostrando primero borradores cortos. La votación en historias queda guardada hasta tener más formatos.
 
 ## Pendientes
 1. **Auditoría:** hecha el lunes 28 en `docs/AUDITORIA.md`; cifras en el documento privado. Aprobó las cuatro propuestas (lista del gancho y estilo de textos ya en `CLAUDE.md`). La persona NO quiere usar vidIQ para esto.

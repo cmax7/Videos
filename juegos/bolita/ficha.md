@@ -41,7 +41,7 @@ El contador "SALTO 1" salió: competía con el anuncio de los niveles.
 | mar 29 | "Incitar y desafiar al jugador diciendo aguantarás los 3 niveles" y anunciar cada cambio como nivel 1, 2 y 3 | Muestra 4: es el gancho, cada nivel se anuncia con voz y texto, y el cierre pregunta hasta qué nivel aguantó |
 | mar 29 | "Lo de la próxima salta más, nada que ver. El punto es que sea desafiante y difícil, un reto mental" | Cierre: "¡Sígueme si te atreves con uno más difícil!" |
 
-## Textos de la publicación (propuesta, sin aprobar)
+## Textos de la publicación (aprobados el martes 29)
 Título de YouTube: ¿Aguantarás los 3 niveles? #retovisual #juegosmentales
 
 **YouTube**
@@ -74,5 +74,5 @@ Análisis con vidIQ (martes 29, 30 créditos, pedido por la persona): el título
 - [x] Concepto
 - [x] Movimiento
 - [x] Gancho: "¿Aguantarás los 3 niveles?" (lo pidió la persona)
-- [x] Voz y video final, 39 s (martes 29, 11:32). En Drive, "3 En reserva": "La bolita salta - 3 niveles.mp4"
-- [ ] Textos, fecha y redes
+- [x] Voz y video final, 39 s (martes 29, 11:32). En Drive, "2 Programados": "La bolita salta - 3 niveles.mp4"
+- [x] Textos, fecha y redes: viernes 1 de enero, 21:00, en las tres
