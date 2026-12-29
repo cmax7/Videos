@@ -26,6 +26,7 @@ La vuelta de `vasos`, el que mejor funcionó en YouTube, con **una sola novedad*
 | Fecha | Qué dijo | Qué se hizo |
 |---|---|---|
 | mar 29 | Eligió la opción 1, la bolita salta | Borrador del movimiento, sin voz |
+| mar 29 | "Mándaselo a tu amigo que no parpadea no tiene sentido, no me gusta". Pide fijarse en cómo lo dicen las referencias y qué mejorar con todo lo aprendido | Se escucharon las referencias y se le propusieron cambios; falta su respuesta |
 
 ## Aprobaciones
 - [x] Concepto

@@ -30,3 +30,13 @@ Medido: las pelotas van solo cerca de 45 % más rápido al final que al comienzo
 Sin choque: (1) barra de dificultad que sube y cambia de color; (2) practicar durante el gancho, con la pieza marcada y en movimiento; (3) pocas piezas y grandes en los de seguir, 3 a 5; (4) una novedad cada 1 o 2 segundos en la pieza, no en el fondo; (5) opciones nombradas y cuenta 3, 2, 1 antes de la respuesta.
 Con choque: (6) cierre de 7 s después de la respuesta, con "Comenta" antes de ella; (7) escenario simple y sin cambio de mundo mientras se sigue algo con la vista.
 No adoptar: gancho que describe el juego, felicitar, "escríbelo", terminar en negro.
+
+## Cómo piden mandarlo (escuchado en el audio de las referencias, martes 29)
+| Referencia | Frase | Qué se ve |
+|---|---|---|
+| Pelota roja | "Envíaselo a alguien, a ver si la sigue." | Avión de papel |
+| Autos naranja y morado | "Reta a un amigo a superarte." | |
+| N entre M | "Comenta en cuántos segundos encontraste las dos, sin mentir. Compártelo con ese amigo que dice que tiene vista de águila. Y sígueme, mañana te traigo otro reto." | Un comentario exagerado se tacha con una cruz |
+| Números (Schulte) | "Envíaselo a (...) que nada lo distrae. Y sígueme para más." (leído en pantalla) | Caen notificaciones que distraen |
+
+Patrón: la persona presume de algo, el juego lo pone a prueba y la imagen lo actúa. Frases cortas, sin describir a nadie raro.
