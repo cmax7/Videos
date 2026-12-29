@@ -18,6 +18,7 @@ Lo que dicen las fuentes (oficiales salvo donde se indica; varias páginas tiene
   - Casi nadie las busca (menos de 750): test de concentración, retos mentales (plural), desafío visual, "qué tan buena es tu vista", entrena tu memoria.
   - Uso: juegos en general = "reto visual" + "juegos mentales"; memoria = "test de memoria" + "memoria visual"; calcular o reaccionar = "agilidad mental".
   - Sin medir: test de atención, cálculo mental, juego de ritmo.
+  - Martes 29: juegos mentales 49 mil (sube 57 %) · test de memoria 23 mil (sube 106 %) · "dónde está la bolita" 3,8 mil con poca competencia. "Atención y concentración" y sus variantes, menos de 750: no gastar la primera línea en ellas. El puntaje de títulos (5 créditos) da casi lo mismo a los que funcionaron y a los que no: no vale la pena pagarlo.
 
 **Corrección de la persona (domingo 27), manda sobre la fórmula:** el título de YouTube es SOLO la pregunta del gancho más hashtags ("¿Qué tan buena es tu coordinación? #retovisual #juegosmentales"), sin "Reto visual:" adelante. En Instagram, la primera línea también es solo la pregunta. "Reto visual" y las demás palabras de búsqueda van en la descripción. TikTok sigue como estaba.
 
