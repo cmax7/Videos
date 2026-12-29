@@ -19,14 +19,14 @@ export const respira = (cam, t, D, g = 1) => { const w = k => 2 * Math.PI * k * 
 // sacudida suave (regla del lunes 28): entra y sale con curva. golpes: [[segundo, fuerza 0 a 1], ...]
 export const sacude = (cam, t, golpes) => { let s = 0; for (const [g, f] of golpes) { const e = t - g; if (e > 0 && e < 1.2) s += f * sm(e / .05) * Math.exp(-e * 5); } s = Math.min(1, s) * .028; cam.position.x += s * Math.sin(t * 43); cam.position.y += s * Math.sin(t * 51 + 1); return s; };
 // textos del guion. cue: { a, b, ve: [renglones], z: tamano, y: altura, vis: 'escribir'|'compartir'|'seguir', texto, k: velocidad del dibujo }
-function textos(t, cues, velo = 1) { // velo: cuanto oscurece el cielo detras del texto (1 = normal)
-  if (cues.some(c => t > c.a - .3 && t < c.b + .1)) { const v = h.createLinearGradient(0, 0, 0, 560); v.addColorStop(0, `rgba(4,8,20,${.62 * velo})`); v.addColorStop(.6, `rgba(4,8,20,${.32 * velo})`); v.addColorStop(1, 'rgba(4,8,20,0)'); h.fillStyle = v; h.fillRect(0, 0, W, 560); }
+function textos(t, cues) {
+  if (cues.some(c => t > c.a - .3 && t < c.b + .1)) { const v = h.createLinearGradient(0, 0, 0, 560); v.addColorStop(0, 'rgba(4,8,20,.62)'); v.addColorStop(.6, 'rgba(4,8,20,.32)'); v.addColorStop(1, 'rgba(4,8,20,0)'); h.fillStyle = v; h.fillRect(0, 0, W, 560); }
   for (const c of cues) { const q = pop(t, c.a, c.b); if (!q) continue; const z = c.z ?? 88, y = c.y ?? 290; c.ve.forEach((l, i) => txt(l, 540, y + i * (z + 16), z, '#fff', c.a <= 0 ? { k: 1 + .012 * t, a: q.a } : q)); if (c.vis) { h.save(); h.translate(0, c.ve.length > 2 ? 62 : 30); llamado(c.vis, (t - c.a) * (c.k ?? 1.2), q.a, c.texto); h.restore(); } }
 }
 // ultimo paso de scene.mjs. cuadro(t): mueve todo y devuelve cuanto avanzo la camara en este cuadro (0 si no avanza). pantalla(h, t): dibujo 2D propio (relojes, contadores)
 export function publica(E, P, cuadro, pantalla) {
   const o = document.createElement('canvas'); o.width = E.w; o.height = E.q; const x = o.getContext('2d', { alpha: false });
-  const frame = t => { const paso = cuadro(t) || 0; E.cam.updateMatrixWorld(); E.pinta(paso); h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, W, H); textos(t, P.cues, P.velo); pantalla?.(h, t); x.drawImage(E.gl.domElement, 0, 0); x.drawImage(hud, 0, 0, E.w, E.q); };
+  const frame = t => { const paso = cuadro(t) || 0; E.cam.updateMatrixWorld(); E.pinta(paso); h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, W, H); textos(t, P.cues); pantalla?.(h, t); x.drawImage(E.gl.domElement, 0, 0); x.drawImage(hud, 0, 0, E.w, E.q); };
   window.shot = (t, q = .95) => { frame(t); return o.toDataURL('image/jpeg', q).split(',')[1]; };
   // caja que ocupan los textos y dibujos 2D en ese segundo, para revisar centrado y zonas libres
   window.caja = t => { frame(t); const k = 4, c = document.createElement('canvas'); c.width = W / k; c.height = H / k; const g = c.getContext('2d'); g.drawImage(hud, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data; let a = 1e9, b = -1, y0 = 1e9, y1 = -1; for (let i = 3, n = 0; i < d.length; i += 4, n++) if (d[i] > 235) { const px = n % c.width, py = (n / c.width) | 0; a = Math.min(a, px); b = Math.max(b, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); } return b < 0 ? null : [a * k, y0 * k, b * k + k, y1 * k + k]; };
