@@ -14,7 +14,7 @@ def cae(d): return Z.ruido(d, 180, 5200) * np.sin(np.pi * tt(d) / d).clip(0) ** 
 for r in RE:
     k, ab, ll, vs = r['k'], max(0., r['abre']), r['lleno'], r['vasos']
     if k:   # la llave: tension, giro y golpe de agua
-        for i in range(3): Z.pon(F, Z.campana(81, .22, 20), ab - 3 + i, .10); Z.pon(F, Z.piedra(.08, 300), ab - 3 + i, .20)
+        for i in range(5): Z.pon(F, Z.campana(76 if i < 2 else 81, .22, 20), ab - 5 + i, (.055, .07, .10, .10, .10)[i]); Z.pon(F, Z.piedra(.08, 300), ab - 5 + i, (.12, .15, .20, .20, .20)[i])
         for i in range(9): Z.pon(F, Z.piedra(.05, 900 + 60 * i), ab - .30 + i * .045, .07)
         Z.pon(F, Z.bum(58, .7, 7), ab, .6); Z.pon(F, Z.aire(.5, 200, 4000), ab - .05, .30)
     for b in r['tubos']:

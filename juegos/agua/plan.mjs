@@ -1,22 +1,22 @@
 // ¿Que vaso se llena primero? Una torre de agua: cada nivel es una red de cañerias de vidrio. El agua se calcula de verdad (recorrido, tapones y salidas), no se anima a mano.
 // Los niveles estan uno debajo del otro, a 20 unidades. El vaso que gana se vuelca y llena el canal del nivel siguiente; al final la torre vuelve a empezar.
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
-export const VIDEO = { id: 'agua-01', titulo: '¿Tu mente es más rápida que el agua?' }, DUR = 49.2, PASO = 20;
+export const VIDEO = { id: 'agua-01', titulo: '¿Tu mente es más rápida que el agua?' }, DUR = 53.35, PASO = 20;
 const Y = '#ffd84a', R = '#ff8a5c', V = '#7df0ff';
-const N1 = 8.05, N2 = 18.1, N3 = 29.15, FIN = 40.3;   // cuando empieza cada nivel, y el cierre
+const N1 = 8.05, N2 = 20.0, N3 = 32.65, FIN = 44.45;   // cuando empieza cada nivel, y el cierre
 export const T = { explica: 1.62, ojo: 4.62, listo: 7.2, ya: N1, giro: N3, respuesta: FIN, comenta: FIN + .1, manda: FIN + 2.9, sigue: FIN + 5.8, bucle: DUR - 1.35 };
 // ---- las redes. tubo: de donde sale ('canal', otro tubo o un vaso), a que vaso llega, sus codos [x, y] y donde esta el tapon (distancia desde el comienzo)
 export const TF = 1.35, VEL = 7, SAL = .16;   // segundos en llenarse un vaso, velocidad del agua, altura de la salida lateral (parte del vaso)
 export const NIVELES = [
   { ini: -9, abre: -.42, tf: 3.1, gana: 2, vasos: [{ x: -1.55, b: -3.2 }, { x: 1.55, b: -3.2 }], tubos: [
     { id: 'a', de: 'canal', p: [[0, 7], [0, 1.9]] }, { id: 'b', de: 'a', a: 0, p: [[0, 1.9], [-1.55, 1.9], [-1.55, -.9]], tapon: 2.6 }, { id: 'c', de: 'a', a: 1, p: [[0, 1.9], [1.55, 1.9], [1.55, -.9]] }] },
-  { ini: N1, abre: 12.75, gana: 2, vasos: [{ x: -3, b: -5 }, { x: 0, b: -5 }, { x: 3, b: -5 }], tubos: [
+  { ini: N1, abre: 14.65, gana: 2, vasos: [{ x: -3, b: -5 }, { x: 0, b: -5 }, { x: 3, b: -5 }], tubos: [
     { id: 'a', de: 'canal', p: [[3, 4.5], [3, 3.2]] }, { id: 'b', de: 'a', a: 2, p: [[3, 3.2], [3, -2.7]], tapon: 3.5 }, { id: 'c', de: 'a', p: [[3, 3.2], [0, 3.2]] },
     { id: 'd', de: 'c', a: 0, p: [[0, 3.2], [-3, 3.2], [-3, -2.7]], tapon: 6.6 }, { id: 'e', de: 'c', a: 1, p: [[0, 3.2], [0, 1.4], [1.5, 1.4], [1.5, -.7], [0, -.7], [0, -2.7]] }] },
-  { ini: N2, abre: 24.2, gana: 3, vasos: [{ x: -3.6, b: -5 }, { x: -1.2, b: -5 }, { x: 1.2, b: -5 }, { x: 3.6, b: -1.6 }], tubos: [
+  { ini: N2, abre: 27.7, gana: 3, vasos: [{ x: -3.6, b: -5 }, { x: -1.2, b: -5 }, { x: 1.2, b: -5 }, { x: 3.6, b: -1.6 }], tubos: [
     { id: 'a', de: 'canal', p: [[1.2, 4.5], [1.2, 3.2]] }, { id: 'b', de: 'a', a: 0, p: [[1.2, 3.2], [-3.6, 3.2], [-3.6, -2.7]], tapon: 3.6 }, { id: 'c', de: 'a', a: 1, p: [[1.2, 3.2], [1.2, 1.4], [-1.2, 1.4], [-1.2, -2.7]], tapon: 6.2 },
     { id: 'd', de: 'a', a: 3, p: [[1.2, 3.2], [3.6, 3.2], [3.6, .7]] }, { id: 'e', de: 3, a: 2, p: [[2.82, -1.28], [1.2, -1.28], [1.2, -2.7]] }] },
-  { ini: N3, abre: 36.35, tf: 1.6, gana: 1, vasos: [{ x: -4, b: -1.6 }, { x: -2, b: -5 }, { x: 0, b: -5 }, { x: 2, b: -5 }, { x: 4, b: -1.6 }], tubos: [
+  { ini: N3, abre: 40.5, tf: 1.6, gana: 1, vasos: [{ x: -4, b: -1.6 }, { x: -2, b: -5 }, { x: 0, b: -5 }, { x: 2, b: -5 }, { x: 4, b: -1.6 }], tubos: [
     { id: 'a', de: 'canal', p: [[0, 4.5], [0, 3.4]] }, { id: 'b', de: 'a', a: 0, p: [[0, 3.4], [-4, 3.4], [-4, .7]] }, { id: 'c', de: 0, a: 1, p: [[-3.22, -1.28], [-2, -1.28], [-2, -2.7]], tapon: 1.60 },
     { id: 'd', de: 'a', a: 2, p: [[0, 3.4], [0, 1.9], [-1.8, 1.9], [-1.8, .1], [0, .1], [0, -2.7]], tapon: 4.1 }, { id: 'e', de: 'a', a: 4, p: [[0, 3.4], [4, 3.4], [4, .7]] }, { id: 'f', de: 4, a: 3, p: [[3.22, -1.28], [2, -1.28], [2, -2.7]] }] }];
 // recorrido con codos redondos: puntos cada .1 y largo acumulado
@@ -35,6 +35,7 @@ export const REDES = NIVELES.map((n, k) => {
   }
   const lleno = Math.min(...vasos.map(v => v.lleno)), gana = vasos.findIndex(v => v.lleno === lleno) + 1; return { ...n, k, y: -PASO * k, tf, tubos, vasos, lleno, gana, vuelca: k === 3 ? DUR - 1.95 : k ? lleno + 1.02 : 6.95 };
 });
+export const PENSAR = 5;   // segundos limpios para elegir, con la cuenta en pantalla (pedido del martes 29)
 export const RESPUESTAS = REDES.slice(1).map(r => r.gana), RESPUESTA = RESPUESTAS.at(-1);
 export const avance = (r, tb, t) => cl(t - tb.ini, 0, 1e3) * VEL;                                         // cuanto camino lleva el agua dentro de un tubo (puede pasar del largo)
 export const nivel = (r, v, t) => { const h = Math.min(t, r.lleno + .12), u = cl((h - v.llega) / r.tf); return v.salida ? Math.min(u, SAL + .035 * Math.sin(Math.max(0, t - v.llega) * 9) * (u > SAL)) : u; };   // de 0 a 1. Al llenarse el primero se cierra la llave

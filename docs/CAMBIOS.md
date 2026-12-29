@@ -10,7 +10,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | colores, gemas, faroles | 1 cada uno | Rechazados, sin saber por qué |
 | La bolita salta | 5 | Aprobada y programada |
 | Los pies que saben frenar | 2 | Aprobado, en reserva. Primero con el proceso nuevo: solo cambió la música |
-| ¿Qué vaso se llena primero? | 3 | Le gustó el juego en la 1; la 2 fue una pasada de acabado y la 3 suma zooms y sacudidas. Esperando su opinión |
+| ¿Qué vaso se llena primero? | 4 | Le gustó el juego en la 1; la 2 fue de acabado, la 3 de zooms y animaciones, la 4 da 5 s para pensar. Esperando su opinión |
 
 ## Cambios
 | Fecha | Video y versión | Qué dijo | Tipo | Causa de fondo | Qué se hace desde ahora |
@@ -29,6 +29,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | mar 29 | agua, v1 | "Me gustó, pero se le puede dar una segunda vuelta de pulir su estética... corregir errores y elementos que pueden estar mejor. No que cambies el diseño, está bien, pero que lo hagan mejor" | Mundo, GRANDE | La v1 se entregó cuando el juego funcionaba y no tenía errores de reglas, sin una pasada de acabado a tamaño completo: materiales planos, contactos y detalles sin terminar | Antes de entregar, una pasada de acabado: mirar cuadros a tamaño completo, zona por zona, hacer la lista de defectos y arreglarlos |
 | mar 29 | agua, v2 | "Me falta un poquito más de dinamismo: movimientos de cámara, agitaciones, pequeños zooms in o zooms out, para darle más dopamina. Sin exagerar" | Imagen, GRANDE | La cámara apenas se movía mientras se juega, así que los golpes del juego no se sentían | Cámara con pulso en todos: acercamiento lento mientras se piensa, golpe corto en cada momento clave (cuenta atrás, partida, respuesta, llamados) y sacudida suave. `acerca()` y `empuja()` en `escena.mjs`; nunca más de 10 % |
 | mar 29 | agua, v3 | "Añade también pequeñas animaciones a los elementos del video, detalles así que hagan el video más dopamínico" | Imagen, GRANDE | Los objetos solo reaccionaban en la respuesta; el resto del tiempo se veían quietos | Todo elemento reacciona a lo que le pasa: entra con rebote, tiembla o late con la cuenta atrás, recibe el golpe del agua y celebra al ganar. En la parte de pensar, todos se mueven por igual para no soplar la respuesta |
+| mar 29 | agua, v3 | "Debes dar 5 segundos. Que en cada nivel haya 5 segundos de espera, no 3" | Juego, GRANDE | La cuenta partía en 3 y parte del tiempo de pensar se iba en leer el anuncio del nivel | En los de pensar y elegir, 5 segundos limpios por nivel, después de que se va el texto, con la cuenta 5, 4, 3, 2, 1 en pantalla. `check.mjs` lo mide |
 
 ## Frases
 **Explicaciones por tipo de juego** (qué hacer + cuándo; adaptarlas, no copiarlas)

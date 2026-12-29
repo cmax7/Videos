@@ -10,7 +10,7 @@
 - **Gancho:** "¿Tu mente es más rápida que el agua?"
 - **Explicación (qué y cuándo):** "Elige el vaso que se llena primero antes de que caiga el agua. ¡Son tres niveles, y hay cañerías tapadas!" En pantalla el agua ya corre, choca con un tapón y llena el otro vaso.
 - **Respuestas:** nivel 1, el 2; nivel 2, el 3 (el 4 recibe el agua antes, pero se le escapa por la salida); nivel 3, el 1 (parece que se escapa, pero su salida está tapada).
-- **Tiempo para pensar:** 4,7, 6,1 y 7,2 segundos.
+- **Tiempo para pensar:** 5 segundos limpios por nivel, con la cuenta 5, 4, 3, 2, 1, después de que se va el texto.
 
 ## Mundo
 Torre de agua mediterránea: muros de cal carmesí y lila al sol, cañerías de vidrio y bronce, agaves. En el nivel 3 el muro se abre al mar al atardecer, con un acueducto. **Todo es continuo:** el vaso que gana se vuelca y su agua llena el canal del piso de abajo; al final la torre vuelve a empezar y empalma sola.
@@ -22,10 +22,10 @@ Torre de agua mediterránea: muros de cal carmesí y lila al sol, cañerías de 
 | 1,6 | "Elige el vaso..." mientras ese vaso se llena | "Ah, ya entendí" | Cómplice |
 | 4,6 | "Son tres niveles", y flechas al tapón | Sospecha | Avisa la trampa |
 | 8,1 | Nivel 1, tres vasos | Confianza | Presentador |
-| 18,1 | Nivel 2, cuatro vasos: "Algunos vasos tienen salida" | Duda | Pista traviesa |
-| 29,2 | Nivel 3, cinco vasos frente al mar: "Ahora no te confíes" | Tensión, carrera entre el 1 y el 4 | Advertencia |
-| 39,2 | "¡Era el uno!" | "¡Lo sabía!" o "¿qué?" | Asombro |
-| 40,3 | Comenta, mándaselo, sígueme | Risa, orgullo | Burlón, cariñoso, con fuerza |
+| 20,0 | Nivel 2, cuatro vasos: "Algunos vasos tienen salida" | Duda | Pista traviesa |
+| 32,7 | Nivel 3, cinco vasos frente al mar: "Ahora no te confíes" | Tensión, carrera entre el 1 y el 4 | Advertencia |
+| 43,4 | "¡Era el uno!" | "¡Lo sabía!" o "¿qué?" | Asombro |
+| 44,5 | Comenta, mándaselo, sígueme | Risa, orgullo | Burlón, cariñoso, con fuerza |
 
 ## Textos de la publicación (propuestos)
 **YouTube, título:** ¿Tu mente es más rápida que el agua? #retovisual #juegosmentales
@@ -60,6 +60,7 @@ Mándaselo a ese amigo que siempre dice que ya lo sabía.
 | 1 | mar 29 de diciembre | Primera versión completa |
 | 2 | mar 29 de diciembre | Pasada de acabado con el mismo diseño: agua, vidrio, bronce, cal, tapones que siguen la curva, soportes, jardineras, mar, vaciado del vaso y empalme |
 | 3 | mar 29 de diciembre | Cámara con pulso: acercamientos lentos, golpes cortos en los momentos clave y sacudidas suaves. Pequeñas animaciones en vasos, tapones, uniones, números, barra y plantas |
+| 4 | mar 29 de diciembre | 5 segundos para pensar en cada nivel, no 3. Dura 53,4 s |
 
 ## Aprobaciones
 - [x] Idea (la eligió la persona)
