@@ -21,6 +21,8 @@ for r in RE:
         if not pasa(b['ini']): continue
         a0 = max(0., b['ini']); p = pan(b['p'][-1][0]); f = b['ini'] + (b.get('tapon') or b['largo']) / VEL; hasta = f if b.get('tapon') else ll + .1; Z.pon(F, corre(max(.25, hasta - a0), b['largo']), a0, .085, p)
         if b.get('tapon'): Z.pon(F, Z.bum(120, .22, 18), f, .30, p); Z.pon(F, Z.piedra(.08, 240), f, .16, p)
+    if k:   # los vasos entran saltando y las uniones suenan al llegar el agua
+        for i in range(len(vs)): Z.pon(F, Z.campana((74, 76, 79, 81, 84)[i], .45, 11), r['ini'] + (.50 if k > 1 else .14) + i * .075 + .34, .055, pan(vs[i]['x'])); Z.pon(F, Z.piedra(.05, 1500 + 120 * i), r['ini'] + (.50 if k > 1 else .14) + i * .075 + .34, .05, pan(vs[i]['x']))
     for i, v in enumerate(vs):
         if pasa(v['llega']) and ll - v['llega'] > .15: Z.pon(F, llena(ll - v['llega'] + .05) * (1 if i + 1 == r['gana'] else .35), v['llega'], .55, pan(v['x']))
     if k:
