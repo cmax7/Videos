@@ -36,7 +36,7 @@ La misma discoteca. Colores nuevos por nivel, sin rojos en el escenario: violeta
 **YouTube**
 Dime la verdad: ¿en qué nivel te traicionaron los pies?
 
-Encoge los dedos cuando la nota toque el botón. Pero si viene roja, ¡ni te muevas! En el nivel 2 un pie sí y el otro no, y en el 3 cambian de color en el camino.
+Al ritmo de El can-can, encoge los dedos cuando la nota toque el botón. Pero si viene roja, ¡ni te muevas! En el nivel 2 un pie sí y el otro no, y en el 3 cambian de color en el camino.
 
 Un reto visual y un juego mental que se juega con los pies, incluso desde la cama. Si fallas, inténtalo de nuevo: en la segunda vuelta se aguanta más.
 
@@ -47,7 +47,7 @@ Mándaselo a ese amigo que cree que controla todo.
 **Instagram**
 ¿Tus pies le hacen caso a tu mente? 👣
 
-Encoge los dedos cuando toque el botón. Si viene rojo, ¡ni te muevas!
+Al ritmo de El can-can: encoge los dedos cuando toque el botón. Si viene rojo, ¡ni te muevas!
 Dime la verdad: ¿en qué nivel te traicionaron? Un reto visual y un juego mental que se juega hasta en la cama.
 
 Mándaselo a ese amigo que cree que controla todo.
