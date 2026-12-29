@@ -24,6 +24,6 @@ Lo que dicen las fuentes (oficiales salvo donde se indica; varias páginas tiene
 
 Fórmula: (1) primera línea = lo que la gente buscaría + la pregunta del juego; (2) qué hay que hacer, con palabras propias de ESE juego; (3) a quién mandárselo; (4) comentar; (5) hashtags: 2 del canal y 2 o 3 del juego.
 
-**Hashtags que pidió la persona (martes 29):** Instagram, `#reels`; YouTube, `#short #shortvideo`; TikTok, `#fyp #mindgame`. En Instagram y TikTok el máximo es 5, así que reemplazan a otros (salen primero los que casi nadie busca, como `#concentracion`). Probarlos con la bolita que salta; cambiar una descripción ya subida a YouTube cuesta 5 créditos.
+**Hashtags que pidió la persona (martes 29):** Instagram, `#reels`; YouTube, `#short #shortvideo`; TikTok, `#fyp #mindgame`. En Instagram y TikTok el máximo es 5, así que reemplazan a otros (salen primero los que casi nadie busca, como `#concentracion`). Van en todos los videos NUEVOS desde ahora. La bolita que salta los lleva en Instagram y TikTok, pero no en YouTube, y los demás ya programados se quedan como están (decisión de la persona).
 
 Los textos de cada video están en `juegos/<juego>/ficha.md` (los de los números, en `juegos/cerebro/textos.md`).

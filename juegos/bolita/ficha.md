@@ -53,7 +53,7 @@ Un reto visual y un juego mental para poner a prueba tu atención. Hazlo sin pau
 
 Comenta tu número antes de ver la respuesta y mándaselo a un amigo, a ver si le va mejor.
 
-#retovisual #juegosmentales #agilidadmental #short #shortvideo
+#retovisual #juegosmentales #agilidadmental
 
 **Instagram**
 ¿Aguantarás los 3 niveles? 🔴
