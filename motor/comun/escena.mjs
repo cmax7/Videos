@@ -17,7 +17,11 @@ export function cielo(E, arriba, horizonte, abajo, luces = []) {
 // camara viva: vaiven minimo que empalma solo con el comienzo (vueltas enteras en la duracion)
 export const respira = (cam, t, D, g = 1) => { const w = k => 2 * Math.PI * k * t / D; cam.position.x += .035 * g * Math.sin(w(Math.round(D / 7))); cam.position.y += .03 * g * Math.sin(w(Math.round(D / 5)) + 1); cam.rotation.z += .0025 * g * Math.sin(w(Math.round(D / 9))); };
 // sacudida suave (regla del lunes 28): entra y sale con curva. golpes: [[segundo, fuerza 0 a 1], ...]
-export const sacude = (cam, t, golpes) => { let s = 0; for (const [g, f] of golpes) { const e = t - g; if (e > 0 && e < 1.2) s += f * sm(e / .05) * Math.exp(-e * 5); } s = Math.min(1, s) * .028; cam.position.x += s * Math.sin(t * 43); cam.position.y += s * Math.sin(t * 51 + 1); return s; };
+export const sacude = (cam, t, golpes, amp = .028) => { let s = 0; for (const [g, f] of golpes) { const e = t - g; if (e > 0 && e < 1.2) s += f * sm(e / .05) * Math.exp(-e * 5); } s = Math.min(1, s) * amp; cam.position.x += s * Math.sin(t * 43); cam.position.y += s * Math.sin(t * 51 + 1); return s; };
+// camara con pulso (pedido del martes 29). Devuelven cuanto acercarse (0,04 = 4 %); se multiplica la distancia por (1 - suma)
+// acerca: golpes cortos [[segundo, fuerza], ...]. empuja: acercamientos lentos [[desde, hasta, fuerza], ...] que se sueltan al terminar
+export const acerca = (t, golpes, baja = 4.2) => golpes.reduce((a, [g, f]) => { const e = t - g; return e <= 0 || e > 2.5 ? a : a + f * sm(e / .13) * Math.exp(-Math.max(0, e - .10) * baja) * (1 - sm((e - 1.6) / .9)); }, 0);
+export const empuja = (t, tramos, suelta = .28) => tramos.reduce((a, [d, h, f]) => t <= d || t > h + suelta ? a : a + f * sm((t - d) / (h - d)) * (1 - sm((t - h) / suelta)), 0);
 // textos del guion. cue: { a, b, ve: [renglones], z: tamano, y: altura, vis: 'escribir'|'compartir'|'seguir', texto, k: velocidad del dibujo }
 function textos(t, cues) {
   if (cues.some(c => t > c.a - .3 && t < c.b + .1)) { const v = h.createLinearGradient(0, 0, 0, 560); v.addColorStop(0, 'rgba(4,8,20,.62)'); v.addColorStop(.6, 'rgba(4,8,20,.32)'); v.addColorStop(1, 'rgba(4,8,20,0)'); h.fillStyle = v; h.fillRect(0, 0, W, 560); }

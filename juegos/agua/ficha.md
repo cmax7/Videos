@@ -59,6 +59,7 @@ Mándaselo a ese amigo que siempre dice que ya lo sabía.
 |---|---|---|
 | 1 | mar 29 de diciembre | Primera versión completa |
 | 2 | mar 29 de diciembre | Pasada de acabado con el mismo diseño: agua, vidrio, bronce, cal, tapones que siguen la curva, soportes, jardineras, mar, vaciado del vaso y empalme |
+| 3 | mar 29 de diciembre | Cámara con pulso: acercamientos lentos, golpes cortos en los momentos clave y sacudidas suaves |
 
 ## Aprobaciones
 - [x] Idea (la eligió la persona)
