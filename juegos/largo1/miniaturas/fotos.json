@@ -94,5 +94,22 @@
   ],
   "fov": 33,
   "antes": "const L=w.letras,c=L.find(q=>q.c),d=L.find(q=>q.i===7&&q.j===1),a=c.q.position.clone(); c.q.position.copy(d.q.position); d.q.position.copy(a); L.forEach(q=>{q.m.emissive.set('#ffae20'); q.m.emissiveIntensity=.35;}); w.sc.traverse(o=>{ if(o.isPoints) o.visible=false; });"
+ },
+ {
+  "sale": "blanca",
+  "t": 212.6,
+  "p": [
+   12,
+   2.8,
+   10.2
+  ],
+  "a": [
+   12,
+   2.8,
+   0
+  ],
+  "fov": 32,
+  "antes": "const {cerebro}=await import('/juegos/largo1/miniaturas/cerebro.mjs'), K=await import('/juegos/largo1/kit.mjs'), {T}=await import('/juegos/largo1/tesoros.mjs'); w.sc.children.forEach(o=>{ if(!o.isLight&&o!==w.cam) o.visible=false; }); w.sc.children.forEach(o=>{ if(o.isPointLight||o.isHemisphereLight) o.intensity=0; }); w.sc.fog=null; w.sc.environmentIntensity=.75; const D=w.sc.children.filter(o=>o.isDirectionalLight); D[0].color.set('#fffaf2'); D[0].intensity=2.6; D[0].position.set(16,14,11); D[0].target.position.set(12,1,0); D[1]&&(D[1].color.set('#ffd9ec'),D[1].intensity=.8); w.sc.add(new THREE.HemisphereLight('#ffffff','#c8a8ff',.7)); const pon=(o,x,y,z,s,r=[0,0,0])=>{ o.position.set(12+x,y,z); o.scale.setScalar(s); o.rotation.set(...r); w.sc.add(o); return o; }; pon(cerebro({color:'#ff94a6',brillo:.05}),-2.951,3.034,0.4,1.86,[.10,.75,0]); const gema=(g,c,p,s,r,op={})=>{ const m=new THREE.Mesh(g,K.gema(g,c,{ior:1.6,denso:1.0,brillo:1.3,cielo:['#ffffff','#fff2fa','#d8c8ff'],...op})); return pon(m,...p,s,r); }; gema(K.brillante(.5),'#ff2a50',[3.889,4.504,0.9],1.12,[.55,.3,-.25]); gema(K.brillante(.5),'#3a8bff',[2.259,4.578,0.9],1.0,[.6,0,.3]); gema(K.cuarzo(.34,1.35,2),'#2ee88a',[-4.252,1.022,0.9],1.0,[.2,.4,-.42]); const cu=new THREE.Mesh(K.caja(.92,.92,.92,.09,5),K.metal('#ffc23a',.22,{emissive:'#ff9a10',emissiveIntensity:.38})); pon(cu,2.666,0.868,0.5,1.0,[.42,.62,.10]); { const g=T.estrella(); g.children.slice(0,2).forEach(o=>o.visible=false); const h=new THREE.Group(); g.position.y=-.9; h.add(g); pon(h,0.927,0.830,0.5,1.08,[.1,.2,-.2]); } { const g=T.corazon(); g.children.slice(0,2).forEach(o=>o.visible=false); const h=new THREE.Group(); g.position.y=-.9; h.add(g); pon(h,-4.418,4.939,0.4,.86,[.05,.35,.18]); } { const g=T.llave(); g.children.slice(0,2).forEach(o=>o.visible=false); const h=new THREE.Group(); g.position.y=-.9; h.add(g); pon(h,-0.778,0.933,0.9,1.05,[0,.2,.95]); }",
+  "recorte": true
  }
 ]

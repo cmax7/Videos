@@ -296,5 +296,63 @@
     "c": "#e5211b"
    }
   ]
+ },
+ {
+  "sale": "blanca",
+  "foto": "foto-blanca.png",
+  "fondo": [
+   "#ffffff",
+   "#ffffff",
+   "#e9deff"
+  ],
+  "luz": 1.08,
+  "color": 1.2,
+  "capas": [
+   {
+    "borde": "#ffffff",
+    "grosor": 0.17,
+    "al": "left",
+    "t": "texto",
+    "s": [
+     [
+      "20",
+      "#ff3b2f"
+     ]
+    ],
+    "x": 524,
+    "y": 140,
+    "z": 178
+   },
+   {
+    "borde": "#ffffff",
+    "grosor": 0.17,
+    "al": "left",
+    "t": "texto",
+    "s": [
+     [
+      "JUEGOS",
+      "morado"
+     ]
+    ],
+    "x": 520,
+    "y": 302,
+    "z": 170
+   },
+   {
+    "borde": "#ffffff",
+    "grosor": 0.17,
+    "al": "left",
+    "t": "texto",
+    "s": [
+     [
+      "MENTALES",
+      "morado"
+     ]
+    ],
+    "x": 521,
+    "y": 462,
+    "z": 130
+   }
+  ]
  }
 ]

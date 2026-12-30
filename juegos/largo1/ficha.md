@@ -73,3 +73,7 @@ Título recomendado: "¿Cuántos aciertas de 20? Test de memoria, atención y cu
 **Segunda ronda (miércoles 30):** pidió que la miniatura sea general, que venda el desafío mental y tenga gancho; le gustó la C (letra). Nuevas: **1** "¿Tu mente aguanta? 20 niveles" (cerebro con rayos, recomendada: es la misma frase con que abre el video), **2** "¿Qué nivel eres? 1, 10, 20" (tres cerebros, el último en llamas) y **3** "Desafío mental. ¿Ves la C?" (la que le gustó, ahora general). Las del pulpo y el oro quedan de repuesto. El cerebro 3D está en `miniaturas/cerebro.mjs`.
 
 **ELEGIDA (miércoles 30): la 3, "Desafío mental. ¿Ves la C?"** (`letras2`, `out/mini-letras2.jpg`, Drive "Largo 01 - miniatura 3 desafio mental.jpg"). Pidió confirmar que el título sea general.
+
+**Idea de la persona (miércoles 30, con captura):** título "número + JUEGOS MENTALES + promesa" y miniatura blanca con "JUEGOS MENTALES" enorme. Hecha como `blanca`. Pares propuestos, sin repetir entre título y miniatura:
+- Miniatura de la C + "20 JUEGOS MENTALES que pondrán a prueba tu mente" (recomendado).
+- Miniatura blanca + "¿Cuántos aciertas? Retos de memoria, atención y cultura general".
