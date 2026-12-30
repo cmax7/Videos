@@ -2,6 +2,12 @@
 
 Escrito el martes 29 de diciembre de 2026 en la noche. Se trabaja en su propia sesión, aparte de la de los videos. Nada de esto está construido todavía.
 
+## Decisiones de la persona (miércoles 30 de diciembre)
+1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.
+2. **Después, la página propia con nuestros juegos, ANTES de publicar en un portal conocido:** quiere darle la bienvenida a la gente en su propio espacio. Reemplaza el orden de "La idea".
+3. Pocos anuncios al comienzo, para probar si funcionan.
+4. **Para atraer gente:** videos de juegos con nuestro estilo que al final inviten a seguir jugando. No un video que solo anuncie que existe la página. La forma exacta se conversa.
+
 ## Por qué
 La persona quiere **ganar dinero** con este contenido ("si no, sería tiempo perdido"). Vender videos a marcas quedó **descartado por la persona**: no volver a proponerlo. El foco es que el dinero venga de la gente que juega.
 
