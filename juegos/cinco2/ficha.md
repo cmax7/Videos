@@ -9,7 +9,7 @@ Copia de `juegos/cinco` versión 2, pedida el miércoles 30: "Esta dejémosla ta
 
 La mezcla de los vasos, los tiempos, los mundos y la respuesta (7) son idénticos. **No publicar las dos cerca:** es el mismo juego con la misma respuesta.
 
-## Textos de la publicación (propuestos, sin aprobar)
+## Textos de la publicación (aprobados el miércoles 30)
 Título de YouTube: ¿Puedes seguir la bolita hasta el final? #retovisual #juegosmentales
 
 **YouTube**
@@ -44,5 +44,5 @@ Mándaselo a un amigo, a ver quién llega más lejos.
 ## Aprobaciones
 - [x] Video (miércoles 30: "quedó buena, vamos a publicar la copia")
 - [x] Plan: si a los 3 días no rinde, se publica la primera (`cinco` v2)
-- [ ] Textos
-- [ ] Fecha y redes
+- [x] Textos (miércoles 30)
+- [x] Fecha y redes: domingo 3 de enero, 21:00, en las tres. Se evalúa el miércoles 6 a las 21:00

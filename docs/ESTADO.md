@@ -9,13 +9,14 @@ Actualizado: miércoles 30 de diciembre de 2026, 10:45 (Chile). Aquí va solo lo
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
 | Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
 | Sáb 2, 13:00 | **Largo 1:** 20 juegos mentales, 6:26, horizontal | `largo1` | Programado, solo YouTube |
+| Dom 3, 21:00 | La bolita, cinco niveles (copia), 51 s | `cinco2` | Programado en las tres. Se evalúa el miércoles 6 a las 21:00 |
 | Sin fecha | Los pies que saben frenar, El can-can, 46 s | `frena` | APROBADO martes 29 con sus textos, en reserva |
 | Sin fecha | ¿Qué vaso se llena primero?, 53,4 s | `agua` | APROBADO martes 29 (versión 4), en reserva. Textos propuestos en la ficha |
 | Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
 | Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
-**No programar nada después del viernes 1** hasta que la persona lo pida ("hasta ahí lleguemos con los videos programados", martes 29).
+**No programar nada más** (lo último es `cinco2`, domingo 3) hasta que la persona lo pida ("hasta ahí lleguemos con los videos programados", martes 29).
 
 "Programado en las tres": en YouTube el video ya está subido y se hace público solo; para saber si ya es público: `curl "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=ID"` da 200 si es público y 403 si sigue privado (gratis).
 
@@ -42,7 +43,7 @@ Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no m
 **Sesión aparte: videos del nicho de dinero** (pedida el miércoles 30, rama `claude/videos-dinero`, datos en `docs/NICHO-DINERO.md`). Aquí no se trabaja ese tema.
 **Investigación de formatos largos** (pedida el miércoles 30): `docs/FORMATOS-LARGOS.md`. Recomendación sin aprobar: simulaciones reales con apuesta del espectador. La persona NO quiere ceñirse a nuestro estilo porque sí.
 **Página de juegos** (informado por la sesión de juegos web el miércoles 30): publicada en https://juegos.nejoshorts.workers.dev, con ocho juegos. Enlace por video: `/?v=largo1`. NO ponerla en descripciones ni perfiles hasta que la persona la pruebe y lo pida.
-**La bolita, cinco niveles** (`juegos/cinco`), pedida el miércoles 30: versión 2 terminada (51 s, el giro ahora cuesta) y entregada, en Drive "La bolita - 5 niveles - v2.mp4": pidió dejarla tal cual. Además, una copia (`juegos/cinco2`) con el comienzo de la primera bolita y la voz del cierre más alta, en Drive "La bolita - 5 niveles - copia con comienzo original.mp4"; **la copia quedó APROBADA para publicar**, falta su sí a la fecha y los textos (NO está programada). Si a los 3 días no rinde, se publica la primera. Mismo juego y misma respuesta: no publicar las dos cerca. Después de ella no se produce nada hasta mirar juntos los resultados el viernes 1.
+**La bolita, cinco niveles** (`juegos/cinco`), pedida el miércoles 30: versión 2 terminada (51 s, el giro ahora cuesta) y entregada, en Drive "La bolita - 5 niveles - v2.mp4": pidió dejarla tal cual. Además, una copia (`juegos/cinco2`) con el comienzo de la primera bolita y la voz del cierre más alta, en Drive "La bolita - 5 niveles - copia con comienzo original.mp4"; **la copia quedó APROBADA para publicar**, con sus textos, y programada para el domingo 3 a las 21:00 en las tres redes. Si a los 3 días (miércoles 6, 21:00) no rinde, se publica la primera, ofreciendo antes cambiarle la mezcla. Mismo juego y misma respuesta: no publicar las dos cerca. Después de ella no se produce nada hasta mirar juntos los resultados el viernes 1.
 **Siguiente idea corta, sin elegir:** paraguas rojo entre cientos de paraguas blancos. Sugerencia según los diez canales (`docs/REFERENCIAS.md`): seguir UNA sola pieza de color entre una multitud de iguales. NO con faroles: ese mundo está rechazado.
 **Video largo horizontal para YouTube** (juegos mezclados con cultura general): lo informó la sesión de juegos web la noche del martes 29 (fecha 30 en el plan). Plan en `docs/VIDEO-LARGO.md`, rama `claude/juegos-web`; la lista de 20 niveles es propuesta, no aprobada. La persona lo pidió aquí el martes 29.
 **Pendiente técnico:** la sombra detrás de los textos (`textos()` en `escena.mjs`) aparece y desaparece de golpe; darle entrada y salida suaves en el próximo video.
