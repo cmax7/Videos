@@ -29,7 +29,7 @@ Medido: las pelotas van solo cerca de 45 % más rápido al final que al comienzo
 ## Diez canales pequeños con un video disparado (estudio de fines de diciembre de 2026, pedido por la persona)
 Se leyeron los videos cortos de unos 750 canales del tema (datos públicos). Diez, de 24 a 1.830 suscriptores, tienen un video con 10 a 37 veces lo normal de ese canal: Código Animal, Blinkproof, Hidden Ball, Cup QuesT, Focus Test, EntrenoMental, RETOS MENTHALES, Ojo al Reto, Entrena Tu Mente y Hecho y Reto. Son pistas, no causas probadas: muestra chica, elegida a mano y con vistas redondeadas.
 - **Se repite:** una sola tarea que se entiende en un segundo (10 de 10); en 6 de 10 hay que seguir algo con la vista. El objetivo resalta por color entre piezas iguales y se muestra al partir, casi siempre con texto muy corto.
-- **Un solo objetivo.** Los videos con dos cosas a la vez quedaron en lo normal o debajo en 4 de 5 casos.
+- **Un solo objetivo.** Los videos con dos cosas a la vez quedaron en lo normal o debajo en 4 de 6 casos.
 - **Una cantidad que sorprende** ayuda: un millón de vasos frente a 12 o 16 en el mismo canal.
 - **Repetir el video ganador casi igual no funcionó** en ninguno de los 5 que lo intentaron. Numerar la serie ("reto 3 de 5", "reto 1/20") quedó siempre en lo normal o cerca.
 - **No depende del acabado:** los ganadores son dibujos planos y simples. A veces el ganador y uno normal son casi idénticos, así que también hay suerte.
