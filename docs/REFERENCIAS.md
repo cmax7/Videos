@@ -26,6 +26,15 @@ Silueta de una persona hecha con una línea de luz, fondo azul casi vacío, cám
 
 Medido: las pelotas van solo cerca de 45 % más rápido al final que al comienzo (la barra lo hace sentir mayor). Mientras se juega, el sonido queda cerca de 15 dB por debajo de la voz. Siguiendo las pelotas cuadro a cuadro, la respuesta da 3 (con algunos cruces dudosos). Subtítulo palabra por palabra, arriba, con una sola palabra destacada.
 
+## Diez canales pequeños con un video disparado (estudio de fines de diciembre de 2026, pedido por la persona)
+Se leyeron los videos cortos de unos 750 canales del tema (datos públicos). Diez, de 24 a 1.830 suscriptores, tienen un video con 10 a 37 veces lo normal de ese canal: Código Animal, Blinkproof, Hidden Ball, Cup QuesT, Focus Test, EntrenoMental, RETOS MENTHALES, Ojo al Reto, Entrena Tu Mente y Hecho y Reto. Son pistas, no causas probadas: muestra chica, elegida a mano y con vistas redondeadas.
+- **Se repite:** una sola tarea que se entiende en un segundo (10 de 10); en 6 de 10 hay que seguir algo con la vista. El objetivo resalta por color entre piezas iguales y se muestra al partir, casi siempre con texto muy corto.
+- **Un solo objetivo.** Los videos con dos cosas a la vez quedaron en lo normal o debajo en 4 de 5 casos.
+- **Una cantidad que sorprende** ayuda: un millón de vasos frente a 12 o 16 en el mismo canal.
+- **Repetir el video ganador casi igual no funcionó** en ninguno de los 5 que lo intentaron. Numerar la serie ("reto 3 de 5", "reto 1/20") quedó siempre en lo normal o cerca.
+- **No depende del acabado:** los ganadores son dibujos planos y simples. A veces el ganador y uno normal son casi idénticos, así que también hay suerte.
+- Casi todos tienen un piso de 1.000 a 2.000 vistas por video: quedar ahí es lo normal, no un fracaso.
+
 ## Propuestas (sin aprobar)
 Sin choque: (1) barra de dificultad que sube y cambia de color; (2) practicar durante el gancho, con la pieza marcada y en movimiento; (3) pocas piezas y grandes en los de seguir, 3 a 5; (4) una novedad cada 1 o 2 segundos en la pieza, no en el fondo; (5) opciones nombradas y cuenta 3, 2, 1 antes de la respuesta.
 Con choque: (6) cierre de 7 s después de la respuesta, con "Comenta" antes de ella; (7) escenario simple y sin cambio de mundo mientras se sigue algo con la vista.
