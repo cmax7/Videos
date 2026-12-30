@@ -1,10 +1,10 @@
-"""Voz de un video largo: lee juegos/<juego>/guion.mjs (BASE y G), graba en pocas peticiones a la vez, separa frase por frase y escribe voz.mjs con los largos reales.
+"""Voz de un video largo: lee juegos/<juego>/texto.mjs (BASE y G), graba en pocas peticiones a la vez, separa frase por frase y escribe voz.mjs con los largos reales.
 python3 herramientas/voz_largo.py fortuna [frases por peticion=14]   Lo ya grabado queda en .voz/ y no se vuelve a pedir. Cada peticion gasta cupo diario, que es uno solo para todas las sesiones."""
 import json, os, re, subprocess, sys, numpy as np, scipy.io.wavfile as wf
 from concurrent.futures import ThreadPoolExecutor
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); J = sys.argv[1]; K = int(sys.argv[2]) if len(sys.argv) > 2 else 14; os.environ['JUEGO'] = 'letras'; sys.path.insert(0, os.path.join(R, 'motor', 'comun', 'sonido')); import voz_google as v
 src = open(os.path.join(R, 'herramientas', 'grabar_voz.py')).read(); exec(src[src.index('def guiado'):src.index('sr, P, corte')].replace('S[i][1] - 3', 'S[i][1] - 14').replace('S[j][0] + 7', 'S[j][0] + 14'))   # el mismo separador de los cortos
-q = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import * as g from '{R}/juegos/{J}/guion.mjs'; console.log(JSON.stringify({{BASE: g.BASE, G: g.G, MUEVE: g.MUEVE ?? []}}))"])); G = q['G']; EST = {t: e for _, t, e, *_ in G}; v.estilo = lambda f: q['BASE'] + EST[f]
+q = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import * as g from '{R}/juegos/{J}/texto.mjs'; console.log(JSON.stringify({{BASE: g.BASE, G: g.G, MUEVE: g.MUEVE ?? []}}))"])); G = q['G']; EST = {t: e for _, t, e, *_ in G}; v.estilo = lambda f: q['BASE'] + EST[f]
 def recorta(x, sr, tope=.52):   # ninguna pausa dentro de una frase pasa de `tope`: se quita silencio del centro con un cruce corto. Nunca cambia la velocidad
     h = sr // 100; m = np.array([np.sqrt((x[k:k + h] ** 2).mean()) for k in range(0, len(x), h)]) > .008; k = np.flatnonzero(m); c = int(.02 * sr)
     for a, b in reversed([(a, b) for a, b in zip(k, k[1:]) if (b - a) * h > tope * sr]):

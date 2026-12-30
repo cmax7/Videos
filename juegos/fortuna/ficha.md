@@ -24,7 +24,7 @@ Mil personas parten con los mismos 10.000 dólares; 50 años después se ve en e
 **Límites que hay que reconocer:** quien construye cobra el mismo sueldo que los demás, nadie cambia de estrategia y no hay impuestos. Es un modelo, no un consejo; se dice en pantalla y en la descripción.
 
 ## Cómo está hecho
-`guion.mjs` (frase, emoción e imagen) → `voz_largo.py` → `plan.mjs` (tiempos desde la voz) → `mundo.mjs` (qué pasa), `camara.mjs`, `letras.mjs` (textos), `utileria.mjs` (objetos), `vida.mjs` (gente y autos), `pueblo.mjs` (casas y paisaje), `luz.mjs` (horas del día), `acabado.mjs`. El sonido completo sale de `audio.py`.
+`texto.mjs` (frase, emoción e imagen) → `voz_largo.py` → `plan.mjs` (tiempos desde la voz) → `mundo.mjs` (qué pasa), `camara.mjs`, `letras.mjs` (textos), `utileria.mjs` (objetos), `vida.mjs` (gente y autos), `pueblo.mjs` (casas y paisaje), `luz.mjs` (horas del día), `acabado.mjs`. El sonido completo sale de `audio.py`.
 
 ## Textos para YouTube (propuestos)
 **Título:** I Gave 1,000 People the Same Money. 50 Years Later...

@@ -3,7 +3,7 @@ Preparar una vez por sesion: pip install sherpa-onnx; pip install --no-deps num2
 import difflib, glob, json, os, re, subprocess, sys, numpy as np, scipy.io.wavfile as wf, scipy.signal as sg, sherpa_onnx as so
 from concurrent.futures import ThreadPoolExecutor
 from num2words import num2words
-R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); J = sys.argv[1]; G = [g for g in json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{G}} from '{R}/juegos/{J}/guion.mjs'; console.log(JSON.stringify(G))"])) if len(sys.argv) < 3 or g[0] in sys.argv[2:]]
+R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); J = sys.argv[1]; G = [g for g in json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{G}} from '{R}/juegos/{J}/texto.mjs'; console.log(JSON.stringify(G))"])) if len(sys.argv) < 3 or g[0] in sys.argv[2:]]
 D = glob.glob(os.path.join(R, '.voz', 'whisper', '*'))[0] + '/small.en-'; rec = so.OfflineRecognizer.from_whisper(encoder=D + 'encoder.int8.onnx', decoder=D + 'decoder.int8.onnx', tokens=D + 'tokens.txt', num_threads=4)
 def oye(g):
     r, x = wf.read(os.path.join(R, 'voces', 'Achird', f'{J}-{g[0]}.wav')); x = np.concatenate([np.zeros(8000), sg.resample_poly(x / 32768., 2, 3), np.zeros(8000)]).astype('f4'); s = rec.create_stream(); s.accept_waveform(16000, x); rec.decode_stream(s); return s.result.text.strip()

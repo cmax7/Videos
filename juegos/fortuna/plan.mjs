@@ -1,5 +1,5 @@
 // TIEMPOS: salen del largo real de cada frase (voz.mjs). Cada frase tiene su tramo [a, b): empieza la voz en `a`, termina en `v`, y el tramo dura hasta la frase siguiente.
-import { G } from './guion.mjs'; import { L } from './voz.mjs';
+import { G } from './texto.mjs'; import { L } from './voz.mjs';
 export const VIDEO = { id: 'money-town', ancho: true, fps: 30 }; export const answer = 'money-town';
 // segundos extra despues de una frase, donde manda la imagen (el tiempo corre, algo crece o cae)
 export const EXTRA = { h3: .3, h6: .6, a2: .5, a5: 2, a6: 1.6, a7: 2.2, a8: 3.05, a12: 1.8, b1: 1.2, b11: 2.6, c2: 1.6, c3: 1.2, c6: 1.2, c7: 1.6, c10: 1.6, c11: 2, c12: 3, c13: 1.4, c14: 1.2, c15: 1.2, c16: 1.8, c17: 2.6, d1: .8, d2: .8, d3: .9, d4: 1, d5: 2.2, d6: 1.2, e1: 1.6, e3: 3.4, e4: 1.2, e5: 2.4, e6: 1, e7: .8, e8: 1, e9: 1.2, e10: .6, e11: 1.4, f3: 13.6 };
