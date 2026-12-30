@@ -8,14 +8,17 @@
 Cada descarga queda anotada en out/sonidos/creditos.json con autor, licencia y página de origen. Openverse no garantiza
 la licencia: antes de publicar, confirmarla en la página de origen. Nunca usar NC (no comercial) ni ND: el canal monetiza.
 """
-import json, re, sys, urllib.parse, urllib.request
+import json, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 SALE = Path(__file__).resolve().parent.parent / 'out' / 'sonidos'; UA = {'User-Agent': 'buscador-de-sonidos/1.0'}
 
 def busca(q, por=False, n=12):
     p = urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm,by' if por else 'cc0,pdm', 'page_size': n})
-    with urllib.request.urlopen(urllib.request.Request('https://api.openverse.org/v1/audio/?' + p, headers=UA), timeout=30) as r:
-        return json.load(r)['results']
+    try:
+        with urllib.request.urlopen(urllib.request.Request('https://api.openverse.org/v1/audio/?' + p, headers=UA), timeout=30) as r: return json.load(r)['results']
+    except urllib.error.HTTPError as e:   # sin registro el cupo es diario y por conexion: en la nube se comparte con otras personas
+        if e.code == 429: sys.exit(f"Openverse: se acabo el cupo gratuito de esta conexion. Vuelve en {int(e.headers.get('retry-after') or 0) // 60 + 1} minutos")
+        raise
 
 def fila(i, s):
     return f"{i:2}. {(s['title'] or '')[:48]:48} {(s.get('duration') or 0) / 1000:6.1f} s  {s['license']:4} {s['source']:12} {(s.get('creator') or '')[:20]:20} {s['foreign_landing_url']}"
