@@ -20,3 +20,8 @@ Solo con un sí explícito de la persona sobre el video, el texto, la fecha y la
 - Nunca publicar el auto verde.
 - Las historias de Instagram no se pueden publicar por vidIQ. Con Metricool sí (sin probar): ver `docs/AUDITORIA.md`.
 - **TikTok:** la persona decidió el viernes 25 esperar a tener más de 10 videos antes de juzgarlo, y el sábado 26 revisó y no había ningún aviso en la cuenta. No volver a pedírselo.
+
+## Videos largos (solo YouTube)
+- `subir-vidiq.sh` sube por partes de 64 MB (446 MB en menos de dos minutos).
+- **Miniatura:** `vidiq_upload_image` con el enlace público de GitHub (`raw.githubusercontent.com/.../miniaturas/elegida.jpg`), porque la red no deja enviar archivos a `mcp.vidiq.com`. El `imageId` va en `thumbnailImageId`.
+- **A mano en YouTube Studio:** público (no es para niños) y pantalla final. vidIQ no los permite.

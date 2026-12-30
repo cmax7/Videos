@@ -82,7 +82,7 @@ Título recomendado: "¿Cuántos aciertas de 20? Test de memoria, atención y cu
 
 **PAQUETE APROBADO (miércoles 30, 15:4x):** video versión 3 + miniatura de la C (`letras2`) + título "20 JUEGOS MENTALES que te dejarán pensando toda la noche". Descripción con capítulos: la de esta ficha. En reserva: falta que diga cuándo publicarlo.
 
-**Subida (pidió sábado 2 de enero, 13:00; pidió ver los textos antes, falta su sí):** solo YouTube, público, comentarios abiertos, categoría Juegos, etiqueta de IA, miniatura `letras2`.
+**Subida (pidió sábado 2 de enero, 13:00; textos aprobados y programado el miércoles 30):** solo YouTube, público, comentarios abiertos, categoría Juegos, etiqueta de IA, miniatura `letras2`.
 
 20 juegos mentales de memoria, atención, lógica y cultura general. Tienes unos segundos para pensar y ganas un punto por cada acierto. Fíjate en todo: el nivel 20 te va a sorprender.
 

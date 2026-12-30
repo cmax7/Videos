@@ -8,6 +8,7 @@ Actualizado: miércoles 30 de diciembre de 2026, 10:45 (Chile). Aquí va solo lo
 | Mié 30, 21:00 | Dos autos a la vez (autos 09) | `autos` | Programado en las tres |
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
 | Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
+| Sáb 2, 13:00 | **Largo 1:** 20 juegos mentales, 6:26, horizontal | `largo1` | Programado, solo YouTube |
 | Sin fecha | Los pies que saben frenar, El can-can, 46 s | `frena` | APROBADO martes 29 con sus textos, en reserva |
 | Sin fecha | ¿Qué vaso se llena primero?, 53,4 s | `agua` | APROBADO martes 29 (versión 4), en reserva. Textos propuestos en la ficha |
 | Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
@@ -37,7 +38,7 @@ Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no m
 - **Foco elegido:** juegos jugables en internet. Se conversa y trabaja en otra sesión; el plan está en `docs/JUEGO-WEB.md`. Para más adelante: versión en inglés.
 
 ## Lo que viene
-**VIDEO LARGO APROBADO, versión 3** (`juegos/largo1`), miércoles 30, en reserva. Sin efectos nuevos (así lo quiso). Rechazó la miniatura: eligió la 3, "Desafío mental. ¿Ves la C?"; título APROBADO: "20 JUEGOS MENTALES que te dejarán pensando toda la noche". Paquete completo (ficha); pidió publicarlo el sábado 2 a las 13:00; falta su sí a la descripción y etiquetas (ficha). NO está programado todavía. No está publicado ni programado. La 1 le gustó, pero pidió pulir mucho la estética, que cada frase tenga su recurso visual y un cierre propio de video largo ("Suscríbete", sin mandarlo). En Drive, "Videos Reto HD", con su miniatura. Textos en `juegos/largo1/ficha.md`. No publicar sin su sí.
+**VIDEO LARGO APROBADO, versión 3** (`juegos/largo1`), miércoles 30. Sin efectos nuevos (así lo quiso). Rechazó la miniatura: eligió la 3, "Desafío mental. ¿Ves la C?"; título APROBADO: "20 JUEGOS MENTALES que te dejarán pensando toda la noche". Paquete completo (ficha); PROGRAMADO para el sábado 2 a las 13:00, solo YouTube (textos en la ficha). Falta que la persona ponga en Studio "no es para niños" y la pantalla final. No está publicado ni programado. La 1 le gustó, pero pidió pulir mucho la estética, que cada frase tenga su recurso visual y un cierre propio de video largo ("Suscríbete", sin mandarlo). En Drive, "Videos Reto HD", con su miniatura. Textos en `juegos/largo1/ficha.md`. No publicar sin su sí.
 **Sesión aparte: videos del nicho de dinero** (pedida el miércoles 30, rama `claude/videos-dinero`, datos en `docs/NICHO-DINERO.md`). Aquí no se trabaja ese tema.
 **Investigación de formatos largos** (pedida el miércoles 30): `docs/FORMATOS-LARGOS.md`. Recomendación sin aprobar: simulaciones reales con apuesta del espectador. La persona NO quiere ceñirse a nuestro estilo porque sí.
 **Siguiente idea corta, sin elegir:** paraguas rojo entre cientos de paraguas blancos. Sugerencia según los diez canales (`docs/REFERENCIAS.md`): seguir UNA sola pieza de color entre una multitud de iguales. NO con faroles: ese mundo está rechazado.
