@@ -41,7 +41,7 @@ Los juegos (5, 7, 11, 13, 15 y 17) los vuelve a calcular `check.mjs` sin mirar e
 **Título:** ¿Tu mente aguanta 20 niveles? | Juegos mentales y cultura general
 
 **Descripción:**
-20 niveles, 5 segundos para pensar y un punto por cada acierto. Fíjate en todo: el nivel 20 te va a sorprender.
+20 niveles, unos segundos para pensar y un punto por cada acierto. Fíjate en todo: el nivel 20 te va a sorprender.
 
 Dime la verdad: ¿cuántos puntos hiciste y qué nivel te ganó? Te leo en los comentarios.
 
