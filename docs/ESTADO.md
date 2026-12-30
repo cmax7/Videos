@@ -1,11 +1,10 @@
 # Estado del proyecto
 
-Actualizado: miércoles 30 de diciembre de 2026, 01:35 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
+Actualizado: miércoles 30 de diciembre de 2026, 10:45 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
 
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
 |---|---|---|---|
-| Mar 29, 21:00 | ¿Qué se robó? (mapache v2) | `mapache` | Programado en las tres |
 | Mié 30, 13:00 | El expreso de medianoche | `expreso` | Programado en las tres |
 | Mié 30, 21:00 | Dos autos a la vez (autos 09) | `autos` | Programado en las tres |
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
@@ -22,7 +21,7 @@ Actualizado: miércoles 30 de diciembre de 2026, 01:35 (Chile). Aquí va solo lo
 
 Vistas exactas de YouTube, gratis: `curl "https://www.youtube.com/feeds/videos.xml?channel_id=<id del canal>"` (el id está en el documento privado); la página pública solo muestra cifras redondeadas.
 
-**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) números del 1 al 25 (`cerebro`, lunes 28, 21:00; confirmado en las tres) y la N entre las M (`letras`, martes 29, 13:00; confirmado en las tres).
+**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) números del 1 al 25 (`cerebro`, lunes 28, 21:00; confirmado en las tres) y la N entre las M (`letras`, martes 29, 13:00; confirmado en las tres) y ¿Qué se robó?, mapache v2 (`mapache`, martes 29, 21:00; confirmado en las tres).
 **Auto verde:** descartado. NUNCA publicar.
 **Archivos finales:** Drive, "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
@@ -39,7 +38,7 @@ Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no m
 - **Foco elegido:** juegos jugables en internet. Se conversa y trabaja en otra sesión; el plan está en `docs/JUEGO-WEB.md`. Para más adelante: versión en inglés.
 
 ## Lo que viene
-**Entregada la versión 3 del VIDEO LARGO** (`juegos/largo1`), miércoles 30: rehecha toda la parte visual; el audio de la 2 está aprobado. Falta la opinión de la persona. No está publicada ni programada. Se le ofreció sumar efectos de sonido reales (`docs/SONIDOS.md`): falta su respuesta. No está publicada ni programada. La 1 le gustó, pero pidió pulir mucho la estética, que cada frase tenga su recurso visual y un cierre propio de video largo ("Suscríbete", sin mandarlo). En Drive, "Videos Reto HD", con su miniatura. Textos en `juegos/largo1/ficha.md`. No publicar sin su sí.
+**Entregada la versión 3 del VIDEO LARGO** (`juegos/largo1`), miércoles 30: rehecha toda la parte visual; el audio de la 2 está aprobado. Falta la opinión de la persona. No está publicada ni programada. Se le ofreció sumar efectos de sonido reales (`docs/SONIDOS.md`): falta su respuesta. La 1 le gustó, pero pidió pulir mucho la estética, que cada frase tenga su recurso visual y un cierre propio de video largo ("Suscríbete", sin mandarlo). En Drive, "Videos Reto HD", con su miniatura. Textos en `juegos/largo1/ficha.md`. No publicar sin su sí.
 **Sesión aparte: videos del nicho de dinero** (pedida el miércoles 30, rama `claude/videos-dinero`, datos en `docs/NICHO-DINERO.md`). Aquí no se trabaja ese tema.
 **Investigación de formatos largos** (pedida el miércoles 30): `docs/FORMATOS-LARGOS.md`. Recomendación sin aprobar: simulaciones reales con apuesta del espectador. La persona NO quiere ceñirse a nuestro estilo porque sí.
 **Siguiente idea corta, sin elegir:** paraguas rojo entre cientos de paraguas blancos. Sugerencia según los diez canales (`docs/REFERENCIAS.md`): seguir UNA sola pieza de color entre una multitud de iguales. NO con faroles: ese mundo está rechazado.
