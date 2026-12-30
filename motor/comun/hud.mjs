@@ -1,11 +1,12 @@
 // Dibujo 2D compartido: textos, burbujas y llamados a la accion (con el logo animado).
 export const lerp = (a, b, u) => a + (b - a) * u, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); };
 export const back = u => { u = cl(u); const c = 1.9; return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2; };
-export const hud = document.createElement('canvas'); hud.width = 1080; hud.height = 1920; export const h = hud.getContext('2d');
+export const ANCHO = new URLSearchParams(location.search).get('f') === 'h';   // formato horizontal (videos largos)
+export const hud = document.createElement('canvas'); hud.width = ANCHO ? 1920 : 1080; hud.height = ANCHO ? 1080 : 1920; export const h = hud.getContext('2d');
 export const rr = (x, y, w, hh, r) => { h.beginPath(); h.roundRect(x, y, w, hh, r); };
 export function txt(s, x, y, size, col = '#fff', o = {}) {
   h.save(); h.translate(x, y); h.scale(o.k ?? 1, o.k ?? 1); h.globalAlpha = o.a ?? 1; h.font = `${size}px Russo`; h.textBaseline = 'middle'; h.lineJoin = 'round'; h.textAlign = 'left';
-  const parts = Array.isArray(s) ? s : [[s, col]], tot = parts.reduce((a, p) => a + h.measureText(p[0]).width, 0), fit = Math.min(1, 940 / tot); h.scale(fit, fit);
+  const parts = Array.isArray(s) ? s : [[s, col]], tot = parts.reduce((a, p) => a + h.measureText(p[0]).width, 0), fit = Math.min(1, (o.w ?? 940) / tot); h.scale(fit, fit);
   h.strokeStyle = '#0a0618'; h.lineWidth = size * .24; let q = -tot / 2; for (const p of parts) { h.strokeText(p[0], q, size * .05); q += h.measureText(p[0]).width; }
   q = -tot / 2; for (const p of parts) { h.fillStyle = p[1] || col; h.fillText(p[0], q, 0); q += h.measureText(p[0]).width; } h.restore();
 }

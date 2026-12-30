@@ -1,0 +1,86 @@
+{
+"prefijo": "largo1",
+"base": "Español latinoamericano neutro. Hombre adulto, conductor de un gran juego de preguntas: voz viva y muy expresiva, cercana, energía alta, sonrisa que se escucha. Nunca plano, nunca enojado. Cada frase de corrido, sin pausas dentro. ",
+"frases": [
+[
+"r15",
+"¡Era la cinco!",
+"Revelación explosiva, con asombro."
+],
+[
+"c3",
+"Quedan cinco, y son los más difíciles. ¿Llegas a la cima?",
+"Baja la voz con intriga y sube en la pregunta, retando."
+],
+[
+"q16",
+"Nivel dieciséis: ¿cuál es la capital de Australia?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r16",
+"¡Canberra! ¿También pensaste en Sídney?",
+"Revelación con triunfo; la pregunta, pícara y con cariño."
+],
+[
+"q17",
+"Nivel diecisiete: ¿cuántos triángulos hay en total? Mira que hay más de los que parecen.",
+"Anuncio con ganas; la segunda parte, advertencia pícara."
+],
+[
+"r17",
+"¡Doce! Cuéntalos conmigo.",
+"Revelación con asombro y complicidad."
+],
+[
+"q18",
+"Nivel dieciocho: tres cubos del mismo tamaño, ¿cuál pesa más?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r18",
+"¡El oro! Pesa mucho más que el plomo.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q19",
+"Nivel diecinueve: memoriza dónde está cada objeto.",
+"Instrucción seria y desafiante; marca 'dónde'."
+],
+[
+"p19",
+"Dos cambiaron de lugar. ¿Cuáles?",
+"Intriga; la pregunta, corta y desafiante."
+],
+[
+"r19",
+"¡Estos dos!",
+"Revelación triunfal, corta."
+],
+[
+"q20",
+"Nivel veinte, el último. ¿Qué objeto desapareció en el nivel uno?",
+"Solemne y con mucha intriga, bajando la voz; la pregunta, lenta y desafiante, como quien guardó una trampa."
+],
+[
+"r20",
+"¡La espada! ¿Te acordabas?",
+"La revelación más grande de todas, épica; la pregunta, pícara y con cariño."
+],
+[
+"comenta",
+"Dime la verdad: ¿cuántos puntos hiciste? Comenta tu número.",
+"Cómplice y burlón, con curiosidad de verdad."
+],
+[
+"manda",
+"Y mándaselo a ese amigo que cree que lo sabe todo.",
+"Travieso y con cariño, con una risa a punto de salir; remata en 'lo sabe todo'."
+],
+[
+"sigue",
+"¡Sígueme, que en el próximo te lo voy a poner más difícil!",
+"'¡Sígueme!' con toda la fuerza y todo seguido; desafiante, con una sonrisa."
+]
+]
+}

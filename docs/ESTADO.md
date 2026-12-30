@@ -39,8 +39,9 @@ Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no m
 - **Foco elegido:** juegos jugables en internet. Se conversa y trabaja en otra sesión; el plan está en `docs/JUEGO-WEB.md`. Para más adelante: versión en inglés.
 
 ## Lo que viene
-**En curso:** nada. Falta elegir la próxima idea. Sugerencia según los diez canales (`docs/REFERENCIAS.md`): seguir UNA sola pieza de color entre una multitud de iguales. NO con faroles: ese mundo está rechazado.
-**Video largo horizontal para YouTube** (juegos mezclados con cultura general): lo informó la sesión de juegos web la noche del martes 29 (fecha 30 en el plan). Plan en `docs/VIDEO-LARGO.md`, rama `claude/juegos-web`; la lista de 20 niveles es propuesta, no aprobada. No empezar hasta que la persona lo pida aquí. Falta antes: motor en horizontal, confirmar cada respuesta en dos fuentes y medir cuánto tarda en grabarse.
+**En curso:** VIDEO LARGO horizontal (`juegos/largo1`), pedido por la persona la noche del martes 29 ("Video largo"). 20 niveles, 4 mundos, 30 cuadros por segundo. Avance en `juegos/largo1/ficha.md`.
+**Siguiente idea corta, sin elegir:** paraguas rojo entre cientos de paraguas blancos. Sugerencia según los diez canales (`docs/REFERENCIAS.md`): seguir UNA sola pieza de color entre una multitud de iguales. NO con faroles: ese mundo está rechazado.
+**Video largo horizontal para YouTube** (juegos mezclados con cultura general): lo informó la sesión de juegos web la noche del martes 29 (fecha 30 en el plan). Plan en `docs/VIDEO-LARGO.md`, rama `claude/juegos-web`; la lista de 20 niveles es propuesta, no aprobada. La persona lo pidió aquí el martes 29.
 **Pendiente técnico:** la sombra detrás de los textos (`textos()` en `escena.mjs`) aparece y desaparece de golpe; darle entrada y salida suaves en el próximo video.
 La bolita que salta (`juegos/bolita`) quedó aprobada y programada el martes 29. El viernes 1 en la mañana se miran juntos los resultados de la semana. Proceso nuevo desde el martes 29: la persona da una idea y recibe un video completo (orden `nuevo-video`). La votación en historias queda guardada hasta tener más formatos.
 

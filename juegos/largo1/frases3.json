@@ -1,0 +1,66 @@
+{
+"prefijo": "largo1",
+"base": "Español latinoamericano neutro. Hombre adulto, conductor de un gran juego de preguntas: voz viva y muy expresiva, cercana, energía alta, sonrisa que se escucha. Nunca plano, nunca enojado. Cada frase de corrido, sin pausas dentro. ",
+"frases": [
+[
+"c2",
+"Vas en la mitad. Si llevas cinco o más, sigues en carrera.",
+"Cómplice, animando y retando a la vez."
+],
+[
+"q11",
+"Nivel once: mira en qué orden se encienden los cristales.",
+"Instrucción con misterio, marca 'orden'."
+],
+[
+"p11",
+"¿Cuál se encendió en cuarto lugar?",
+"Pregunta tensa y desafiante, marca 'cuarto'."
+],
+[
+"r11",
+"¡El verde!",
+"Revelación triunfal, corta."
+],
+[
+"q12",
+"Nivel doce: ¿cuál es el planeta más grande del sistema solar?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r12",
+"¡Júpiter! Adentro caben más de mil Tierras.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q13",
+"Nivel trece: ¿cuántas estrellas tendrá la siguiente figura?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r13",
+"¡Quince! Cada figura suma una fila más.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q14",
+"Nivel catorce: ¿cuál es el planeta más caliente?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r14",
+"¡Venus! Le gana a Mercurio, aunque está más lejos del Sol.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q15",
+"¡Nivel quince! Una esfera se enciende: síguela cuando se apague y se cruce con las demás.",
+"Anuncio intenso y cómplice; marca 'síguela'."
+],
+[
+"p15",
+"¿Cuál era?",
+"Pregunta corta, tensa y desafiante."
+]
+]
+}

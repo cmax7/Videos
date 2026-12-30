@@ -1,0 +1,291 @@
+{
+"prefijo": "largo1",
+"base": "Español latinoamericano neutro. Hombre adulto, conductor de un gran juego de preguntas: voz viva y muy expresiva, cercana, energía alta, sonrisa que se escucha. Nunca plano, nunca enojado. Cada frase de corrido, sin pausas dentro. ",
+"frases": [
+[
+"gancho",
+"¿Tu mente aguanta veinte niveles?",
+"Reto pícaro y directo, como quien no le cree; golpea 'mente' y sube en 'veinte niveles'."
+],
+[
+"explica",
+"Son juegos y preguntas, y en cada uno respondes antes de que la cuenta llegue a cero.",
+"Instrucción clara y cómplice, con ganas; marca 'antes'."
+],
+[
+"suma",
+"Suma un punto cada vez que aciertes, y fíjate en todo, porque el último nivel te va a sorprender.",
+"Cómplice; baja la voz con intriga en 'fíjate en todo' y remata en 'sorprender'."
+],
+[
+"listo",
+"Listo...",
+"Contenido, con suspenso."
+],
+[
+"ya",
+"¡Ya!",
+"Una orden explosiva."
+],
+[
+"q1",
+"¡Nivel uno! Memoriza estos seis objetos.",
+"Anuncio de conductor, seguro y con ganas."
+],
+[
+"p1",
+"¿Cuál desapareció?",
+"Intriga, rápido y desafiante."
+],
+[
+"r1",
+"¡La espada!",
+"Revelación triunfal, corta."
+],
+[
+"q2",
+"Nivel dos: ¿en qué país están las pirámides de Guiza?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r2",
+"¡En Egipto! Y llevan ahí más de cuatro mil años.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q3",
+"Nivel tres: todas estas letras son iguales, menos una. ¡Encuéntrala!",
+"Reto ágil; '¡Encuéntrala!' como una orden con sonrisa."
+],
+[
+"r3",
+"¡Ahí estaba!",
+"Revelación divertida, como quien señala lo obvio."
+],
+[
+"q4",
+"Nivel cuatro: ¿cuántas patas tiene una araña?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r4",
+"¡Ocho! Si tiene seis, es un insecto.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q5",
+"¡Nivel cinco! No le quites los ojos al rubí cada vez que dos copas se crucen.",
+"Anuncio intenso; la segunda parte, instrucción cómplice, marca 'ojos' y 'crucen'."
+],
+[
+"p5",
+"¿Dónde quedó?",
+"Pregunta corta, tensa y desafiante."
+],
+[
+"r5",
+"¡En la cuatro!",
+"Revelación explosiva, con asombro."
+],
+[
+"c1",
+"Van cinco. ¿Cuántas llevas? Porque ahora nos hundimos.",
+"Cómplice y pícaro; la última parte, aviso con intriga."
+],
+[
+"q6",
+"Nivel seis: ¿cuál es el océano más grande del mundo?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r6",
+"¡El Pacífico! Es más grande que todos los continentes juntos.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q7",
+"Nivel siete: en la cueva hay tres peces. Suma los que entran y resta los que salen.",
+"Instrucción clara, desafiante y con ritmo; marca 'suma' y 'resta'."
+],
+[
+"p7",
+"¿Cuántos quedaron adentro?",
+"Pregunta corta, tensa y desafiante."
+],
+[
+"r7",
+"¡Quedaron cinco!",
+"Revelación triunfal, corta."
+],
+[
+"q8",
+"Nivel ocho: ¿cuántos corazones tiene un pulpo?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r8",
+"¡Tres! Y su sangre es azul.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q9",
+"Nivel nueve: ¿qué cuerda llega al tesoro?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r9",
+"¡La dos!",
+"Revelación triunfal, corta."
+],
+[
+"q10",
+"¡Nivel diez! ¿Cuál es el pez más grande del mundo?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r10",
+"¡El tiburón ballena! La ballena azul es más grande, pero no es un pez.",
+"Revelación con asombro; la segunda parte, traviesa, como quien descubre la trampa."
+],
+[
+"c2",
+"Vas en la mitad. Si llevas cinco o más, sigues en carrera.",
+"Cómplice, animando y retando a la vez."
+],
+[
+"q11",
+"Nivel once: mira en qué orden se encienden los cristales.",
+"Instrucción con misterio, marca 'orden'."
+],
+[
+"p11",
+"¿Cuál se encendió en cuarto lugar?",
+"Pregunta tensa y desafiante, marca 'cuarto'."
+],
+[
+"r11",
+"¡El verde!",
+"Revelación triunfal, corta."
+],
+[
+"q12",
+"Nivel doce: ¿cuál es el planeta más grande del sistema solar?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r12",
+"¡Júpiter! Adentro caben más de mil Tierras.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q13",
+"Nivel trece: ¿cuántas estrellas tendrá la siguiente figura?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r13",
+"¡Quince! Cada figura suma una fila más.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q14",
+"Nivel catorce: ¿cuál es el planeta más caliente?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r14",
+"¡Venus! Le gana a Mercurio, aunque está más lejos del Sol.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q15",
+"¡Nivel quince! Una esfera se enciende: síguela cuando se apague y se cruce con las demás.",
+"Anuncio intenso y cómplice; marca 'síguela'."
+],
+[
+"p15",
+"¿Cuál era?",
+"Pregunta corta, tensa y desafiante."
+],
+[
+"r15",
+"¡Era la cinco!",
+"Revelación explosiva, con asombro."
+],
+[
+"c3",
+"Quedan cinco, y son los más difíciles. ¿Llegas a la cima?",
+"Baja la voz con intriga y sube en la pregunta, retando."
+],
+[
+"q16",
+"Nivel dieciséis: ¿cuál es la capital de Australia?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r16",
+"¡Canberra! ¿También pensaste en Sídney?",
+"Revelación con triunfo; la pregunta, pícara y con cariño."
+],
+[
+"q17",
+"Nivel diecisiete: ¿cuántos triángulos hay en total? Mira que hay más de los que parecen.",
+"Anuncio con ganas; la segunda parte, advertencia pícara."
+],
+[
+"r17",
+"¡Doce! Cuéntalos conmigo.",
+"Revelación con asombro y complicidad."
+],
+[
+"q18",
+"Nivel dieciocho: tres cubos del mismo tamaño, ¿cuál pesa más?",
+"Anuncio de conductor con ganas y la pregunta clara, desafiante, subiendo al final."
+],
+[
+"r18",
+"¡El oro! Pesa mucho más que el plomo.",
+"Revelación con triunfo, corta y explosiva; lo que sigue, dato sabroso contado con ganas."
+],
+[
+"q19",
+"Nivel diecinueve: memoriza dónde está cada objeto.",
+"Instrucción seria y desafiante; marca 'dónde'."
+],
+[
+"p19",
+"Dos cambiaron de lugar. ¿Cuáles?",
+"Intriga; la pregunta, corta y desafiante."
+],
+[
+"r19",
+"¡Estos dos!",
+"Revelación triunfal, corta."
+],
+[
+"q20",
+"Nivel veinte, el último. ¿Qué objeto desapareció en el nivel uno?",
+"Solemne y con mucha intriga, bajando la voz; la pregunta, lenta y desafiante, como quien guardó una trampa."
+],
+[
+"r20",
+"¡La espada! ¿Te acordabas?",
+"La revelación más grande de todas, épica; la pregunta, pícara y con cariño."
+],
+[
+"comenta",
+"Dime la verdad: ¿cuántos puntos hiciste? Comenta tu número.",
+"Cómplice y burlón, con curiosidad de verdad."
+],
+[
+"manda",
+"Y mándaselo a ese amigo que cree que lo sabe todo.",
+"Travieso y con cariño, con una risa a punto de salir; remata en 'lo sabe todo'."
+],
+[
+"sigue",
+"¡Sígueme, que en el próximo te lo voy a poner más difícil!",
+"'¡Sígueme!' con toda la fuerza y todo seguido; desafiante, con una sonrisa."
+]
+]
+}
