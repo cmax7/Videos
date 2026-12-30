@@ -36,7 +36,7 @@ Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no m
 - **Descartado por la persona:** vender videos-juego a marcas, chicas o grandes. Razones: pocos seguidores y la gente de acá desconfía de ese tipo de propuestas. No volver a proponerlo.
 - **YouTube:** desde el 1 de febrero de 2027, quien entre al programa necesita 20 millones de vistas de Shorts en 90 días (hoy 10); el nivel de 500 suscriptores y 3 millones sigue igual y no paga anuncios. Los anuncios de Shorts pagan muy poco en Latinoamérica.
 - **TikTok** no paga por vistas en Chile. **Facebook** es por invitación y Chile figura habilitado (sin confirmar en la fuente oficial).
-- **En evaluación:** los juegos jugables en internet (portales y página propia), y versión en inglés.
+- **Foco elegido:** juegos jugables en internet. Se conversa y trabaja en otra sesión; el plan está en `docs/JUEGO-WEB.md`. Para más adelante: versión en inglés.
 
 ## Lo que viene
 **En curso:** nada. Falta elegir la próxima idea.
