@@ -1,0 +1,18 @@
+"""Sonido del adelanto de 15 segundos: usa los mismos instrumentos y efectos del video largo. python3 juegos/adelanto/audio.py out/adelanto.wav"""
+import os, sys, random, re, numpy as np, scipy.signal as sg; A = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(A, '..', '..', 'motor', 'comun', 'sonido'))
+from mezcla import Mezcla, lee_plan, T, R, pb
+D = 15.; m = Mezcla(D, 7); pon, F, az = m.pon, m.F, random.Random(5); src = open(os.path.join(A, '..', 'fortuna', 'audio.py')).read()
+exec(src[src.index("AC = {"):src.index("S0 = [")]); exec('\n'.join(b for b in re.findall(r'^def .*(?:\n[ \t]+.*)*', src, re.M) if re.match(r'def (tono|metal|madera|pop|sube|derrumbe|monedas|tics|brillo|barrido|trueno)\b', b)))
+# --- musica: 120 pulsos por minuto; corre, se corta en el derrumbe y vuelve bailando
+VI = dict(ostinato=62, pizz=60, vivo=1, bajo=72, ritmo=72); SU = {0: [(0, 72, .5), (.5, 76, .5), (1, 79, 1), (2, 84, 1), (3, 83, .5), (3.5, 79, .5)], 1: [(0, 81, 1), (1, 84, 1), (2, 88, 2)], 2: [(0, 86, .5), (.5, 84, .5), (1, 88, 3)]}
+tramo(.0, 1.55, 120, ['C'], dict(pizz=58, marimba=54, bajo=58)); tramo(1.55, 5.3, 120, ['F', 'G'], dict(VI, cuerdas=58)); tramo(5.3, 7.0, 120, ['Am'], dict(ostinato=60, graves=54, latido=62, colchon=44)); tramo(7.0, 9.95, 120, ['C', 'G'], dict(VI, cuerdas=72, corno=70), mel=SU); tramo(11.35, 12.55, 66, ['Am'], dict(solo=60, colchon=44)); tramo(12.6, 14.95, 120, ['F', 'C'], dict(VI, marimba=58, cuerdas=62), mel=SU)
+y = pb(m.toca(N, PR, 90), 55, 'high', 2)[:m.N]; y *= .046 / np.sqrt((y ** 2).mean())
+def calla(t, d, s=.06): i, j, k = int(t * R), int((t + d) * R), int(s * R); g = np.ones(m.N); g[i:j] = .03; y[:] *= np.clip(sg.fftconvolve(g, np.ones(k) / k, 'same'), 0, 1)[:, None]
+calla(9.93, 1.3); calla(12.42, .2); m.C += y
+# --- efectos calzados con la imagen
+monedas(.1, 40, .06, 1.9); pop(.72, .14); brillo(.75, .08, (79, 84)); pon(F, m.aire(1.1, 200, 5200), 1.5, .42); pon(F, m.bum(54, .8, 5), 2.55, .45); [pop(2.15 + .03 * i, .05, 420 + 24 * i) for i in range(12)]; [pop(2.75 + .03 * i, .05, 500 + 22 * i) for i in range(14)]; monedas(2.4, 30, .035, .8)
+pon(F, m.aire(1.0, 300, 7000), 4.35, .5); pon(F, m.bum(60, .6, 7), 5.28, .4); tics(5.3, 6.65, 10, 34, .06); sube(5.35, 1.3, .20, 160, 640); brillo(6.05, .15, (72, 79, 84, 91)); pon(F, m.bum(52, 1, 4), 6.05, .35); pop(6.65, .16, 700)
+pon(F, m.bum(40, 1.4, 3), 7.05, .7); [(pon(F, m.bum(70 + 5 * i, .25, 14), 7.12 + i * .115, .26), pop(7.12 + i * .115, .10, 260 + 42 * i, (-1) ** i * .3)) for i in range(16)]; sube(7.1, 1.55, .26, 110, 620); pon(F, m.bum(48, 1.4, 3), 8.62, .8); brillo(8.62, .20, (72, 76, 79, 84, 88)); pon(F, m.aire(.6, 1500, 9000), 8.6, .3); monedas(7.7, 60, .05, 2.0); [pon(F, m.aire(.5, 1800, 9000), x, .16, p) for x, p in ((7.75, -.6), (8.2, .6), (8.9, -.2))]
+trueno(10.0, 1.2); trueno(11.3, .8); derrumbe(10.3, 1.3); derrumbe(10.75, .8); pon(F, m.aire(.8, 200, 3000), 10.8, .3); ll = m.ruido(2.7, 900, 9000); k = int(.3 * R); ll[:k] *= np.linspace(0, 1, k); ll[-k:] *= np.linspace(1, 0, k); pon(F, ll, 9.98, .06); [pon(F, m.bum(58, .5, 8), 11.34 + .05 * i, .28) for i in range(4)]
+pon(F, m.bum(50, 1.2, 4), 12.6, .8); pon(F, m.aire(.6, 400, 8000), 12.35, .35); [pop(12.72 + .13 * i, .14, 330 + 90 * i, (-.5, -.2, .2, .5)[i]) for i in range(4)]; [pop(12.78 + .025 * i, .05, 450 + 22 * i) for i in range(10)]; pon(F, m.bum(60, .7, 6), 13.45, .5); brillo(13.45, .16, (76, 81, 88)); pon(F, m.bum(48, 1.0, 4), 14.46, .6); brillo(14.46, .16, (72, 79, 84, 91))
+m.voz('fortuna', [('h1', .10), ('h2', 3.95), ('h3', 10.0)]); m.voz('adelanto', [('q', 12.75)]); m.escribe(sys.argv[1] if len(sys.argv) > 1 else 'out/adelanto.wav')
