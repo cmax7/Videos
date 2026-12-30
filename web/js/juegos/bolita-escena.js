@@ -31,7 +31,8 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
   sol.shadow.mapSize.set(1024, 1024);
   Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 22 });
   sol.shadow.normalBias = 0.03;
-  esc.add(cielo, sol);
+  const contra = new T.DirectionalLight(0xffb070, 0.9); contra.position.set(5, 4, -7);
+  esc.add(cielo, sol, contra);
 
   // --- Pista: las tres rayas del logo de Nejo Shorts ---
   const TRAMOS_PISTA = 60, LARGO = 58, ANCHO = 3.7;
@@ -41,8 +42,10 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
   g.fillStyle = '#0f3569'; g.fillRect(0, 0, 256, 256);
   g.fillStyle = '#f3ece2';
   for (const x of [16, 98, 180]) g.fillRect(x, 0, 60, 256);
-  g.fillStyle = 'rgba(15,53,105,.13)';
-  for (const x of [16, 98, 180]) g.fillRect(x, 0, 60, 10);
+  g.fillStyle = 'rgba(15,53,105,.16)';
+  for (const x of [16, 98, 180]) g.fillRect(x + 54, 0, 6, 256);
+  g.fillStyle = 'rgba(255,255,255,.6)';
+  for (const x of [16, 98, 180]) g.fillRect(x, 0, 4, 256);
   const rayas = new T.CanvasTexture(lona);
   rayas.colorSpace = T.SRGBColorSpace;
   rayas.wrapT = T.RepeatWrapping;
@@ -74,7 +77,7 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
   cara.width = cara.height = 128;
   const c2 = cara.getContext('2d');
   c2.fillStyle = '#fff'; c2.fillRect(0, 0, 128, 128);
-  c2.fillStyle = '#d6d6dc'; c2.fillRect(5, 5, 118, 118);
+  { const q = c2.createLinearGradient(0, 0, 0, 128); q.addColorStop(0, '#f2f2f6'); q.addColorStop(1, '#a9a9bd'); c2.fillStyle = q; c2.fillRect(4, 4, 120, 120); c2.fillStyle = 'rgba(255,255,255,.55)'; c2.fillRect(4, 4, 120, 5); c2.fillRect(4, 4, 4, 120); }
   const texCubo = new T.CanvasTexture(cara);
   texCubo.colorSpace = T.SRGBColorSpace;
   const FILAS_C = 30, POR_LADO = 4, PASO_C = 1.75, LARGO_C = FILAS_C * PASO_C;
@@ -116,7 +119,9 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
   const bandas = [0.2, 0.3, 0.4].map(y => new T.LatheGeometry(
     [[radio(y), y], [radio(y) + 0.012, y + 0.006], [radio(y + 0.052) + 0.012, y + 0.046], [radio(y + 0.052), y + 0.052]]
       .map(([x, yy]) => new T.Vector2(x, yy)), 36));
-  const matVaso = new T.MeshPhongMaterial({ color: AZUL, shininess: 70, specular: 0x5560aa, side: T.DoubleSide });
+  const lsom = document.createElement('canvas'); lsom.width = lsom.height = 64; { const q = lsom.getContext('2d'), z = q.createRadialGradient(32, 32, 8, 32, 32, 32); z.addColorStop(0, 'rgba(20,12,40,.62)'); z.addColorStop(.6, 'rgba(20,12,40,.36)'); z.addColorStop(1, 'rgba(20,12,40,0)'); q.fillStyle = z; q.fillRect(0, 0, 64, 64); }
+  const geoSom = new T.PlaneGeometry(1.16, 1.16); geoSom.rotateX(-Math.PI / 2); const matSom = new T.MeshBasicMaterial({ map: new T.CanvasTexture(lsom), transparent: true, depthWrite: false });
+  const matVaso = new T.MeshPhongMaterial({ color: 0x2a35ff, shininess: 95, specular: 0x9aa4ff, side: T.DoubleSide });
   const matBanda = new T.MeshPhongMaterial({ color: 0xffffff, emissive: 0xc9b8ff, emissiveIntensity: 0 });
   const bola = new T.Mesh(new T.SphereGeometry(0.235, 32, 20), new T.MeshPhongMaterial({ color: NARANJA, emissive: 0x661400, shininess: 110, specular: 0xffffff }));
   bola.castShadow = true;
@@ -146,7 +151,8 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
       const grupo = new T.Group();
       const cuerpo = new T.Mesh(geoVaso, matVaso);
       cuerpo.castShadow = true;
-      grupo.add(cuerpo, ...bandas.map(b => new T.Mesh(b, matBanda)));
+      const piso = new T.Mesh(geoSom, matSom); piso.position.y = -0.022; piso.renderOrder = 1;
+      grupo.add(piso, cuerpo, ...bandas.map(b => new T.Mesh(b, matBanda)));
       lugar(casilla, grupo.position);
       grupo.userData.casilla = casilla;
       vasos[v] = grupo;

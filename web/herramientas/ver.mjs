@@ -18,7 +18,7 @@ const partidas = [];
 for (const [w, h] of [[390, 844], [360, 640]]) for (const j of ['ene', 'baldosas', 'mapache']) for (const nivel of [1, 8]) partidas.push(async () => {
   const p = await abre(w, h, usado, `prueba&rapido=4&nivel=${nivel}`); await p.ir(j); await p.waitForSelector('#jugar:not([disabled])'); if (nivel === 1) await p.screenshot({ path: `${out}/${w}-${j}-0.png` });
   await p.click('#jugar'); let foto = 0;
-  for (let i = 0; i < 400 && (await p.evaluate(() => document.body.dataset.fase)) === 'juega'; i++) {
+  for (let i = 0; i < 700 && (await p.evaluate(() => document.body.dataset.fase)) === 'juega'; i++) {
     if (!foto && i > 3 && await p.evaluate(j => j === 'baldosas' ? !!document.querySelector('.losas .luz') : j === 'ene' ? !!document.querySelector('.letras').onclick : !!document.querySelector('.sospechas button:not([disabled])'), j)) { foto = 1; await p.screenshot({ path: `${out}/${w}-${j}-${nivel}.png` }); }
     const hecho = await p.evaluate(j => { const x = window.prueba(); if (j === 'ene') { const m = document.querySelector('.letras'); if (m.onclick && x.bien >= 0) return m.children[x.bien].click(), 1; } if (j === 'mapache') { const q = document.querySelectorAll('.sospechas button:not([disabled])'); if (q.length) return q[x.opcion].click(), 1; } if (j === 'baldosas') { const q = document.querySelectorAll('.losas button'); if (!q[0].disabled) { x.camino.forEach(i => q[i].click()); return 1; } } }, j);
     await p.waitForTimeout(hecho ? 150 : 60);

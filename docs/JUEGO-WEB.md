@@ -26,7 +26,8 @@ La persona pidió mezclar la primera interfaz (`nejo-shorts.zip` de su Drive, la
 - **De la primera:** color pleno por juego, mundos que se deslizan, camino de tres paradas, bola que rueda entre las cuatro pestañas, torres de bloques, letra Russo.
 - **De la oscura:** mapache y juegos nuevos, luz y relieve, tablero de luces, buscador con todos los juegos, reto de la semana, personaje propio.
 - **De la auditoría (`docs/AUDITORIA-WEB.md`):** confeti, chispas, sacudida, puntos que suben, medalla nueva, 3-2-1 y prisa final en la letra N, logo que se dibuja al cargar, entrada en cascada, teléfono acostado y textos vacíos. Efectos en `web/js/efectos.js`.
-- Falta: pingüinos y autos en 3D dentro del juego, música, estrellas por nivel y vasos de agua.
+- **Acabado de los juegos (30 de diciembre, pedido "siguen verdes, un nivel mejor, sin llegar al de los videos"):** fondo 3D sobrio por mundo (`herramientas/mundos.mjs`, vertical y ancho), pingüinos, hoyos, autos, vallas, roca, baldosas y antorchas en 3D (`herramientas/bloques.mjs`), sombras de contacto y luz. El mapache se escurre entre los juguetes con una hoja de cuadros del modelo de los videos (`objetos.mjs hoja`): pasa por TODOS los juguetes para no delatar cuál se lleva, huye con el saco y al final se sorprende o guiña.
+- Falta: música, estrellas por nivel, vasos de agua y comprobar la fluidez en un teléfono real.
 
 ## Decisiones de la persona (miércoles 30 de diciembre)
 1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.

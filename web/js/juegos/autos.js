@@ -41,45 +41,40 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   const punto = (x, u) => { const s = esc(u), hz = H * 0.3, y0 = H * 0.8, m = Math.min(W * 0.44, 300); const k = (s - esc(0)) / (1 - esc(0)); return [W / 2 + x * m * s, hz + (y0 - hz) * k, s * m]; };
   const xDe = (lado, carril) => (lado ? 0.27 : -0.77) + carril * 0.5;
 
-  function auto(x, y, k, color, claro, incl = 0) {
-    g.save(); g.translate(x, y); g.rotate(incl); g.scale(k, k);
-    g.fillStyle = '#05061a88'; g.fillRect(-0.2, -0.02, 0.4, 0.07);
-    g.fillStyle = '#0b0c20'; g.fillRect(-0.19, -0.1, 0.09, 0.13); g.fillRect(0.1, -0.1, 0.09, 0.13);
-    g.fillStyle = color; g.fillRect(-0.18, -0.17, 0.36, 0.15); g.fillStyle = claro; g.fillRect(-0.18, -0.19, 0.36, 0.035);
-    g.fillStyle = color; g.fillRect(-0.13, -0.29, 0.26, 0.1); g.fillStyle = '#141433'; g.fillRect(-0.105, -0.27, 0.21, 0.07);
-    g.fillStyle = '#ff2b4e'; g.fillRect(-0.165, -0.125, 0.08, 0.035); g.fillRect(0.085, -0.125, 0.08, 0.035);
-    g.restore();
+  const IMG = {}; for (const n of ['auto-rojo', 'auto-cian', 'valla', 'estrella']) { IMG[n] = new Image(); IMG[n].src = `img/3d/${n}.webp`; }
+  const foto = (n, x, y, t, pie) => { if (IMG[n].naturalWidth) g.drawImage(IMG[n], x - t / 2, y - t * pie, t, t); };
+  const sombra = (x, y, a, b) => { g.fillStyle = '#04031899'; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
+  const brillo = (x, y, r, c, f = .5) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c); q.addColorStop(1, '#0000'); g.globalCompositeOperation = 'lighter'; g.globalAlpha = f; g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; };
+  function auto(x, y, k, l, incl, a) {
+    const t = k * .66, c = l ? '#2fe0e3' : '#ff5a86';
+    // luz de los focos sobre la pista, hacia adelante
+    const q = g.createLinearGradient(0, y - k * .2, 0, y - k * 1.15); q.addColorStop(0, '#fff3c455'); q.addColorStop(1, '#fff3c400'); g.fillStyle = q; g.beginPath(); g.moveTo(x - t * .3, y - k * .2); g.lineTo(x + t * .3, y - k * .2); g.lineTo(x + (W / 2 - x) * .34 + k * .24, y - k * 1.15); g.lineTo(x + (W / 2 - x) * .34 - k * .24, y - k * 1.15); g.fill();
+    brillo(x, y - k * .02, k * .42, c, .55); sombra(x, y, t * .43, t * .1);
+    g.save(); g.globalAlpha = a; g.translate(x, y + Math.sin(hora / 55 + l * 2) * k * .004); g.rotate(incl); foto(l ? 'auto-cian' : 'auto-rojo', 0, 0, t, .885); g.restore();
+    brillo(x - t * .26, y - t * .23, k * .11, '#ff2a48', .8); brillo(x + t * .26, y - t * .23, k * .11, '#ff2a48', .8);
   }
-  function valla(x, y, k) {
-    g.save(); g.translate(x, y); g.scale(k, k);
-    g.fillStyle = '#f4f1ff'; g.fillRect(-0.2, -0.24, 0.4, 0.16);
-    g.fillStyle = '#ff3b3b'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-0.2 + i * 0.1, -0.08); g.lineTo(-0.15 + i * 0.1, -0.24); g.lineTo(-0.1 + i * 0.1, -0.24); g.lineTo(-0.15 + i * 0.1, -0.08); g.fill(); }
-    g.fillStyle = '#c9c4e8'; g.fillRect(-0.16, -0.08, 0.04, 0.09); g.fillRect(0.12, -0.08, 0.04, 0.09); g.restore();
-  }
-  function estrella(x, y, k) {
-    g.fillStyle = '#ffd23f'; g.strokeStyle = '#fff6c9'; g.lineWidth = Math.max(1, k * 0.018); g.beginPath();
-    for (let i = 0; i < 10; i++) { const r = (i % 2 ? 0.065 : 0.15) * k, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(x + Math.cos(a) * r, y - 0.17 * k + Math.sin(a) * r); }
-    g.closePath(); g.fill(); g.stroke();
-  }
+  const valla = (x, y, k) => { sombra(x, y, k * .2, k * .035); foto('valla', x, y, k * .5, .86); };
+  const estrella = (x, y, k) => { const f = 1 + .06 * Math.sin(hora / 130); sombra(x, y, k * .1, k * .025); brillo(x, y - k * .2, k * .3, '#ffc93c', .6); foto('estrella', x, y - k * .04, k * .34 * f, .9); };
   function pintar(dt) {
     if (!W) return;
     if (!quieto || corre) avance = (avance + dt / (cfg?.tarda || 2200)) % 1;
-    const c = g.createLinearGradient(0, 0, 0, H * 0.34); c.addColorStop(0, '#140a3a'); c.addColorStop(1, '#5b1d7e');
-    g.fillStyle = c; g.fillRect(0, 0, W, H * 0.34);
-    g.fillStyle = '#ff5fa2'; g.beginPath(); g.arc(W / 2, H * 0.3, Math.min(W * 0.2, 110), Math.PI, 0); g.fill();
-    g.fillStyle = '#5b1d7e'; for (let i = 0; i < 4; i++) g.fillRect(0, H * 0.3 - 12 - i * 17, W, 3 + (3 - i));
-    g.fillStyle = '#0b0a26'; g.fillRect(0, H * 0.3, W, H);
+    const hz = H * 0.3, c = g.createLinearGradient(0, 0, 0, hz + 6); c.addColorStop(0, '#0d0830'); c.addColorStop(.55, '#43177a'); c.addColorStop(1, '#d2458f');
+    g.fillStyle = c; g.fillRect(0, 0, W, hz + 6);
+    g.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { g.globalAlpha = .25 + (i * 37 % 10) / 16; g.fillRect((i * 173 % 997) / 997 * W, (i * 311 % 991) / 991 * hz * .62, 1 + i % 2, 1 + i % 2); } g.globalAlpha = 1;
+    const rs = Math.min(W * 0.21, 115); brillo(W / 2, hz - rs * .35, rs * 2.3, '#ff5fa2', .55);
+    const s1 = g.createLinearGradient(0, hz - rs, 0, hz); s1.addColorStop(0, '#ffd45c'); s1.addColorStop(.55, '#ff7a5e'); s1.addColorStop(1, '#ff3d8b'); g.save(); g.beginPath(); g.arc(W / 2, hz, rs, Math.PI, 0); for (let i = 0; i < 5; i++) g.rect(W / 2 - rs, hz - 9 - i * 15, rs * 2, 5.5 - i); g.clip('evenodd'); g.fillStyle = s1; g.fillRect(W / 2 - rs, hz - rs, rs * 2, rs); g.restore();
+    const su = g.createLinearGradient(0, hz, 0, H); su.addColorStop(0, '#5a1f6e'); su.addColorStop(.25, '#1d1147'); su.addColorStop(1, '#0a0824'); g.fillStyle = su; g.fillRect(0, hz, W, H);
     for (const t of torres.map(t => ({ ...t, u: (t.z + avance) % 1 * 1.15 })).sort((a, b) => a.u - b.u)) {
       const [x, y, k] = punto(t.lado * t.lej, t.u), w = k * 0.5, h = k * t.alto * 1.5, x0 = t.lado < 0 ? x - w : x;
-      g.fillStyle = '#17123f'; g.fillRect(x0, y - h, w, h);
+      { const q = g.createLinearGradient(0, y - h, 0, y); q.addColorStop(0, '#2b1c66'); q.addColorStop(1, '#0e0a2c'); g.fillStyle = q; g.fillRect(x0, y - h, w, h); g.fillStyle = '#ffffff10'; g.fillRect(t.lado < 0 ? x - w * .3 : x, y - h, w * .3, h); }
       g.fillStyle = t.col; g.fillRect(t.lado < 0 ? x - w * 0.06 : x, y - h, w * 0.06, h); g.fillRect(x0, y - h, w, w * 0.05);
       g.globalAlpha = 0.6; for (let i = 0; i < 6; i++) if ((i * 5 + t.lej * 40 | 0) % 3) g.fillRect(x0 + w * (0.2 + (i % 2) * 0.38), y - h + w * (0.25 + (i >> 1) * 0.35), w * 0.18, w * 0.14); g.globalAlpha = 1;
     }
     for (const l of [0, 1]) {
       const a = l ? 0.02 : -1.02, b = l ? 1.02 : -0.02, borde = l ? '#2fe0e3' : '#ff5a86';
       const [x1, y1] = punto(a, 0), [x2] = punto(b, 0), [x3, y3] = punto(b, 1.13), [x4] = punto(a, 1.13);
-      g.fillStyle = '#1a1746'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y1); g.lineTo(x3, y3); g.lineTo(x4, y3); g.fill();
-      g.strokeStyle = borde; g.lineWidth = 4; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x4, y3); g.moveTo(x2, y1); g.lineTo(x3, y3); g.stroke();
+      const pq = g.createLinearGradient(0, y1, 0, y3); pq.addColorStop(0, '#5a2a78'); pq.addColorStop(.3, '#2b2160'); pq.addColorStop(1, '#17133f'); g.fillStyle = pq; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y1); g.lineTo(x3, y3); g.lineTo(x4, y3); g.fill();
+      for (const [lw, al] of [[13, .18], [7, .32], [2.5, 1]]) { g.globalAlpha = al; g.strokeStyle = al === 1 ? '#fff' : borde; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x4, y3); g.moveTo(x2, y1); g.lineTo(x3, y3); g.stroke(); } g.globalAlpha = 1;
       g.fillStyle = '#8f8adf';
       for (let i = 0; i < 9; i++) { const u = (i / 9 + avance) % 1 * 1.13, [p, q, k] = punto((a + b) / 2, u), [p2, q2, k2] = punto((a + b) / 2, Math.min(u + 0.045, 1.13)); g.beginPath(); g.moveTo(p - k * 0.012, q); g.lineTo(p + k * 0.012, q); g.lineTo(p2 + k2 * 0.012, q2); g.lineTo(p2 - k2 * 0.012, q2); g.fill(); }
     }
@@ -93,8 +88,8 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       const antes = a.x, meta = xDe(l, a.carril);
       a.x += (meta - a.x) * (1 - Math.exp(-dt / 48));
       const [x, y, k] = punto(a.x, 1);
-      g.globalAlpha = a.golpe > 0 && Math.floor(a.golpe / 80) % 2 ? 0.35 : 1; a.golpe = Math.max(0, a.golpe - dt);
-      auto(x, y, k, l ? '#1fb9c9' : '#ff4a5e', l ? '#9ff6f4' : '#ffc0b8', (a.x - antes) * 1.4); g.globalAlpha = 1;
+      const al = a.golpe > 0 && Math.floor(a.golpe / 80) % 2 ? 0.35 : 1; a.golpe = Math.max(0, a.golpe - dt);
+      auto(x + (a.golpe > 0 && !quieto ? Math.sin(a.golpe / 22) * k * .02 : 0), y, k, l, (a.x - antes) * 1.4, al);
     });
     destello = Math.max(0, destello - dt / 350);
     if (destello && !quieto) { g.fillStyle = `rgba(255,60,80,${destello * 0.3})`; g.fillRect(0, 0, W, H); }

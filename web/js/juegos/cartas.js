@@ -47,16 +47,16 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       mesa.replaceChildren(...cartas.map(c => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'carta'; b.disabled = true;
-        b.innerHTML = `<span><i class="reverso"><svg viewBox="90 90 460 460"><use href="#n"/></svg></i><i class="anverso${PALOS[c.p][2] ? ' roja' : ''}"><b>${c.v}</b>${palo(c.p)}</i></span>`;
+        b.innerHTML = `<span><i class="reverso"><svg viewBox="90 90 460 460"><use href="#n"/></svg></i><i class="anverso${PALOS[c.p][2] ? ' roja' : ''}"><em>${c.v}${palo(c.p)}</em><b>${c.v}</b>${palo(c.p)}</i></span>`;
         c.el = b;
         return b;
       }));
-      orden.forEach((_, i) => colocar(i));
+      orden.forEach((_, i) => colocar(i)); mesa.classList.remove('reparte');
     },
     muestra() { cartas.forEach((c, i) => voltear(c, i % 2 === 0)); },
     async jugar() {
-      cartas.forEach(c => voltear(c, false));
-      kit.decir('Memoriza las cartas');
+      cartas.forEach((c, i) => { voltear(c, false); c.el.style.setProperty('--n', i); }); mesa.classList.add('reparte');
+      kit.decir('Memoriza las cartas'); await reloj.espera(cartas.length * 60 + 250);
       await reloj.espera(500);
       for (const c of cartas) { voltear(c, true); son.toque(); await reloj.espera(70); }
       await reloj.animar(cfg.ver, t => kit.avance(t));

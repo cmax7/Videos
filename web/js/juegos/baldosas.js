@@ -5,22 +5,22 @@ export const nivelBaldosas = n => ({ lado: n < 5 ? 3 : 4, largo: Math.min(3 + Ma
 export default async function crear({ caja, reloj, kit }) {
   const { son } = kit;
   let cfg, azar, camino = [];
-  caja.innerHTML = '<div class="templo"><i class="fuego"></i><i class="fuego"></i><div class="losas"></div></div>';
+  caja.innerHTML = '<div class="templo"><i class="antorcha"><i></i></i><i class="antorcha"><i></i></i><div class="losas"></div></div>';
   const losas = caja.querySelector('.losas');
   const prende = async (b, ms, clase = 'luz') => { b.classList.add(clase); await reloj.espera(ms); b.classList.remove(clase); };
   return {
     preparar(n, a) {
       cfg = nivelBaldosas(n); azar = a; losas.style.setProperty('--c', cfg.lado);
-      losas.replaceChildren(...Array.from({ length: cfg.lado ** 2 }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.disabled = true; b.setAttribute('aria-label', `Baldosa ${i + 1}`); b.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 5h30v30H11V11h18v18H17V17h6v6"/></svg>'; return b; }));
+      losas.replaceChildren(...Array.from({ length: cfg.lado ** 2 }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.disabled = true; b.setAttribute('aria-label', `Baldosa ${i + 1}`); b.style.setProperty('--n', i); return b; }));
     },
     muestra() { [1, 3, 5].forEach(i => losas.children[i]?.classList.add('luz')); },
     async jugar() {
       [...losas.children].forEach(b => { b.className = ''; });
       let bien = true, hechos = 0; const total = cfg.rondas * cfg.largo + cfg.rondas - 1;
-      kit.decir(cfg.reves ? 'Memoriza: lo repites al revés' : 'Memoriza el camino'); await reloj.espera(1100);
+      kit.decir(cfg.reves ? 'Memoriza, irá al revés' : 'Memoriza el camino'); await reloj.espera(1100);
       for (let r = 0; r < cfg.rondas && bien; r++) {
         camino = []; for (let i = 0; i < cfg.largo + r; i++) { let x; do x = entero(azar, 0, losas.children.length - 1); while (x === camino.at(-1)); camino.push(x); }
-        kit.decir(cfg.reves ? 'Memoriza: lo repites al revés' : 'Memoriza el camino');
+        kit.decir(cfg.reves ? 'Memoriza, irá al revés' : 'Memoriza el camino');
         await reloj.espera(500);
         for (const x of camino) { son.tono(x); await prende(losas.children[x], cfg.ms); await reloj.espera(cfg.ms * .32); }
         if (cfg.reves) camino.reverse();

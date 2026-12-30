@@ -19,21 +19,14 @@ export const nivelVolcan = n => ({ rocas: Math.min(6 + Math.floor(n / 2), 14), m
 export default async function crear({ caja, reloj, kit, quieto }) {
   const { son } = kit;
   let cfg, azar, nivel;
-  const edificios = Array.from({ length: 13 }, (_, i) => { const h = 34 + (i * 37 % 46), x = i * 32 - 6; return `<path d="M${x} 300v-${h}h27v${h}z" fill="${i % 2 ? '#2a0d1c' : '#3a1224'}"/>` + [0, 1, 2].map(k => (i + k) % 3 ? `<path d="M${x + 5 + (k % 2) * 10} ${300 - h + 8 + k * 9}h6v5h-6z" fill="#ffc14a"/>` : '').join(''); }).join('');
-  caja.innerHTML = `<div class="volcan"><svg class="paisaje" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs><linearGradient id="lava" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd34d"/><stop offset="1" stop-color="#ff4d1a"/></linearGradient></defs>
-    <circle cx="200" cy="112" r="96" fill="#ff7a2b" opacity=".35"/><circle cx="200" cy="112" r="56" fill="#ffc24a" opacity=".4"/>
-    <path d="M20 300L166 108q34 14 68 0L380 300z" fill="#4a1630"/><path d="M234 108L380 300H250L214 114z" fill="#33102a"/>
-    <path d="M166 108q34 14 68 0-6 18-16 22-2 40 14 66 10 30-4 52-14-22-24-42-8 28-30 52 2-40 8-66 6-34-4-60-8-6-12-24z" fill="url(#lava)"/>
-    <path d="M0 300v-44l60-22 40 26 70-14 60 18 70-26 100 24v38z" fill="#210a18"/>${edificios}</svg>
-    <div class="roca" hidden><b></b></div><div class="opciones"></div></div>`;
+  caja.innerHTML = '<div class="volcan"><i class="crater"></i>' + Array.from({ length: 7 }, (_, i) => `<i class="brasa" style="--k:${i}"></i>`).join('') + '<div class="roca" hidden><i></i><b></b></div><div class="opciones"></div></div>';
   const roca = caja.querySelector('.roca'), opciones = caja.querySelector('.opciones'), cielo = caja.querySelector('.volcan');
   const poner = (t, x) => { roca.style.transform = `translate(-50%,-50%) translate(${x}px,${t * (cielo.clientHeight * 0.38)}px)`; };
   const botones = lista => opciones.replaceChildren(...lista.map(o => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; return b; }));
 
   return {
     preparar(n, a) { nivel = n; cfg = nivelVolcan(n); azar = a; roca.hidden = true; roca.className = 'roca'; opciones.replaceChildren(); },
-    muestra() { roca.hidden = false; roca.firstChild.textContent = '7 + 5'; poner(0.25, 0); botones([11, 12, 15]); [...opciones.children].forEach(b => { b.disabled = true; }); },
+    muestra() { roca.hidden = false; roca.lastChild.textContent = '7 + 5'; poner(0.25, 0); botones([11, 12, 15]); [...opciones.children].forEach(b => { b.disabled = true; }); },
     async jugar() {
       let vidas = 3, aciertos = 0, hechas = 0;
       roca.hidden = true; opciones.replaceChildren(); kit.vidas(3);
@@ -42,8 +35,8 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       kit.decir(''); kit.golpe('¡ERUPCIÓN!'); son.golpe();
       await reloj.espera(900);
       for (let i = 0; i < cfg.rocas && vidas; i++) {
-        const c = cuenta(nivel, azar), x = (azar() - 0.5) * Math.min(cielo.clientWidth * 0.35, 260);
-        roca.className = 'roca'; roca.hidden = false; roca.firstChild.textContent = c.texto;
+        const c = cuenta(nivel, azar), x = (azar() - 0.5) * Math.min(cielo.clientWidth * 0.24, 260);
+        roca.className = 'roca'; roca.hidden = false; roca.lastChild.textContent = c.texto;
         botones(c.opciones);
         let elegida = null, cerrar;
         const toque = new Promise(ok => { cerrar = ok; });

@@ -83,7 +83,7 @@ function alDeslizar() {
   const cerca = Math.round(p);
   document.body.style.setProperty('--tinta', JUEGOS[cerca].tinta);
   [...$('selector').children].slice(1).forEach((x, i) => x.setAttribute('aria-pressed', i === cerca));
-  if (cerca !== mundo || !m.dataset.listo) { m.dataset.listo = 1; const s = $('selector'), b = s.children[cerca + 1]; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: quieto() ? 'instant' : 'smooth' }); [...m.children].forEach((x, i) => x.classList.toggle('vivo', i === cerca)); clearTimeout(tibio); tibio = setTimeout(() => JUEGOS[cerca].cargar().catch(() => {}), 700); }
+  if (cerca !== mundo || !m.dataset.listo) { m.dataset.listo = 1; const s = $('selector'), b = s.children[cerca + 1]; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: quieto() ? 'instant' : 'smooth' }); [...m.children].forEach((x, i) => x.classList.toggle('vivo', i === cerca)); clearTimeout(tibio); tibio = setTimeout(() => { const f = JUEGOS[cerca].id, ancho = innerWidth >= innerHeight ? '-ancho' : ''; if (!['bolita', 'autos'].includes(f)) new Image().src = `img/fondos/${f}${ancho}.webp`; JUEGOS[cerca].cargar().catch(() => {}); }, 700); }
   mundo = cerca;
 }
 $('mundos').addEventListener('scroll', alDeslizar, { passive: true });
