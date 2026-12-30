@@ -19,7 +19,7 @@ Investigación pedida por la persona el miércoles 30 de diciembre de 2026 ("si 
 **Lo nuestro:** casi todas usan dibujos planos sobre rojo y azul. Nuestros mundos 3D con luz de película se distinguen en la lista: conservarlos.
 
 ## El título no repite la miniatura
-La miniatura hace la pregunta; el título dice qué es, cuánto dura el desafío y las palabras que la gente busca. Forma que le gusta a la persona: **número + JUEGOS MENTALES + promesa** ("20 JUEGOS MENTALES que pondrán a prueba tu mente"). Fondo blanco: resalta mucho en la pantalla oscura del teléfono (`blanca`, con piezas recortadas: `"recorte": true`). Sin porcentajes inventados ("solo el 1 %").
+La miniatura hace la pregunta; el título dice qué es, cuánto dura el desafío y las palabras que la gente busca. Forma que le gusta a la persona: **número + JUEGOS MENTALES + promesa** (modelo que eligió: "15 Acertijos que pueden mantenerte despierto toda la noche"; el nuestro: "20 JUEGOS MENTALES que te dejarán pensando toda la noche"; con palabras propias, sin copiar). Fondo blanco: resalta mucho en la pantalla oscura del teléfono (`blanca`, con piezas recortadas: `"recorte": true`). Sin porcentajes inventados ("solo el 1 %").
 
 ## Cómo se hace
 1. `node herramientas/foto.mjs <juego> <fotos.json>`: foto limpia del mundo con cámara propia (código opcional para mover piezas o agregar luz).

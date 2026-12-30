@@ -77,3 +77,5 @@ Título recomendado: "¿Cuántos aciertas de 20? Test de memoria, atención y cu
 **Idea de la persona (miércoles 30, con captura):** título "número + JUEGOS MENTALES + promesa" y miniatura blanca con "JUEGOS MENTALES" enorme. Hecha como `blanca`. Pares propuestos, sin repetir entre título y miniatura:
 - Miniatura de la C + "20 JUEGOS MENTALES que pondrán a prueba tu mente" (recomendado).
 - Miniatura blanca + "¿Cuántos aciertas? Retos de memoria, atención y cultura general".
+
+**Aclaración de la persona (miércoles 30):** el modelo que le gusta es el TÍTULO de "15 Acertijos que pueden mantenerte despierto toda la noche" (GENIAL, miniatura "¿Quién lleva más peso?"): miniatura con una pregunta jugable y título general con número y promesa exagerada. Propuesto con la miniatura de la C: "20 JUEGOS MENTALES que te dejarán pensando toda la noche". Falta su sí.
