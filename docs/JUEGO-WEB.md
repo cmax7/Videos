@@ -21,6 +21,13 @@ El código vive en `web/`. Partió de la web que otra sesión hizo el lunes 28 (
 - **Actualizar:** `node web/herramientas/armar.mjs juegos.nejoshorts.workers.dev`, `subir.mjs lista`, abrir la sesión de subida con el conector (`assets-upload-session`, manifiesto en `out/manifiesto.json`), `subir.mjs sube todo <cuenta>` con el permiso temporal en `JWT` y volver a subir `servidor/worker.js` con `_headers`. Después, comprobar la dirección real.
 - Sin anuncios. Una dirección propia (tipo nejo.cl) se conecta después si la gente entra.
 
+## Interfaz mezclada (miércoles 30, en vista previa, falta su sí para la página pública)
+La persona pidió mezclar la primera interfaz (`nejo-shorts.zip` de su Drive, la del lunes 28: "la encuentro estupenda") con la oscura, **con más de la primera**. No volver a reemplazarla por la oscura.
+- **De la primera:** color pleno por juego, mundos que se deslizan, camino de tres paradas, bola que rueda entre las cuatro pestañas, torres de bloques, letra Russo.
+- **De la oscura:** mapache y juegos nuevos, luz y relieve, tablero de luces, buscador con todos los juegos, reto de la semana, personaje propio.
+- **De la auditoría (`docs/AUDITORIA-WEB.md`):** confeti, chispas, sacudida, puntos que suben, medalla nueva, 3-2-1 y prisa final en la letra N, logo que se dibuja al cargar, entrada en cascada, teléfono acostado y textos vacíos. Efectos en `web/js/efectos.js`.
+- Falta: pingüinos y autos en 3D dentro del juego, música, estrellas por nivel y vasos de agua.
+
 ## Decisiones de la persona (miércoles 30 de diciembre)
 1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.
 2. **Después, la página propia con nuestros juegos, ANTES de publicar en un portal conocido:** quiere darle la bienvenida a la gente en su propio espacio. Reemplaza el orden de "La idea".

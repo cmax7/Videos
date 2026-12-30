@@ -24,7 +24,7 @@ export default async function crear({ caja, reloj, kit }) {
     muestra() { llenar(PARES[0]); },
     async jugar() {
       let vidas = 3, aciertos = 0;
-      kit.vidas(3); muro.replaceChildren(); kit.decir('Prepara la vista'); await reloj.espera(900);
+      kit.vidas(3); muro.replaceChildren(); kit.decir('Prepara la vista'); await kit.cuenta(); await reloj.espera(350);
       for (let i = 0; i < cfg.rondas && vidas; i++) {
         const [si, no] = pares[i % pares.length], meta = llenar([si, no]);
         kit.decir(`Encuentra ${DICHO[si] || `la ${si}`}`); son.ya();
@@ -34,8 +34,8 @@ export default async function crear({ caja, reloj, kit }) {
           if (b === meta) return cerrar(true);
           b.disabled = true; b.classList.add('mal'); vidas--; kit.vidas(vidas); kit.vibrar(120); son.tapa(); if (!vidas) cerrar(false);
         };
-        const bien = await Promise.race([listo, reloj.animar(cfg.ms, t => kit.avance(t)).then(() => false)]);
-        muro.onclick = null; reloj.cancelar(); meta.classList.add('bien'); muro.classList.add('visto');
+        const bien = await Promise.race([listo, reloj.animar(cfg.ms, t => { kit.avance(t); kit.prisa(t > .7); }).then(() => false)]);
+        muro.onclick = null; reloj.cancelar(); kit.prisa(false); meta.classList.add('bien'); muro.classList.add('visto');
         if (bien) { aciertos++; son.acierto(); kit.vibrar(25); } else { if (vidas) { vidas--; kit.vidas(vidas); } son.pierde(); kit.decir('¡Aquí estaba!'); }
         await reloj.espera(bien ? 750 : 1700); muro.classList.remove('visto');
       }

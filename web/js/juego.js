@@ -4,16 +4,20 @@ import { azarDe } from './base/azar.js';
 import * as son from './base/sonido.js';
 import * as pro from './base/progreso.js';
 import { medir, comparar } from './base/medir.js';
-import { retoDe, imagen } from './juegos/lista.js';
+import { JUEGOS, retoDe, imagen } from './juegos/lista.js';
+import { quieto, confeti, chispas, limpiar, contar } from './efectos.js';
 
 const $ = id => document.getElementById(id);
 const local = ['localhost', '127.0.0.1'].includes(location.hostname) ? new URLSearchParams(location.search) : new URLSearchParams();
-export const quieto = () => pro.ver().ajustes.quieto || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Solo se mueve el foco si la persona usa teclado; con el dedo el aro estorba.
 let teclado = false;
 addEventListener('keydown', () => { teclado = true; }, true);
-addEventListener('pointerdown', () => { teclado = false; }, true);
+let dedo = [innerWidth / 2, innerHeight / 2];
+addEventListener('pointerdown', e => { teclado = false; dedo = [e.clientX, e.clientY]; }, true);
+const repite = (e, clase) => { e.classList.remove(clase); void e.offsetWidth; e.classList.add(clase); };
+// Los juegos suenan a través de aquí: así el acierto suelta chispas y el error sacude, sin que cada juego lo programe.
+const sonTactil = { ...son, acierto() { son.acierto(); chispas(...dedo); }, pierde() { son.pierde(); if (!quieto()) repite($('caja'), 'tiembla'); } };
 const enfocar = id => { if (teclado) $(id).focus({ preventScroll: true }); };
 
 let act = null; // { def, juego, reloj, n, dia, paso }
@@ -22,7 +26,9 @@ const nombreNivel = n => (n < 4 ? ['Normal', 0] : n < 8 ? ['Difícil', 1] : ['Ex
 
 function kitDe(reloj) {
   return {
-    son,
+    son: sonTactil,
+    prisa(v) { $('avance').classList.toggle('prisa', v); },
+    async cuenta() { for (const n of [3, 2, 1]) { this.golpe(n); son.tapa(); await reloj.espera(620); } this.golpe('¡YA!'); son.ya(); },
     decir(t, nota = '') { $('titulo').textContent = t; $('nota').textContent = nota; },
     golpe(t) { const e = $('golpe'); e.textContent = t; e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); },
     avance: t => $('avance').style.setProperty('--t', t),
@@ -38,7 +44,7 @@ function marcador() {
   $('placa').dataset.tramo = tramo;
   [...$('barras').children].forEach((b, i) => b.classList.toggle('si', i <= tramo));
   $('vidas').hidden = true;
-  act.kit.avance(0); act.kit.tinte('');
+  act.kit.avance(0); act.kit.tinte(''); act.kit.prisa(false);
 }
 function preparar() {
   const { juego, n, dia, def, semana } = act;
@@ -52,7 +58,7 @@ export function cerrar() {
   const a = act; act = null;
   a.reloj.destruir(); a.juego?.destruir();
   $('caja').replaceChildren(); $('caja').className = '';
-  $('pausa').close(); $('golpe').classList.remove('va');
+  $('pausa').close(); $('golpe').classList.remove('va'); document.body.classList.remove('cargando'); limpiar();
   $('juego').hidden = true;
   fase('web');
 }
@@ -75,14 +81,14 @@ function pintarNiveles(yo, tope) {
 }
 
 // dia: si viene, es el reto de hoy y se juega una sola vez.
-export async function abrir(def, { dia = null, paso = 0, niv = null, semana = null } = {}) {
+export async function abrir(def, { dia = null, paso = 0, niv = null, semana = null, directo = false } = {}) {
   cerrar();
   const reloj = crearReloj();
   const yo = act = { def, reloj, dia, paso, semana, n: niv || Number(local.get('nivel')) || pro.delJuego(def.id).nivel + 1, seguidos: 0 };
   yo.kit = kitDe(reloj);
   if (local.has('rapido')) reloj.velocidad(Number(local.get('rapido')) || 6);
-  $('juego').hidden = false;
-  $('volver').href = dia ? '#inicio' : semana ? '#retos' : '#explorar';
+  $('juego').hidden = false; $('juego').style.setProperty('--mundo', def.fondo); document.body.classList.add('cargando');
+  $('volver').href = dia ? '#hoy' : semana ? '#hoy' : '#retos';
   $('caja').className = `j-${def.id}`;
   $('entrena').textContent = dia ? `Reto ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : def.entrena;
   $('pregunta').textContent = def.pregunta;
@@ -101,21 +107,31 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
     preparar();
     juego.muestra?.();
     if (local.has('prueba')) window.prueba = () => ({ ...juego.prueba?.(), n: yo.n });
-    $('jugar').disabled = false;
-    enfocar('jugar');
+    $('jugar').disabled = false; document.body.classList.remove('cargando');
+    if (directo) jugar(); else enfocar('jugar');
   } catch (e) {
     console.error(e);
-    if (act === yo) { cerrarParcial(); fase('error'); }
+    if (act === yo) { document.body.classList.remove('cargando'); cerrarParcial(); fase('error'); }
   }
 }
 const cerrarParcial = () => { act.reloj.destruir(); $('caja').replaceChildren(); };
 
+const ganadas = () => pro.medallas(JUEGOS.map(j => j.id)).filter(m => m.si).map(m => m.nombre);
+// Lo que se ganó: puntos que suben, medalla nueva y fiesta.
+function premiar(yo, r, antes, tenia, record) {
+  const mas = pro.puntos() - antes, nuevas = ganadas().filter(m => !tenia.has(m));
+  $('ganados').hidden = !mas; if (mas) contar($('ganados'), mas, 0, x => `+${x} puntos`);
+  $('premio').hidden = !nuevas.length; if (nuevas.length) $('premio-n').textContent = nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`;
+  if (r.bien) confeti(record || nuevas.length > 0);
+  const otros = JUEGOS.filter(j => j !== yo.def).sort((a, b) => pro.delJuego(a.id).jugadas - pro.delJuego(b.id).jugadas); $('otro').hidden = !!(yo.dia || yo.semana); $('otro').href = `#${otros[0].id}`; $('otro').textContent = `Probar ${otros[0].nombre}`;
+}
 async function jugar() {
   const yo = act;
   if (!yo?.juego) return;
   son.despertar();
   preparar();
-  fase('juega');
+  fase('juega'); limpiar();
+  const antes = pro.puntos(), tenia = new Set(ganadas());
   medir(yo.def.id, 'partida', { nivel: yo.n });
   const r = await yo.juego.jugar(yo.n);
   if (act !== yo) return;
@@ -123,17 +139,18 @@ async function jugar() {
   const record = pro.anotar(yo.def.id, yo.dia || yo.semana ? Math.min(yo.n, pro.delJuego(yo.def.id).nivel) : yo.n, r.bien);
   yo.seguidos = r.bien ? yo.seguidos + 1 : 0;
   yo.ultimo = r;
-  if (yo.dia) return finDelReto(yo, r);
+  if (yo.dia) return finDelReto(yo, r, antes, tenia);
   yo.kit.decir(r.titulo, r.nota);
   if (yo.semana) pro.anotarSemana(yo.semana, r.bien);
-  $('record').textContent = yo.semana ? (r.bien ? '¡Superaste el reto de la semana! Ganaste 100 puntos.' : 'Todavía puedes superarlo esta semana.') : record ? `Nuevo récord: nivel ${yo.n}` : `Tu récord: nivel ${pro.delJuego(yo.def.id).nivel || '–'}`;
-  $('seguir').textContent = yo.semana && r.bien ? 'Volver a los retos' : r.bien ? `Ir al nivel ${yo.n + 1}` : 'Reintentar';
+  $('record').textContent = yo.semana ? (r.bien ? '¡Superaste el reto de la semana! Ganaste 100 puntos.' : 'Todavía puedes superarlo esta semana.') : record ? `¡Nuevo récord: nivel ${yo.n}!` : pro.delJuego(yo.def.id).nivel ? `Tu récord: nivel ${pro.delJuego(yo.def.id).nivel}` : 'Casi. El primero siempre cuesta más.';
+  $('record').classList.toggle('nuevo', record || (!!yo.semana && r.bien)); premiar(yo, r, antes, tenia, record);
+  $('seguir').textContent = yo.semana && r.bien ? 'Volver a Hoy' : r.bien ? `Ir al nivel ${yo.n + 1}` : 'Reintentar';
   $('retar').textContent = 'Desafiar a un amigo';
   fase('final');
   enfocar('seguir');
 }
-function finDelReto(yo, r) {
-  pro.anotarReto(yo.dia, yo.paso, r.puntos);
+function finDelReto(yo, r, antes, tenia) {
+  pro.anotarReto(yo.dia, yo.paso, r.puntos); premiar(yo, r, antes, tenia, false);
   yo.kit.decir(r.titulo, `${r.puntos} de 100 puntos`);
   $('record').textContent = '';
   $('seguir').textContent = yo.paso < 2 ? 'Siguiente reto' : 'Ver mi resultado';
@@ -145,7 +162,7 @@ $('jugar').onclick = () => { jugar(); };
 $('seguir').onclick = () => {
   son.despertar();
   if (act.dia) return seguirReto();
-  if (act.semana) { if (act.ultimo.bien) location.hash = '#retos'; else jugar(); return; }
+  if (act.semana) { if (act.ultimo.bien) location.hash = '#hoy'; else jugar(); return; }
   if (act.ultimo.bien) act.n++;
   jugar();
 };
@@ -188,16 +205,16 @@ const cuadros = p => (p >= 90 ? '🟩🟩🟩' : p >= 60 ? '🟩🟩⬜' : p >= 
 async function resultadoReto(dia) {
   cerrar();
   const { juegos } = retoDe(dia), puntos = pro.delDia(dia).reto, total = puntos.reduce((a, b) => a + b, 0), r = pro.racha();
-  $('r-total').textContent = total;
+  contar($('r-total'), total); if (total >= 150) setTimeout(() => confeti(total >= 270), 350);
   $('r-lista').replaceChildren(...juegos.map((j, i) => { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'), im = document.createElement('img'); im.src = imagen(j); im.alt = ''; a.textContent = j.nombre; b.textContent = puntos[i]; li.append(im, a, b); return li; }));
   $('r-racha').textContent = r.racha === 1 ? 'Empezaste una racha. Vuelve mañana para que crezca.' : `Llevas ${r.racha} días seguidos.`;
   $('r-gente').textContent = '';
   const fecha = dia.split('-').reverse().slice(0, 2).join('/');
-  $('r-compartir').onclick = () => compartir(`Nejo Shorts, reto del ${fecha}: ${total}/300\n${juegos.map((j, i) => `${cuadros(puntos[i])} ${j.entrena}`).join('\n')}`, '#inicio', $('r-compartir'));
+  $('r-compartir').onclick = () => compartir(`Nejo Shorts, reto del ${fecha}: ${total}/300\n${juegos.map((j, i) => `${cuadros(puntos[i])} ${j.entrena}`).join('\n')}`, '#hoy', $('r-compartir'));
   $('resultado').showModal();
   if (total === 300) { son.gana(); }
   const s = await comparar(dia, total);
   if (s !== null) $('r-gente').textContent = `Superaste al ${s} % de quienes jugaron hoy.`;
 }
-$('resultado').addEventListener('close', () => { location.hash = '#inicio'; });
+$('resultado').addEventListener('close', () => { location.hash = '#hoy'; });
 $('r-cerrar').onclick = () => $('resultado').close();
