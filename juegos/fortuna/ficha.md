@@ -51,3 +51,9 @@ Sources: S&P 500 real returns since 1928 (Shiller data) · Business survival: U.
 Animation, simulation and music made with code. Narration made with AI.
 
 **Etiqueta de contenido con IA:** sí. **Público:** no es para niños.
+
+## Revisión del video final (versión 1, miércoles 30)
+Formato, peso y volumen correctos (−14,2 LUFS, pico −1,5 dBFS); sin cuadros negros ni congelados; `check.mjs` recalcula las cifras. Visto un cuadro cada 5 s y tiras de movimiento de lo corregido (a6, b4 a b7, c5, d6, f2 y f3): bien.
+**Mirada ajena (Gemini, por cuartos):** claridad 10 / 9 / 9 / 8; acabado 9 / 8 / 7 / 8,5; vida 8 / 7 / 8 / 7,5; textos 10 / 8 / 8 / 8; ritmo 9 / 8 / 9 / 8; voz 9 / 9 / 10 / 9; sonido 9 / 8 / 9 / 8.
+**Bajo 8, sin cambiar:** los edificios crecen de golpe y no por pisos; las personas casi no reaccionan cuando pierden (0:14 y 3:43); la vista general de 5:24 se ve algo plana; las barras de los 100 cuadros (6:56) son chicas. Es lo primero para una versión 2.
+**Sin comprobar:** nadie ha escuchado el audio; solo se midió y se transcribió.
