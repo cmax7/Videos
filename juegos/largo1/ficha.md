@@ -100,3 +100,5 @@ Suscríbete: el próximo será más difícil.
 #juegosmentales #culturageneral #testdememoria
 
 **Etiquetas:** juegos mentales, juegos mentales para adultos, juegos mentales difíciles, test de memoria, test de atención, juegos de memoria, cultura general, preguntas de cultura general, test de cultura general, quiz de cultura general, acertijos con respuestas, encuentra la letra diferente, desafío mental, Nejo Shorts
+
+**CORRECCIÓN DE MINIATURA (miércoles 30):** la elegida es la PRIMERA versión, `letras` (solo "¿VES LA C?"), no `letras2`. El video se subió con `letras2`: hay que cambiarla en YouTube.
