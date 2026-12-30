@@ -29,6 +29,11 @@ La persona pidió mezclar la primera interfaz (`nejo-shorts.zip` de su Drive, la
 - **Acabado de los juegos (30 de diciembre, pedido "siguen verdes, un nivel mejor, sin llegar al de los videos"):** fondo 3D sobrio por mundo (`herramientas/mundos.mjs`, vertical y ancho), pingüinos, hoyos, autos, vallas, roca, baldosas y antorchas en 3D (`herramientas/bloques.mjs`), sombras de contacto y luz. El mapache se escurre entre los juguetes con una hoja de cuadros del modelo de los videos (`objetos.mjs hoja`): pasa por TODOS los juguetes para no delatar cuál se lleva, huye con el saco y al final se sorprende o guiña.
 - Falta: música, estrellas por nivel, vasos de agua y comprobar la fluidez en un teléfono real.
 
+## Pedidos del miércoles 30 en la noche (hechos, en vista previa)
+- **Siempre se puede volver** de "Todos" al juego en grande: flecha arriba, y tocar una tarjeta abre ese mundo. "Jugar" va directo.
+- **Cada juego dice qué es y qué ejercita** ("Juego de memoria", más dos habilidades). Campo `ejercita` en `lista.js`.
+- **El foco son los retos y desafíos mentales para entrenar la mente:** memoria, atención, rapidez, coordinación y cálculo. En la web SÍ se dice (la regla de no decirlo en pantalla es solo de los videos). Sigue sin prometer salud ni inteligencia.
+
 ## Decisiones de la persona (miércoles 30 de diciembre)
 1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.
 2. **Después, la página propia con nuestros juegos, ANTES de publicar en un portal conocido:** quiere darle la bienvenida a la gente en su propio espacio. Reemplaza el orden de "La idea".

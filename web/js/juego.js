@@ -4,7 +4,7 @@ import { azarDe } from './base/azar.js';
 import * as son from './base/sonido.js';
 import * as pro from './base/progreso.js';
 import { medir, comparar } from './base/medir.js';
-import { JUEGOS, retoDe, imagen } from './juegos/lista.js';
+import { JUEGOS, retoDe, imagen, tipoDe } from './juegos/lista.js';
 import { quieto, confeti, chispas, limpiar, contar } from './efectos.js';
 
 const $ = id => document.getElementById(id);
@@ -90,7 +90,7 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
   $('juego').hidden = false; $('juego').style.setProperty('--mundo', def.fondo); document.body.classList.add('cargando');
   $('volver').href = dia ? '#hoy' : semana ? '#hoy' : '#retos';
   $('caja').className = `j-${def.id}`;
-  $('entrena').textContent = dia ? `Reto ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : def.entrena;
+  $('entrena').textContent = dia ? `Reto ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : tipoDe(def);
   $('pregunta').textContent = def.pregunta;
   $('como').replaceChildren(...def.como.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
   const rec = pro.delJuego(def.id).nivel;

@@ -1,7 +1,7 @@
 import * as pro from './base/progreso.js';
 import * as son from './base/sonido.js';
 import { medir } from './base/medir.js';
-import { JUEGOS, CAPACIDADES, porId, retoDe, semanaDe } from './juegos/lista.js';
+import { JUEGOS, CAPACIDADES, porId, tipoDe, retoDe, semanaDe } from './juegos/lista.js';
 import { abrir, cerrar, empezarReto } from './juego.js';
 import { quieto, tablero, contar } from './efectos.js';
 
@@ -16,7 +16,7 @@ const LUGARES = [[28.2, 20.5], [71.8, 51.0], [28.2, 81.4]];
 function pintarHoy() {
   const dia = pro.diaDe(), { juegos } = retoDe(dia), hecho = pro.delDia(dia).reto;
   const listo = i => Number.isFinite(hecho[i]), sigue = [0, 1, 2].find(i => !listo(i)), total = hecho.reduce((a, b) => a + (b || 0), 0);
-  $('hoy-nota').textContent = sigue === undefined ? `Completado con ${total} puntos. Mañana hay otro.` : sigue ? 'Termina el camino.' : 'Entrena tu mente en dos minutos.';
+  $('hoy-nota').textContent = sigue === undefined ? `Completado con ${total} puntos. Mañana hay otro.` : sigue ? 'Termina el camino.' : 'Tres desafíos mentales en dos minutos.';
   $('paradas').replaceChildren(...juegos.map((j, i) => {
     const li = el('li', listo(i) ? 'hecha' : i === sigue ? 'toca' : 'luego'), b = el('a'), t = el('span', 'cartel');
     [li.style.left, li.style.top] = LUGARES[i].map(x => `${x}%`);
@@ -49,7 +49,8 @@ function armarMundos() {
     s.style.setProperty('--tinta', j.tinta); s.style.setProperty('--s', j.suelo); s.setAttribute('aria-label', j.nombre);
     escena.type = 'button'; escena.setAttribute('aria-label', `Objeto de ${j.nombre}`); escena.append(el('i', 'suelo'), ...[0, 1, 2, 3, 4, 5].map(k => { const p = el('i', 'pompa'); p.style.setProperty('--k', k); return p; }), objeto(j.id));
     escena.onclick = () => { son.despertar(); son.acierto(); saltar(escena.lastChild); };
-    info.append(el('span', 'chapa', j.entrena), el('h2', '', j.nombre), el('p', '', j.frase), el('ol', 'niveles'), el('a', 'boton'), el('a', 'enlace', '¿Cómo se juega?'));
+    const usa = el('ul', 'usa'); usa.setAttribute('aria-label', 'Entrena'); usa.append(...j.ejercita.map(t => el('li', '', t)));
+    info.append(el('span', 'chapa', tipoDe(j)), el('h2', '', j.nombre), el('p', '', j.frase), usa, el('ol', 'niveles'), el('a', 'boton'), el('a', 'enlace', '¿Cómo se juega?'));
     s.append(escena, info);
     return s;
   }));
@@ -95,14 +96,15 @@ armarMundos();
 let filtro = 'Todos';
 const llano = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function carta(j, i) {
-  const a = el('a', 'carta-j'), n = pro.delJuego(j.id).nivel, pie = el('span', 'pie-j'), d = el('small'), arte = el('span', 'arte');
-  a.href = `#${j.id}`; a.style.cssText = `--fondo-j:${j.fondo};--tinta:${j.tinta};--n:${i}`;
-  arte.append(objeto(j.id)); d.append(el('span', '', j.entrena), el('span', '', n ? `Nivel ${n + 1}` : 'Nuevo')); pie.append(d, el('span', 'jugar', 'Jugar'));
-  a.append(arte, el('b', '', j.nombre), pie); return a;
+  const a = el('article', 'carta-j'), n = pro.delJuego(j.id).nivel, pie = el('span', 'pie-j'), d = el('small'), ver = el('a', 'arte'), jugar = el('a', 'jugar', 'Jugar');
+  // La tarjeta lleva al juego en grande; el botón, directo a jugar.
+  ver.href = '#retos'; ver.setAttribute('aria-label', `Ver ${j.nombre}`); ver.onclick = () => { son.despertar(); son.toque(); mundo = JUEGOS.indexOf(j); }; jugar.href = `#${j.id}`; jugar.setAttribute('aria-label', `Jugar ${j.nombre}`); a.style.cssText = `--fondo-j:${j.fondo};--tinta:${j.tinta};--n:${i}`;
+  ver.append(objeto(j.id), el('b', '', j.nombre), el('span', 'tipo', tipoDe(j))); d.append( el('span', '', n ? `Nivel ${n + 1}` : 'Nuevo')); pie.append(d, jugar);
+  a.append(ver, pie); return a;
 }
 function pintarTodos() {
   $('filtros').replaceChildren(...['Todos', ...CAPACIDADES].map(c => { const b = el('button', '', c); b.type = 'button'; b.setAttribute('aria-pressed', c === filtro); b.onclick = () => { filtro = c; son.despertar(); son.toque(); pintarTodos(); }; return b; }));
-  const q = llano($('busca').value.trim()), l = JUEGOS.filter(j => (filtro === 'Todos' || j.entrena === filtro) && llano(`${j.nombre} ${j.corto} ${j.entrena} ${j.frase}`).includes(q));
+  const q = llano($('busca').value.trim()), l = JUEGOS.filter(j => (filtro === 'Todos' || j.entrena === filtro) && llano(`${j.nombre} ${j.corto} ${j.entrena} ${j.ejercita.join(' ')} ${j.frase}`).includes(q));
   $('catalogo').replaceChildren(...l.map(carta)); $('nada').hidden = l.length > 0;
 }
 $('busca').oninput = pintarTodos;
@@ -152,6 +154,7 @@ function pintarYo() {
     a.setAttribute('aria-label', `${j.nombre}, nivel ${nivel}`);
     return a;
   }));
+  $('capacidades').replaceChildren(...CAPACIDADES.map(c => { const n = Math.max(...JUEGOS.filter(j => j.entrena === c).map(j => pro.delJuego(j.id).nivel)), li = el('li'), b = el('span', 'barra-c'); b.append(...Array.from({ length: 10 }, (_, i) => { const k = el('i', i < n ? 'si' : ''); k.style.setProperty('--c', i / 9); k.style.setProperty('--k', i); return k; })); li.append(el('span', '', c), b, el('b', '', n ? `Nivel ${n}` : 'Sin jugar')); return li; }));
   pintarAvatares();
 }
 
