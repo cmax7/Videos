@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: martes 29 de diciembre de 2026, 23:15 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
+Actualizado: miércoles 30 de diciembre de 2026, 01:35 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
 
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
@@ -40,6 +40,7 @@ Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no m
 
 ## Lo que viene
 **En curso:** VIDEO LARGO horizontal (`juegos/largo1`), pedido por la persona la noche del martes 29 ("Video largo"). 20 niveles, 4 mundos, 30 cuadros por segundo. Avance en `juegos/largo1/ficha.md`.
+**Investigación de formatos largos** (pedida el miércoles 30): `docs/FORMATOS-LARGOS.md`. Recomendación sin aprobar: simulaciones reales con apuesta del espectador. La persona NO quiere ceñirse a nuestro estilo porque sí.
 **Siguiente idea corta, sin elegir:** paraguas rojo entre cientos de paraguas blancos. Sugerencia según los diez canales (`docs/REFERENCIAS.md`): seguir UNA sola pieza de color entre una multitud de iguales. NO con faroles: ese mundo está rechazado.
 **Video largo horizontal para YouTube** (juegos mezclados con cultura general): lo informó la sesión de juegos web la noche del martes 29 (fecha 30 en el plan). Plan en `docs/VIDEO-LARGO.md`, rama `claude/juegos-web`; la lista de 20 niveles es propuesta, no aprobada. La persona lo pidió aquí el martes 29.
 **Pendiente técnico:** la sombra detrás de los textos (`textos()` en `escena.mjs`) aparece y desaparece de golpe; darle entrada y salida suaves en el próximo video.
