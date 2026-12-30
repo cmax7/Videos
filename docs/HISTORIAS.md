@@ -24,6 +24,10 @@ Pistas, no pruebas: vistas redondeadas, muchos videos llevan horas o días publi
 - **El acabado no lo decide:** hay éxitos con dibujos muy simples.
 - **Monetización:** YouTube aclaró en julio de 2026 que no monetiza contenido repetitivo de plantilla ni perturbador. Tensión, sin sangre ni crueldad.
 
-## Propuesta (sin aprobar)
-"La regla del robot": despierta con una lista de reglas escrita con su propia letra; la última dice que si ve a otro igual a él, no lo deje saber cuál es el original. Final: el número 2 está en su propio pecho. Historia completa en un video, con la decisión como extra.
-Descartado como gancho: "No abras la puerta" (muy usado).
+## Descartado por la persona (martes 29)
+- "La regla del robot": "está pésima". No volver a proponerla, tampoco la del robot olvidado.
+- Historias abiertas que se van alargando con capítulos. Causa de fondo: quiere una historia con cierre.
+
+## Idea de la persona: seis personas varadas en una isla
+Miniserie con final. Un hombre y cinco mujeres. Una de ellas, gorda, se cree la jefa, denigra a las demás y quiere echar al hombre porque lo ve como una amenaza.
+Propuesta de Claude (sin aprobar): cinco capítulos con el final decidido desde el comienzo. Ella escondió la radio porque no quiere que los rescaten, y él vio lo que hizo la noche del naufragio. Su maldad sale de lo que hace, no de su cuerpo.
