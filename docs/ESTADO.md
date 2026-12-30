@@ -40,6 +40,7 @@ Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no m
 
 ## Lo que viene
 **En curso:** nada. Falta elegir la próxima idea.
+**Línea aparte, historias animadas de terror:** en conversación, en su propia sesión; estudio y propuesta en `docs/HISTORIAS.md`.
 **Pendiente técnico:** la sombra detrás de los textos (`textos()` en `escena.mjs`) aparece y desaparece de golpe; darle entrada y salida suaves en el próximo video.
 La bolita que salta (`juegos/bolita`) quedó aprobada y programada el martes 29. El viernes 1 en la mañana se miran juntos los resultados de la semana. Proceso nuevo desde el martes 29: la persona da una idea y recibe un video completo (orden `nuevo-video`). La votación en historias queda guardada hasta tener más formatos.
 
