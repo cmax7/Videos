@@ -1,6 +1,6 @@
 # Ficha del video largo 1: ¿Tu mente aguanta 20 niveles?
 
-Pedido por la persona el martes 29 de diciembre en la noche ("Video largo"). La mezcla de juegos y cultura general la aprobó en la sesión de juegos web. Horizontal, 1920x1080, 30 cuadros por segundo, 6 min 3 s. Solo para YouTube.
+Pedido por la persona el martes 29 de diciembre en la noche ("Video largo"). La mezcla de juegos y cultura general la aprobó en la sesión de juegos web. Horizontal, 1920x1080, 30 cuadros por segundo, 6 min 26 s (versión 2). Solo para YouTube.
 
 ## Concepto
 Cuatro mundos de cinco niveles: **museo al amanecer, fondo del mar, observatorio de noche y cumbre**. Diez juegos y diez preguntas, intercalados. Un punto por acierto; se pregunta cuántas llevas en los niveles 5, 10 y 15.
@@ -27,6 +27,12 @@ Cuatro mundos de cinco niveles: **museo al amanecer, fondo del mar, observatorio
 | 18 | Oro | 19,3 contra 11,3 del plomo: 1,7 veces | LBMA, HyperPhysics |
 Los juegos (5, 7, 11, 13, 15 y 17) los vuelve a calcular `check.mjs` sin mirar el plan. Mapas: Natural Earth, dominio público.
 
+## Versión 2 (miércoles 30, pedido de la persona)
+- **Mundos rehechos:** cortinas, apliques y ciudad en el museo; rocas con algas, bosque marino y barcos hundidos; sierra, luna y enredaderas en el observatorio; atardecer, globos, baranda florida y mapa con relieve en la cumbre. Fondo con desenfoque de cámara en los cuatro.
+- **Cada frase con su imagen** (`contexto.mjs`, dibujos en `motor/comun/recursos.mjs`): moneda "+1" que vuela al marcador en cada acierto; "+1" y "−1" en los peces y la cuenta completa al final; año que retrocede en Guiza; patas numeradas y hormiga de seis; barras del océano contra los continentes; sangre azul que recorre al pulpo; medidas del tiburón ballena y la ballena; Tierras que caen dentro de Júpiter; termómetros; kilos de cada cubo; foto del nivel 1 en el nivel 20. Entre mundos: el museo se inunda, la barra de la mitad y el camino a la cima.
+- **Cierre propio:** puntaje, qué nivel te ganó y "Suscríbete". Los últimos 6 segundos quedan libres para la pantalla final de YouTube (botón de suscripción y otro video).
+- Datos nuevos: Pacífico 163 millones de km² (NOAA) y continentes 149; gran pirámide, cerca de 2560 a. C.; ballena azul más de 30 m (33 la mayor) y tiburón ballena hasta 18; Mercurio 430 °C de día, Marte cerca de −60 °C de promedio (NASA); un cubo de 10 cm pesa 7,9 kg de hierro, 19,3 de oro y 11,3 de plomo.
+
 ## Cómo está hecho
 `plan.mjs` arma los tiempos a partir del largo real de cada frase (`voz.mjs`, se rehace con `medir.py`). `motor/comun/largo.mjs`: formato horizontal, marcador, cuenta, barridos entre mundos. `kit.mjs`: materiales y placas. Un archivo por mundo: `museo.mjs`, `mar.mjs` (animales en `vivos.mjs`), `observatorio.mjs`, `cumbre.mjs`. Una canción por mundo.
 **Para el próximo largo:** cambiar la lista `N` de `plan.mjs`, las frases y las estaciones.
@@ -37,16 +43,16 @@ Los juegos (5, 7, 11, 13, 15 y 17) los vuelve a calcular `check.mjs` sin mirar e
 **Descripción:**
 20 niveles, 5 segundos para pensar y un punto por cada acierto. Fíjate en todo: el nivel 20 te va a sorprender.
 
-Dime la verdad: ¿cuántos puntos hiciste? Comenta tu número y mándaselo a ese amigo que cree que lo sabe todo.
+Dime la verdad: ¿cuántos puntos hiciste y qué nivel te ganó? Te leo en los comentarios.
 
 0:00 ¿Aguantas?
 0:14 Niveles 1 a 5: el museo
-1:36 Niveles 6 a 10: el fondo del mar
-2:56 Niveles 11 a 15: el observatorio
-4:27 Niveles 16 a 20: la cumbre
-5:50 ¿Cuántos puntos hiciste?
+1:41 Niveles 6 a 10: el fondo del mar
+3:06 Niveles 11 a 15: el observatorio
+4:42 Niveles 16 a 20: la cumbre
+6:10 ¿Cuántos puntos hiciste?
 
-Sígueme si te atreves con uno más difícil.
+Suscríbete: el próximo será más difícil.
 
 #juegosmentales #culturageneral #quiz
 
