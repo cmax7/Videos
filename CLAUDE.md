@@ -23,7 +23,7 @@ La meta es **monetizar**: juntar vistas en las redes y llevarlas a una **página
 - **De una idea a un video completo, y recién ahí iterar** (pedido de la persona, martes 29): no pedir aprobación de concepto, guion, imagen ni muestra. Se entrega la versión 1 terminada, con sus textos, y cada ronda de cambios se registra para que los siguientes partan mejor.
 - **Primero el movimiento, revisado por Claude:** en un juego nuevo, mirar un borrador rápido antes de decorar. Los de seguir algo son "el juego de los vasos": lugares claros y cambios de lugar que se ven, con variaciones propias del mundo.
 - Si no hay idea, proponer tres en una línea cada una, con una recomendación.
-- Cuando pide un cambio, buscar la razón detrás y aplicarla a todo el video, no solo al punto que nombró. Si pide mejorar una estética, tiene que notarse a simple vista: retoques chicos se sienten como "le cambiaste muy poco".
+- Cuando pide un cambio, buscar la razón detrás y aplicarla a todo el video, no solo al punto que nombró. Los errores que nombra son ejemplos, no la lista completa: buscar todos los parecidos (miércoles 30). Si pide mejorar una estética, tiene que notarse a simple vista: retoques chicos se sienten como "le cambiaste muy poco".
 - Mientras se graba un video, adelantar el concepto del siguiente.
 - Nunca pedir ni pegar contraseñas o claves en el chat.
 

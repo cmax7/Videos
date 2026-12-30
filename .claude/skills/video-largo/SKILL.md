@@ -34,6 +34,8 @@ De 1 a 10, con un cuadro o un número como prueba. **Se entrega solo con 8 o má
 | Ritmo | Cada 20 a 40 s cambia algo grande | Un tramo se puede cortar y no se pierde nada |
 | Sonido | Se sabe qué pasa con los ojos cerrados | Música igual de principio a fin |
 | Cortes | `cortes.py` sin avisos y los dos cuadros de cada corte mirados: cambia el lugar, el tamaño o la persona | Un salto dentro del mismo plano, un cuadro suelto, un plano de menos de 0,6 s |
+| Fallas dentro del plano | `python3 herramientas/fallas.py out/<id>.mp4 <juego>` y cada aviso mirado cuadro por cuadro | La luz cambia de golpe en un cuadro, el gentío se mueve a saltos, un objeto brinca |
+| Pausas | Entre frases, 0,1 a 0,8 s. Hasta 1,5 s solo si en ese silencio pasa algo grande, y pocas veces | Más de 0,8 s de silencio en muchas frases: Money Town sumó 78 s de 8 minutos en 37 pausas y se sintió lento |
 | Honestidad | Dice sus reglas y sus límites | Una cifra que no está en los datos |
 
 **La prueba final:** ¿sé de algo que quedó simple y no lo arreglé? Si la respuesta es sí, no se entrega.
