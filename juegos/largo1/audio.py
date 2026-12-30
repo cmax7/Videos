@@ -49,5 +49,33 @@ l = L[17]; [pon(F, cam(69 + (0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19)[i], .5, 9
 l = L[18]; [(pon(F, bum(70 - 8 * i, .4, 9), l['voz'] + 1.1 + i * .15, .5, (i - 1) * .4), pon(F, pie(.12, 240), l['voz'] + 1.1 + i * .15, .22, (i - 1) * .4)) for i in range(3)]; pon(F, tono(300, 90, .7, 3), l['rev'], .22); pon(F, bum(42, 1.0, 5), l['rev'] + .16, .7)
 l = L[19]; pon(F, aire(1.7, 140, 1500), l['ac'][1] - 1.35, .46); [pon(F, cam(76 + 5 * (i % 2), .4, 11), l['rev'] + .3 + .31 * i, .07) for i in range(4)]
 t = L[20]['rev']; pon(F, tono(1900, 300, .42, .8), t + .1, .10); pon(F, aire(.6, 500, 6000), t, .30); pon(F, Z.eco(bum(38, 1.6, 3.2), 2.4, .5), t + .52, 1.0); pon(F, Z.eco(pie(.25, 1400), 1.8, .5), t + .52, .5); [pon(F, cam(m, 2.6, 1.5), t + .55 + .06 * i, .12, (-1) ** i * .5) for i, m in enumerate((62, 69, 74, 78, 81, 86, 90))]
-Z.voz(q['prefijo'], q['voces'], {'ya': 1.2, 'listo': .9}); Z.llamados([{'a': G['comenta'] + .7, 'vis': 'escribir', 'k': 1.25}, {'a': G['manda'] + .1, 'vis': 'compartir', 'k': 1.2}, {'a': G['sigue'] + .1, 'vis': 'seguir', 'k': 1.1}])
+# ---- recursos visuales: cada dibujo que entra suena, siempre por debajo de la voz
+def toc(t, m=81, g=.05, d=.3, k=12, pan=0): pon(F, cam(m, d, k), t, g, pan)
+def moneda(t, g=.085): toc(t, 88, g, .5, 8); toc(t + .07, 93, g, .8, 6)
+def entra(t, g=.13, pan=0): pon(F, aire(.32, 700, 4200), t - .06, g, pan); toc(t + .08, 78, g * .3, .3, 12, pan)
+t0 = lambda f: G[f]
+[toc(.4 + 1.3 * (i / 19) ** .9, 69 + i, .028, .14, 26, (i / 19 - .5) * .8) for i in range(20)]; toc(1.75, 93, .08, .9, 5)
+entra(G['explica'] + .2, .14, -.4); entra(G['explica'] + .75, .14, .4); a = G['explica'] + 2.25; b = G['suma'] - .4; [toc(a + (b - a) * i / 3, (76, 79, 83, 64)[i], .10 if i < 3 else .13, .4, 10) for i in range(4)]; pon(F, bum(58, .4, 9), b, .35)
+[moneda(G['suma'] + .46 + .5 * i, .10) for i in range(3)]; pon(F, aire(1.0, 400, 3200), G['suma'] + 2.3, .13); entra(G['suma'] + 3.35, .15); [toc(G['suma'] + 3.5 + .09 * i, 81 + (0, 3, 7, 10, 12)[i], .05, .8, 6) for i in range(5)]
+for n in N: moneda(n['rev'] + .5, .07); e = (n['pausa'][0] if n.get('pausa') else n['fin']) - .28; pon(F, aire(.5, 900, 5200), e - .5, .09, -.3); toc(e, 98, .075, .5, 9, -.6)
+[toc(L[1]['voz'] + .75 + .16 * i, 74 + (0, 2, 4, 7, 9, 12)[i], .04, .3, 14, (i - 2.5) / 3) for i in range(6)]
+r = L[2]['rev'] + 1.0; entra(r, .14, .4); [toc(r + .15 + 1.7 * (i / 34), 67 + i % 5, .022, .08, 40, .3) for i in range(34)]; pon(F, tono(700, 160, 1.7, .5), r + .15, .045); toc(r + 1.9, 86, .08, .9, 5, .3)
+r = L[4]['rev']; [toc(r + .45 + .13 * i, 74 + (0, 2, 4, 5, 7, 9, 11, 12)[i], .075, .3, 13, (i - 3.5) / 5) for i in range(8)]; entra(r + 2.1, .15, -.5); entra(r + 2.6, .13, .4)
+l = L[5]; entra(l['voz'] + 2.35, .16, .4); entra(l['voz'] + 1.0, .09, .5)
+a, b = L[5]['pausa']; w = aire(b - a + .2, 90, 1100); w = w * np.linspace(.1, 1, len(w)) ** 1.6; pon(F, w, a + 1.2, .75); pon(F, tono(60, 120, 2.2, .3), a + 1.3, .16); [pon(F, tono(300 + 260 * ((i * 7) % 5) / 5, 700 + 300 * ((i * 3) % 4) / 4, .13, 16), a + 2.2 + .11 * i, .07, ((i * 5) % 7 - 3) / 4) for i in range(16)]; [toc(a + .35 + .22 * i, 79 + 2 * i, .06, .4, 9, (i - 2) / 3) for i in range(5)]
+r = L[6]['rev'] + 1.15; entra(r, .14, .4); pon(F, tono(240, 620, .9, .6), r + .2, .06, .3); pon(F, tono(240, 560, .7, .6), r + .75, .06, .3); toc(r + 1.1, 84, .07, .7, 6, .3)
+l = L[7]; [toc(l['voz'] + 1.45 + .2 * i, 79 + 2 * i, .07, .3, 12) for i in range(3)]; entra(l['voz'] + 2.2, .15, -.6); entra(l['voz'] + 3.15, .15, .6); [toc(l['rev'] + 1.67 + .17 * i, (74, 78, 71, 79, 69, 76, 71, 78, 69, 86)[i], .07 if i < 9 else .12, .3 if i < 9 else 1.2, 12 if i < 9 else 4, (i - 4.5) / 6) for i in range(10)]
+r = L[8]['rev']; pon(F, tono(120, 300, 1.7, .4) * (1 + .4 * np.sin(2 * np.pi * 4 * tt(1.7))), r + 1.0, .10); entra(r + 1.15, .13, .4)
+toc(L[9]['voz'] + 1.2, 86, .06, .6, 8, .5); r = L[10]['rev']; entra(r + .75, .14); entra(r + 1.7, .16); pon(F, tono(110, 74, 1.6, .8), r + 1.7, .12)
+l = L[11]; [toc(l['pre'] + .1 + .12 * i, 74 + 2 * i, .05, .25, 14, (i - 1.5) / 4) for i in range(4)]; [toc(l['rev'] + .1 + .16 * i, 79 + (0, 2, 4, 9)[i], .07, .5, 9, (i - 1.5) / 4) for i in range(4)]
+r = L[12]['rev'] + .95; entra(r + .05, .12, .4); [pon(F, pie(.05, 700 + 45 * ((i * 11) % 13)), r + .35 + 2.1 * i / 70, .07, ((i * 7) % 9 - 4) / 9) for i in range(70)]; [toc(r + .4 + 2.0 * i / 24, 72 + (i * 5) % 15, .02, .12, 26, ((i * 7) % 9 - 4) / 7) for i in range(24)]; toc(r + 2.4, 88, .09, 1.0, 5)
+r = L[13]['rev'] + 1.1; [(pon(F, aire(.3, 600, 3800), r + .3 * i, .08, (i - 1.5) / 3), toc(r + .15 + .3 * i, (76, 79, 83, 88)[i], .07, .5, 9, (i - 1.5) / 3)) for i in range(4)]
+r = L[14]['rev'] + .75; pon(F, aire(.9, 100, 700), r, .22, -.7); [(entra(r + d, .10, x), pon(F, tono(260, e, .7, .8), r + d, .06, x)) for d, x, e in ((.25, -.5, 720), (.8, 0, 840), (1.05, .5, 200))]
+l = L[15]; toc(l['voz'] + 1.9, 81, .05, .4, 10, .4); r = L[16]['rev']; toc(r + .5, 86, .07, .6, 8); pon(F, tono(230, 170, .28, 4), r + 1.35, .11, .4); entra(r + 1.5, .12, .5)
+r = L[18]['rev'] + .4; [toc(r + .05 + i / 26, 69 + i % 7, .025, .08, 34) for i in range(26)]; toc(r + 1.1, 86, .08, .8, 6)
+r = L[19]['rev']; pon(F, aire(.5, 400, 3600), r + .45, .15, -.2); pon(F, aire(.5, 500, 4000), r + .8, .15, .2); l = L[20]; entra(l['voz'] + 1.75, .16, -.5); entra(l['rev'] + 1.0, .15, -.5); pon(F, aire(.4, 1500, 6000), l['rev'] + 1.35, .06, -.5)
+a = L[10]['pausa'][0]; pon(F, tono(180, 520, .9, .5), a + .15, .07); toc(a + 1.0, 86, .08, .8, 6); [moneda(a + 1.45 + .1 * i, .045) for i in range(5)]; toc(a + 2.1, 91, .09, .9, 5)
+a = L[15]['pausa'][0]; pon(F, aire(.6, 120, 1800), a + .1, .22); [toc(a + .55 + .24 * i, 74 + (0, 2, 4, 7, 9)[i], .075, .4, 9, (i - 2) / 4) for i in range(5)]; entra(a + 2.2, .15, .2); toc(a + 2.3, 91, .08, 1.0, 5, .2)
+a = G['nivel']; entra(a, .13); [toc(a + .07 * i, 74 + (i * 5) % 11, .03, .07, 34) for i in range(19)]; toc(a + 1.35, 69, .10, .9, 6)
+Z.voz(q['prefijo'], q['voces'], {'ya': 1.2, 'listo': .9}); Z.llamados([{'a': G['comenta'] + .7, 'vis': 'escribir', 'k': 1.25}, {'a': G['suscribe'] + .1, 'vis': 'seguir', 'k': 1.0}])
 n = int(1.6 * R); fin = np.concatenate([np.ones(max(0, len(Z.C) - n)), np.linspace(1, 0, n) ** 1.3])[:, None]; Z.C *= fin; Z.F[:len(fin)] *= fin; Z.escribe(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

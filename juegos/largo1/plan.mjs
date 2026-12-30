@@ -2,26 +2,26 @@
 import { L } from './voz.mjs';
 export const VIDEO = { id: 'largo-01', ancho: true, fps: 30 };
 const N = [ // tipo: J juego, P pregunta. ver: texto en pantalla. op: opciones (ok: cual). accion: segundos de juego antes de preguntar. piensa: segundos limpios
-  { n: 1, m: 0, ver: 'Memoriza los seis objetos', ver2: '¿Cuál desapareció?', accion: 5.2, res: 'LA ESPADA' },
-  { n: 2, m: 0, ver: '¿En qué país están las pirámides de Guiza?', op: ['MÉXICO', 'EGIPTO', 'PERÚ'], ok: 1, res: 'EGIPTO', dato: 'Más de 4.000 años en el mismo lugar' },
-  { n: 3, m: 0, ver: 'Encuentra la letra distinta', piensa: 7, res: 'LA C' },
-  { n: 4, m: 0, ver: '¿Cuántas patas tiene una araña?', op: ['6', '8', '10'], ok: 1, res: 'OCHO', dato: 'Con seis, es un insecto' },
-  { n: 5, m: 0, ver: 'No pierdas el rubí', ver2: '¿Dónde quedó?', accion: 11.4, res: 'LA 4' },
-  { n: 6, m: 1, ver: '¿Cuál es el océano más grande del mundo?', op: ['ATLÁNTICO', 'ÍNDICO', 'PACÍFICO'], ok: 2, res: 'EL PACÍFICO', dato: 'Supera a todos los continentes juntos' },
-  { n: 7, m: 1, ver: 'Hay 3. Si entra, +1. Si sale, -1', ver2: '¿Cuántos quedaron adentro?', accion: 11.2, res: 'CINCO' },
-  { n: 8, m: 1, ver: '¿Cuántos corazones tiene un pulpo?', op: ['1', '2', '3'], ok: 2, res: 'TRES', dato: 'Y su sangre es azul' },
-  { n: 9, m: 1, ver: '¿Qué cuerda llega al tesoro?', piensa: 7, res: 'LA 2' },
-  { n: 10, m: 1, ver: '¿Cuál es el pez más grande del mundo?', op: ['TIBURÓN BLANCO', 'BALLENA AZUL', 'TIBURÓN BALLENA'], ok: 2, res: 'TIBURÓN BALLENA', dato: 'La ballena azul es un mamífero' },
-  { n: 11, m: 2, ver: 'Mira en qué orden se encienden', ver2: '¿Cuál se encendió en 4.º lugar?', accion: 6.2, res: 'EL VERDE' },
-  { n: 12, m: 2, ver: '¿Cuál es el planeta más grande?', op: ['SATURNO', 'JÚPITER', 'NEPTUNO'], ok: 1, res: 'JÚPITER', dato: 'Adentro caben más de 1.000 Tierras' },
-  { n: 13, m: 2, ver: '¿Cuántas estrellas tendrá la siguiente?', op: ['13', '14', '15'], ok: 2, piensa: 7, res: 'QUINCE', dato: '1, 3, 6, 10... y 15' },
-  { n: 14, m: 2, ver: '¿Cuál es el planeta más caliente?', op: ['MERCURIO', 'VENUS', 'MARTE'], ok: 1, res: 'VENUS', dato: 'Cerca de 465 °C, de día y de noche' },
-  { n: 15, m: 2, ver: 'Sigue la esfera que se enciende', ver2: '¿Cuál era?', accion: 13.6, res: 'LA 5' },
-  { n: 16, m: 3, ver: '¿Cuál es la capital de Australia?', op: ['SÍDNEY', 'MELBOURNE', 'CANBERRA'], ok: 2, res: 'CANBERRA', dato: 'Está entre Sídney y Melbourne' },
-  { n: 17, m: 3, ver: '¿Cuántos triángulos hay en total?', op: ['8', '10', '12'], ok: 2, piensa: 10, res: 'DOCE', fin: 5.2 },
-  { n: 18, m: 3, ver: 'Tres cubos iguales: ¿cuál pesa más?', op: ['HIERRO', 'ORO', 'PLOMO'], ok: 1, res: 'EL ORO', dato: 'Pesa 1,7 veces lo que pesa el plomo' },
-  { n: 19, m: 3, ver: 'Memoriza dónde está cada uno', ver2: 'Dos cambiaron de lugar. ¿Cuáles?', accion: 7.4, piensa: 6, res: 'ESTOS DOS' },
-  { n: 20, m: 3, ver: '¿Qué objeto desapareció en el nivel 1?', piensa: 6, res: 'LA ESPADA', fin: 5 },
+  { n: 1, m: 0, tipo: 'memoria', ver: 'Memoriza los seis objetos', ver2: '¿Cuál desapareció?', accion: 5.2, res: 'LA ESPADA', fin: 3.2 },
+  { n: 2, m: 0, tipo: 'cultura', ver: '¿En qué país están las pirámides de Guiza?', op: ['MÉXICO', 'EGIPTO', 'PERÚ'], ok: 1, res: 'EGIPTO', dato: 'Más de 4.000 años en el mismo lugar', fin: 4.4 },
+  { n: 3, m: 0, tipo: 'atencion', ver: 'Encuentra la letra distinta', piensa: 7, res: 'LA C', fin: 2.9 },
+  { n: 4, m: 0, tipo: 'cultura', ver: '¿Cuántas patas tiene una araña?', op: ['6', '8', '10'], ok: 1, res: 'OCHO', dato: 'Con seis, es un insecto', fin: 4.6 },
+  { n: 5, m: 0, tipo: 'atencion', ver: 'No pierdas el rubí', ver2: '¿Dónde quedó?', accion: 11.4, res: 'LA 4', fin: 2.9 },
+  { n: 6, m: 1, tipo: 'cultura', ver: '¿Cuál es el océano más grande del mundo?', op: ['ATLÁNTICO', 'ÍNDICO', 'PACÍFICO'], ok: 2, res: 'EL PACÍFICO', dato: 'Supera a todos los continentes juntos' },
+  { n: 7, m: 1, tipo: 'atencion', ver: 'Hay 3 peces. ¿Cuántos quedarán?', ver2: '¿Cuántos quedaron adentro?', accion: 11.2, res: 'CINCO', fin: 5.4 },
+  { n: 8, m: 1, tipo: 'cultura', ver: '¿Cuántos corazones tiene un pulpo?', op: ['1', '2', '3'], ok: 2, res: 'TRES', dato: 'Y su sangre es azul', fin: 4.0 },
+  { n: 9, m: 1, tipo: 'atencion', ver: '¿Qué cuerda llega al tesoro?', piensa: 7, res: 'LA 2', fin: 3.3 },
+  { n: 10, m: 1, tipo: 'cultura', ver: '¿Cuál es el pez más grande del mundo?', op: ['TIBURÓN BLANCO', 'BALLENA AZUL', 'TIBURÓN BALLENA'], ok: 2, res: 'TIBURÓN BALLENA', dato: 'La ballena azul es un mamífero', fin: 5.2 },
+  { n: 11, m: 2, tipo: 'memoria', ver: 'Mira en qué orden se encienden', ver2: '¿Cuál se encendió en 4.º lugar?', accion: 6.2, res: 'EL VERDE', fin: 3.4 },
+  { n: 12, m: 2, tipo: 'cultura', ver: '¿Cuál es el planeta más grande?', op: ['SATURNO', 'JÚPITER', 'NEPTUNO'], ok: 1, res: 'JÚPITER', dato: 'Adentro caben más de 1.000 Tierras', fin: 5.0 },
+  { n: 13, m: 2, tipo: 'logica', ver: '¿Cuántas estrellas tendrá la siguiente?', op: ['13', '14', '15'], ok: 2, piensa: 7, res: 'QUINCE', fin: 4.4 },
+  { n: 14, m: 2, tipo: 'cultura', ver: '¿Cuál es el planeta más caliente?', op: ['MERCURIO', 'VENUS', 'MARTE'], ok: 1, res: 'VENUS', dato: 'Cerca de 465 °C, de día y de noche', fin: 5.2 },
+  { n: 15, m: 2, tipo: 'atencion', ver: 'Sigue la esfera que se enciende', ver2: '¿Cuál era?', accion: 13.6, res: 'LA 5', fin: 2.9 },
+  { n: 16, m: 3, tipo: 'cultura', ver: '¿Cuál es la capital de Australia?', op: ['SÍDNEY', 'MELBOURNE', 'CANBERRA'], ok: 2, res: 'CANBERRA', dato: 'Está entre Sídney y Melbourne', fin: 4.4 },
+  { n: 17, m: 3, tipo: 'logica', ver: '¿Cuántos triángulos hay en total?', op: ['8', '10', '12'], ok: 2, piensa: 10, res: 'DOCE', fin: 5.6 },
+  { n: 18, m: 3, tipo: 'cultura', ver: 'Tres cubos iguales: ¿cuál pesa más?', op: ['HIERRO', 'ORO', 'PLOMO'], ok: 1, res: 'EL ORO', dato: 'Pesa 1,7 veces lo que pesa el plomo', fin: 4.4 },
+  { n: 19, m: 3, tipo: 'memoria', ver: 'Memoriza dónde está cada uno', ver2: 'Dos cambiaron de lugar. ¿Cuáles?', accion: 7.4, piensa: 6, res: 'ESTOS DOS', fin: 3.8 },
+  { n: 20, m: 3, tipo: 'memoria', ver: '¿Qué objeto desapareció en el nivel 1?', piensa: 6, res: 'LA ESPADA', fin: 5.2 },
 ];
 export const VOZ = [], NIVELES = N, di = (id, t) => { VOZ.push([id, +t.toFixed(3)]); return t + L[id]; };
 // ---- comienzo
@@ -35,8 +35,8 @@ for (const l of N) {
   if (CT[l.n]) { l.pausa = [t, di(CT[l.n], t + .3) + .15]; CAMBIO.push(l.pausa[1] + .35); t = l.pausa[1] + .7; }   // descanso con la cuenta de puntos y paso al otro mundo
 }
 // ---- cierre
-G.comenta = t + .25; t = di('comenta', G.comenta); G.manda = t + .35; t = di('manda', G.manda); G.sigue = t + .35; t = di('sigue', G.sigue);
-export const DUR = +(t + 2.6).toFixed(2), nivel = n => N[n - 1];
+G.comenta = t + .25; t = di('comenta', G.comenta); G.nivel = t + .3; t = di('nivel', G.nivel); G.suscribe = t + .4; t = di('suscribe', G.suscribe); G.libre = t + .9;   // desde aqui, espacio para la pantalla final de YouTube
+export const DUR = +(t + 7.4).toFixed(2), nivel = n => N[n - 1];
 // ---- vistazos del comienzo: [desde, segundo del video que se muestra]. Nada que sople una respuesta
 export const VISTAZOS = [[0, nivel(5).ac[0] + 4.2], [2.45, nivel(10).voz + 1.1], [4.9, nivel(15).ac[0] + 5], [G.suma, nivel(17).voz + 1.6], [G.suma + 2.4, null]];
 // ---- azar con semilla
