@@ -81,3 +81,22 @@ Título recomendado: "¿Cuántos aciertas de 20? Test de memoria, atención y cu
 **Aclaración de la persona (miércoles 30):** el modelo que le gusta es el TÍTULO de "15 Acertijos que pueden mantenerte despierto toda la noche" (GENIAL, miniatura "¿Quién lleva más peso?"): miniatura con una pregunta jugable y título general con número y promesa exagerada. Propuesto con la miniatura de la C: "20 JUEGOS MENTALES que te dejarán pensando toda la noche". Falta su sí.
 
 **PAQUETE APROBADO (miércoles 30, 15:4x):** video versión 3 + miniatura de la C (`letras2`) + título "20 JUEGOS MENTALES que te dejarán pensando toda la noche". Descripción con capítulos: la de esta ficha. En reserva: falta que diga cuándo publicarlo.
+
+**Subida (pidió sábado 2 de enero, 13:00; pidió ver los textos antes, falta su sí):** solo YouTube, público, comentarios abiertos, categoría Juegos, etiqueta de IA, miniatura `letras2`.
+
+20 juegos mentales de memoria, atención, lógica y cultura general. Tienes unos segundos para pensar y ganas un punto por cada acierto. Fíjate en todo: el nivel 20 te va a sorprender.
+
+Dime la verdad: ¿cuántos puntos hiciste y qué nivel te ganó? Te leo en los comentarios.
+
+0:00 ¿Tu mente aguanta?
+0:14 Niveles 1 a 5: el museo
+1:41 Niveles 6 a 10: el fondo del mar
+3:06 Niveles 11 a 15: el observatorio
+4:42 Niveles 16 a 20: la cumbre
+6:10 ¿Cuántos puntos hiciste?
+
+Suscríbete: el próximo será más difícil.
+
+#juegosmentales #culturageneral #testdememoria
+
+**Etiquetas:** juegos mentales, juegos mentales para adultos, juegos mentales difíciles, test de memoria, test de atención, juegos de memoria, cultura general, preguntas de cultura general, test de cultura general, quiz de cultura general, acertijos con respuestas, encuentra la letra diferente, desafío mental, Nejo Shorts
