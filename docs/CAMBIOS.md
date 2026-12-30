@@ -11,7 +11,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | La bolita salta | 5 | Aprobada y programada |
 | Los pies que saben frenar | 2 | Aprobado, en reserva. Primero con el proceso nuevo: solo cambió la música |
 | ¿Qué vaso se llena primero? | 4 | Aprobado, en reserva. El juego gustó desde la 1; las otras fueron acabado, movimiento y tiempo para pensar, que ya son regla |
-| Video largo 1, 20 niveles | 3 | La 1 le gustó, pero pidió más acabado, un recurso visual por frase y cierre propio. La 2 mejoró, pero pidió subir otra vez el nivel de luz, fondos, detalles y animaciones. En curso la 3 |
+| Video largo 1, 20 niveles | 3 | La 1 le gustó, pero pidió más acabado, un recurso visual por frase y cierre propio. La 2 mejoró, pero pidió subir otra vez el nivel de luz, fondos, detalles y animaciones. La 3 se entregó el miércoles 30, falta su opinión |
 
 ## Cambios
 | Fecha | Video y versión | Qué dijo | Tipo | Causa de fondo | Qué se hace desde ahora |
