@@ -15,7 +15,7 @@ La meta es **monetizar**: juntar vistas en las redes y llevarlas a una **página
 - No promete resultados de salud ni inventa porcentajes ("solo el 5 % lo logra"): decir que en este juego se mejora con la práctica, no que cura, sube el coeficiente ni previene nada.
 
 ## Trato con la persona
-- Español, respuestas cortas, lenguaje neutro en género. Trabaja desde el teléfono y vive en Chile: todas las horas son de Chile (`TZ=America/Santiago date`).
+- **Siempre en español, también en los avances y aunque el video sea en inglés** (pedido repetido, miércoles 30); los textos en inglés se le entregan con su traducción. Respuestas cortas, lenguaje neutro en género. Trabaja desde el teléfono y vive en Chile: todas las horas son de Chile (`TZ=America/Santiago date`).
 - Formato de las respuestas (pedido de la persona): si hay más de un tema, cada uno con su encabezado grande (`##`) y una línea separadora entre temas, con pocas líneas cortas debajo. Lo que tiene que responder va siempre al final, bajo su propio encabezado. Si se alarga, recortar: con respuestas largas se pierde.
 - Avisar al terminar (pedido de la persona, domingo 27): cada vez que termine un trabajo pedido, mandar una notificación al teléfono con `PushNotification` y decir qué está listo y qué tiene que hacer. Al empezar algo largo, decir cuánto va a tardar.
 - Pasos pequeños con el nombre real de los botones. No vemos su pantalla: si algo no calza, pedir una captura.

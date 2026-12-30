@@ -1,0 +1,41 @@
+// LA SIMULACION. Todo lo que afirma el video sale de aqui. node juegos/fortuna/sim.mjs [vidas]  -> datos.json (los dos mundos) y resumen.json (repeticiones)
+// Dinero en dolares de hoy (sin inflacion). Reglas y fuentes en ficha.md. No tocar numeros para que "quede mejor": si cambian las reglas, cambia el guion.
+import fs from 'node:fs'; import path from 'node:path';
+export const N = 1000, Y = 50, INI = 10000, SOBRA = 10000;   // ganan 50.000, vivir cuesta 40.000: sobran 10.000 al ano
+export const GR = ['save', 'invest', 'build', 'spend'];       // 250 personas de cada uno, por orden de numero
+const rnd = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const nor = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+// MUNDO 1: solo monedas justas. Cada semana todos se emparejan al azar y juegan el 20 % de lo que tiene quien tiene menos.
+export function monedas(semilla) { const r = rnd(semilla), w = new Float64Array(N).fill(INI), o = [...w.keys()], A = [[...w]]; for (let y = 1; y <= Y; y++) { for (let s = 0; s < 52; s++) { for (let i = N - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } for (let i = 0; i < N; i += 2) { const a = o[i], b = o[i + 1], q = .2 * Math.min(w[a], w[b]) * (r() < .5 ? 1 : -1); w[a] += q; w[b] -= q; } } A.push([...w]); } return A; }
+// MUNDO 2: la misma plata, el mismo sueldo y los mismos golpes de suerte posibles; solo cambia que hacen con lo que sobra.
+export function vida(semilla) {
+  const m = rnd(semilla), R = Array.from({ length: Y }, () => Math.exp(.065 + .18 * nor(m)) - 1);   // la bolsa es UNA para todos: 6,5 % real compuesto, 18 % de vaiven
+  const w = new Float64Array(N).fill(INI), A = [[...w]], ev = { bolsa: R.map(x => +x.toFixed(3)), quiebras: Array(Y).fill(0), panico: [], bancarrota: [], golpes: Array(Y).fill(0) }, L = Array.from({ length: N }, (_, i) => ({ r: rnd(semilla * 7919 + i * 104729 + 1), fuera: 0, edad: 0, q: 0, pan: 0 }));
+  const Q = [];
+  for (let y = 0; y < Y; y++) { for (let i = 0; i < N; i++) { const g = Math.floor(i / 250), p = L[i], r = p.r, u = [r(), nor(r), r(), nor(r), r()]; let x = w[i];
+      if (x < 0) x = x * 1.15 + SOBRA;                                             // con deuda, todos pagan primero la deuda (15 % real)
+      else if (g === 0) x = x * 1.005 + SOBRA;                                     // guardar: rinde casi nada sobre la inflacion
+      else if (g === 1) { if (p.fuera) { p.fuera--; x = x * 1.005 + SOBRA; } else { x = x * (1 + R[y]) + SOBRA; if (R[y] < -.2 && u[4] < .25) { p.fuera = 5; p.pan++; ev.panico.push([y + 1, i]); } } }  // invertir: en una caida grande, 1 de 4 se asusta, vende y vuelve a los 5 anos
+      else if (g === 2) { p.edad++; if (u[2] < (p.edad <= 5 ? .13 : .07)) { x = SOBRA; p.edad = 0; p.q++; ev.quiebras[y]++; Q.push([y + 1, i]); } else x = x * Math.exp(.09 - .4 ** 2 / 2 + .4 * u[3]) + SOBRA; }   // negocio propio: la mitad cierra en 5 anos y se pierde lo puesto; crecimiento muy disparejo
+      // gastar: no queda nada nuevo
+      if (u[0] < .1) { x -= Math.min(100000, 6000 * Math.exp(.9 * u[1])); ev.golpes[y]++; }                  // golpe de la vida: 1 de cada 10 por ano, el mismo riesgo para todos
+      if (x < -100000) { x = 0; ev.bancarrota.push([y + 1, i]); }                          // bancarrota legal: sobre 100.000 de deuda, un juez la borra y se parte de cero
+      w[i] = x; } A.push([...w]); }
+  return { A, ev, Q, q: L.map(p => p.q), pan: L.map(p => p.pan) }; }
+export const orden = a => [...a.keys()].sort((x, y) => a[y] - a[x]); const med = a => { const s = [...a].sort((x, y) => x - y); return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2; };
+export const parte = (a, k) => { const p = a.map(x => Math.max(0, x)), t = p.reduce((s, x) => s + x, 0); return orden(p).slice(0, k).reduce((s, i) => s + p[i], 0) / t; };
+export const grupo = (a, g) => a.slice(g * 250, g * 250 + 250);
+if (process.argv[1] === import.meta.filename) {
+  const D = import.meta.dirname, T = +(process.argv[2] || 1000);
+  // La vida que se cuenta NO se elige por bonita: es la mas tipica de las T repeticiones (la mas cercana a la mediana en estas medidas). Con las monedas, igual.
+  const mide = v => { const a = v.A[Y]; return [0, 1, 2].map(g => Math.log(med(grupo(a, g)))).concat(Math.log(Math.max(...a)), grupo(a, 2).filter(x => x >= 1e6).length / 6, a.filter(x => x < 0).length / 10); }, mas = L => { const c = L[0].map((_, i) => med(L.map(q => q[i]))), e = c.map((_, i) => med(L.map(q => Math.abs(q[i] - c[i]))) + 1e-9), d = L.map(q => q.reduce((s, x, i) => s + ((x - c[i]) / e[i]) ** 2, 0)); return d.indexOf(Math.min(...d)); };
+  const S = 1001 + mas(Array.from({ length: T }, (_, s) => mide(vida(1001 + s)))), KM = Math.min(T, 300), ms = Array.from({ length: KM }, (_, s) => { const a = monedas(1 + s)[Y]; return [Math.max(...a) / 1e7, parte(a, 10), a.filter(x => x < 100).length, a.filter(x => x < INI).length]; }), SM = 1 + mas(ms), M = monedas(SM), V = vida(S); console.log('semillas', SM, S, 'monedas, medianas de', KM, [0, 1, 2, 3].map(i => +med(ms.map(q => q[i])).toFixed(3)));
+  const f = V.A[Y], O = orden(f), k = x => Math.round(x);
+  console.log('MONEDAS'); for (const y of [1, 5, 10, 20, 30, 40, 50]) { const a = M[y]; console.log(y, 'mayor', k(Math.max(...a)), '% del total', (100 * Math.max(...a) / 1e7).toFixed(1), 'top10', (100 * parte(a, 10)).toFixed(1), 'mediana', med(a).toFixed(2), 'con menos de 100:', a.filter(x => x < 100).length, 'menos de lo inicial', a.filter(x => x < INI).length, 'lider', orden(a)[0]); }
+  console.log('VIDA bolsa', V.ev.bolsa.map((x, i) => [i + 1, x]).filter(q => q[1] < -.15).join(' | ')); for (const y of [5, 10, 20, 30, 40, 50]) console.log(y, GR.map((g, i) => { const q = grupo(V.A[y], i); return `${g} med ${k(med(q))} max ${k(Math.max(...q))} deuda ${q.filter(x => x < 0).length} mill ${q.filter(x => x >= 1e6).length}`; }).join(' || '), 'lider', orden(V.A[y])[0]);
+  console.log('top 12', O.slice(0, 12).map(i => `${i}:${GR[Math.floor(i / 250)]} ${k(f[i])}`).join(', ')); console.log('top 1%', parte(f, 10).toFixed(3), 'mitad de abajo', (1 - parte(f, 500)).toFixed(4)); console.log('quiebras', V.ev.quiebras.reduce((a, b) => a + b), 'nunca quebraron', V.q.slice(500, 750).filter(x => !x).length, 'panico', [...new Set(V.ev.panico.map(q => q[0]))].map(y => y + ':' + V.ev.panico.filter(q => q[0] === y).length).join(' '), 'con panico med', k(med(grupo(f, 1).filter((_, i) => V.pan[250 + i]))), 'sin', k(med(grupo(f, 1).filter((_, i) => !V.pan[250 + i]))));
+  // MUNDO 3: las mismas personas y las mismas decisiones, otra suerte
+  const z = O[0], ze = { primera: 0, top10: 0, deuda: 0, menosQueAhorro: 0, mill: 0 }, ga = [0, 0, 0, 0], me = [[], [], [], []], mi = [0, 0, 0, 0], de = [0, 0, 0, 0], g10 = [0, 0, 0, 0], zv = [], PR = [], BA = [], tope = [], mm = []; for (let s = 0; s < T; s++) { const v = vida(1001 + s).A[Y], o = orden(v); ga[Math.floor(o[0] / 250)]++; o.slice(0, 10).forEach(i => g10[Math.floor(i / 250)]++); if (o[0] === z) { ze.primera++; PR.push(s); } if (o.slice(0, 10).includes(z)) ze.top10++; if (v[z] < 0) ze.deuda++; zv.push(k(v[z])); tope.push(v[o[0]]); GR.forEach((_, g) => { const q = grupo(v, g); me[g].push(med(q)); mi[g] += q.filter(x => x >= 1e6).length; de[g] += q.filter(x => x < 0).length; }); if (v[z] >= 1e6) ze.mill++; if (v[z] < med(grupo(v, 0))) { ze.menosQueAhorro++; BA.push(s); } const mx = [0, 1, 2, 3].map(g => me[g].at(-1)); mm.push(mx.indexOf(Math.max(...mx))); }
+  const R = { T, S, SM, z, gana: ga, top10: g10, mediana: me.map(q => k(med(q))), millonarios: mi.map(x => +(x / T / 250).toFixed(4)), deuda: de.map(x => +(x / T / 250).toFixed(4)), mejorTipico: [0, 1, 2, 3].map(g => mm.filter(x => x === g).length), topeMediana: k(med(tope)), z_: ze, zMediana: med(zv), peorInvertir: k(Math.min(...me[1])) }; console.log(JSON.stringify(R, null, 1)); fs.writeFileSync(path.join(D, 'resumen.json'), JSON.stringify({ ...R, zv, primeras: PR, bajo: BA }));
+  fs.writeFileSync(path.join(D, 'datos.json'), JSON.stringify({ monedas: M.map(a => a.map(x => +x.toFixed(x < 100 ? 2 : 0))), vida: V.A.map(a => a.map(k)), monedas2: monedas(400)[Y].map(k), ev: V.ev, quiebra: V.Q }));
+}
