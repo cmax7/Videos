@@ -17,7 +17,7 @@ Con la persona se habla siempre en español. El idioma del video es otra cosa: l
 | 4. Voz y sonido | Voz grabada una vez, canción por actos, efectos calzados | Se transcribe y dice lo escrito. Voz al menos 6 dB sobre el resto. La música cambia con cada acto y calla antes de los golpes |
 | 5. Mundo | El plano más importante, a tamaño completo, terminado | Nota de imagen de 9 o más en ESE plano antes de armar los demás |
 | 6. Armado | Todo el video en borrador, mirado en movimiento | Las dos revisiones de abajo, con sus arreglos hechos |
-| 7. Final | Grabación, miniatura, textos, capítulos | `revisar.sh` sin avisos y una última mirada al archivo final, no al borrador |
+| 7. Final | Grabación, miniatura, textos, capítulos | `revisar.sh` y `cortes.py` sin avisos y una última mirada al archivo final, no al borrador |
 
 ## Revisión con nota (etapas 5 y 6)
 Primero una **pasada propia**: un cuadro por frase, a tamaño completo, y tiras de movimiento en cada cambio. Después una **mirada ajena**: Gemini ve el borrador completo sin saber quién lo hizo y responde con minuto y segundo (`herramientas/critica.py`). Se anota en la ficha cada defecto y cómo se resolvió.
@@ -32,6 +32,7 @@ De 1 a 10, con un cuadro o un número como prueba. **Se entrega solo con 8 o má
 | Composición | Una sola cosa que mirar, con aire alrededor | Textos sobre textos, cosas cortadas, exceso de carteles |
 | Ritmo | Cada 20 a 40 s cambia algo grande | Un tramo se puede cortar y no se pierde nada |
 | Sonido | Se sabe qué pasa con los ojos cerrados | Música igual de principio a fin |
+| Cortes | `cortes.py` sin avisos y los dos cuadros de cada corte mirados: cambia el lugar, el tamaño o la persona | Un salto dentro del mismo plano, un cuadro suelto, un plano de menos de 0,6 s |
 | Honestidad | Dice sus reglas y sus límites | Una cifra que no está en los datos |
 
 **La prueba final:** ¿sé de algo que quedó simple y no lo arreglé? Si la respuesta es sí, no se entrega.
