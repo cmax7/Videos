@@ -2,6 +2,10 @@
 
 Escrito el martes 29 de diciembre de 2026 en la noche. Se trabaja en su propia sesión, aparte de la de los videos. Nada de esto está construido todavía.
 
+## OJO: ya existe una web (encontrada el miércoles 30)
+La hizo otra sesión el lunes 28 ("Comencemos a programar el sitio web..."). Vista previa privada de la persona, artefacto "Nejo Shorts". Tiene cinco retos jugables (bolita, cartas, autos, pingüino y volcán), reto diario, racha, medallas y niveles. Según esa sesión, pasó partidas automáticas y falta probarla en un teléfono real. El código no está en este repositorio: carpeta `nejo-shorts` de esa sesión, un zip entregado en ese chat y los archivos del artefacto. **No partir de cero:** lo nuevo, como los vasos de agua, se suma ahí. Falta la opinión de la persona.
+"Primer paso propuesto" y "nada construido", más abajo, quedaron superados por esto.
+
 ## Decisiones de la persona (miércoles 30 de diciembre)
 1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.
 2. **Después, la página propia con nuestros juegos, ANTES de publicar en un portal conocido:** quiere darle la bienvenida a la gente en su propio espacio. Reemplaza el orden de "La idea".
