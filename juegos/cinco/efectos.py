@@ -10,7 +10,7 @@ for a, b, pan, H, demo in T['brincos']:   # la bolita salta: resorte al despegar
     if not demo: put('fx', boing(400, .2), a, .3, float(np.clip(pan, -.7, .7))); put('fx', toque(430), b, .3); continue   # en el juego apenas se oye: no delata el momento
     put('fx', boing(300 + 90 * H, .34), a, .62, float(np.clip(pan, -.7, .7))); put('fx', sweep(b - a, 900, 5200), a, .22); put('fx', boing(420, .2), b, .45, float(np.clip(pan, -.7, .7))); put('fx', toque(380), b + .08, .5)
 for q in T['filas']: put('fx', sweep(q['b'] - q['a'], 200, 4200, True), q['a'], .42); put('fx', encaje(), q['b'] - .05, .95)
-for a, b in T['giros']: put('fx', sweep(b - a, 180, 1700), a, .8); put('fx', sweep((b - a) * .9, 700, 5200), a + .05, .28, -.4); put('fx', encaje(), b - .06, .55)
+for a, b in T['giros']: put('fx', sweep(1.7, 180, 1700), a, .62); put('fx', sweep(1.5, 700, 4200), a + .05, .22, -.4); put('fx', sweep(1.6, 1500, 240), b - 1.6, .4, .3); put('fx', encaje(), b - .06, .5)   # aire al partir y al frenar: el giro dura 5 s
 # apagon: la energia cae, zumbido electrico y chispas; al final vuelve la luz
 e0 = T['event']; t = tt(1.5); put('fx', np.tanh(2 * saw(1, np.cumsum(520 * np.exp(-t * 2.6) + 28) / SR * 1.0)) * np.exp(-t * 1.7), e0 + .02, .34)
 for d in (0, .07, .13, .24, .3): t = tt(.09); put('fx', filt(noise(len(t)), [1500, 9000], 'band') * np.exp(-t * 60), e0 + d, .9, float(rnd.uniform(-.5, .5)))

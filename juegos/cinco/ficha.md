@@ -15,9 +15,9 @@ Pedido (miércoles 30 de diciembre): la persona notó que la primera bolita func
 | 0 | | Vaso levantado, la bolita grande viaja a la vista | noche | "¿Tu concentración aguanta cinco niveles?" (reto pícaro). "No pierdas la bolita cuando los vasos se crucen" (cómplice) |
 | 5,6 | 1 | 6 vasos | noche | "¡Ya!" "¡Nivel uno!" |
 | 11,5 | 2 | 9 vasos | atardecer coral | "¡Nivel dos, llegan más!" |
-| 16,9 | 3 | la mesa gira | día turquesa | "¡Nivel tres, todo gira!" y, al final, "¿Todavía la tienes?" (al oído) |
-| 22,9 | 4 | sin luz | apagón de neón | "¡Nivel cuatro, a oscuras!" |
-| 29,5 | 5 | 12 vasos, giro y dos cortes de luz | magenta y oro (nuevo) | "¡Nivel cinco, todo junto!" |
+| 16,9 | 3 | la mesa da una vuelta entera MIENTRAS los vasos se cruzan | día turquesa | "¡Nivel tres, todo gira!" y, al final, "¿Todavía la tienes?" (al oído) |
+| 22,9 | 4 | sin luz: el brillo de los vasos se va y vuelve | apagón de neón | "¡Nivel cuatro, a oscuras!" |
+| 29,5 | 5 | 12 vasos, vuelta entera al otro lado con cruces y dos cortes de luz | magenta y oro (nuevo) | "¡Nivel cinco, todo junto!" |
 | 37 | | "¡Quietos!" "¿Dónde está? ¡Comenta tu número!" | | apuro |
 | 41,7 | | **Respuesta: 7** | noche | "¡Estaba en el siete!" (gol) |
 | 43 | | Comenta, Mándaselo y Sígueme; la bolita vuelve a su lugar y empalma | | "Comenta la verdad: ¿en qué nivel la perdiste?" "Mándaselo a un amigo, a ver quién llega más lejos" "¡Sígueme si te atreves con el nivel seis!" |
@@ -55,6 +55,7 @@ Mándaselo a un amigo, a ver quién llega más lejos.
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
 | 1 | miércoles 30 | Primera completa. Voz en dos peticiones (la segunda, más tranquila, para la explicación, "¿Todavía la tienes?" y "Mándaselo") |
+| 2 | miércoles 30 | Llegó al nivel 5 y notó que el giro no costaba nada: los vasos no se cruzaban mientras la mesa giraba (medido: el nivel 3 era más lento que el 2). Ahora gira con los vasos cruzándose, igual en el 5, y la elección de la mezcla exige que la bolita se mueva más en cada nivel. La respuesta sigue siendo 7 |
 
 ## Aprobaciones
 - [ ] Video
