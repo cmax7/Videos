@@ -1,468 +1,668 @@
 1
-00:00:00,150 --> 00:00:03,980
-These one thousand people are about to get exactly the same money.
+00:00:00,150 --> 00:00:02,625
+These one thousand people are about to get
 
 2
-00:00:04,230 --> 00:00:07,299
-In forty-six years, the owner of this house
+00:00:02,625 --> 00:00:03,980
+exactly the same money.
 
 3
-00:00:07,299 --> 00:00:09,870
-will be worth fifty million dollars.
+00:00:04,230 --> 00:00:08,102
+In forty-six years, this man will be worth
 
 4
-00:00:10,070 --> 00:00:12,440
-One year later, it will all be gone.
+00:00:08,102 --> 00:00:10,130
+fifty million dollars.
 
 5
-00:00:13,240 --> 00:00:16,878
-And this woman will lose everything five times by the age of
+00:00:10,330 --> 00:00:12,700
+One year later, it will all be gone.
 
 6
-00:00:16,878 --> 00:00:20,760
-thirty-five, and still finish richer than everyone else in town.
+00:00:13,500 --> 00:00:16,312
+And this woman will lose everything five times
 
 7
-00:00:21,110 --> 00:00:23,980
-I didn't write any of that. I wrote the rules, gave
+00:00:16,312 --> 00:00:17,902
+by the age of thirty-five,
 
 8
-00:00:23,980 --> 00:00:26,570
-everyone ten thousand dollars, and let it run.
+00:00:17,902 --> 00:00:21,020
+and still finish richer than everyone else in town.
 
 9
-00:00:26,870 --> 00:00:30,230
-So who ends up rich? The careful ones, the
+00:00:21,370 --> 00:00:22,906
+I didn't write any of that.
 
 10
-00:00:30,230 --> 00:00:33,030
-brave ones, or just the lucky ones?
+00:00:22,906 --> 00:00:25,465
+I wrote the rules, gave everyone ten thousand
 
 11
-00:00:34,530 --> 00:00:38,970
-Let's start with a town where nobody is careful, and nobody is brave.
+00:00:25,465 --> 00:00:26,830
+dollars, and let it run.
 
 12
-00:00:39,170 --> 00:00:43,105
-One thousand people, ten thousand dollars each. No
+00:00:27,130 --> 00:00:30,170
+So who ends up rich? The careful ones,
 
 13
-00:00:43,105 --> 00:00:47,120
-jobs, no talent, no bad decisions. Just coin flips.
+00:00:30,170 --> 00:00:33,290
+the brave ones, or just the lucky ones?
 
 14
-00:00:47,920 --> 00:00:51,759
-Every week, everyone meets a random neighbor and flips a fair coin.
+00:00:34,790 --> 00:00:37,336
+Let's start with a town where nobody is
 
 15
-00:00:51,759 --> 00:00:55,140
-The stake is twenty percent of whatever the poorer one has.
+00:00:37,336 --> 00:00:39,230
+careful, and nobody is brave.
 
 16
-00:00:55,390 --> 00:00:58,543
-Fifty-fifty, every single time. So after fifty
+00:00:39,430 --> 00:00:42,690
+One thousand people, ten thousand dollars
 
 17
-00:00:58,543 --> 00:01:01,080
-years, it should all even out. Right?
+00:00:42,690 --> 00:00:44,677
+each. No jobs, no talent,
 
 18
-00:01:01,580 --> 00:01:05,710
-Year one. Some houses grow, some shrink. Nothing strange yet.
+00:00:44,677 --> 00:00:47,380
+no bad decisions. Just coin flips.
 
 19
-00:01:08,010 --> 00:01:12,250
-Year five. The typical person is down to about seven hundred dollars.
+00:00:48,180 --> 00:00:50,721
+Every week, everyone meets a random neighbor
 
 20
-00:01:14,150 --> 00:01:18,860
-Year twenty. Seven out of ten have less than one hundred dollars left.
+00:00:50,721 --> 00:00:53,147
+and flips a fair coin. The stake is twenty
 
 21
-00:01:21,560 --> 00:01:23,860
-And at year fifty, look at the town.
+00:00:53,147 --> 00:00:55,400
+percent of whatever the poorer one has.
 
 22
-00:01:27,810 --> 00:01:31,741
-Ten people own more than half of everything. Eight hundred
+00:00:55,650 --> 00:00:57,775
+Fifty-fifty, every single time.
 
 23
-00:01:31,741 --> 00:01:35,130
-and sixty-five have less than one hundred dollars.
+00:00:57,775 --> 00:01:01,340
+So after fifty years, it should all even out. Right?
 
 24
-00:01:35,480 --> 00:01:39,380
-Nobody cheated. Nobody worked harder. It was a fair coin.
+00:01:01,840 --> 00:01:03,680
+Year one. Some people win,
 
 25
-00:01:39,830 --> 00:01:43,915
-Here's the trap. Win twenty percent, then lose twenty percent, and
+00:01:03,680 --> 00:01:06,370
+some people lose. Nothing strange yet.
 
 26
-00:01:43,915 --> 00:01:47,630
-you're not back where you started. You're down four percent.
+00:01:08,670 --> 00:01:11,538
+Year five. The typical person is down to about
 
 27
-00:01:48,030 --> 00:01:50,656
-It's called the yard sale model. And if I run it
+00:01:11,538 --> 00:01:12,910
+seven hundred dollars.
 
 28
-00:01:50,656 --> 00:01:53,010
-again, a different ten people own the town.
+00:01:14,810 --> 00:01:17,813
+Year twenty. Seven out of ten have less than
 
 29
-00:01:55,710 --> 00:01:58,698
-But real life isn't a coin flip. You get to
+00:01:17,813 --> 00:01:19,520
+one hundred dollars left.
 
 30
-00:01:58,698 --> 00:02:01,200
-choose. So let's give them a choice.
+00:01:22,220 --> 00:01:24,520
+And at year fifty, look at the town.
 
 31
-00:02:02,800 --> 00:02:06,180
-Same thousand people, all twenty years old. Same
+00:01:28,470 --> 00:01:31,480
+Ten people own more than half of everything.
 
 32
-00:02:06,180 --> 00:02:09,419
-ten thousand dollars, same salary, same bills.
+00:01:31,480 --> 00:01:34,422
+Eight hundred and sixty-five have less than
 
 33
-00:02:09,570 --> 00:02:12,956
-After paying for life, everyone has ten thousand dollars left
+00:01:34,422 --> 00:01:35,790
+one hundred dollars.
 
 34
-00:02:12,956 --> 00:02:16,010
-each year. The only difference is what they do with it.
+00:01:36,140 --> 00:01:38,717
+Nobody cheated. Nobody worked harder.
 
 35
-00:02:16,410 --> 00:02:19,327
-In blue, two hundred and fifty savers. Ruth
+00:01:38,717 --> 00:01:40,040
+It was a fair coin.
 
 36
-00:02:19,327 --> 00:02:22,110
-puts it in the bank and never touches it.
+00:01:40,490 --> 00:01:42,755
+Here's the trap. Win twenty percent,
 
 37
-00:02:22,410 --> 00:02:25,600
-In green, the investors. Owen buys the whole stock
+00:01:42,755 --> 00:01:44,327
+then lose twenty percent,
 
 38
-00:02:25,600 --> 00:02:28,280
-market every year, and goes back to sleep.
+00:01:44,327 --> 00:01:46,717
+and you're not back where you started.
 
 39
-00:02:28,580 --> 00:02:32,156
-In orange, the builders. Marcus and Nora put every dollar
+00:01:46,717 --> 00:01:48,290
+You're down four percent.
 
 40
-00:02:32,156 --> 00:02:35,732
-into their own business. In this town, like in real life,
+00:01:48,690 --> 00:01:50,461
+It's called the yard sale model.
 
 41
-00:02:35,732 --> 00:02:39,120
-only about one in three is still open after ten years.
+00:01:50,461 --> 00:01:52,951
+And if I run it again, a different ten people
 
 42
-00:02:39,420 --> 00:02:43,177
-And in pink, the spenders. Cole spends all of it, every
+00:01:52,951 --> 00:01:53,670
+own the town.
 
 43
-00:02:43,177 --> 00:02:46,320
-year. And honestly, he's having the best time.
+00:01:56,370 --> 00:01:58,594
+But real life isn't a coin flip.
 
 44
-00:02:46,670 --> 00:02:50,093
-One more rule. Life happens. Every year, one in ten people
+00:01:58,594 --> 00:02:01,860
+You get to choose. So let's give them a choice.
 
 45
-00:02:50,093 --> 00:02:53,280
-gets hit with a surprise bill. Same odds for everyone.
+00:02:03,460 --> 00:02:06,521
+Same thousand people, all twenty years old.
 
 46
-00:02:53,630 --> 00:02:57,014
-I ran this a thousand times, and what you are about to
+00:02:06,521 --> 00:02:08,372
+Same ten thousand dollars,
 
 47
-00:02:57,014 --> 00:03:00,210
-see is the most typical run, not the prettiest one.
+00:02:08,372 --> 00:02:10,080
+same salary, same bills.
 
 48
-00:03:00,560 --> 00:03:04,093
-So pick your color now. Blue, green, orange, or pink.
+00:02:10,230 --> 00:02:12,414
+After paying for life, everyone has ten
 
 49
-00:03:04,093 --> 00:03:07,360
-Put it in the comments, and no changing it later.
+00:02:12,414 --> 00:02:14,206
+thousand dollars left each year.
 
 50
-00:03:07,860 --> 00:03:10,320
-Ready? Fifty years. Go.
+00:02:14,206 --> 00:02:16,670
+The only difference is what they do with it.
 
 51
-00:03:13,620 --> 00:03:15,613
-Year two. Cole gets a bill for
+00:02:17,070 --> 00:02:19,649
+In blue, two hundred and fifty savers.
 
 52
-00:03:15,613 --> 00:03:18,470
-seventy-eight thousand dollars. He has ten.
+00:02:19,649 --> 00:02:22,770
+Ruth puts it in the bank and never touches it.
 
 53
-00:03:18,770 --> 00:03:21,780
-He pays ten thousand dollars a year on that debt. And
+00:02:23,070 --> 00:02:25,877
+In green, the investors. Owen buys the whole
 
 54
-00:03:21,780 --> 00:03:24,450
-every year, the interest eats almost all of it.
+00:02:25,877 --> 00:02:28,940
+stock market every year, and goes back to sleep.
 
 55
-00:03:26,450 --> 00:03:29,304
-Year ten. Green is pulling ahead. Nobody
+00:02:29,240 --> 00:02:32,034
+In orange, the builders. Marcus and Nora put
 
 56
-00:03:29,304 --> 00:03:31,660
-notices, because it looks boring.
+00:02:32,034 --> 00:02:34,383
+every dollar into their own business.
 
 57
-00:03:33,110 --> 00:03:37,250
-Everyone is looking at orange. The richest person in town is a builder.
+00:02:34,383 --> 00:02:36,415
+In this town, like in real life,
 
 58
-00:03:37,500 --> 00:03:40,178
-But look behind that tower. Marcus has
+00:02:36,415 --> 00:02:39,145
+only about one in three is still open after
 
 59
-00:03:40,178 --> 00:03:43,210
-already closed three businesses. Nora, two.
+00:02:39,145 --> 00:02:39,780
+ten years.
 
 60
-00:03:43,610 --> 00:03:47,889
-Year fifteen. Nora closes her fifth. She's thirty-five years old, and
+00:02:40,080 --> 00:02:41,874
+And in pink, the spenders.
 
 61
-00:03:47,889 --> 00:03:51,610
-she has ten thousand dollars. Exactly what she started with.
+00:02:41,874 --> 00:02:44,220
+Cole spends all of it, every year.
 
 62
-00:03:53,610 --> 00:03:57,544
-Year twenty. Two hundred and thirty-nine of the two hundred and
+00:02:44,220 --> 00:02:46,980
+And honestly, he's having the best time.
 
 63
-00:03:57,544 --> 00:04:01,230
-fifty investors are already millionaires. Not one saver is.
+00:02:47,330 --> 00:02:48,997
+One more rule. Life happens.
 
 64
-00:04:03,230 --> 00:04:07,633
-Year twenty-three. Cole's debt passes one hundred thousand dollars. A
+00:02:48,997 --> 00:02:51,677
+Every year, one in ten people gets hit with a
 
 65
-00:04:07,633 --> 00:04:11,910
-judge wipes it out, and at forty-three, he starts again, from zero.
+00:02:51,677 --> 00:02:53,940
+surprise bill. Same odds for everyone.
 
 66
-00:04:12,410 --> 00:04:15,178
-Year thirty. After all that work, Nora still has
+00:02:54,290 --> 00:02:56,062
+I ran this a thousand times,
 
 67
-00:04:15,178 --> 00:04:17,890
-less than a third of what Ruth has in the bank.
+00:02:56,062 --> 00:02:58,656
+and what you are about to see is the most
 
 68
-00:04:18,490 --> 00:04:21,350
-And then, something finally works.
+00:02:58,656 --> 00:03:00,870
+typical run, not the prettiest one.
 
 69
-00:04:23,450 --> 00:04:28,880
-Year thirty-eight, one million dollars. Year forty, almost five.
+00:03:01,220 --> 00:03:03,172
+So pick your color now. Blue,
 
 70
-00:04:31,380 --> 00:04:35,620
-And she's not even the star. That's Marcus. Five dead
+00:03:03,172 --> 00:03:05,664
+green, orange, or pink. Put it in the
 
 71
-00:04:35,620 --> 00:04:40,420
-companies, and the sixth one is worth fifty million dollars.
+00:03:05,664 --> 00:03:08,020
+comments, and no changing it later.
 
 72
-00:04:44,320 --> 00:04:48,840
-Year forty-seven. The stock market falls twenty-six percent.
+00:03:08,520 --> 00:03:10,980
+Ready? Fifty years. Go.
 
 73
-00:04:50,640 --> 00:04:54,571
-In green, fifty-four investors panic and sell at the bottom. That
+00:03:14,280 --> 00:03:17,203
+Year two. Cole gets a bill for seventy-eight
 
 74
-00:04:54,571 --> 00:04:58,563
-one decision will cost them more than half a million dollars each.
+00:03:17,203 --> 00:03:19,130
+thousand dollars. He has ten.
 
 75
-00:04:58,563 --> 00:05:01,830
-The ones who did nothing are back on top in two years.
+00:03:19,430 --> 00:03:21,897
+He pays ten thousand dollars a year on that
 
 76
-00:05:03,530 --> 00:05:06,530
-And that same year, for reasons that have nothing to
+00:03:21,897 --> 00:03:24,536
+debt. And every year, the interest eats almost
 
 77
-00:05:06,530 --> 00:05:09,070
-do with the market, Marcus's company closes.
+00:03:24,536 --> 00:03:25,110
+all of it.
 
 78
-00:05:10,620 --> 00:05:13,056
-Fifty million dollars, gone. He's
+00:03:27,110 --> 00:03:29,465
+Year ten. Green is pulling ahead.
 
 79
-00:05:13,056 --> 00:05:16,380
-sixty-seven, and he has ten thousand dollars.
+00:03:29,465 --> 00:03:32,320
+Nobody notices, because it looks boring.
 
 80
-00:05:19,280 --> 00:05:20,990
-Year fifty. Time's up.
+00:03:33,770 --> 00:03:35,544
+Everyone is looking at orange.
 
 81
-00:05:24,190 --> 00:05:27,091
-Pink, the spenders. The typical one has four
+00:03:35,544 --> 00:03:37,910
+The richest person in town is a builder.
 
 82
-00:05:27,091 --> 00:05:30,520
-thousand dollars, and fifty years of great memories.
+00:03:38,160 --> 00:03:40,662
+But look who is not at the party.
 
 83
-00:05:31,670 --> 00:05:34,926
-Blue, the savers. About five hundred and thirty
+00:03:40,662 --> 00:03:43,922
+Marcus has already closed three businesses.
 
 84
-00:05:34,926 --> 00:05:38,530
-thousand dollars. No disasters, and no millionaires.
+00:03:43,922 --> 00:03:44,680
+Nora, two.
 
 85
-00:05:39,680 --> 00:05:43,743
-Green, the investors. Three point six million. Two hundred and
+00:03:45,080 --> 00:03:47,348
+Year fifteen. Nora closes her fifth.
 
 86
-00:05:43,743 --> 00:05:47,480
-forty-nine out of two hundred and fifty are millionaires.
+00:03:47,348 --> 00:03:49,111
+She's thirty-five years old,
 
 87
-00:05:48,780 --> 00:05:52,457
-And orange, the builders. The typical one ends with seventy-seven
+00:03:49,111 --> 00:03:51,190
+and she has ten thousand dollars.
 
 88
-00:05:52,457 --> 00:05:56,530
-thousand dollars. Almost nine out of ten have less than a typical saver.
+00:03:51,190 --> 00:03:53,080
+Exactly what she started with.
 
 89
-00:05:57,930 --> 00:06:01,773
-But the three richest people in town are all orange. And
+00:03:55,080 --> 00:03:57,788
+Year twenty. Two hundred and thirty-nine of
 
 90
-00:06:01,773 --> 00:06:05,480
-number one, with twenty-four million dollars, is Nora.
+00:03:57,788 --> 00:04:00,244
+the two hundred and fifty investors are
 
 91
-00:06:08,480 --> 00:06:12,230
-So that's the answer, right? Be like Nora. Never give up.
+00:04:00,244 --> 00:04:02,700
+already millionaires. Not one saver is.
 
 92
-00:06:14,230 --> 00:06:17,516
-Let's check. Because I can do something real
+00:04:04,700 --> 00:04:07,356
+Year twenty-three. Cole's debt passes one
 
 93
-00:06:17,516 --> 00:06:20,280
-life can't. I can run her life again.
+00:04:07,356 --> 00:04:08,975
+hundred thousand dollars.
 
 94
-00:06:22,180 --> 00:06:25,872
-Same Nora, same choices, same courage. Only
+00:04:08,975 --> 00:04:11,631
+A judge wipes it out, and at forty-three,
 
 95
-00:06:25,872 --> 00:06:29,050
-the luck changes. One thousand lives.
+00:04:11,631 --> 00:04:13,380
+he starts again, from zero.
 
 96
-00:06:29,350 --> 00:06:32,580
-Every house you see now is Nora, in a different life.
+00:04:13,880 --> 00:04:15,804
+Year thirty. After all that work,
 
 97
-00:06:36,480 --> 00:06:39,680
-In six of them, she's the richest person in town.
+00:04:15,804 --> 00:04:18,427
+Nora still has less than a third of what Ruth
 
 98
-00:06:41,380 --> 00:06:43,719
-In eight hundred and eighty-seven, she ends
+00:04:18,427 --> 00:04:19,360
+has in the bank.
 
 99
-00:06:43,719 --> 00:06:45,570
-up with less than a typical saver.
+00:04:19,960 --> 00:04:22,820
+And then, something finally works.
 
 100
-00:06:48,670 --> 00:06:51,375
-But we only ever meet the six. They write the
+00:04:24,920 --> 00:04:28,281
+Year thirty-eight, one million dollars.
 
 101
-00:06:51,375 --> 00:06:53,900
-books. The others never get the interview.
+00:04:28,281 --> 00:04:30,350
+Year forty, almost five.
 
 102
-00:06:55,500 --> 00:06:58,576
-That doesn't make the builders fools. In nine out of
+00:04:32,850 --> 00:04:35,110
+And she's not even the star.
 
 103
-00:06:58,576 --> 00:07:01,180
-ten towns, the richest person was a builder.
+00:04:35,110 --> 00:04:37,935
+That's Marcus. Five dead companies,
 
 104
-00:07:02,280 --> 00:07:05,099
-But in ninety-nine out of a hundred, the street
+00:04:37,935 --> 00:04:41,890
+and the sixth one is worth fifty million dollars.
 
 105
-00:07:05,099 --> 00:07:07,620
-where a typical person did best was green.
+00:04:45,790 --> 00:04:48,854
+Year forty-seven. The stock market falls
 
 106
-00:07:09,120 --> 00:07:11,977
-Your choice decides what usually happens to you. Luck
+00:04:48,854 --> 00:04:50,310
+twenty-six percent.
 
 107
-00:07:11,977 --> 00:07:14,620
-decides who ends up on the cover of the magazine.
+00:04:52,110 --> 00:04:54,862
+In green, fifty-four investors panic and sell
 
 108
-00:07:16,620 --> 00:07:18,890
-And this town was a kind one. Everybody here
+00:04:54,862 --> 00:04:57,430
+at the bottom. That one decision will cost
 
 109
-00:07:18,890 --> 00:07:20,800
-really did start with the same money.
+00:04:57,430 --> 00:05:00,059
+them more than half a million dollars each.
 
 110
-00:07:21,800 --> 00:07:25,897
-In the United States, the richest one percent hold about thirty-one
+00:05:00,059 --> 00:05:02,689
+The ones who did nothing are back on top in
 
 111
-00:07:25,897 --> 00:07:30,300
-percent of all the wealth. The entire bottom half shares two and a half.
+00:05:02,689 --> 00:05:03,300
+two years.
 
 112
-00:07:32,500 --> 00:07:35,018
-So, which color did you pick? Tell me in the
+00:05:05,000 --> 00:05:07,391
+And that same year, for reasons that have
 
 113
-00:07:35,018 --> 00:07:37,250
-comments. And be honest if it was pink.
+00:05:07,391 --> 00:05:09,140
+nothing to do with the market,
 
 114
-00:07:37,650 --> 00:07:39,759
-Subscribe if you want to see the next town:
+00:05:09,140 --> 00:05:10,540
+Marcus's company closes.
 
 115
-00:07:39,759 --> 00:07:41,770
-the one where some of them are born rich.
+00:05:12,090 --> 00:05:14,158
+Fifty million dollars, gone.
 
 116
-00:07:42,270 --> 00:07:44,454
-Because these one thousand people all
+00:05:14,158 --> 00:05:17,850
+He's sixty-seven, and he has ten thousand dollars.
 
 117
-00:07:44,454 --> 00:07:46,580
-started with exactly the same money.
+00:05:20,750 --> 00:05:22,460
+Year fifty. Time's up.
+
+118
+00:05:25,660 --> 00:05:28,592
+Pink, the spenders. The typical one has four
+
+119
+00:05:28,592 --> 00:05:31,390
+thousand dollars, and fifty years of great
+
+120
+00:05:31,390 --> 00:05:31,990
+memories.
+
+121
+00:05:33,140 --> 00:05:35,940
+Blue, the savers. About five hundred and
+
+122
+00:05:35,940 --> 00:05:38,600
+thirty thousand dollars. No disasters,
+
+123
+00:05:38,600 --> 00:05:40,000
+and no millionaires.
+
+124
+00:05:41,150 --> 00:05:44,191
+Green, the investors. Three point six million.
+
+125
+00:05:44,191 --> 00:05:47,165
+Two hundred and forty-nine out of two hundred
+
+126
+00:05:47,165 --> 00:05:48,950
+and fifty are millionaires.
+
+127
+00:05:50,250 --> 00:05:51,685
+And orange, the builders.
+
+128
+00:05:51,685 --> 00:05:53,924
+The typical one ends with seventy-seven
+
+129
+00:05:53,924 --> 00:05:56,507
+thousand dollars. Almost nine out of ten have
+
+130
+00:05:56,507 --> 00:05:58,000
+less than a typical saver.
+
+131
+00:05:59,400 --> 00:06:02,448
+But the three richest people in town are all
+
+132
+00:06:02,448 --> 00:06:05,218
+orange. And number one, with twenty-four
+
+133
+00:06:05,218 --> 00:06:06,950
+million dollars, is Nora.
+
+134
+00:06:09,950 --> 00:06:11,825
+So that's the answer, right?
+
+135
+00:06:11,825 --> 00:06:13,700
+Be like Nora. Never give up.
+
+136
+00:06:15,700 --> 00:06:18,986
+Let's check. Because I can do something real
+
+137
+00:06:18,986 --> 00:06:21,750
+life can't. I can run her life again.
+
+138
+00:06:23,650 --> 00:06:26,913
+Same Nora, same choices, same courage.
+
+139
+00:06:26,913 --> 00:06:30,520
+Only the luck changes. One thousand lives.
+
+140
+00:06:30,820 --> 00:06:32,906
+Every person you see now is Nora,
+
+141
+00:06:32,906 --> 00:06:34,170
+in a different life.
+
+142
+00:06:38,070 --> 00:06:41,270
+In six of them, she's the richest person in town.
+
+143
+00:06:42,970 --> 00:06:44,820
+In eight hundred and eighty-seven,
+
+144
+00:06:44,820 --> 00:06:47,160
+she ends up with less than a typical saver.
+
+145
+00:06:50,260 --> 00:06:52,084
+But we only ever meet the six.
+
+146
+00:06:52,084 --> 00:06:54,882
+They write the books. The others never get the
+
+147
+00:06:54,882 --> 00:06:55,490
+interview.
+
+148
+00:06:57,090 --> 00:06:59,302
+That doesn't make the builders fools.
+
+149
+00:06:59,302 --> 00:07:00,797
+In nine out of ten towns,
+
+150
+00:07:00,797 --> 00:07:02,770
+the richest person was a builder.
+
+151
+00:07:03,870 --> 00:07:06,030
+But in ninety-nine out of a hundred,
+
+152
+00:07:06,030 --> 00:07:09,210
+the street where a typical person did best was green.
+
+153
+00:07:10,710 --> 00:07:13,052
+Your choice decides what usually happens to
+
+154
+00:07:13,052 --> 00:07:15,502
+you. Luck decides who ends up on the cover of
+
+155
+00:07:15,502 --> 00:07:16,210
+the magazine.
+
+156
+00:07:18,210 --> 00:07:19,707
+And this town was a kind one.
+
+157
+00:07:19,707 --> 00:07:22,390
+Everybody here really did start with the same money.
+
+158
+00:07:23,390 --> 00:07:26,162
+In the United States, the richest one percent
+
+159
+00:07:26,162 --> 00:07:28,626
+hold about thirty-one percent of all the
+
+160
+00:07:28,626 --> 00:07:31,890
+wealth. The entire bottom half shares two and a half.
+
+161
+00:07:34,090 --> 00:07:35,770
+So, which color did you pick?
+
+162
+00:07:35,770 --> 00:07:38,319
+Tell me in the comments. And be honest if it
+
+163
+00:07:38,319 --> 00:07:38,840
+was pink.
+
+164
+00:07:39,240 --> 00:07:41,349
+Subscribe if you want to see the next town:
+
+165
+00:07:41,349 --> 00:07:43,360
+the one where some of them are born rich.
+
+166
+00:07:43,860 --> 00:07:46,517
+Because these one thousand people all started
+
+167
+00:07:46,517 --> 00:07:48,170
+with exactly the same money.
 

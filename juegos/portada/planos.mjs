@@ -1,0 +1,11 @@
+// MINIATURA: Nora feliz con torres de oro, Marcus en la ruina, mil personas detras.
+import * as O from '../fortuna/objetos.mjs'; import { rnd } from '../fortuna/estudio.mjs'; const AZ = '#141a33';
+const Q = ['iris', 'leo', 'ana', 'hugo', 'ruth', 'owen', 'zoe', 'cole', 'iris', 'leo', 'ana', 'hugo', 'ruth', 'owen', 'zoe', 'cole'], fe = q => /ana|ruth|zoe|iris/.test(q);
+const f = E => { E.lugar('kloofendal_48d_partly_cloudy_puresky', { yaw: 214, radio: 300, des: 0, lod: 0, suelo: 0, amb: .66, tinte: [1.1, 1.18, 1.26] }); E.luz({ key: [36, 44, '#ffedd0', 3.3, 26, .5], a: [0, 1, 0] }); E.sitio('campo');
+  E.muneco('nora', { c: 'f_cheer_01', t: 1.55, p: [-.78, .55], r: 12, g: { risa: 1, abre: 1 }, mira: [0, 1.6, 4], pie: 1 }); E.muneco('marcus', { c: 'm_gestic_listen_sad_01', t: 2.2, p: [.98, .5], r: -14, g: { triste: 1, sorpresa: .3 }, mira: [-.6, 1.5, 2.4] });
+  E.gentio('p', { quien: Q.map((q, i) => [q, fe(q) ? 'f_idle_neutral_01' : 'm_idle_neutral_01', (rnd(i) - .5) * 40, 0, { risa: .8, abre: i % 2 ? .7 : 0 }]), n: 1000, t: 0, el: 14, amb: .62, sol: [36, 46, '#ffedd0', 2.2], fn: i => { const x = ((i % 40) - 19.5) * 1.5 + (rnd(i) - .5) * .5, z = -((i / 40) | 0) * 1.75 - 3.6; return { x, z, q: Math.floor(rnd(i + 77) * 16) }; } });
+  let k = 0; for (const [x, z, n] of [[-2.05, -.3, 30], [-1.62, -.5, 24], [-2.45, .1, 17], [-.28, -.5, 27], [.1, -.35, 13]]) E.varios('pp' + k++, O.monedita, n, (j, m) => { m.position.set(x + (rnd(j + n) - .5) * .015, j * .04, z); m.scale.setScalar(.4); m.rotation.y = j; });
+  E.varios('ca', O.monedita, 26, (i, m) => { m.position.set(-2.4 + rnd(i) * 2.6, 1.3 + rnd(i + 2) * 1.6, -.8 + rnd(i + 3) * 1.4); m.rotation.set(1.2 + rnd(i) * 1.5, i, rnd(i + 1) * 2); m.scale.setScalar(.2); });
+  E.cam({ p: [.1, 1.42, 3.85], m: [.1, 1.42, 0], fov: 35, ap: .35, foco: 3.3, mano: 0 }); E.gra({ ex: 1.16, sa: 1.14, vi: .12 }); };
+const T = (x, t, X, Y, z, c) => { x.font = `900 ${z}px Monse`; x.textAlign = 'center'; x.lineJoin = 'round'; x.strokeStyle = AZ; x.lineWidth = z * .28; x.strokeText(t, X, Y + z * .06); x.strokeText(t, X, Y); x.fillStyle = c; x.fillText(t, X, Y); };
+export const PLANOS = [{ a: 0, id: 'p', f }], enSeg = t => [{ f, x: x => { T(x, '$24 MILLION', 560, 1005, 150, '#ffd23f'); T(x, '$0', 1500, 1005, 190, '#ff5a50'); T(x, 'SAME START', 960, 190, 185, '#ffffff'); } }, t, 0];

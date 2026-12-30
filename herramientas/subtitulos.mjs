@@ -1,0 +1,4 @@
+// SUBTITULOS en ingles desde el guion y los tiempos reales. node herramientas/subtitulos.mjs fortuna   (en trozos de hasta 46 letras, cortando en pausas)
+import fs from 'fs'; import path from 'path'; const J = process.argv[2], d = path.resolve(import.meta.dirname, '..', 'juegos', J), { CUES } = await import(d + '/plan.mjs'), f = t => new Date(Math.round(t * 1000)).toISOString().slice(11, 23).replace('.', ','); let n = 0, o = '';
+for (const c of CUES) { const P = []; let q = ''; for (const w of c.di.split(' ')) { if ((q + ' ' + w).length > 46 || (/[,.?!]$/.test(q) && q.length > 24)) { P.push(q); q = w; } else q = q ? q + ' ' + w : w; } if (P.length && q.length < 9) P[P.length - 1] += ' ' + q; else P.push(q); const L = P.reduce((a, p) => a + p.length, 0); let t = c.a; for (const p of P) { const e = t + (c.v - c.a) * p.length / L; o += `${++n}\n${f(t)} --> ${f(e)}\n${p}\n\n`; t = e; } }
+fs.writeFileSync(d + '/subtitulos.en.srt', o); console.log(n, 'subtitulos');

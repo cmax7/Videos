@@ -3,9 +3,9 @@
 Pedido por la persona el miércoles 30 de diciembre de 2026: idea 1 de tres, **en inglés y para un canal nuevo**. Horizontal, 1920x1080, 30 cuadros por segundo, 8 minutos. Primer video hecho con el proceso `video-largo`.
 
 ## En una frase
-Mil personas parten con los mismos 10.000 dólares; 50 años después se ve en el tamaño de sus casas quién es rico, y al repetir la vida de la ganadora mil veces se descubre cuánto fue suerte.
+Mil personas parten con los mismos 10.000 dólares; 50 años después se ve quién es rico, y al repetir la vida de la ganadora mil veces se descubre cuánto fue suerte.
 
-**Qué nos distingue** de los referentes (Simulated, dibujo de píxeles desde arriba; Zippi, tres tiendas en 3D): la casa ES el dato (su altura es la plata), hay cuatro barrios que se comparan de un vistazo, y el giro final, mil vidas de la misma persona.
+**Qué nos distingue** de los referentes (Simulated, dibujo de píxeles desde arriba; Zippi, tres tiendas en 3D): cinco personajes con rostro que se siguen durante 50 años, cuatro grupos con su color, y el giro final, mil vidas de la misma persona.
 
 ## Las reglas de la simulación (`sim.mjs`)
 | Regla | Valor | De dónde sale |
@@ -23,8 +23,10 @@ Mil personas parten con los mismos 10.000 dólares; 50 años después se ve en e
 **Datos reales al final:** el 1 % más rico de Estados Unidos tiene cerca de 31 % de la riqueza y la mitad de abajo 2,5 % (Reserva Federal, 2025, series WFRBST01134 y WFRBSB50215).
 **Límites que hay que reconocer:** quien construye cobra el mismo sueldo que los demás, nadie cambia de estrategia y no hay impuestos. Es un modelo, no un consejo; se dice en pantalla y en la descripción.
 
-## Cómo está hecho
-`texto.mjs` (frase, emoción e imagen) → `voz_largo.py` → `plan.mjs` (tiempos desde la voz) → `mundo.mjs` (qué pasa), `camara.mjs`, `letras.mjs` (textos), `utileria.mjs` (objetos), `vida.mjs` (gente y autos), `pueblo.mjs` (casas y paisaje), `luz.mjs` (horas del día), `acabado.mjs`. El sonido completo sale de `audio.py`.
+## Cómo está hecho (versión 2, estilo aprobado por la persona)
+`texto.mjs` (frase, emoción e imagen) → `voz_largo.py` → `plan.mjs` (tiempos desde la voz) → `planos.mjs` (92 escenas: quién actúa, dónde, cámara y textos) → `estudio.mjs` (luz, lente, gentío de mil), `muneco.mjs` (personajes), `sitios.mjs` (20 lugares), `objetos.mjs`, `letras.mjs`. El sonido completo sale de `audio.py`.
+**Personajes:** Ruth azul, Owen verde, Nora y Marcus naranja, Cole rosado; todos envejecen. Los movimientos son de actores reales (biblioteca Rocketbox de Microsoft, licencia MIT). Cielos y texturas de Poly Haven (CC0).
+**Recursos:** no están en git; se bajan y convierten con `recursos_bajar/`.
 
 ## Textos para YouTube (propuestos)
 **Título:** I Gave 1,000 People the Same Money. 50 Years Later...
@@ -37,11 +39,11 @@ Which color did you pick: blue, green, orange or pink? Be honest in the comments
 
 0:00 Same money for everyone
 0:34 Round one: only luck
-1:55 Round two: real life
-3:07 Fifty years
-5:19 Who got rich?
-6:14 Round three: 1,000 lives
-7:16 The real world
+1:56 Round two: real life
+3:08 Fifty years
+5:20 Who got rich?
+6:15 Round three: 1,000 lives
+7:18 The real world
 *(Un pueblo. 1.000 personas. Exactamente 10.000 dólares cada una. Después dejé pasar 50 años, 1.000 veces. ¿Qué color elegiste? Dilo con honestidad en los comentarios.)*
 
 This is a simplified computer model, not financial advice. Everyone earns $50,000 and spends $40,000 a year in today's dollars. The run shown is the most typical of 1,000.
@@ -52,8 +54,3 @@ Animation, simulation and music made with code. Narration made with AI.
 
 **Etiqueta de contenido con IA:** sí. **Público:** no es para niños.
 
-## Revisión del video final (versión 1, miércoles 30)
-Formato, peso y volumen correctos (−14,2 LUFS, pico −1,5 dBFS); sin cuadros negros ni congelados; `check.mjs` recalcula las cifras. Visto un cuadro cada 5 s y tiras de movimiento de lo corregido (a6, b4 a b7, c5, d6, f2 y f3): bien.
-**Mirada ajena (Gemini, por cuartos):** claridad 10 / 9 / 9 / 8; acabado 9 / 8 / 7 / 8,5; vida 8 / 7 / 8 / 7,5; textos 10 / 8 / 8 / 8; ritmo 9 / 8 / 9 / 8; voz 9 / 9 / 10 / 9; sonido 9 / 8 / 9 / 8.
-**Bajo 8, sin cambiar:** los edificios crecen de golpe y no por pisos; las personas casi no reaccionan cuando pierden (0:14 y 3:43); la vista general de 5:24 se ve algo plana; las barras de los 100 cuadros (6:56) son chicas. Es lo primero para una versión 2.
-**Sin comprobar:** nadie ha escuchado el audio; solo se midió y se transcribió.

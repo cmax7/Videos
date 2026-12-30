@@ -1,0 +1,1 @@
+export const VIDEO = { id: 'portada', ancho: true, fps: 30 }, answer = 'portada', DUR = 1, CUES = [], C = {}; export function plan() { return { dur: 1, duration: 1, answer, cues: [], voces: [], prefijo: 'fortuna' }; }
