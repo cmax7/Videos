@@ -36,7 +36,12 @@ One town. 1,000 people. Exactly $10,000 each. Then I let 50 years go by, 1,000 t
 Which color did you pick: blue, green, orange or pink? Be honest in the comments.
 
 0:00 Same money for everyone
-CAPITULOS
+0:34 Round one: only luck
+1:55 Round two: real life
+3:07 Fifty years
+5:19 Who got rich?
+6:14 Round three: 1,000 lives
+7:16 The real world
 *(Un pueblo. 1.000 personas. Exactamente 10.000 dólares cada una. Después dejé pasar 50 años, 1.000 veces. ¿Qué color elegiste? Dilo con honestidad en los comentarios.)*
 
 This is a simplified computer model, not financial advice. Everyone earns $50,000 and spends $40,000 a year in today's dollars. The run shown is the most typical of 1,000.

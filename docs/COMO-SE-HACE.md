@@ -83,3 +83,15 @@ Modelo: `juegos/largo1`. `VIDEO = { id, ancho: true, fps: 30 }` activa el format
 2. Cuadros sueltos: `ESCALA=.5 node motor/boceto.mjs largo1 50 119`. Borrador: `FPS=15 ESCALA=.33333334 node motor/boceto.mjs largo1` (15 minutos; necesita `out/largo1.wav`).
 3. `node juegos/largo1/check.mjs`, `bash herramientas/final.sh largo1` (cerca de 1 h 20 min por cada 6 minutos de video) y `herramientas/miniatura-largo.mjs`.
 **Mientras se graba el final no tocar ningún `.mjs` de `juegos/largo1` ni de `motor/`:** si se corta, cambiaría la huella y partiría de cero.
+
+### Largos del canal de dinero (en inglés, simulaciones)
+Orden: `/video-largo`. Modelo: `juegos/fortuna`. Primero la simulación (`sim.mjs`), después el guion (`texto.mjs`: frase, emoción e imagen) y todo lo demás sale de ahí.
+
+    pip install mido scipy numpy pillow sherpa-onnx; pip install --no-deps num2words      # una vez por sesión
+    python3 herramientas/voz_largo.py fortuna        # voz en 5 peticiones a la vez; escribe voz.mjs
+    python3 herramientas/voz_verifica.py fortuna     # transcriptor local: que diga lo escrito
+    node juegos/fortuna/check.mjs                    # cada cifra, recalculada desde los datos
+    FPS=10 ESCALA=.33333334 node motor/boceto.mjs fortuna     # borrador (16 minutos; necesita out/fortuna.wav)
+    python3 herramientas/critica.py out/fortuna-muestra.mp4   # mirada ajena
+    bash herramientas/final-largo.sh fortuna         # final completo
+El 3D se calcula a 1600x900 con nitidez y los textos a 1920x1080: comparado cuadro a cuadro no se distingue y tarda la mitad.
