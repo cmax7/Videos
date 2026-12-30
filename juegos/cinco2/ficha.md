@@ -42,6 +42,7 @@ Mándaselo a un amigo, a ver quién llega más lejos.
 | 1 | miércoles 30 | Copia con el comienzo de la primera bolita. Se grabaron solo los primeros 9,6 s; el resto se reutilizó |
 
 ## Aprobaciones
-- [ ] Video
+- [x] Video (miércoles 30: "quedó buena, vamos a publicar la copia")
+- [x] Plan: si a los 3 días no rinde, se publica la primera (`cinco` v2)
 - [ ] Textos
 - [ ] Fecha y redes
