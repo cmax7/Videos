@@ -1,6 +1,7 @@
 // VIDEOS LARGOS: horizontal (1920x1080), varios mundos en un solo archivo, cambio de mundo con barrido y textos para quien juega.
 // Cada mundo se construye recien cuando hace falta: asi cada trozo de la grabacion carga solo lo suyo. Todo depende solo del segundo `t`.
 import * as THREE from 'three'; import { acabado } from './acabado.mjs'; import { hud, h, txt, cl, sm, back, logo, llamado } from './hud.mjs';
+const LIMPIO = new URLSearchParams(location.search).has('limpio');   // sin textos: para la miniatura
 export const W = 1920, H = 1080, ES = +(new URLSearchParams(location.search).get('e') || 1), az = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 export const lienzo = () => { const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }), w = Math.round(W * ES), q = Math.round(H * ES); gl.setSize(w, q); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.toneMapping = THREE.NeutralToneMapping; return { gl, w, q }; };
 export function mundo(E, { fov = 34, cerca = .3, lejos = 300, fondo, niebla } = {}) { const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, W / H, cerca, lejos); if (fondo) sc.background = new THREE.Color(fondo); if (niebla) sc.fog = new THREE.Fog(...niebla); sc.add(cam); return { sc, cam, pinta: acabado(E.gl, sc, cam, E.w, E.q, 'true') }; }
@@ -30,7 +31,7 @@ export function publica(E, Q, hacer, COLOR) { // hacer: funciones que construyen
       if (l.pausa) { const [a, c] = l.pausa; texto([['Van ' + l.n + ': ', '#ffd27a'], ['¿cuántas llevas?']], 960, 128, 88, '#fff', t, a + .1, c + .2, { w: 1200 }); } }
     w.encima?.(h, s, t);
     if (t >= G.comenta - .1) { sombra(vis(t, G.comenta - .1, 1e9)); texto('¿Cuántos puntos hiciste?', 960, 110, 88, '#fff', t, G.comenta, G.manda); texto('Mándaselo a quien cree saberlo todo', 960, 110, 80, '#fff', t, G.manda, G.sigue); texto('¿Te atreves con uno más difícil?', 960, 110, 84, '#fff', t, G.sigue, 1e9); const d = (q, a, b, k, s2) => { const v = vis(t, a, b, .1); if (v > 0) { h.save(); h.translate(420, -245); llamado(q, (t - a) * k, v, s2); h.restore(); } }; d('escribir', G.comenta + .7, G.manda, 1.25, '¡Hice 15 de 20!'); d('compartir', G.manda + .1, G.sigue, 1.2, 'todo'); d('seguir', G.sigue + .1, 1e9, 1.1); }
-    x.drawImage(E.gl.domElement, 0, 0); x.drawImage(hud, 0, 0, E.w, E.q);
+    x.drawImage(E.gl.domElement, 0, 0); if (!LIMPIO) x.drawImage(hud, 0, 0, E.w, E.q);
   }
   window.shot = (t, q = .95) => { frame(t); return o.toDataURL('image/jpeg', q).split(',')[1]; }; window.answers = ['largo-01']; window.ready = true;
 }
