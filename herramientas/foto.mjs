@@ -1,0 +1,8 @@
+// Fotos limpias de un video largo con camara propia, para miniaturas.  node herramientas/foto.mjs <juego> <archivo.json>
+// json: [{ "sale": "pulpo", "t": 145, "p": [x,y,z], "a": [x,y,z], "fov": 30, "antes": "codigo opcional (w, THREE)" }]  ->  out/foto-<sale>.jpg (2560x1440)
+import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const { chromium } = createRequire(import.meta.url)('playwright'), R = path.resolve(import.meta.dirname, '..'), [J, F] = process.argv.slice(2), ty = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
+const s = http.createServer((q, r) => { const f = path.join(R, q.url.split('?')[0]); if (!f.startsWith(R) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': ty[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); await new Promise(r => s.listen(0, '127.0.0.1', r));
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(`http://127.0.0.1:${s.address().port}/motor/pagina.html?j=${J}&f=h&e=${process.env.ESCALA || 1.33333334}`); await p.waitForFunction('window.ready', null, { timeout: 90000 });
+for (const { sale, t, ...o } of JSON.parse(fs.readFileSync(F))) { fs.writeFileSync(path.join(R, 'out', `foto-${sale}.jpg`), Buffer.from(await p.evaluate(([t, o]) => window.foto(t, o), [t, o]), 'base64')); console.log(sale); }
+await b.close(); s.close(); process.exit(0);

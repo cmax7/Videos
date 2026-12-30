@@ -1,0 +1,50 @@
+[
+ {
+  "sale": "pulpo",
+  "t": 146.2,
+  "p": [
+   46.9,
+   2.55,
+   6.1
+  ],
+  "a": [
+   46.55,
+   2.42,
+   -0.6
+  ],
+  "fov": 35,
+  "antes": "w.par.forEach((p,i)=>{ p.parent.rotation.y=(i?1:-1)*-.10; p.parent.rotation.x=-.04; }); const L=new THREE.PointLight('#fff0e0',15,16,1.6); L.position.set(46.2,4.6,5.2); w.sc.add(L);"
+ },
+ {
+  "sale": "cubos",
+  "t": 322,
+  "p": [
+   48,
+   3.15,
+   6.6
+  ],
+  "a": [
+   48,
+   3.42,
+   -0.3
+  ],
+  "fov": 32,
+  "antes": "w.cub[0].g.visible=false; [[1,-1.38,.30],[2,1.38,-.30]].forEach(([i,x,r])=>{ const {g,q}=w.cub[i]; g.position.x=x; q.rotation.y=r; q.scale.setScalar(1.16); q.position.y=1.0; }); w.sc.traverse(o=>{ if(o.isPoints) o.visible=false; if(o.isInstancedMesh&&o.count===220) o.visible=false; }); const L=new THREE.PointLight('#fff1d6',34,18,1.5); L.position.set(45.4,4.4,6.4); w.sc.add(L); w.cub[1].q.children.forEach(m=>{ if(m.material&&m.material.metalness===1){ m.material.emissive=new THREE.Color('#ff9c10'); m.material.emissiveIntensity=.16; } });"
+ },
+ {
+  "sale": "letras",
+  "t": 50.6,
+  "p": [
+   44,
+   2.75,
+   7.6
+  ],
+  "a": [
+   44,
+   3.02,
+   -1.2
+  ],
+  "fov": 33,
+  "antes": "const L=w.letras,c=L.find(q=>q.c),d=L.find(q=>q.i===3&&q.j===1),a=c.q.position.clone(); c.q.position.copy(d.q.position); d.q.position.copy(a); L.forEach(q=>{q.m.emissive.set('#ffae20'); q.m.emissiveIntensity=.35;});"
+ }
+]

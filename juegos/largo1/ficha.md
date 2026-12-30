@@ -65,3 +65,7 @@ Pedido: "Sé que podemos hacerlo mejor. Rehazlo con un mejor nivel en todo lo an
 - **Detalle:** columnas con estrías y capitel, telón con flecos, placas talladas con marco, gemas que refractan, pulpo con brazos continuos y ventosas, tiburones y ballena con piel pintada, balanzas con aguja, cerezos con flores y tesoros rehechos.
 - **Animación:** la placa correcta gira y se vuelve de oro, la lupa agranda de verdad, el pulpo pestañea, golpe de luz en cada respuesta y olas con relieve entre mundos.
 - **Miniatura:** `node herramientas/miniatura-largo.mjs 75 174 199 368 20,88,50,50` (el cristal va apagado para no soplar la respuesta).
+
+## Empaque (miércoles 30, video APROBADO en su versión 3)
+La miniatura de los cuatro mundos se rechazó. Tres nuevas (`miniaturas/`): **A pulpo** (recomendada, "¿Cuántos corazones? 1, 2, 3", nivel 8), **B** "¿Cuál pesa más? Oro o plomo" (nivel 18) y **C** "¿Ves la C?" (nivel 3, con la C en otro lugar).
+Título recomendado: "¿Cuántos aciertas de 20? Test de memoria, atención y cultura general". Otros: "20 niveles para poner a prueba tu mente | Cultura general y juegos mentales", "¿Llegas al nivel 20? Preguntas y retos de memoria y atención".

@@ -81,7 +81,7 @@ Azul marino #12152B, crema #F6F3EC, coral #FF5B35, índigo #5468FF. Logo animado
 Modelo: `juegos/largo1`. `VIDEO = { id, ancho: true, fps: 30 }` activa el formato 1920x1080. Los tiempos salen del largo de cada frase; los niveles son una lista (`N` en `plan.mjs`) y cada mundo es un archivo con cinco estaciones.
 1. Lista de niveles, respuestas confirmadas en dos fuentes y voz en 4 peticiones (`grabar_voz.py`; `medir.py` escribe los largos).
 2. Cuadros sueltos: `ESCALA=.5 node motor/boceto.mjs largo1 50 119`. Borrador: `FPS=15 ESCALA=.33333334 node motor/boceto.mjs largo1` (15 minutos; necesita `out/largo1.wav`).
-3. `node juegos/largo1/check.mjs`, `bash herramientas/final.sh largo1` (cerca de 1 h 20 min por cada 6 minutos de video) y `herramientas/miniatura-largo.mjs`.
+3. `node juegos/largo1/check.mjs`, `bash herramientas/final.sh largo1` (cerca de 1 h 20 min por cada 6 minutos de video) y la miniatura (`docs/MINIATURAS.md`).
 **Lo que la persona pidió en la versión 1 y ya es norma en los largos** (miércoles 30):
 - **Tabla frase por frase** antes de armar: qué dice la voz, qué se ve y en qué instante. Los dibujos están en `motor/comun/recursos.mjs` (moneda +1, etiquetas con línea, flechas, termómetro, barras, lupa, ojos, casillas de puntos, foto de recuerdo, botón de suscripción) y se cuelgan de cada frase en `contexto.mjs`. Nunca mientras se piensa la respuesta ni dando pistas.
 - **Acabado por mundo:** fondo con profundidad de cámara (`foco` en `mundo()`), luz con una fuente clara y poca luz pareja, materiales con textura propia, tres distancias llenas y algo vivo al fondo. Piezas listas en `kit.mjs`: `sierra` (montañas), `enredadera`, `atmosfera` (planetas) y `parte` (no dibuja lo que queda fuera de cámara).
