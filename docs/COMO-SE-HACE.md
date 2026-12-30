@@ -19,6 +19,7 @@
 | Tipo | Molde | Ojo con |
 |---|---|---|
 | Seguir algo con la vista | `bolita` | Los tiempos salen de `fases`; el sonido, de `neon.py` y `efectos.py` |
+| Seguir algo, por niveles | `cinco` | La bolita sin saltos y 5 niveles, cada uno con su mundo. Cuadros: `JUEGO=cinco node motor/render.mjs still 5 12`. Grabó en 12 min |
 | Ritmo con los pies | `frena` (estilo del que mejor funcionó) o `karting3` | En `frena` los pasos son letras en `PARTES`, sobre la melodía de `cancion.py`; en `karting3` los escribe `cancion.py` |
 | Memoria | `mapache` (qué falta) o `templo` (camino) | Un poco más simple que el mapache versión 2 |
 | Cuenta mental | `expreso` | Falta el título en `plan.mjs`: agregarlo |
