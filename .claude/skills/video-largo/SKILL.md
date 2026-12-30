@@ -19,6 +19,16 @@ Con la persona se habla siempre en español. El idioma del video es otra cosa: l
 | 6. Armado | Todo el video en borrador, mirado en movimiento | Las dos revisiones de abajo, con sus arreglos hechos |
 | 7. Final | Grabación, miniatura, textos, capítulos | `revisar.sh` y `cortes.py` sin avisos y una última mirada al archivo final, no al borrador |
 
+## Una historia viva (regla de la persona, miércoles 30)
+El video se siente como una **historia viva, dinámica y dopamínica**, no como un concepto presentado por personajes quietos. Se decide en el guion, antes de dibujar, y vale para todas las escenas:
+1. **Alguien quiere algo y le pasa algo.** Cada idea se cuenta con lo que le ocurre a un personaje (intenta, gana, pierde, reacciona), no con alguien parado mientras la voz explica.
+2. **El escenario acompaña la explicación.** El lugar muestra lo que se dice: si se habla de deudas, se ve la casa con las cuentas; si se habla de quiebra, el juzgado. Si la frase pasa a otra idea, se cambia de habitación o de escenario. Si no hace falta, no se cambia por cambiar.
+3. **Algo nuevo cada pocos segundos:** una acción, una reacción, un objeto que cambia, un giro o un plano distinto. Los cambios grandes, cada 20 a 40 s.
+4. **Pregunta abierta siempre:** cada tramo deja una duda que el siguiente responde.
+5. **Recursos y momentos con eficiencia:** cada escena, efecto y segundo tiene un trabajo. Lo espectacular se guarda para los golpes de la historia; lo que no aporta se corta, y dos escenas que dicen lo mismo se vuelven una.
+
+En la ficha, cada frase lleva cuatro datos: **quién actúa, qué le pasa, dónde y qué cambia** respecto de la anterior. Una frase sin "qué le pasa" se reescribe.
+
 ## Revisión con nota (etapas 5 y 6)
 Primero una **pasada propia**: un cuadro por frase, a tamaño completo, y tiras de movimiento en cada cambio. Después una **mirada ajena**: Gemini ve el borrador completo sin saber quién lo hizo y responde con minuto y segundo (`herramientas/critica.py`). Se anota en la ficha cada defecto y cómo se resolvió.
 
@@ -31,6 +41,7 @@ De 1 a 10, con un cuadro o un número como prueba. **Se entrega solo con 8 o má
 | Vida | Siempre se mueve algo del mundo, no solo la cámara | Más de 4 s con la imagen casi quieta |
 | Composición | Una sola cosa que mirar, con aire alrededor | Textos sobre textos, cosas cortadas, exceso de carteles |
 | Color y lugar | El color de cada grupo y el lugar de cada persona se respetan en TODOS los planos: si la voz dice "los verdes", van de verde y fuera de la oficina de otro | Un vecino de otro color hace el papel de un grupo, un objeto actúa solo sin nadie que lo sostenga |
+| Historia viva | En cada frase alguien hace o sufre algo, en un lugar que muestra lo que se dice | Un personaje parado mientras la voz explica, un escenario que no tiene que ver con la frase |
 | Ritmo | Cada 20 a 40 s cambia algo grande | Un tramo se puede cortar y no se pierde nada |
 | Sonido | Se sabe qué pasa con los ojos cerrados | Música igual de principio a fin |
 | Cortes | `cortes.py` sin avisos y los dos cuadros de cada corte mirados: cambia el lugar, el tamaño o la persona | Un salto dentro del mismo plano, un cuadro suelto, un plano de menos de 0,6 s |
