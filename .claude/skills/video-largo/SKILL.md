@@ -30,6 +30,7 @@ De 1 a 10, con un cuadro o un número como prueba. **Se entrega solo con 8 o má
 | Materiales y luz | Se nota de qué está hecho cada objeto; la luz cuenta la hora | Superficies lisas de un solo color, sombras que faltan |
 | Vida | Siempre se mueve algo del mundo, no solo la cámara | Más de 4 s con la imagen casi quieta |
 | Composición | Una sola cosa que mirar, con aire alrededor | Textos sobre textos, cosas cortadas, exceso de carteles |
+| Color y lugar | El color de cada grupo y el lugar de cada persona se respetan en TODOS los planos: si la voz dice "los verdes", van de verde y fuera de la oficina de otro | Un vecino de otro color hace el papel de un grupo, un objeto actúa solo sin nadie que lo sostenga |
 | Ritmo | Cada 20 a 40 s cambia algo grande | Un tramo se puede cortar y no se pierde nada |
 | Sonido | Se sabe qué pasa con los ojos cerrados | Música igual de principio a fin |
 | Cortes | `cortes.py` sin avisos y los dos cuadros de cada corte mirados: cambia el lugar, el tamaño o la persona | Un salto dentro del mismo plano, un cuadro suelto, un plano de menos de 0,6 s |
