@@ -13,6 +13,12 @@ El código vive en `web/`. Partió de la web que otra sesión hizo el lunes 28 (
 - **Falta:** la opinión de la persona en su teléfono, los vasos de agua y dónde publicarla.
 - "Primer paso propuesto" y "nada construido", más abajo, quedaron superados.
 
+## Cómo se publica (preparado el 30 de diciembre, NO publicado)
+- Cloudflare, cuenta de la persona, plan gratis: los archivos no pagan por visita. Vercel gratis no sirve: prohíbe el uso comercial.
+- `node web/herramientas/armar.mjs <direccion>` deja en `out/web` lo que se sube. Servidor en `web/servidor/`: cuenta visitas y partidas sin guardar datos personales y compara el reto diario. Probado en local.
+- Los enlaces de cada video llevan `?v=nombre` (ejemplo `/?v=agua#mapache`): así se sabe qué video trae gente.
+- Falta el sí de la persona para publicar y la dirección que elija.
+
 ## Decisiones de la persona (miércoles 30 de diciembre)
 1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.
 2. **Después, la página propia con nuestros juegos, ANTES de publicar en un portal conocido:** quiere darle la bienvenida a la gente en su propio espacio. Reemplaza el orden de "La idea".

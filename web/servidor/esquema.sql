@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS cuenta (dia TEXT, juego TEXT, tipo TEXT, origen TEXT, nivel INTEGER, n INTEGER, bien INTEGER, PRIMARY KEY (dia, juego, tipo, origen, nivel));
+CREATE TABLE IF NOT EXISTS llegadas (dia TEXT, origen TEXT, n INTEGER, PRIMARY KEY (dia, origen));
+CREATE TABLE IF NOT EXISTS personas (dia TEXT, id TEXT, n INTEGER, PRIMARY KEY (dia, id));
+CREATE TABLE IF NOT EXISTS diario (dia TEXT, id TEXT, puntos INTEGER, PRIMARY KEY (dia, id));
+CREATE TABLE IF NOT EXISTS sal (dia TEXT PRIMARY KEY, valor TEXT);

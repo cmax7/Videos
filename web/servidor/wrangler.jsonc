@@ -1,0 +1,1 @@
+{ "name": "nejo", "main": "worker.js", "compatibility_date": "2026-12-01", "assets": { "directory": "../../out/web", "binding": "ASSETS", "not_found_handling": "404-page" }, "d1_databases": [{ "binding": "DB", "database_name": "nejo", "database_id": "local" }] }
