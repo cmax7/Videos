@@ -41,6 +41,6 @@ export function publica(E, Q, hacer, COLOR) { // hacer: funciones que construyen
     x.drawImage(E.gl.domElement, 0, 0); if (!LIMPIO) x.drawImage(hud, 0, 0, E.w, E.q);
   }
   // foto para miniaturas: mismo mundo, con camara propia. o: { p, a, fov, quita: opciones fuera, antes: codigo que recibe el mundo }
-  window.foto = (t, { p, a, fov = 34, quita = true, antes } = {}) => { const w = ver(cual(t)); w.cuadro(t); if (quita) w.sc.traverse(q => { if (q.userData.placa) q.visible = false; }); if (antes) new Function('w', 'THREE', antes)(w, THREE); if (p) { w.cam.position.set(...p); w.cam.fov = fov; w.cam.updateProjectionMatrix(); w.cam.lookAt(...a); } w.cam.updateMatrixWorld(); w.pinta(0); return E.gl.domElement.toDataURL('image/jpeg', .96).split(',')[1]; };
+  window.foto = async (t, { p, a, fov = 34, quita = true, antes } = {}) => { const w = ver(cual(t)); w.cuadro(t); if (quita) w.sc.traverse(q => { if (q.userData.placa) q.visible = false; }); if (antes) await new (Object.getPrototypeOf(async () => 0).constructor)('w', 'THREE', antes)(w, THREE); if (p) { w.cam.position.set(...p); w.cam.fov = fov; w.cam.updateProjectionMatrix(); w.cam.lookAt(...a); } w.cam.updateMatrixWorld(); w.pinta(0); return E.gl.domElement.toDataURL('image/jpeg', .96).split(',')[1]; };
   window.shot = (t, q = .95) => { frame(t); return o.toDataURL('image/jpeg', q).split(',')[1]; }; window.answers = ['largo-01']; window.ready = true;
 }

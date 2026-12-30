@@ -46,5 +46,53 @@
   ],
   "fov": 33,
   "antes": "const L=w.letras,c=L.find(q=>q.c),d=L.find(q=>q.i===3&&q.j===1),a=c.q.position.clone(); c.q.position.copy(d.q.position); d.q.position.copy(a); L.forEach(q=>{q.m.emissive.set('#ffae20'); q.m.emissiveIntensity=.35;});"
+ },
+ {
+  "sale": "mente",
+  "t": 212.6,
+  "p": [
+   12.0,
+   2.7,
+   8.4
+  ],
+  "a": [
+   12.0,
+   2.75,
+   0
+  ],
+  "fov": 32,
+  "antes": "const {cerebro,chispazos}=await import('/juegos/largo1/miniaturas/cerebro.mjs'); const g=cerebro({color:'#ff8fa0',brillo:.03}); g.position.set(13.75,2.72,1.2); g.scale.setScalar(1.62); g.rotation.set(.10,-.80,.03); w.sc.add(g); const h=new THREE.Group(); chispazos(h,11,'#8fd8ff',1.62); h.position.set(13.75,2.72,.6); w.sc.add(h); const L=new THREE.PointLight('#ffc890',13,14,1.5); L.position.set(15.8,5.0,4.2); w.sc.add(L); const K=new THREE.PointLight('#5fa4ff',18,14,1.5); K.position.set(10.9,1.9,3.4); w.sc.add(K); w.sc.children.forEach(o=>{ if(o.isGroup&&o!==g&&o!==h&&(Math.abs(o.position.x-8.6)<.5||Math.abs(o.position.x-15.4)<.5)&&o.position.z>-3) o.visible=false; }); w.sc.traverse(o=>{ if(o.isPoints) o.visible=false; });"
+ },
+ {
+  "sale": "niveles",
+  "t": 14.0,
+  "p": [
+   0,
+   2.65,
+   8.6
+  ],
+  "a": [
+   0,
+   2.72,
+   0
+  ],
+  "fov": 33,
+  "antes": "const {cerebro,chispazos}=await import('/juegos/largo1/miniaturas/cerebro.mjs'); const K=await import('/juegos/largo1/kit.mjs'); w.sc.children.forEach(o=>{ if(o.position&&Math.abs(o.position.z-.4)<.01&&Math.abs(o.position.x)<6) o.visible=false; if(o.isPoints) o.visible=false; }); const mp=K.marmol('#fbf6ec','#e5d8c4'),O=K.oro(); const D=[[-3.05,.72,.62,'#a7a0a8',0],[-.45,1.0,.98,'#ff8f9e',.02],[2.75,1.28,1.46,'#ff7a5a',.16]]; const F=[]; D.forEach(([x,al,s,c,b],i)=>{ K.pedestal(w.sc,x,.4,al,mp,O,.52+.20*i); const g=cerebro({color:c,brillo:b,luz:'#ff4a10'}); g.scale.setScalar(s); g.position.set(x,al+.80*s,.55); g.rotation.set(.10,-.75,.02); w.sc.add(g); if(i===2) for(const [dx,dz,hh] of [[-1.45,-.2,2.7],[-1.0,-.4,3.5],[-.45,-.6,4.0],[.15,-.7,4.2],[.75,-.6,4.0],[1.25,-.4,3.4],[1.6,-.2,2.6]]) F.push([x+dx,al+.15,.3+dz,hh]); }); const f=K.fuego(w.sc,F,{k:2.6,ancho:.52}); f(3.7); const L=new THREE.PointLight('#ff9a4a',20,10,1.5); L.position.set(3.4,4.6,3.4); w.sc.add(L); const Q=new THREE.PointLight('#fff0dc',12,12,1.5); Q.position.set(-1.6,3.6,4.4); w.sc.add(Q);"
+ },
+ {
+  "sale": "letras2",
+  "t": 50.6,
+  "p": [
+   44,
+   2.45,
+   8.0
+  ],
+  "a": [
+   44,
+   2.72,
+   -1.2
+  ],
+  "fov": 33,
+  "antes": "const L=w.letras,c=L.find(q=>q.c),d=L.find(q=>q.i===7&&q.j===1),a=c.q.position.clone(); c.q.position.copy(d.q.position); d.q.position.copy(a); L.forEach(q=>{q.m.emissive.set('#ffae20'); q.m.emissiveIntensity=.35;}); w.sc.traverse(o=>{ if(o.isPoints) o.visible=false; });"
  }
 ]

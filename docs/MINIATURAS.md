@@ -15,6 +15,7 @@ Investigación pedida por la persona el miércoles 30 de diciembre de 2026 ("si 
 5. **Las opciones a la vista** (A/B, 1/2/3) y nunca la respuesta.
 6. **Una pregunta con trampa:** la persona cree que sabe la respuesta y quiere comprobarla.
 7. Se entiende a 168 píxeles de ancho. La esquina de abajo a la derecha queda libre: ahí va la duración.
+**En un video con juegos mezclados** (pedido de la persona): la miniatura vende el desafío mental completo, no un solo nivel. Un pulpo o dos metales hacen creer que el video es de eso.
 **Lo nuestro:** casi todas usan dibujos planos sobre rojo y azul. Nuestros mundos 3D con luz de película se distinguen en la lista: conservarlos.
 
 ## El título no repite la miniatura
