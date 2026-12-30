@@ -12,7 +12,7 @@ La meta es que baje. Si no baja, el proceso no está aprendiendo.
 | Los pies que saben frenar | 2 | Aprobado, en reserva. Primero con el proceso nuevo: solo cambió la música |
 | ¿Qué vaso se llena primero? | 4 | Aprobado, en reserva. El juego gustó desde la 1; las otras fueron acabado, movimiento y tiempo para pensar, que ya son regla |
 | Video largo 1, 20 niveles | 1 | Entregado el miércoles 30, falta su opinión |
-| Money Town (`fortuna`), 8 minutos en inglés, canal de dinero | 1 | Rechazada la estética: parece maqueta, faltan rostros y vida |
+| Money Town (`fortuna`), 8 minutos en inglés, canal de dinero | 2 | Estilo aprobado en el adelanto; video completo entregado, espera su opinión (la 1 se rechazó por parecer maqueta) |
 
 ## Cambios
 | Fecha | Video y versión | Qué dijo | Tipo | Causa de fondo | Qué se hace desde ahora |

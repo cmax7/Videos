@@ -54,3 +54,10 @@ Animation, simulation and music made with code. Narration made with AI.
 
 **Etiqueta de contenido con IA:** sí. **Público:** no es para niños.
 
+
+## Revisión del video final (versión 2)
+- **Técnica:** 1920x1080, 30 cuadros, 8:02, 561 MB, sin cuadros negros ni congelados. Sonido medido (no escuchado): -14,6 LUFS, voz 16,6 dB sobre el resto. Las 4 frases regrabadas, transcritas: dicen lo escrito.
+- **Cortes:** 92 mirados, antes y después. `cortes.py` avisa solo del primer instante (0:00,13), donde la imagen es continua: falsa alarma.
+- **Corregido tras la primera grabación:** inversores y constructores con el color de su grupo, juez que sostiene el martillo, Marcus en la mesa del reparto, tabla más grande, textos dentro de su panel, "down 4 %" sin tapar el letrero, año quieto mientras se nombra la edad, cuatro Noras con posturas distintas, muñeca cerrada.
+- **Mirada ajena (Gemini), antes y después:** claridad 5 a 9 → 9; acabado 5 a 7 → 7 a 8,5; vida 4 a 7,5 → 6 a 8; textos 5 a 8,5 → 9 a 9,5; ritmo 7 a 9 → 8 a 10; voz 8,5 a 9 → 9 a 10; sonido 6 a 8,5 → 8 a 9.
+- **Bajo 8 todavía:** acabado y vida en la segunda mitad (materiales lisos, caminar algo rígido). Se entrega igual porque es parte del estilo aprobado y la persona espera el video; es lo primero que mejoraría una versión 3.
