@@ -32,6 +32,12 @@ Desglose en `docs/REFERENCIAS.md`. El video hecho para probarlas se descartó y 
 ## Rechazados el martes 29: colores, gemas y faroles
 Hechos de noche por encargo (entrenar la mente). Los vio terminados y dijo "no me gustaron", sin explicar por qué. No se publican ni se ofrecen de nuevo. El código sigue en `juegos/` hasta que diga si se borra. Sirven por separado `motor/comun/nivel.mjs`, `motor/comun/letras3d.mjs` y `herramientas/pausas.py`.
 
+## Cómo ganar dinero (conversación abierta, martes 29 en la noche)
+- **Descartado por la persona:** vender videos-juego a marcas, chicas o grandes. Razones: pocos seguidores y la gente de acá desconfía de ese tipo de propuestas. No volver a proponerlo.
+- **YouTube:** desde el 1 de febrero de 2027, quien entre al programa necesita 20 millones de vistas de Shorts en 90 días (hoy 10); el nivel de 500 suscriptores y 3 millones sigue igual y no paga anuncios. Los anuncios de Shorts pagan muy poco en Latinoamérica.
+- **TikTok** no paga por vistas en Chile. **Facebook** es por invitación y Chile figura habilitado (sin confirmar en la fuente oficial).
+- **En evaluación:** los juegos jugables en internet (portales y página propia), y versión en inglés.
+
 ## Lo que viene
 **En curso:** nada. Falta elegir la próxima idea.
 **Pendiente técnico:** la sombra detrás de los textos (`textos()` en `escena.mjs`) aparece y desaparece de golpe; darle entrada y salida suaves en el próximo video.
