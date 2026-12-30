@@ -76,3 +76,10 @@ Probados el martes 29 con otro nombre (dibujan y pasan el revisor): bolita, mapa
 
 ## Marca
 Azul marino #12152B, crema #F6F3EC, coral #FF5B35, índigo #5468FF. Logo animado en `motor/comun/hud.mjs`.
+
+## Videos largos (YouTube, horizontal)
+Modelo: `juegos/largo1`. `VIDEO = { id, ancho: true, fps: 30 }` activa el formato 1920x1080. Los tiempos salen del largo de cada frase; los niveles son una lista (`N` en `plan.mjs`) y cada mundo es un archivo con cinco estaciones.
+1. Lista de niveles, respuestas confirmadas en dos fuentes y voz en 4 peticiones (`grabar_voz.py`; `medir.py` escribe los largos).
+2. Cuadros sueltos: `ESCALA=.5 node motor/boceto.mjs largo1 50 119`. Borrador: `FPS=15 ESCALA=.33333334 node motor/boceto.mjs largo1` (15 minutos; necesita `out/largo1.wav`).
+3. `node juegos/largo1/check.mjs`, `bash herramientas/final.sh largo1` (cerca de 1 h 20 min por cada 6 minutos de video) y `herramientas/miniatura-largo.mjs`.
+**Mientras se graba el final no tocar ningún `.mjs` de `juegos/largo1` ni de `motor/`:** si se corta, cambiaría la huella y partiría de cero.
