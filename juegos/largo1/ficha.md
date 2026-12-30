@@ -57,3 +57,11 @@ Suscríbete: el próximo será más difícil.
 #juegosmentales #culturageneral #quiz
 
 **Etiqueta de contenido con IA:** sí. **Público:** no es para niños (igual que los demás).
+
+## Versión 3 (miércoles 30)
+Pedido: "Sé que podemos hacerlo mejor. Rehazlo con un mejor nivel en todo lo anteriormente mencionado" (luz, fondos, detalles y animaciones). Voz, música y tiempos iguales: el audio está aprobado.
+- **Fondos:** ciudad completa al amanecer (museo), cordillera nevada de noche (observatorio) y al atardecer (cumbre), con erosión, sombras y bruma.
+- **Luz:** cada mundo se refleja en su oro y sus metales, rayos de sol, antorchas y faroles con fuego vivo.
+- **Detalle:** columnas con estrías y capitel, telón con flecos, placas talladas con marco, gemas que refractan, pulpo con brazos continuos y ventosas, tiburones y ballena con piel pintada, balanzas con aguja, cerezos con flores y tesoros rehechos.
+- **Animación:** la placa correcta gira y se vuelve de oro, la lupa agranda de verdad, el pulpo pestañea, golpe de luz en cada respuesta y olas con relieve entre mundos.
+- **Miniatura:** `node herramientas/miniatura-largo.mjs 75 174 199 368 20,88,50,50` (el cristal va apagado para no soplar la respuesta).
