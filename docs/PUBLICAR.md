@@ -25,3 +25,4 @@ Solo con un sí explícito de la persona sobre el video, el texto, la fecha y la
 - `subir-vidiq.sh` sube por partes de 64 MB (446 MB en menos de dos minutos).
 - **Miniatura:** `vidiq_upload_image` con el enlace público de GitHub (`raw.githubusercontent.com/.../miniaturas/elegida.jpg`), porque la red no deja enviar archivos a `mcp.vidiq.com`. El `imageId` va en `thumbnailImageId`.
 - **A mano en YouTube Studio:** público (no es para niños) y pantalla final. vidIQ no los permite.
+- Cambiar la miniatura de un video ya subido: `vidiq_update_video_thumbnail` con el enlace público (5 créditos, pedir el sí). Gratis: la persona la cambia en Studio.
