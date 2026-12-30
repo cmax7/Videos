@@ -1,0 +1,203 @@
+// La pantalla que envuelve a todos los retos: portada, pausa, resultado y reto de hoy.
+import { crearReloj } from './base/reloj.js';
+import { azarDe } from './base/azar.js';
+import * as son from './base/sonido.js';
+import * as pro from './base/progreso.js';
+import { medir, comparar } from './base/medir.js';
+import { retoDe, imagen } from './juegos/lista.js';
+
+const $ = id => document.getElementById(id);
+const local = ['localhost', '127.0.0.1'].includes(location.hostname) ? new URLSearchParams(location.search) : new URLSearchParams();
+export const quieto = () => pro.ver().ajustes.quieto || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Solo se mueve el foco si la persona usa teclado; con el dedo el aro estorba.
+let teclado = false;
+addEventListener('keydown', () => { teclado = true; }, true);
+addEventListener('pointerdown', () => { teclado = false; }, true);
+const enfocar = id => { if (teclado) $(id).focus({ preventScroll: true }); };
+
+let act = null; // { def, juego, reloj, n, dia, paso }
+const fase = f => { document.body.dataset.fase = f; };
+const nombreNivel = n => (n < 4 ? ['Normal', 0] : n < 8 ? ['Difícil', 1] : ['Extremo', 2]);
+
+function kitDe(reloj) {
+  return {
+    son,
+    decir(t, nota = '') { $('titulo').textContent = t; $('nota').textContent = nota; },
+    golpe(t) { const e = $('golpe'); e.textContent = t; e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); },
+    avance: t => $('avance').style.setProperty('--t', t),
+    vidas(v) { $('vidas').hidden = false; $('vidas').setAttribute('aria-label', `Te quedan ${v} fallos`); [...$('vidas').children].forEach((x, i) => x.classList.toggle('no', i >= v)); },
+    tinte: c => $('titulo').style.setProperty('--tinte', c || '#fff'),
+    vibrar: p => { if (pro.ver().ajustes.vibrar) navigator.vibrate?.(p); },
+  };
+}
+
+function marcador() {
+  const { n, dia, paso, semana } = act, [nombre, tramo] = nombreNivel(n);
+  $('nivel').textContent = dia ? `Reto ${paso + 1} de 3` : semana ? 'Reto de la semana' : `Nivel ${n} · ${nombre}`;
+  $('placa').dataset.tramo = tramo;
+  [...$('barras').children].forEach((b, i) => b.classList.toggle('si', i <= tramo));
+  $('vidas').hidden = true;
+  act.kit.avance(0); act.kit.tinte('');
+}
+function preparar() {
+  const { juego, n, dia, def, semana } = act;
+  act.reloj.cancelar();
+  juego.preparar(n, dia || semana ? azarDe(`${dia || semana}/${def.id}`) : Math.random);
+  marcador();
+}
+
+export function cerrar() {
+  if (!act) return;
+  const a = act; act = null;
+  a.reloj.destruir(); a.juego?.destruir();
+  $('caja').replaceChildren(); $('caja').className = '';
+  $('pausa').close(); $('golpe').classList.remove('va');
+  $('juego').hidden = true;
+  fase('web');
+}
+
+// En la portada se elige el nivel: los superados se repiten y los que faltan tienen candado.
+const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
+function pintarNiveles(yo, tope) {
+  const libre = !yo.dia && !yo.semana, desde = Math.max(1, tope - 3);
+  $('jugar').textContent = libre ? `Jugar nivel ${yo.n}` : 'Empezar';
+  $('niveles').hidden = !libre;
+  $('niveles').replaceChildren(...(libre ? [0, 1, 2, 3, 4] : []).map(k => {
+    const x = desde + k, b = document.createElement('button'); b.type = 'button';
+    b.className = x < tope ? 'pasado' : x === tope ? 'actual' : 'cerrado';
+    b.setAttribute('aria-pressed', x === yo.n);
+    b.setAttribute('aria-label', x > tope ? `Nivel ${x}, bloqueado` : `Nivel ${x}`);
+    if (x > tope) { b.innerHTML = candado; b.disabled = true; } else b.textContent = x;
+    b.onclick = () => { son.despertar(); son.toque(); yo.n = x; preparar(); yo.juego?.muestra?.(); pintarNiveles(yo, tope); };
+    return b;
+  }));
+}
+
+// dia: si viene, es el reto de hoy y se juega una sola vez.
+export async function abrir(def, { dia = null, paso = 0, niv = null, semana = null } = {}) {
+  cerrar();
+  const reloj = crearReloj();
+  const yo = act = { def, reloj, dia, paso, semana, n: niv || Number(local.get('nivel')) || pro.delJuego(def.id).nivel + 1, seguidos: 0 };
+  yo.kit = kitDe(reloj);
+  if (local.has('rapido')) reloj.velocidad(Number(local.get('rapido')) || 6);
+  $('juego').hidden = false;
+  $('volver').href = dia ? '#inicio' : semana ? '#retos' : '#explorar';
+  $('caja').className = `j-${def.id}`;
+  $('entrena').textContent = dia ? `Reto ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : def.entrena;
+  $('pregunta').textContent = def.pregunta;
+  $('como').replaceChildren(...def.como.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  const rec = pro.delJuego(def.id).nivel;
+  $('inicio-nota').textContent = dia ? 'Un solo intento. Hasta 100 puntos.' : semana ? 'Nivel 5. Puedes intentarlo las veces que quieras.' : rec ? `Tu récord: nivel ${rec}` : 'Gratis, sin registrarte';
+  pintarNiveles(yo, rec + 1);
+  $('jugar').disabled = true;
+  yo.kit.decir('');
+  fase('inicio');
+  try {
+    const crear = (await def.cargar()).default;
+    const juego = await crear({ caja: $('caja'), reloj, kit: yo.kit, quieto: quieto() });
+    if (act !== yo) { juego.destruir(); return; }
+    yo.juego = juego;
+    preparar();
+    juego.muestra?.();
+    if (local.has('prueba')) window.prueba = () => ({ ...juego.prueba?.(), n: yo.n });
+    $('jugar').disabled = false;
+    enfocar('jugar');
+  } catch (e) {
+    console.error(e);
+    if (act === yo) { cerrarParcial(); fase('error'); }
+  }
+}
+const cerrarParcial = () => { act.reloj.destruir(); $('caja').replaceChildren(); };
+
+async function jugar() {
+  const yo = act;
+  if (!yo?.juego) return;
+  son.despertar();
+  preparar();
+  fase('juega');
+  medir(yo.def.id, 'partida', { nivel: yo.n });
+  const r = await yo.juego.jugar(yo.n);
+  if (act !== yo) return;
+  medir(yo.def.id, 'respuesta', { nivel: yo.n, bien: r.bien });
+  const record = pro.anotar(yo.def.id, yo.dia || yo.semana ? Math.min(yo.n, pro.delJuego(yo.def.id).nivel) : yo.n, r.bien);
+  yo.seguidos = r.bien ? yo.seguidos + 1 : 0;
+  yo.ultimo = r;
+  if (yo.dia) return finDelReto(yo, r);
+  yo.kit.decir(r.titulo, r.nota);
+  if (yo.semana) pro.anotarSemana(yo.semana, r.bien);
+  $('record').textContent = yo.semana ? (r.bien ? '¡Superaste el reto de la semana! Ganaste 100 puntos.' : 'Todavía puedes superarlo esta semana.') : record ? `Nuevo récord: nivel ${yo.n}` : `Tu récord: nivel ${pro.delJuego(yo.def.id).nivel || '–'}`;
+  $('seguir').textContent = yo.semana && r.bien ? 'Volver a los retos' : r.bien ? `Ir al nivel ${yo.n + 1}` : 'Reintentar';
+  $('retar').textContent = 'Desafiar a un amigo';
+  fase('final');
+  enfocar('seguir');
+}
+function finDelReto(yo, r) {
+  pro.anotarReto(yo.dia, yo.paso, r.puntos);
+  yo.kit.decir(r.titulo, `${r.puntos} de 100 puntos`);
+  $('record').textContent = '';
+  $('seguir').textContent = yo.paso < 2 ? 'Siguiente reto' : 'Ver mi resultado';
+  fase('final-reto');
+  enfocar('seguir');
+}
+
+$('jugar').onclick = () => { jugar(); };
+$('seguir').onclick = () => {
+  son.despertar();
+  if (act.dia) return seguirReto();
+  if (act.semana) { if (act.ultimo.bien) location.hash = '#retos'; else jugar(); return; }
+  if (act.ultimo.bien) act.n++;
+  jugar();
+};
+
+// --- Pausa ---
+export function pausar() {
+  if (!act || document.body.dataset.fase !== 'juega' || $('pausa').open) return;
+  act.reloj.pausar(true);
+  $('pausa-como').replaceChildren(...[...$('como').children].map(x => x.cloneNode(true)));
+  $('reiniciar').hidden = !!act.dia;
+  $('pausa').showModal();
+}
+$('b-pausa').onclick = pausar;
+$('pausa').addEventListener('close', () => { act?.reloj.pausar(false); });
+$('continuar').onclick = () => $('pausa').close();
+$('reiniciar').onclick = () => { $('pausa').close(); jugar(); };
+$('salir').onclick = () => { $('pausa').close(); location.hash = $('volver').hash; };
+document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); });
+addEventListener('keydown', e => { if (e.key === 'p' || e.key === 'Escape') { if (!$('pausa').open && document.body.dataset.fase === 'juega') { e.preventDefault(); pausar(); } } });
+
+// --- Reto de hoy ---
+export function empezarReto() {
+  const dia = pro.diaDe(), { nivel, juegos } = retoDe(dia), hecho = pro.delDia(dia).reto;
+  const paso = [0, 1, 2].find(i => !Number.isFinite(hecho[i]));
+  if (paso === undefined) return resultadoReto(dia);
+  return abrir(juegos[paso], { dia, paso, niv: nivel });
+}
+function seguirReto() { const { dia, paso } = act; if (paso < 2) empezarReto(); else resultadoReto(dia); }
+
+export async function compartir(texto, ruta, boton) {
+  const url = `${location.origin}${location.pathname}?v=reto${ruta}`, antes = boton.textContent;
+  medir(act?.def.id || 'hoy', 'reto');
+  const listo = t => { boton.textContent = t; setTimeout(() => { boton.textContent = antes; }, 2500); };
+  try { if (navigator.share) return await navigator.share({ text: texto, url }); } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(`${texto}\n${url}`); listo('Copiado, pégalo donde quieras'); } catch { listo('No se pudo compartir'); }
+}
+$('retar').onclick = () => compartir(`Llegué al nivel ${Math.max(pro.delJuego(act.def.id).nivel, 1)} en ${act.def.nombre}. ${act.def.pregunta}`, `#${act.def.id}`, $('retar'));
+
+const cuadros = p => (p >= 90 ? '🟩🟩🟩' : p >= 60 ? '🟩🟩⬜' : p >= 25 ? '🟩⬜⬜' : '⬜⬜⬜');
+async function resultadoReto(dia) {
+  cerrar();
+  const { juegos } = retoDe(dia), puntos = pro.delDia(dia).reto, total = puntos.reduce((a, b) => a + b, 0), r = pro.racha();
+  $('r-total').textContent = total;
+  $('r-lista').replaceChildren(...juegos.map((j, i) => { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'), im = document.createElement('img'); im.src = imagen(j); im.alt = ''; a.textContent = j.nombre; b.textContent = puntos[i]; li.append(im, a, b); return li; }));
+  $('r-racha').textContent = r.racha === 1 ? 'Empezaste una racha. Vuelve mañana para que crezca.' : `Llevas ${r.racha} días seguidos.`;
+  $('r-gente').textContent = '';
+  const fecha = dia.split('-').reverse().slice(0, 2).join('/');
+  $('r-compartir').onclick = () => compartir(`Nejo Shorts, reto del ${fecha}: ${total}/300\n${juegos.map((j, i) => `${cuadros(puntos[i])} ${j.entrena}`).join('\n')}`, '#inicio', $('r-compartir'));
+  $('resultado').showModal();
+  if (total === 300) { son.gana(); }
+  const s = await comparar(dia, total);
+  if (s !== null) $('r-gente').textContent = `Superaste al ${s} % de quienes jugaron hoy.`;
+}
+$('resultado').addEventListener('close', () => { location.hash = '#inicio'; });
+$('r-cerrar').onclick = () => $('resultado').close();

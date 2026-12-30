@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><!-- Fotografia los objetos 3D de la web sobre fondo transparente. Se usa con objetos.mjs -->
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { JUG } from '/juegos/mapache/juguetes.mjs';
+import { mapache } from '/juegos/mapache/mapache.mjs';
+const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+gl.toneMapping = THREE.NeutralToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 1, 100);
+{ // estudio: luz calida a la izquierda y un borde naranja y otro celeste, como en la referencia
+  const e = new THREE.Scene(); e.background = new THREE.Color('#6a6684');
+  const L = (c, k, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
+  L('#fff1de', 9, -5, 7, 6, 6, 4); L('#ffffff', 3, 5, 3, 7, 4, 5); L('#ff7a3a', 9, 7, 2, -3, 3, 7); L('#59b8ff', 6, -7, 1, -3, 3, 7);
+  sc.environment = new THREE.PMREMGenerator(gl).fromScene(e, .03).texture; sc.environmentIntensity = .8;
+}
+const sol = new THREE.DirectionalLight('#fff0dc', 2.3); sol.position.set(-4, 8, 7); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 6, bottom: -5 }); sol.shadow.bias = -.0005; sol.shadow.normalBias = .03; sol.shadow.radius = 5;
+const borde = new THREE.DirectionalLight('#ff6a2e', 2.6); borde.position.set(5, 3, -5); const frio = new THREE.DirectionalLight('#5fb4ff', 1.5); frio.position.set(-6, 2, -4); sc.add(sol, borde, frio, new THREE.HemisphereLight('#ffe9d8', '#3a2f60', .7));
+const mat = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: .34, clearcoat: .6, clearcoatRoughness: .25, ...o });
+const M = (g, m, p, r) => { const x = new THREE.Mesh(g, m); if (p) x.position.set(...p); if (r) x.rotation.set(...r); x.castShadow = x.receiveShadow = true; return x; };
+const llave = () => { const g = new THREE.Group(), o = mat('#ffb52e', { metalness: .9, roughness: .22 }); g.add(M(new THREE.TorusGeometry(.36, .10, 18, 48), o, [0, 1.05, 0]), M(new THREE.TorusGeometry(.17, .07, 14, 32), o, [0, 1.52, 0]), M(new THREE.CylinderGeometry(.085, .085, 1.5, 24), o, [0, .02, 0]), M(new THREE.CylinderGeometry(.15, .15, .10, 24), o, [0, .62, 0]), M(new RoundedBoxGeometry(.38, .15, .13, 4, .04), o, [.22, -.42, 0]), M(new RoundedBoxGeometry(.28, .15, .13, 4, .04), o, [.18, -.66, 0])); return g; };
+const vaso = c => { const p = [[0, 1.5], [.50, 1.5], [.56, 1.46], [.60, 1.38], [.80, .16], [.88, .12], [.89, .02], [.84, 0], [.76, 0]]; const g = new THREE.Group(); g.add(M(new THREE.LatheGeometry(p.map(q => new THREE.Vector2(...q)).reverse(), 72), mat(c, { side: 2 })), M(new THREE.TorusGeometry(.735, .028, 12, 72), mat(c), [0, .52, 0], [Math.PI / 2, 0, 0])); return g; };
+const COSAS = {
+  mapache() { const m = mapache(), g = new THREE.Group(); g.add(m.g); m.anima(0, { brD: { a: [-.62, 0, .02], b: -1.05 }, brI: { a: [-.95, 0, -1.0], b: -.85 }, incl: -.05, mira: [.10, .02], abre: .35, bolsa: 0 }); if (m.saco) m.saco.visible = false; m.g.rotation.y = .12; m.g.updateMatrixWorld(true);
+    const mano = i => { const v = new THREE.Vector3(0, -.75, .05).applyMatrix4(m.bra[i].b.matrixWorld); return v; };
+    const l = llave(), a = mano(0); l.scale.setScalar(.92); l.position.set(a.x - .10, a.y + .42, a.z + .16); l.rotation.set(0, .2, .16); g.add(l);
+    const r = JUG.reloj(), b = mano(1); r.scale.setScalar(.80); r.position.set(b.x - .10, b.y - .62, b.z + .26); g.add(r); return { g, c: [0, 2.0, 0], d: 12.4, alto: .12 }; },
+  vasos() { const g = new THREE.Group(); [['#23b7b0', -1.9], ['#ffa92b', 0], ['#ef4256', 1.9]].forEach(([c, x], i) => { const v = vaso(c); v.position.set(x, 0, i === 1 ? .5 : 0); g.add(v); }); g.add(M(new THREE.SphereGeometry(.50, 48, 32), mat('#ff5a26', { emissive: '#ff4a10', emissiveIntensity: .35 }), [.62, 2.35, .4])); return { g, c: [0, 1.25, 0], d: 15.2, alto: .25 }; },
+  baldosas() { const g = new THREE.Group(), ONDA = '1000011010010001'; for (let i = 0; i < 9; i++) { const x = i % 3 - 1, z = Math.floor(i / 3) - 1, on = [1, 3, 5, 7].includes(i), b = new THREE.Group(); b.position.set(x * 1.22, on ? .10 : 0, z * 1.22); b.add(M(new RoundedBoxGeometry(1.12, .42, 1.12, 5, .09), mat(on ? '#ffa02e' : '#1c8f8d', { roughness: .55, emissive: on ? '#ff7a10' : '#000', emissiveIntensity: on ? .45 : 0 }))); const s = mat(on ? '#ffe9a8' : '#0f5f66', { roughness: .5, emissive: on ? '#ffcf50' : '#000', emissiveIntensity: .5 }); for (const k of [.30, .15]) { const q = M(new THREE.TorusGeometry(k * 1.15, .035, 8, 4), s, [0, .215, 0], [Math.PI / 2, 0, 0]); b.add(q); } g.add(b); } g.rotation.y = Math.PI / 4; return { g, c: [0, 0, 0], d: 13, alto: .85 }; },
+  ene() { const g = new THREE.Group(), o = mat('#ff6a2c', { emissive: '#ff4a10', emissiveIntensity: .35 }), s = new THREE.Shape(); [[-.8, -1], [-.8, 1], [-.28, 1], [.36, -.08], [.36, 1], [.8, 1], [.8, -1], [.30, -1], [-.36, .12], [-.36, -1]].forEach((p, i) => (i ? s.lineTo(...p) : s.moveTo(...p))); const e = new THREE.ExtrudeGeometry(s, { depth: .42, bevelSize: .07, bevelThickness: .07, bevelSegments: 5 }); e.center(); g.add(M(e, o)); g.rotation.y = -.35; return { g, c: [0, 0, 0], d: 7.4, alto: .12 }; },
+  trofeo() { const g = new THREE.Group(), o = mat('#ffb52e', { metalness: .45, roughness: .28, emissive: '#7a3a00', emissiveIntensity: .35 }), L = [[0, .9], [.16, .95], [.62, 1.35], [.78, 1.9], [.82, 2.4], [.88, 2.44], [.82, 2.48], [.74, 2.42], [.66, 1.9], [0, 1.3]]; g.add(M(new THREE.LatheGeometry(L.map(q => new THREE.Vector2(...q)), 64), mat('#ffb52e', { metalness: .45, roughness: .28, emissive: '#7a3a00', emissiveIntensity: .35, side: 2 })), M(new THREE.CylinderGeometry(.13, .22, .7, 32), o, [0, .68, 0]), M(new RoundedBoxGeometry(1.2, .42, 1.2, 5, .08), mat('#2b2f6e'), [0, .16, 0])); for (const s of [-1, 1]) g.add(M(new THREE.TorusGeometry(.38, .08, 14, 40), o, [s * .88, 1.95, 0])); return { g, c: [0, 1.25, 0], d: 8.6, alto: .15 }; },
+};
+for (const n in JUG) COSAS['j-' + n] = () => { const w = new THREE.Group(); w.add(JUG[n]()); w.rotation.y = -.25; return { g: w, c: [0, .78, 0], d: 5.0, alto: .18 }; };
+window.lista = Object.keys(COSAS);
+window.foto = (n, px, f = 'image/webp') => { const { g, c, d, alto } = COSAS[n](); sc.add(g); const G = px * 3; gl.setSize(G, G, false); cam.position.set(c[0], c[1] + d * Math.sin(alto), d * Math.cos(alto)); cam.lookAt(...c); gl.render(sc, cam); let a = gl.domElement; for (const k of [px * 1.5, px]) { const q = document.createElement('canvas'); q.width = q.height = k; const x = q.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(a, 0, 0, k, k); a = q; } const u = a.toDataURL(f, .86); sc.remove(g); return u.split(',')[1]; };
+window.ready = 1;
+</script>

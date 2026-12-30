@@ -1,0 +1,44 @@
+// Memoria: repite el orden en que se encienden las baldosas del templo.
+import { entero } from '../base/azar.js';
+export const nivelBaldosas = n => ({ lado: n < 5 ? 3 : 4, largo: Math.min(3 + Math.floor(n / 2), 12), ms: Math.max(620 - n * 28, 300), rondas: 2, reves: n >= 6 && n % 2 === 0 });
+
+export default async function crear({ caja, reloj, kit }) {
+  const { son } = kit;
+  let cfg, azar, camino = [];
+  caja.innerHTML = '<div class="templo"><i class="fuego"></i><i class="fuego"></i><div class="losas"></div></div>';
+  const losas = caja.querySelector('.losas');
+  const prende = async (b, ms, clase = 'luz') => { b.classList.add(clase); await reloj.espera(ms); b.classList.remove(clase); };
+  return {
+    preparar(n, a) {
+      cfg = nivelBaldosas(n); azar = a; losas.style.setProperty('--c', cfg.lado);
+      losas.replaceChildren(...Array.from({ length: cfg.lado ** 2 }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.disabled = true; b.setAttribute('aria-label', `Baldosa ${i + 1}`); b.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 5h30v30H11V11h18v18H17V17h6v6"/></svg>'; return b; }));
+    },
+    muestra() { [1, 3, 5].forEach(i => losas.children[i]?.classList.add('luz')); },
+    async jugar() {
+      [...losas.children].forEach(b => { b.className = ''; });
+      let bien = true, hechos = 0; const total = cfg.rondas * cfg.largo + cfg.rondas - 1;
+      kit.decir(cfg.reves ? 'Memoriza: lo repites al revés' : 'Memoriza el camino'); await reloj.espera(1100);
+      for (let r = 0; r < cfg.rondas && bien; r++) {
+        camino = []; for (let i = 0; i < cfg.largo + r; i++) { let x; do x = entero(azar, 0, losas.children.length - 1); while (x === camino.at(-1)); camino.push(x); }
+        kit.decir(cfg.reves ? 'Memoriza: lo repites al revés' : 'Memoriza el camino');
+        await reloj.espera(500);
+        for (const x of camino) { son.tono(x); await prende(losas.children[x], cfg.ms); await reloj.espera(cfg.ms * .32); }
+        if (cfg.reves) camino.reverse();
+        kit.decir(cfg.reves ? '¡Ahora tú, al revés!' : '¡Ahora tú!'); son.ya();
+        let cerrar, k = 0; const listo = new Promise(ok => { cerrar = ok; });
+        [...losas.children].forEach((b, i) => { b.disabled = false; b.onclick = () => {
+          if (reloj.pausado || k >= camino.length) return;
+          if (i !== camino[k]) { bien = false; b.classList.add('mal'); losas.children[camino[k]].classList.add('bien'); k = 99; return cerrar(); }
+          k++; hechos++; kit.avance(hechos / total); son.tono(i); kit.vibrar(15); b.classList.remove('toca'); void b.offsetWidth; b.classList.add('toca'); if (k === camino.length) cerrar();
+        }; });
+        await listo; [...losas.children].forEach(b => { b.disabled = true; });
+        if (bien) { await reloj.espera(250); [...losas.children].forEach(b => b.classList.add('luz')); son.acierto(); await reloj.espera(500); [...losas.children].forEach(b => { b.className = ''; }); } else { son.pierde(); kit.vibrar(150); await reloj.espera(1300); }
+        await reloj.espera(300);
+      }
+      if (bien) son.gana();
+      return { bien, puntos: Math.round(100 * hechos / total), titulo: bien ? '¡El templo se abre!' : 'El templo se cerró', nota: `${hechos} de ${total} pasos` };
+    },
+    destruir() {},
+    prueba: () => ({ camino }),
+  };
+}

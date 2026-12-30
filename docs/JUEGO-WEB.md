@@ -1,10 +1,17 @@
 # Juegos jugables en internet: punto de partida
 
-Escrito el martes 29 de diciembre de 2026 en la noche. Se trabaja en su propia sesión, aparte de la de los videos. Nada de esto está construido todavía.
+Escrito el martes 29 de diciembre de 2026 en la noche. Se trabaja en su propia sesión, aparte de la de los videos. 
 
-## OJO: ya existe una web (encontrada el miércoles 30)
-La hizo otra sesión el lunes 28 ("Comencemos a programar el sitio web..."). Vista previa privada de la persona, artefacto "Nejo Shorts". Tiene cinco retos jugables (bolita, cartas, autos, pingüino y volcán), reto diario, racha, medallas y niveles. Según esa sesión, pasó partidas automáticas y falta probarla en un teléfono real. El código no está en este repositorio: carpeta `nejo-shorts` de esa sesión, un zip entregado en ese chat y los archivos del artefacto. **No partir de cero:** lo nuevo, como los vasos de agua, se suma ahí. Falta la opinión de la persona.
-"Primer paso propuesto" y "nada construido", más abajo, quedaron superados por esto.
+## Estado (miércoles 30 de diciembre)
+El código vive en `web/`. Partió de la web que otra sesión hizo el lunes 28 (artefacto privado "Nejo Shorts", el mismo enlace). Sin publicar en internet.
+- **Interfaz rehecha según la imagen de referencia de la persona:** oscura con relieves, naranja encendido, barra flotante con Inicio, Explorar, Retos, Progreso y Perfil, tablero de luces con los puntos y vías del logo al fondo.
+- **Ocho juegos:** mapache, bufanda roja, bolita, letra N, baldosas, dos volantes, cartas y erupción. Los tres nuevos: `mapache.js`, `ene.js` y `baldosas.js`.
+- Reto diario de tres pruebas y reto de la semana (cambia cada lunes). Todo se guarda solo en el teléfono.
+- **De la referencia quedó fuera a propósito:** el sello PRO (no hay versión pagada), la liga con otras personas (requiere servidor) y "Ritmo y coordinación" (sin construir). Los porcentajes se cambiaron por el nivel alcanzado, que es un dato real.
+- Objetos 3D: `node web/herramientas/objetos.mjs` (usa el mapache y los juguetes de `juegos/mapache`).
+- Pruebas: `node web/herramientas/ver.mjs <carpeta>` y `ver2.mjs`. Con `NODE_PATH=$(npm root -g)`.
+- **Falta:** la opinión de la persona en su teléfono, los vasos de agua y dónde publicarla.
+- "Primer paso propuesto" y "nada construido", más abajo, quedaron superados.
 
 ## Decisiones de la persona (miércoles 30 de diciembre)
 1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.

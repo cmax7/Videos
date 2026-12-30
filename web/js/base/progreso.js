@@ -1,0 +1,70 @@
+// Lo que la persona ha hecho. Vive solo en su teléfono.
+const CLAVE = 'nejo-v1';
+export const diaDe = (d = new Date()) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-');
+export function sumarDias(dia, n) { const [a, m, d] = dia.split('-').map(Number); return diaDe(new Date(a, m - 1, d + n, 12)); }
+
+// La racha cuenta días con al menos un reto. Un día perdido se perdona
+// si antes hubo 6 días jugados o más desde el último perdón: la vida pasa.
+export function calcularRacha(dias, hoy) {
+  const primero = dias.length ? dias.reduce((a, b) => (a < b ? a : b)) : hoy;
+  const jugado = new Set(dias);
+  let racha = 0, mejor = 0, desdePerdon = 0, perdonado = false, usados = [];
+  for (let d = primero; d <= hoy; d = sumarDias(d, 1)) {
+    if (jugado.has(d)) { racha++; desdePerdon++; perdonado = false; }
+    else if (d === hoy) break; // hoy todavía se puede jugar
+    else if (racha && !perdonado && desdePerdon >= 6) { perdonado = true; desdePerdon = 0; usados.push(d); }
+    else { racha = 0; desdePerdon = 0; perdonado = false; }
+    mejor = Math.max(mejor, racha);
+  }
+  return { racha, mejor, protector: racha > 0 && desdePerdon >= 6, usados };
+}
+
+const vacio = () => ({ juegos: {}, dias: {}, semanas: {}, ajustes: { sonido: true, vibrar: true, quieto: false, avatar: 'mapache' } });
+let datos = vacio();
+export function cargar() {
+  try {
+    const g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    if (g && typeof g === 'object') datos = { ...datos, ...g, ajustes: { ...datos.ajustes, ...g.ajustes } };
+    const viejo = Number(localStorage.getItem('nejo-bolita-record'));
+    if (viejo && !datos.juegos.bolita) datos.juegos.bolita = { nivel: viejo, jugadas: viejo };
+  } catch {}
+  return datos;
+}
+export const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); return true; } catch { return false; } };
+export const ver = () => datos;
+export function borrar() { const a = datos.ajustes; datos = vacio(); datos.ajustes = a; try { localStorage.removeItem('nejo-bolita-record'); } catch {} guardar(); }
+
+export const delJuego = id => ({ nivel: 0, jugadas: 0, ...datos.juegos[id] });
+export const delDia = (dia = diaDe()) => ({ n: 0, reto: [], ...datos.dias[dia] });
+export function anotar(id, nivel, bien) {
+  const j = delJuego(id);
+  j.jugadas++;
+  const nuevo = bien && nivel > j.nivel;
+  if (nuevo) j.nivel = nivel;
+  datos.juegos[id] = j;
+  const d = delDia(); d.n++; datos.dias[diaDe()] = d;
+  guardar();
+  return nuevo;
+}
+export function anotarReto(dia, i, puntos) { const d = delDia(dia); d.reto[i] = puntos; datos.dias[dia] = d; guardar(); }
+export const racha = () => calcularRacha(Object.keys(datos.dias).filter(d => datos.dias[d].n > 0), diaDe());
+
+// 20 puntos por cada nivel superado, más lo ganado en los retos diarios y 100 por cada reto de la semana.
+export const puntos = () => 20 * Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0) + Object.values(datos.dias).reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0) + 100 * Object.values(datos.semanas).filter(s => s.bien).length;
+export const deSemana = clave => ({ intentos: 0, bien: false, ...datos.semanas[clave] });
+export function anotarSemana(clave, bien) { const s = deSemana(clave); s.intentos++; s.bien ||= bien; datos.semanas[clave] = s; guardar(); }
+
+export function medallas(ids) {
+  const niveles = ids.map(i => delJuego(i).nivel), r = racha(), retos = Object.values(datos.dias).filter(d => d.reto?.length === 3 && d.reto.every(Number.isFinite));
+  return [
+    ['Primer paso', 'Supera un nivel', Math.max(...niveles) >= 1],
+    ['Mente completa', 'Juega todos los retos', ids.every(i => delJuego(i).jugadas > 0)],
+    ['Tres seguidos', 'Racha de 3 días', r.mejor >= 3],
+    ['Semana entera', 'Racha de 7 días', r.mejor >= 7],
+    ['Un mes', 'Racha de 30 días', r.mejor >= 30],
+    ['Nivel 5', 'Llega al nivel 5 en un reto', Math.max(...niveles) >= 5],
+    ['Nivel 10', 'Llega al nivel 10 en un reto', Math.max(...niveles) >= 10],
+    ['Equilibrio', 'Nivel 5 en todos', Math.min(...niveles) >= 5],
+    ['Reto perfecto', '300 puntos en el reto de hoy', retos.some(d => d.reto.reduce((a, b) => a + b, 0) === 300)],
+  ].map(([nombre, como, si]) => ({ nombre, como, si }));
+}

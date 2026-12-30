@@ -1,0 +1,27 @@
+// El catálogo. Para sumar un reto: su módulo en esta carpeta, su objeto en img/3d (ver herramientas/objetos.html), su fondo .a-<id> en css/web.css y una línea aquí.
+export const JUEGOS = [
+  { id: 'mapache', nombre: 'El mapache ladrón', entrena: 'Memoria', pregunta: '¿Qué robó el mapache?', frase: 'Memoriza la repisa y descubre qué falta', como: ['Memoriza los juguetes de la repisa.', 'Se corta la luz y el mapache se lleva algo.', 'Toca lo que se robó.'], cargar: () => import('./mapache.js') },
+  { id: 'pinguinos', nombre: 'Bufanda roja', entrena: 'Atención', pregunta: '¿Tocas solo al correcto?', frase: 'Toca solo al de la bufanda que se pide', como: ['Toca rápido al pingüino de la bufanda que se pide.', 'No toques a los demás.', 'Atento: la regla puede cambiar.'], cargar: () => import('./pinguinos.js') },
+  { id: 'bolita', arte: 'vasos', nombre: 'La bolita y los vasos', entrena: 'Atención', pregunta: '¿Puedes seguir la bolita?', frase: 'No pierdas de vista el vaso que la esconde', como: ['Mira qué vaso tapa la bolita.', 'Síguelo mientras se mezclan.', 'Toca el vaso correcto.'], cargar: () => import('./bolita.js') },
+  { id: 'ene', nombre: 'Encuentra la N', entrena: 'Atención', pregunta: '¿Ves la que es distinta?', frase: 'Una sola letra distinta entre muchas iguales', como: ['Hay una letra distinta entre todas las iguales.', 'Tócala antes de que se acabe el tiempo.', 'Tienes tres fallos.'], cargar: () => import('./ene.js') },
+  { id: 'baldosas', nombre: 'Baldosas del templo', entrena: 'Memoria', pregunta: '¿Recuerdas el camino?', frase: 'Repite el orden en que se encienden', como: ['Mira en qué orden se encienden las baldosas.', 'Tócalas en ese mismo orden.', 'Un error y el templo se cierra.'], cargar: () => import('./baldosas.js') },
+  { id: 'autos', nombre: 'Dos volantes', entrena: 'Coordinación', pregunta: '¿Puedes manejar dos autos?', frase: 'Cada pulgar maneja un auto', como: ['Cada pulgar maneja un auto.', 'Toca su lado para cambiar de carril.', 'Esquiva las vallas. Más adelante, atrapa las estrellas.'], cargar: () => import('./autos.js') },
+  { id: 'cartas', nombre: 'Cartas ocultas', entrena: 'Memoria', pregunta: '¿Recuerdas cada carta?', frase: 'Recuerda dónde quedó cada carta', como: ['Memoriza las cartas.', 'Se dan vuelta y pueden cambiar de sitio.', 'Toca la que te pidan.'], cargar: () => import('./cartas.js') },
+  { id: 'volcan', nombre: 'Erupción', entrena: 'Cálculo', pregunta: '¿Calculas bajo presión?', frase: 'Resuelve antes de que caiga la roca', como: ['Cada roca trae una cuenta.', 'Elige el resultado antes de que caiga.', 'Tres impactos y se acaba.'], cargar: () => import('./volcan.js') },
+];
+export const CAPACIDADES = [...new Set(['Atención', 'Memoria', 'Coordinación', 'Cálculo'])];
+export const porId = id => JUEGOS.find(j => j.id === id);
+export const imagen = j => `img/3d/${j.arte || j.id}.webp`;
+const numero = dia => { const [a, m, d] = dia.split('-').map(Number); return Math.floor(Date.UTC(a, m - 1, d) / 864e5); };
+const tanda = (que, n) => { const l = JUEGOS.filter(j => que.includes(j.entrena)); return l[n % l.length]; };
+
+// Tres retos por día: memoria, atención, y coordinación o cálculo. Rotan solos.
+export function retoDe(dia) {
+  const n = numero(dia), semana = (n + 3) % 7; // 0 es lunes
+  return { nivel: [2, 3, 3, 4, 4, 5, 5][semana], juegos: [tanda(['Memoria'], n), tanda(['Atención'], n), tanda(['Coordinación', 'Cálculo'], n)] };
+}
+// Uno por semana, igual para todas las personas. Cambia cada lunes.
+export function semanaDe(dia) {
+  const n = numero(dia), l = n - (n + 3) % 7;
+  return { clave: `s${l}`, nivel: 5, juego: JUEGOS[(l / 7 | 0) * 3 % JUEGOS.length], quedan: 7 - (n - l) };
+}
