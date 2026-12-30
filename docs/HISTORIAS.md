@@ -30,4 +30,10 @@ Pistas, no pruebas: vistas redondeadas, muchos videos llevan horas o días publi
 
 ## Idea de la persona: seis personas varadas en una isla
 Miniserie con final. Un hombre y cinco mujeres. Una de ellas, gorda, se cree la jefa, denigra a las demás y quiere echar al hombre porque lo ve como una amenaza.
-Propuesta de Claude (sin aprobar): cinco capítulos con el final decidido desde el comienzo. Ella escondió la radio porque no quiere que los rescaten, y él vio lo que hizo la noche del naufragio. Su maldad sale de lo que hace, no de su cuerpo.
+**Correcciones de la persona (martes 29):** no tan corta, es una serie planeada por capítulos; nombres Sara, Natalie, Jennifer, Berta (la obesa) y Mary; tono serio, maduro y adulto, sin llegar a +18. Causa de fondo: la primera versión era un cuento simple de buenos y mala.
+
+### Propuesta de Claude: "Éramos seis" (sin aprobar)
+Doce capítulos de 60 a 90 s con final cerrado. Narra Sara, años después: "Éramos seis. Volvimos cinco. Y todos mentimos sobre por qué." David es un nombre propuesto por Claude.
+- Berta: dueña de la empresa que organizó el viaje; desvió dinero y el rescate la lleva a la cárcel. Sara: enfermera. Natalie: asistente de Berta, conoce las cuentas. Jennifer: abogada, se pone del lado de quien gana. Mary: la menor, herida. David: mecánico del barco, estuvo preso.
+- 1 El naufragio. 2 Las raciones. 3 El fuego. 4 El pasado de David. 5 La votación (lo expulsan). 6 La herida de Mary. 7 La radio enterrada. 8 Mary muere; Berta tenía los antibióticos. 9 Natalie habla. 10 El juicio: abandonan a Berta. 11 El barco. 12 "¿Queda alguien más?": todos callan y David dice que falta una.
+- La maldad de Berta sale de lo que hace, no de su cuerpo. Muerte y violencia, fuera de cuadro.
