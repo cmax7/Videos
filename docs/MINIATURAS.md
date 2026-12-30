@@ -26,3 +26,6 @@ La miniatura hace la pregunta; el título dice qué es, cuánto dura el desafío
 2. `node herramientas/miniatura.mjs <capas.json>`: texto, opciones y sombras sobre la foto. Sale en `out/mini-<nombre>.jpg`.
 3. Probarla en chico y mezclada con miniaturas reales del nicho.
 Ejemplo completo: `juegos/largo1/miniaturas/`. Entregar siempre tres ideas distintas con una recomendada: YouTube permite comparar hasta tres en videos largos, si el canal tiene la función.
+
+## Palabras para el título (revisado el miércoles 30, gratis)
+**"Juegos mentales" sirve** para un video con juegos mezclados: lo describe, YouTube la sugiere al escribir y hay un título muy visto con esa forma. De 20 resultados del último año, solo 8 la llevan en el título. En contra: también trae programas de TV, videos para niños y psicología. "Acertijos" mueve más, pero promete otra cosa (el nuestro tiene pocos de lógica). "Retos mentales" y "desafío mental" no aparecen como sugerencias. Muestra chica (20 videos por palabra): orienta, no prueba. Son palabras de búsqueda: van en el título, nunca en la voz.
