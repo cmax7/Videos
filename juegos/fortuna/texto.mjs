@@ -3,7 +3,7 @@ export const BASE = 'American English. Adult male documentary narrator, very clo
 export const G = [
   // --- comienzo
   ['h1', 'These one thousand people are about to get exactly the same money.', 'Quiet excitement, like opening a box.', 'Mil casas iguales al atardecer; a cada una le cae su moneda de oro en una ola', .25],
-  ['h2', 'In forty-six years, the owner of this house will be worth fifty million dollars.', 'Intrigued, pointing at one house.', 'La camara baja a una casa; de ella sube una torre y su cifra', .2],
+  ['h2', 'In forty-six years, this man will be worth fifty million dollars.', 'Intrigued, pointing at one house.', 'La camara baja a una casa; de ella sube una torre y su cifra', .2],
   ['h3', 'One year later, it will all be gone.', 'Low, dry, final.', 'La torre se apaga y se hunde entre polvo', .5],
   ['h4', 'And this woman will lose everything five times by the age of thirty-five, and still finish richer than everyone else in town.', 'Surprised admiration, building up.', 'Nora frente a su casa; cinco carteles de cierre caen uno a uno y despues sube su torre', .35],
   ['h5', "I didn't write any of that. I wrote the rules, gave everyone ten thousand dollars, and let it run.", 'Honest, close, a little proud.', 'Las tres reglas aparecen sobre el pueblo visto desde arriba', .3],
@@ -13,7 +13,7 @@ export const G = [
   ['a2', 'One thousand people, ten thousand dollars each. No jobs, no talent, no bad decisions. Just coin flips.', 'Simple and clear, playful on the last words.', 'Una moneda gigante gira sobre la plaza', .3],
   ['a3', 'Every week, everyone meets a random neighbor and flips a fair coin. The stake is twenty percent of whatever the poorer one has.', 'Explaining a game to a friend.', 'Dos vecinos frente a frente, la moneda gira entre ellos y pasan 2.000 dolares de uno a otro', .25],
   ['a4', 'Fifty-fifty, every single time. So after fifty years, it should all even out. Right?', 'Setting the trap, eyebrow raised.', '50 / 50 en una balanza que queda pareja', .5],
-  ['a5', 'Year one. Some houses grow, some shrink. Nothing strange yet.', 'Relaxed observer.', 'Corre el ano 1: las casas empiezan a diferenciarse', .3],
+  ['a5', 'Year one. Some people win, some people lose. Nothing strange yet.', 'Relaxed observer.', 'Corre el ano 1: las casas empiezan a diferenciarse', .3],
   ['a6', 'Year five. The typical person is down to about seven hundred dollars.', 'Something is off, attentive.', 'Ano 5: baja la cifra del vecino tipico y se apagan ventanas', .3],
   ['a7', 'Year twenty. Seven out of ten have less than one hundred dollars left.', 'Growing unease.', 'Ano 20: cae la tarde; 7 de cada 10 casas quedan a oscuras y se cuentan', .5],
   ['a8', 'And at year fifty, look at the town.', 'Hushed, almost a whisper of awe.', 'Noche: el pueblo a oscuras con unas pocas torres encendidas', .9],
@@ -37,7 +37,7 @@ export const G = [
   ['c2', 'He pays ten thousand dollars a year on that debt. And every year, the interest eats almost all of it.', 'Sympathetic, frustrated for him.', 'La deuda de Cole ano a ano: 68, 68, 69, 70. Paga y no baja', .4],
   ['c3', 'Year ten. Green is pulling ahead. Nobody notices, because it looks boring.', 'Dry humor.', 'Barrio verde crece parejo; nadie lo mira', .25],
   ['c4', 'Everyone is looking at orange. The richest person in town is a builder.', 'Glamour, drawn in.', 'La torre naranja mas alta, con reflectores: 763.000', .25],
-  ['c5', 'But look behind that tower. Marcus has already closed three businesses. Nora, two.', 'Lowering the voice, pulling the curtain.', 'Detras de la torre, calles oscuras con locales cerrados', .4],
+  ['c5', 'But look who is not at the party. Marcus has already closed three businesses. Nora, two.', 'Lowering the voice, pulling the curtain.', 'Detras de la torre, calles oscuras con locales cerrados', .4],
   ['c6', "Year fifteen. Nora closes her fifth. She's thirty-five years old, and she has ten thousand dollars. Exactly what she started with.", 'Tender and heavy.', 'Nora cuelga el quinto cartel; su cifra: 10.000, como el primer dia', .8],
   ['c7', 'Year twenty. Two hundred and thirty-nine of the two hundred and fifty investors are already millionaires. Not one saver is.', 'Quietly stunned.', 'El barrio verde es una linea pareja de edificios; contador 239 contra 0', .4],
   ['c8', "Year twenty-three. Cole's debt passes one hundred thousand dollars. A judge wipes it out, and at forty-three, he starts again, from zero.", 'Compassion and relief.', 'Cae el martillo sobre la deuda de Cole y se borra', .5],
@@ -60,7 +60,7 @@ export const G = [
   // --- mil vidas
   ['e1', "Let's check. Because I can do something real life can't. I can run her life again.", 'Leaning in, mischievous.', 'El reloj gira hacia atras y el pueblo se borra', .3],
   ['e2', 'Same Nora, same choices, same courage. Only the luck changes. One thousand lives.', 'Precise, hypnotic.', 'Noche azul: mil casas naranjas, cada una es una vida de Nora', .3],
-  ['e3', 'Every house you see now is Nora, in a different life.', 'Wonder.', 'Vuelo sobre las mil vidas mientras crecen', .5],
+  ['e3', 'Every person you see now is Nora, in a different life.', 'Wonder.', 'Vuelo sobre las mil vidas mientras crecen', .5],
   ['e4', "In six of them, she's the richest person in town.", 'Soft, letting it land.', 'Seis casas con haz de oro; contador 6', .5],
   ['e5', 'In eight hundred and eighty-seven, she ends up with less than a typical saver.', 'Heavy and honest.', '887 casas se apagan en una ola; contador 887', .7],
   ['e6', "But we only ever meet the six. They write the books. The others never get the interview.", 'Pointed, intimate.', 'Los reflectores apuntan a una de las seis; alrededor, oscuridad', .6],
