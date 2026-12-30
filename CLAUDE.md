@@ -19,7 +19,7 @@ La meta es **monetizar**: juntar vistas en las redes y llevarlas a una **página
 - Formato de las respuestas (pedido de la persona): si hay más de un tema, cada uno con su encabezado grande (`##`) y una línea separadora entre temas, con pocas líneas cortas debajo. Lo que tiene que responder va siempre al final, bajo su propio encabezado. Si se alarga, recortar: con respuestas largas se pierde.
 - Avisar al terminar (pedido de la persona, domingo 27): cada vez que termine un trabajo pedido, mandar una notificación al teléfono con `PushNotification` y decir qué está listo y qué tiene que hacer. Al empezar algo largo, decir cuánto va a tardar.
 - Pasos pequeños con el nombre real de los botones. No vemos su pantalla: si algo no calza, pedir una captura.
-- Honestidad ante todo: no podemos escuchar audio, solo medirlo y transcribirlo; decirlo así. No afirmar que algo está listo sin comprobarlo.
+- Honestidad ante todo: no escuchamos como una persona. Podemos medir, transcribir, detectar fallas (`oido.py`) y reconocer sonidos sueltos (Earshot), pero no juzgar gusto ni emoción (`docs/SONIDOS.md`); decirlo así. No afirmar que algo está listo sin comprobarlo.
 - **De una idea a un video completo, y recién ahí iterar** (pedido de la persona, martes 29): no pedir aprobación de concepto, guion, imagen ni muestra. Se entrega la versión 1 terminada, con sus textos, y cada ronda de cambios se registra para que los siguientes partan mejor.
 - **Primero el movimiento, revisado por Claude:** en un juego nuevo, mirar un borrador rápido antes de decorar. Los de seguir algo son "el juego de los vasos": lugares claros y cambios de lugar que se ven, con variaciones propias del mundo.
 - Si no hay idea, proponer tres en una línea cada una, con una recomendación.
