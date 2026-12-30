@@ -3,21 +3,23 @@
 Escrito el martes 29 de diciembre de 2026 en la noche. Se trabaja en su propia sesión, aparte de la de los videos. 
 
 ## Estado (miércoles 30 de diciembre)
-El código vive en `web/`. Partió de la web que otra sesión hizo el lunes 28 (artefacto privado "Nejo Shorts", el mismo enlace). Sin publicar en internet.
+El código vive en `web/`. Partió de la web que otra sesión hizo el lunes 28 (artefacto privado "Nejo Shorts", el mismo enlace). 
 - **Interfaz rehecha según la imagen de referencia de la persona:** oscura con relieves, naranja encendido, barra flotante con Inicio, Explorar, Retos, Progreso y Perfil, tablero de luces con los puntos y vías del logo al fondo.
 - **Ocho juegos:** mapache, bufanda roja, bolita, letra N, baldosas, dos volantes, cartas y erupción. Los tres nuevos: `mapache.js`, `ene.js` y `baldosas.js`.
 - Reto diario de tres pruebas y reto de la semana (cambia cada lunes). Todo se guarda solo en el teléfono.
 - **De la referencia quedó fuera a propósito:** el sello PRO (no hay versión pagada), la liga con otras personas (requiere servidor) y "Ritmo y coordinación" (sin construir). Los porcentajes se cambiaron por el nivel alcanzado, que es un dato real.
 - Objetos 3D: `node web/herramientas/objetos.mjs` (usa el mapache y los juguetes de `juegos/mapache`).
 - Pruebas: `node web/herramientas/ver.mjs <carpeta>` y `ver2.mjs`. Con `NODE_PATH=$(npm root -g)`.
-- **Falta:** la opinión de la persona en su teléfono, los vasos de agua y dónde publicarla.
+- **Falta:** la opinión de la persona en su teléfono, los vasos de agua.
 - "Primer paso propuesto" y "nada construido", más abajo, quedaron superados.
 
-## Cómo se publica (preparado el 30 de diciembre, NO publicado)
-- Cloudflare, cuenta de la persona, plan gratis: los archivos no pagan por visita. Vercel gratis no sirve: prohíbe el uso comercial.
-- `node web/herramientas/armar.mjs <direccion>` deja en `out/web` lo que se sube. Servidor en `web/servidor/`: cuenta visitas y partidas sin guardar datos personales y compara el reto diario. Probado en local.
-- Los enlaces de cada video llevan `?v=nombre` (ejemplo `/?v=agua#mapache`): así se sabe qué video trae gente.
-- Falta el sí de la persona para publicar y la dirección que elija.
+## PUBLICADA el miércoles 30 de diciembre, con su sí
+**https://juegos.nejoshorts.workers.dev** (Cloudflare, cuenta de la persona, plan gratis, 0 pesos). Vercel gratis no sirve: prohíbe el uso comercial.
+- Programa `juegos`, base de datos `nejo` (tablas en `web/servidor/esquema.sql`). Cuenta visitas y partidas sin guardar datos personales.
+- **Enlace por video:** `/?v=nombre#juego` (ejemplo `/?v=agua#mapache`): así se sabe qué video trae gente. `v=prueba` son pruebas nuestras: no contarlas.
+- **Ver los números:** conector de Cloudflare, consulta a la base `nejo`: `SELECT dia, origen, n FROM llegadas` (personas por día) y `cuenta` (por juego). No copiarlos aquí.
+- **Actualizar:** `node web/herramientas/armar.mjs juegos.nejoshorts.workers.dev`, `subir.mjs lista`, abrir la sesión de subida con el conector (`assets-upload-session`, manifiesto en `out/manifiesto.json`), `subir.mjs sube todo <cuenta>` con el permiso temporal en `JWT` y volver a subir `servidor/worker.js` con `_headers`. Después, comprobar la dirección real.
+- Sin anuncios. Una dirección propia (tipo nejo.cl) se conecta después si la gente entra.
 
 ## Decisiones de la persona (miércoles 30 de diciembre)
 1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.
