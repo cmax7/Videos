@@ -29,5 +29,5 @@ Respaldado: la incertidumbre estresó más que la descarga segura (de Berker y o
 | 4 | jueves 31 | Tres cambios sobre la 3: corazones con la punta abajo, él levanta los 80 kg y ella entrena con 3 kg, y la cámara baja a las piernas de ella cuando dice que el ejercicio le está sentando bien (anchas y de línea suave, sin músculo marcado: así lo pidió; "+1 PIERNAS"). Cortes y ritmo iguales. En Drive: "Tenemos que hablar - v4.mp4" |
 
 ## Aprobaciones
-- [ ] Video
+- [x] Video: versión 4, jueves 31 ("Me encantó. Este es el nivel que quiero siempre")
 - [ ] Textos, fecha, redes y cuenta

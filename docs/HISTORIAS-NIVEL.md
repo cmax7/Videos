@@ -1,0 +1,46 @@
+# El nivel de las historias 3D
+
+La persona aprobó "Tenemos que hablar" v4 el jueves 31: **"Me encantó. Este es el nivel que quiero siempre."** Pidió que no haya que iterar para llegar ahí: pega una idea, un guion o avisa que hay una voz lista, y el video sale completo, ya revisado.
+
+Este documento es la vara. Leerlo entero antes de escribir un plano. Modelos: `juegos/hablar` (v4) y `juegos/incidente` (v3).
+
+## De la versión 1 a la 4
+| Versión | Qué dijo | Qué cambió | Quién lo asegura ahora |
+|---|---|---|---|
+| 1 | "Me encantó, pero hay errores de físicas, elementos que no interactúan y cortes prematuros. El estilo y el ritmo me encantan" | Cortes que esperan a que la voz calle, manos que agarran, pies que pisan, pelo con movimiento, cejas al derecho | ⚙️ control |
+| 2 | "La anterior tenía mejor ritmo; lo hiciste más lento y cambiaste escenas. Déjalo tal cual, corrigiendo los errores visuales" | Se volvió al ritmo, las cámaras y los chistes de la 1, con los arreglos de la 2 | ⚙️ ritmo; regla "corregir no es rediseñar" |
+| 3 | "Me gusta, pero 3 cambios": corazones al revés, él levanta más peso que ella, enfocar las piernas | Corazones derechos, 80 kg él y 3 kg ella, la cámara baja a lo que se nombra | Motor (corazones); lo demás, lista de abajo |
+| 4, antes de verla | "No musculosas: anchas, que sean atractivas" | Piernas de línea suave, sin músculo marcado | Lista de abajo |
+| 4 | "Me encantó. Este es el nivel que quiero siempre" | APROBADA | |
+
+## Lo que revisa el programa (⚙️ `control-historia.mjs`; sin PASAR no se graba)
+1. Ningún corte cae con la voz terminando la frase anterior.
+2. Un plano cada 2 s o menos (las aprobadas van cerca de 1,6) y ninguno de más de 5,2 s.
+3. Ningún subtítulo cruza un corte.
+4. Nada atraviesa cabezas, cuerpos, muebles ni objetos; brazos hasta 130 %; pies que no resbalan ni se hunden.
+5. Nadie queda con la cabeza cortada por el borde.
+6. Nada aparece ni desaparece a la vista.
+7. Ningún cuadro depende del orden en que se graba.
+
+Lo que es a propósito se anota en `permitidos.json` con su razón. Nunca para tapar una falla.
+
+Probado: a la versión 1 le encuentra más de 50 fallas; la 4 pasa.
+
+## Lo que se mira con ojos (en las hojas `out/control-*.jpg`, plano por plano)
+- **¿Se ve lo que dice la voz?** Si nombra algo, la cámara lo enfoca. Si destaca una parte, se acerca a esa parte.
+- **¿Es creíble?** El chiste exagera algo cierto; no lo contradice. El hombre levanta más peso que la mujer.
+- **¿Las manos hacen algo con sentido?** Toman, apoyan, señalan. Nada flota cerca de una mano.
+- **¿Todo está al derecho?** Corazones, letras, relojes con la hora de la historia, cejas según la emoción.
+- **¿Se entiende la postura?** Que quien está sentado se vea sentado.
+- **¿Hay sombras o letreros que ensucian una cara?**
+- **¿Los objetos siguen donde estaban** en el plano anterior (tazas, puerta, planta)?
+- **¿Los personajes atractivos lo son sin exagerar?** Formas suaves, con ropa y sin poses sensuales. Siempre adultos, con la edad en pantalla.
+- **¿Se siente rápido?** Una idea por plano, subtítulos de 1 a 3 palabras, una reacción en cada plano, nada quieto esperando.
+
+## El ritmo aprobado, en números
+96 s, 61 planos, uno cada 1,58 s. Los chistes encadenados ("se juntan, van al gimnasio, charlan, se toman un café") van cerca de 1 s cada uno; las frases con peso, 2 a 2,8 s. La acción del plano empieza en el primer décimo de segundo y su golpe cae antes de la mitad.
+
+## Cuando pide un cambio
+- Corregir no es rediseñar: cortes, cámaras y chistes quedan congelados.
+- Se regraban solo los pedazos que cambian: `herramientas/por-partes.mjs`.
+- El cambio se anota en `CAMBIOS.md` y, si sirve para otras historias, entra al control o a la lista de aquí. Así no se pide dos veces.

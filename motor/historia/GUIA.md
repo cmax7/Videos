@@ -13,6 +13,7 @@ Dibujo 3D propio (contorno negro parejo, color en dos tonos, caras dibujadas a m
 | `letra.mjs` | Subtítulos, letreros, globos, corazones, brillos |
 | `sitios2.mjs`, `objetos2.mjs` | Más escenarios y objetos. Los objetos se piden con `OBJETOS = add => objetos2(add)` |
 | `chat.mjs` | Pantallas de celular: `chat()` y `bloqueo()` |
+| `ayudas.mjs` | Lo que se repite en los planos: andar, tomar tazas, sofá, celular, cabina, risas |
 | `toon.mjs` | Materiales, contornos, formas (`caja`, `cil`, `esf`, `molde`, `Tubo`) |
 | `musica.py` | Voz, climas de música y efectos |
 
@@ -41,7 +42,8 @@ Cámaras listas: `CAMARA.cara / medio / cuerpo / general([x, z], u)`.
 - **`pr(lugar)`** da el punto en pantalla: letreros, brillos y vapor se anclan al objeto, no a un número fijo.
 - **Sentados:** cámara de tres cuartos y desde arriba (`SOFA` en `juegos/hablar`). De frente parecen de pie.
 - **`EVENTOS`:** segundos de cada golpe. `node herramientas/eventos-historia.mjs <nombre>` los guarda y `audio.py` los lee: sonido e imagen caen en el mismo cuadro.
-- **Revisar:** `node herramientas/choques-historia.mjs <nombre>` (30 s). Aceptable: contactos buscados y brazos hasta 120 %.
+- **Revisar:** `bash herramientas/historia-completa.sh <nombre> revisar`. Junta todos los revisores y da PASA o NO PASA. `choques-historia.mjs <nombre> <plano> <plano>` sirve para mirar uno solo.
+- **Ayudas listas** (`ayudas.mjs`): `anda` (pasos que calzan), `conTaza`, `vapor`, `enSofa`, `SOFA`, `EMPALME`, `TEL`, `cabina`, `martillea`, `JAS` (risas), `reloj`, `luzTel`, `color`, y las caras `susto`, `feliz` y `malvada`.
 
 ## Estilo
 - **Ritmo:** un plano por idea, 1 a 3 s, el corte cae en la palabra. Abrir con algo enorme y cercano; el final empalma con el comienzo.
