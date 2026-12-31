@@ -20,11 +20,13 @@ export const nivelVolcan = n => ({ rocas: Math.min(6 + Math.floor(n / 2), 14), m
 export default async function crear({ caja, reloj, kit, quieto }) {
   const { son } = kit;
   let cfg, azar, nivel;
-  caja.innerHTML = '<div class="volcan"><i class="crater"></i><i class="estallido"></i>' + Array.from({ length: 7 }, (_, i) => `<i class="brasa" style="--k:${i}"></i>`).join('') + '<div class="roca" hidden><i></i><b></b></div><div class="opciones"></div></div>';
+  caja.innerHTML = '<div class="volcan"><i class="crater"></i><i class="estallido"></i>' + Array.from({ length: 7 }, (_, i) => `<i class="brasa" style="--k:${i}"></i>`).join('') + '<i class="llamas"></i><i class="llamas"></i><i class="llamas"></i><div class="roca" hidden><i></i><b></b></div><div class="opciones"></div></div>';
   const roca = caja.querySelector('.roca'), opciones = caja.querySelector('.opciones'), cielo = caja.querySelector('.volcan');
   const estallido = caja.querySelector('.estallido'), crater = caja.querySelector('.crater');
   // La roca sale del cráter, sube un poco y cae hacia la ciudad creciendo. La cuenta se lee siempre del mismo tamaño.
-  const poner = (t, x) => {
+  const llamas = [...caja.querySelectorAll('.llamas')];
+  let va = 0;
+  const poner = (t, x) => { va = t;
     const H = cielo.clientHeight, acostado = H < 520, y = H * (acostado ? .30 : .30) + H * (acostado ? .30 : .37) * t ** 1.25 - Math.sin(Math.PI * Math.min(1, t * 2.6)) * H * (acostado ? .04 : .055), u = Math.min(1, t * 2.4);
     roca.style.transform = `translate(-50%,-50%) translate(${x * Math.min(1, t * 1.7)}px,${y}px)`; roca.style.setProperty('--t', .66 + .34 * (1 - (1 - u) ** 2));
   };
@@ -36,7 +38,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     muestra() { roca.hidden = false; roca.lastChild.textContent = '7 + 5'; poner(0.22, 0); botones([11, 12, 15]); [...opciones.children].forEach(b => { b.disabled = true; }); },
     async jugar() {
       let vidas = 3, aciertos = 0, hechas = 0;
-      roca.hidden = true; opciones.replaceChildren(); kit.vidas(3);
+      roca.hidden = true; opciones.replaceChildren(); llamas.forEach(l => l.classList.remove('arde')); kit.vidas(3);
       kit.decir('Resuelve y rompe la roca');
       await reloj.espera(1000);
       kit.decir(''); kit.golpe('¡ERUPCIÓN!'); son.golpe();
@@ -49,19 +51,18 @@ export default async function crear({ caja, reloj, kit, quieto }) {
         const toque = new Promise(ok => { cerrar = ok; });
         [...opciones.children].forEach((b, k) => { b.onclick = () => { if (reloj.pausado || elegida) return; elegida = b; cerrar(c.opciones[k]); }; });
         const caida = reloj.animar(cfg.ms, t => { if (!elegida) poner(t, x); }).then(() => null);
-        const r = await Promise.race([toque, caida]);
+        const r = await Promise.race([toque, caida]); reloj.cancelar();
         const bien = r === c.r;
         [...opciones.children].forEach((b, k) => { b.disabled = true; if (c.opciones[k] === c.r) b.classList.add('bien'); else if (b === elegida) b.classList.add('mal'); });
         if (bien) { aciertos++; roca.classList.add('rota'); { const q = roca.getBoundingClientRect(); pedazos(q.left + q.width / 2, q.top + q.height / 2); } son.acierto(); kit.vibrar(25); }
-        else { vidas--; kit.vidas(vidas); roca.classList.add('choca'); estallido.style.left = `calc(50% + ${x * .6}px)`; estallido.classList.remove('va'); void estallido.offsetWidth; estallido.classList.add('va'); son.golpe(); kit.vibrar(150); if (!quieto) { cielo.classList.remove('tiembla'); void cielo.offsetWidth; cielo.classList.add('tiembla'); } }
-        reloj.cancelar();
+        else { const t0 = va; son.deslizar(.3); await reloj.animar(90 + 240 * (1.2 - t0), t => poner(t0 + (1.2 - t0) * t * t, x)); roca.classList.add('choca'); vidas--; kit.vidas(vidas); llamas[2 - vidas].style.left = estallido.style.left = `calc(50% + ${x}px)`; llamas[2 - vidas].classList.add('arde'); estallido.classList.remove('va'); void estallido.offsetWidth; estallido.classList.add('va'); son.golpe(); kit.vibrar(150); if (!quieto) { cielo.classList.remove('tiembla'); void cielo.offsetWidth; cielo.classList.add('tiembla'); } }
         hechas = i + 1; kit.avance(hechas / cfg.rocas);
         await reloj.espera(bien ? 480 : 1100);
       }
       roca.hidden = true; opciones.replaceChildren();
       const bien = vidas > 0;
       if (bien) son.gana();
-      return { bien, puntos: Math.round(100 * aciertos / cfg.rocas), titulo: bien ? '¡Ciudad a salvo!' : 'La lava ganó esta vez', nota: `${aciertos} de ${bien ? cfg.rocas : hechas} rocas rotas` };
+      return { bien, puntos: Math.round(100 * aciertos / cfg.rocas), titulo: bien ? 'Ciudad a salvo' : 'La lava ganó esta vez', nota: `${aciertos} de ${bien ? cfg.rocas : hechas} rocas rotas` };
     },
     destruir() {},
   };

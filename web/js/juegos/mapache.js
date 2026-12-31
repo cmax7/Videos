@@ -1,7 +1,7 @@
 // Memoria: se corta la luz, el mapache se escurre entre los juguetes y se lleva uno. ¿Cuál falta?
 import { barajar } from '../base/azar.js';
 const COSAS = { robot: 'el robot', oso: 'el oso', cohete: 'el cohete', pato: 'el pato', trompo: 'el trompo', barco: 'el barco', cactus: 'el cactus', corona: 'la corona', reloj: 'el reloj', tren: 'el tren', pelota: 'la pelota', tambor: 'el tambor', aros: 'los aros', guitarra: 'la guitarra', hongo: 'el hongo', cubo: 'el cubo' };
-export const nivelMapache = n => { const cosas = Math.min(4 + Math.floor((n + 1) / 2), 12); return { cosas, ver: Math.max(cosas * (900 - n * 30), 3500), mezcla: n >= 3, opciones: n < 3 ? 3 : 4, rondas: 2 }; };
+export const nivelMapache = n => { const cosas = Math.min(4 + Math.floor((n + 1) / 2), 12); return { cosas, ver: Math.max(cosas * (900 - n * 30), 3500), mezcla: n >= 3, opciones: n < 3 ? 3 : 4, rondas: n < 6 ? 2 : 3 }; };
 const foto = c => `<img src="img/3d/j-${c}.webp" alt="${COSAS[c]}" width="320" height="320" draggable="false">`;
 
 export default async function crear({ caja, reloj, kit, quieto }) {
@@ -14,7 +14,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   // cuadro de la hoja: fila 0 camina agachado, fila 1 huye con el saco, fila 2 de frente
   const cuadro = (e, col, fila) => { e.style.backgroundPosition = `${col / 7 * 100}% ${fila * 50}%`; };
   function poner(lista, entra) {
-    const cols = cfg.cosas <= 6 ? 3 : 4, filas = Math.ceil(cfg.cosas / cols); lista = [...lista, ...Array(filas * cols - lista.length).fill(null)];
+    const cols = cfg.cosas <= 6 || cfg.cosas === 9 ? 3 : 4, filas = Math.ceil(cfg.cosas / cols); lista = [...lista, ...Array(filas * cols - lista.length).fill(null)];
     repisa.style.cssText = `--c:${cols};--f:${filas}`; repisa.classList.toggle('entra', !!entra);
     repisa.replaceChildren(...lista.map((c, i) => { const d = document.createElement('div'); d.style.setProperty('--n', i); if (c) d.innerHTML = foto(c); return d; }));
   }
@@ -54,19 +54,19 @@ export default async function crear({ caja, reloj, kit, quieto }) {
         if (!quieto) await escurrirse();
         kit.decir(''); noche.classList.add('negra'); await reloj.espera(260); son.tapa(); await reloj.espera(420);
         const quedan = hay.map(c => (c === robada ? null : c)); poner(cfg.mezcla ? [...barajar(azar, quedan.filter(Boolean)), null] : quedan);
-        noche.className = 'noche'; son.ya(); kit.decir('¿Qué se robó?'); if (!quieto) fuga();
+        noche.className = 'noche'; son.ya(); kit.decir('¿Qué se robó?', `Robo ${r + 1} de ${cfg.rondas}`); if (!quieto) fuga();
         const lista = barajar(azar, [robada, ...fuera.slice(0, cfg.opciones - 1)]);
         sospechas.style.setProperty('--c', lista.length);
         const elegida = await new Promise(ok => sospechas.replaceChildren(...lista.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--n', i); b.innerHTML = foto(c); b.onclick = () => { if (!reloj.pausado) ok(c); }; return b; })));
         [...sospechas.children].forEach((b, i) => { b.disabled = true; if (lista[i] === robada) b.classList.add('bien'); else if (lista[i] === elegida) b.classList.add('mal'); });
         const bien = elegida === robada; asoma(bien ? 0 : 1);
-        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); kit.decir('¡Lo descubriste!'); } else { son.pierde(); kit.vibrar(150); kit.decir(`Se robó ${COSAS[robada]}`); }
+        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); kit.decir('Lo descubriste'); } else { son.pierde(); kit.vibrar(150); kit.decir(`Se robó ${COSAS[robada]}`); }
         await reloj.espera(bien ? 1350 : 1900);
         if (!bien) break;
       }
       sospechas.replaceChildren();
       const bien = aciertos === cfg.rondas; if (bien) son.gana();
-      return { bien, puntos: Math.round(100 * aciertos / cfg.rondas), titulo: bien ? '¡Atrapaste al mapache!' : 'El mapache se escapó', nota: `Descubriste ${aciertos} de ${cfg.rondas} robos` };
+      return { bien, puntos: Math.round(100 * aciertos / cfg.rondas), titulo: bien ? 'Atrapaste al mapache' : 'El mapache se escapó', nota: `Descubriste ${aciertos} de ${cfg.rondas} robos` };
     },
     destruir() {},
     prueba: () => ({ robada, opcion: [...sospechas.querySelectorAll('img')].findIndex(i => i.src.includes(`j-${robada}.`)) }),

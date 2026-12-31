@@ -41,7 +41,6 @@ body::before,body[data-p=yo]::before,body[data-p=acerca]::before{background:radi
 .usa li{border-radius:7px;background:#ffffff14}.usa li::before{width:5px;height:5px;border-radius:1px;box-shadow:none}
 .niveles button{border-radius:11px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff26}.niveles .pasado{background:#05061a80;color:#ffffffd9;box-shadow:inset 0 0 0 1px #ffffff26}.niveles .actual{background:#05061acc;color:#fff}.niveles li+li::before{height:2px}
 .niveles [aria-pressed=true]{background:#fff;color:#0b0f2e;box-shadow:0 0 0 3px var(--naranja),0 0 22px #f0521f80}
-#selector img,.ver svg{border-radius:13px;background:#05061a4d}#selector [aria-pressed=true] img{background:#05061a99;box-shadow:0 0 0 2px #fff}
 
 /* Todos */
 #volver-t a{border-radius:12px;background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px var(--filo)!important}
@@ -73,3 +72,22 @@ dialog{border-radius:18px;background:linear-gradient(#222960,#12173f);color:#fff
 .rayo{clip-path:none;border-radius:0;width:44cqw;background:conic-gradient(from 152deg at 50% -26cqw,#fff0 0deg,#ffe9a81f 9deg,#ffe9a86b 28deg,#ffe9a81f 47deg,#fff0 56deg);-webkit-mask:linear-gradient(#0000,#000 34%,#000 78%,#0000),linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 34%,#000 78%,#0000),linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000);mask-composite:intersect}
 /* Los vasos: la pelota toca el suelo a la izquierda; el vaso está en el aire y su sombra es más suave */
 [data-id=bolita] .suelo::after{inset:12% 6% 20% 4%;border-radius:0;background:radial-gradient(17% 34% at 27% 50%,#05061ab8,#05061a66 55%,#05061a00),radial-gradient(27% 40% at 62% 46%,#05061a61,#05061a2e 55%,#05061a00)}
+
+/* Lo que se siente al jugar */
+#combo{position:absolute;z-index:3;translate:-50% -50%;font:400 30px/1 Russo,sans-serif;color:#ffcf5a;paint-order:stroke fill;-webkit-text-stroke:7px #0d1030;opacity:0;pointer-events:none}#combo.alto{font-size:40px;color:#ff8a4a}#combo.va{animation:combo .75s both}@keyframes combo{0%{opacity:0;transform:translateY(14px) scale(.6)}22%{opacity:1;transform:scale(1.15)}60%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-34px)}}
+#juego::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;box-shadow:inset 0 0 110px 26px #ff2a1fb3}#juego.dano::after{animation:dano .5s}@keyframes dano{15%{opacity:1}100%{opacity:0}}
+#vidas .cae{animation:pierde-v .5s}@keyframes pierde-v{0%{background:#ff3b30;border-color:#ff3b30;transform:scale(1.9)}100%{transform:none}}
+#caja{transition:filter .6s}[data-fase^=final] .perdio #caja{filter:saturate(.45) brightness(.72)}
+#ganados{color:#ffcf5a}#record.nuevo{color:#fff}
+/* La ciudad guarda el golpe */
+.llamas{position:absolute;bottom:17%;width:96px;height:120px;translate:-50% 0;opacity:0;pointer-events:none;background:radial-gradient(38% 46% at 50% 82%,#fff0a8,#ffae2e 38%,#ff5a1fb3 66%,#ff3a1000),radial-gradient(60% 40% at 50% 90%,#ff6a1f80,#0000)}.llamas.arde{opacity:.95;animation:llamea .22s infinite alternate;transform-origin:50% 90%}.choca>i,.choca>b,.choca::before{opacity:0;transition:opacity .08s}
+[data-fase=inicio] .llamas{opacity:0}
+/* Pingüinos: nieve lenta, y el que se escapó queda marcado */
+.copo{position:absolute;left:calc(mod(var(--k)*37,100)*1%);top:-3%;width:calc(3px + mod(var(--k),4)*1.4px);aspect-ratio:1;border-radius:50%;background:#fff;opacity:calc(.35 + mod(var(--k),3)*.14);animation:nieva calc(9s + mod(var(--k)*5,7)*1s) calc(var(--k)*-1.7s) linear infinite;pointer-events:none}@keyframes nieva{to{transform:translate(26px,108vh)}}
+.hielo .tarde .agua{opacity:1;animation:none;border-width:5px;border-color:#ff3b30;transform:scale(1.18)}
+/* Templo: brasas de las antorchas */
+.chispa-t{position:absolute;left:calc(9% + mod(var(--k),2)*78% + mod(var(--k)*3,7)*1%);top:27%;width:3px;height:3px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 6px 1px #ff8a2e;animation:brasa-t calc(2.6s + mod(var(--k)*5,4)*.5s) calc(var(--k)*-.7s) linear infinite}@keyframes brasa-t{0%{opacity:0}20%{opacity:.9}to{opacity:0;transform:translate(calc((mod(var(--k),3) - 1)*18px),-110px)}}
+@media (orientation:landscape) and (max-height:520px){.chispa-t{display:none}}
+.quieto :is(.copo,.chispa-t){display:none}@media (prefers-reduced-motion:reduce){.copo,.chispa-t{display:none}}
+[data-fase^=final] :is(.tienda,.muro){padding-top:calc(190px + var(--arriba))}
+@media (orientation:landscape) and (max-height:520px){[data-fase^=final] :is(.tienda,.muro){padding-top:58px}}

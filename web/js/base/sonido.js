@@ -32,12 +32,14 @@ export function deslizar(seg) {
   s.connect(f).connect(g).connect(ctx.destination); s.start(t, Math.random() * 0.1, seg);
 }
 export const tapa = () => nota(180, 0, 0.12, 'sine', 0.35, 70);
-export const ya = () => { nota(660, 0, 0.1, 'square', 0.07); nota(990, 0.1, 0.22, 'square', 0.07); };
-export const alto = () => { nota(520, 0, 0.12, 'square', 0.07); nota(390, 0.12, 0.25, 'square', 0.07); };
+export const ya = () => { nota(330, 0, 0.1, 'triangle', 0.17); nota(495, 0.09, 0.26, 'triangle', 0.17); nota(110, 0.09, 0.22, 'sine', 0.3, 55); };
+export const alto = () => { nota(392, 0, 0.12, 'triangle', 0.17); nota(294, 0.11, 0.28, 'triangle', 0.17); nota(98, 0.11, 0.25, 'sine', 0.3, 49); };
 export const apagon = () => nota(420, 0, 0.7, 'sawtooth', 0.1, 40);
-export const gana = () => [523, 659, 784, 1047].forEach((f, i) => nota(f, i * 0.09, 0.3));
+export const gana = () => [392, 466, 587, 784].forEach((f, i) => nota(f, i * 0.09, 0.3));
 export const pierde = () => { nota(300, 0, 0.25, 'triangle', 0.2, 230); nota(220, 0.22, 0.45, 'triangle', 0.2, 130); };
 export const toque = () => nota(700, 0, 0.06, 'sine', 0.12, 900);
-export const acierto = () => { nota(740, 0, 0.09, 'triangle', 0.15); nota(1110, 0.07, 0.14, 'triangle', 0.13); };
+const ESCALA = [0, 2, 3, 5, 7, 8, 10, 12, 14]; // cada acierto seguido sube un grado de la escala menor
+export const acierto = (racha = 0) => { const k = 2 ** ((ESCALA[racha] || 0) / 12); nota(440 * k, 0, 0.1, 'triangle', 0.16); nota(660 * k, 0.07, 0.18, 'triangle', 0.14); };
+export const tic = () => nota(1300, 0, 0.03, 'sine', 0.1, 900);
 export const golpe = () => { nota(150, 0, 0.25, 'sawtooth', 0.16, 45); deslizar(0.25); };
 export const tono = i => nota([392, 440, 523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093, 2349, 2637, 3136][i % 16] / 1.5, 0, 0.34, 'triangle', 0.2);

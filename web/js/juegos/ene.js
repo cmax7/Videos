@@ -23,7 +23,7 @@ export default async function crear({ caja, reloj, kit }) {
     preparar(n, a) { cfg = nivelEne(n); azar = a; pares = n === 1 ? [PARES[0], ...barajar(azar, PARES.slice(1))] : barajar(azar, PARES); muro.replaceChildren(); muro.className = 'letras'; },
     muestra() { llenar(PARES[0]); },
     async jugar() {
-      let vidas = 3, aciertos = 0;
+      let vidas = 3, aciertos = 0, tic = 0;
       kit.vidas(3); muro.replaceChildren(); kit.decir('Prepara la vista'); await kit.cuenta(); await reloj.espera(350);
       for (let i = 0; i < cfg.rondas && vidas; i++) {
         const [si, no] = pares[i % pares.length], meta = llenar([si, no]);
@@ -34,14 +34,14 @@ export default async function crear({ caja, reloj, kit }) {
           if (b === meta) return cerrar(true);
           b.disabled = true; b.classList.add('mal'); vidas--; kit.vidas(vidas); kit.vibrar(120); son.tapa(); if (!vidas) cerrar(false);
         };
-        const bien = await Promise.race([listo, reloj.animar(cfg.ms, t => { kit.avance(t); kit.prisa(t > .7); }).then(() => false)]);
+        tic = 0; const bien = await Promise.race([listo, reloj.animar(cfg.ms, t => { kit.avance(t); kit.prisa(t > .7); const s = Math.floor(t * cfg.ms / 500); if (t > .7 && s !== tic) { tic = s; son.tic(); } }).then(() => false)]);
         muro.onclick = null; reloj.cancelar(); kit.prisa(false); meta.classList.add('bien'); muro.classList.add('visto');
-        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); } else { if (vidas) { vidas--; kit.vidas(vidas); } son.pierde(); kit.decir('¡Aquí estaba!'); }
+        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); } else { if (vidas) { vidas--; kit.vidas(vidas); } son.pierde(); kit.decir('Aquí estaba'); }
         await reloj.espera(bien ? 750 : 1700); muro.classList.remove('visto');
       }
-      const bien = vidas > 0 && aciertos > 0;
+      const pide = Math.ceil(cfg.rondas * .6), bien = vidas > 0 && aciertos >= pide; // antes bastaba con una
       if (bien) son.gana();
-      return { bien, puntos: Math.round(100 * aciertos / cfg.rondas), titulo: bien ? '¡Vista de águila!' : 'Se te escapó', nota: `Encontraste ${aciertos} de ${cfg.rondas}` };
+      return { bien, puntos: Math.round(100 * aciertos / cfg.rondas), titulo: bien ? (aciertos === cfg.rondas ? 'Vista de águila' : 'Nivel superado') : 'Se te escapó', nota: `Encontraste ${aciertos} de ${cfg.rondas}${bien ? '' : `. Necesitas ${pide}`}` };
     },
     destruir() {},
     prueba: () => ({ bien: unica && [...muro.children].indexOf(unica) }),

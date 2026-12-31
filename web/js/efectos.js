@@ -1,12 +1,12 @@
 // Los detalles: confeti, chispas, números que suben y el tablero de luces. Todo se apaga con "Menos movimiento".
 import { ver } from './base/progreso.js';
 export const quieto = () => ver().ajustes.quieto || matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COL = ['#ff5a26', '#f6efe4', '#ffcf3f', '#3ddc97', '#38bdf8', '#a35bff'];
+const COL = ['#ff6a2e', '#f6efe4', '#ffcf5a', '#e9a02c', '#ffb27a'];
 let lienzo, g, piezas = [], id = 0, antes = 0;
 function cuadro(t) {
   const dt = Math.min((t - antes) / 1000, .04); antes = t; g.clearRect(0, 0, lienzo.width, lienzo.height);
   const k = lienzo.width / innerWidth; g.save(); g.scale(k, k);
-  piezas = piezas.filter(p => (p.vida -= dt) > 0 && p.y < innerHeight + 30);
+  piezas = piezas.filter(p => (p.vida -= dt) > 0 && p.y < (p.piso || innerHeight + 30));
   for (const p of piezas) { p.vy += p.peso * dt; p.vx *= 1 - p.roce * dt; p.vy *= 1 - p.roce * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; g.globalAlpha = Math.min(1, p.vida * 3); g.fillStyle = p.c; g.save(); g.translate(p.x, p.y); if (p.bola) { g.beginPath(); g.arc(0, 0, p.t, 0, 7); g.fill(); } else { g.rotate(p.a); g.scale(1, Math.cos(p.a * 1.7)); g.fillRect(-p.t, -p.t * .55, p.t * 2, p.t * 1.1); } g.restore(); }
   g.restore(); id = piezas.length ? requestAnimationFrame(cuadro) : 0; if (!id) lienzo.hidden = true;
 }
@@ -16,9 +16,10 @@ function lanza(nuevas) {
   lienzo.hidden = false; piezas.push(...nuevas); if (!id) { antes = performance.now(); id = requestAnimationFrame(cuadro); }
 }
 const r = (a, b) => a + Math.random() * (b - a), uno = () => COL[Math.floor(Math.random() * COL.length)];
-export function confeti(mucho = false) {
-  if (quieto()) return;
-  lanza([0, 1].flatMap(l => Array.from({ length: mucho ? 70 : 38 }, () => { const a = r(-1.25, -.75), v = r(520, 1150); return { x: l ? innerWidth + 8 : -8, y: innerHeight * .62, vx: Math.cos(a) * v * (l ? -1 : 1) * .8, vy: Math.sin(a) * v, peso: 900, roce: 1.1, t: r(4, 7.5), a: r(0, 6), va: r(-9, 9), c: uno(), vida: r(1.8, 3), bola: Math.random() < .25 }; })));
+export function confeti(mucho = false) { if (!quieto()) setTimeout(() => celebrar(mucho), 80); } // espera a que el panel del resultado esté puesto
+function celebrar(mucho) {
+  const pie = document.querySelector('#p-final'), R = pie?.getBoundingClientRect(), piso = R?.height && innerWidth < innerHeight ? R.top + 14 : 0;
+  lanza([0, 1].flatMap(l => Array.from({ length: mucho ? 70 : 38 }, () => { const a = r(-1.25, -.75), v = r(520, 1150); return { x: l ? innerWidth + 8 : -8, y: piso ? piso - 60 : innerHeight * .62, piso, vx: Math.cos(a) * v * (l ? -1 : 1) * .8, vy: Math.sin(a) * v, peso: 900, roce: 1.1, t: r(2.5, 5.5), a: r(0, 6), va: r(-9, 9), c: uno(), vida: r(1.8, 3), bola: Math.random() < .25 }; })));
 }
 export function chispas(x, y) {
   if (quieto()) return;

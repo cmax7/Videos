@@ -18,7 +18,14 @@ let dedo = [innerWidth / 2, innerHeight / 2];
 addEventListener('pointerdown', e => { teclado = false; dedo = [e.clientX, e.clientY]; }, true);
 const repite = (e, clase) => { e.classList.remove(clase); void e.offsetWidth; e.classList.add(clase); };
 // Los juegos suenan a través de aquí: así el acierto suelta chispas y el error sacude, sin que cada juego lo programe.
-const sonTactil = { ...son, acierto() { son.acierto(); chispas(...dedo); }, pierde() { son.pierde(); if (!quieto()) repite($('caja'), 'tiembla'); } };
+// Los aciertos seguidos suben de tono y se cuentan junto al dedo; un error corta la racha.
+let seguidos = 0;
+function sumar() {
+  seguidos++; if (seguidos < 2) return;
+  const e = $('combo'), x = Math.max(48, Math.min(innerWidth - 48, dedo[0])), y = Math.max(210, dedo[1] - 66);
+  e.textContent = `×${seguidos}`; e.style.left = `${x}px`; e.style.top = `${y}px`; e.classList.toggle('alto', seguidos >= 5); repite(e, 'va');
+}
+const sonTactil = { ...son, acierto() { son.acierto(Math.min(seguidos, 8)); sumar(); chispas(...dedo); }, pierde() { seguidos = 0; son.pierde(); if (!quieto()) repite($('caja'), 'tiembla'); } };
 const enfocar = id => { if (teclado) $(id).focus({ preventScroll: true }); };
 
 let act = null; // { def, juego, reloj, n, dia, paso }
@@ -33,7 +40,8 @@ function kitDe(reloj) {
     decir(t, nota = '') { $('titulo').textContent = t; $('nota').textContent = nota; },
     golpe(t) { const e = $('golpe'); e.textContent = t; e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); },
     avance: t => $('avance').style.setProperty('--t', t),
-    vidas(v) { $('vidas').hidden = false; $('vidas').setAttribute('aria-label', `Te quedan ${v} fallos`); [...$('vidas').children].forEach((x, i) => x.classList.toggle('no', i >= v)); },
+    donde(x, y) { dedo = [x, y]; }, // para que el premio salga donde pasó y no bajo el pulgar
+    vidas(v) { const antes = [...$('vidas').children].filter(x => !x.classList.contains('no')).length; if (!$('vidas').hidden && v < antes) { seguidos = 0; $('combo').classList.remove('va'); repite($('juego'), 'dano'); repite($('vidas').children[v], 'cae'); } $('vidas').hidden = false; $('vidas').setAttribute('aria-label', `Te quedan ${v} fallos`); [...$('vidas').children].forEach((x, i) => x.classList.toggle('no', i >= v)); },
     tinte: c => $('titulo').style.setProperty('--tinte', c || '#fff'),
     vibrar: p => { if (pro.ver().ajustes.vibrar) navigator.vibrate?.(p); },
   };
@@ -49,7 +57,7 @@ function marcador() {
 }
 function preparar() {
   const { juego, n, dia, def, semana } = act;
-  act.reloj.cancelar();
+  act.reloj.cancelar(); seguidos = 0; $('juego').classList.remove('perdio', 'dano'); $('combo').classList.remove('va');
   juego.preparar(n, dia || semana ? azarDe(`${dia || semana}/${def.id}`) : Math.random);
   marcador();
 }
@@ -95,7 +103,7 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
   $('pregunta').textContent = def.pregunta;
   $('como').replaceChildren(...def.como.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
   const rec = pro.delJuego(def.id).nivel;
-  $('inicio-nota').textContent = dia ? 'Un solo intento. Hasta 100 puntos.' : semana ? 'Nivel 5. Puedes intentarlo las veces que quieras.' : rec ? `Tu récord: nivel ${rec}` : 'Gratis, sin registrarte';
+  $('inicio-nota').textContent = dia ? 'Un solo intento. Hasta 100 puntos.' : semana ? 'Nivel 5. Puedes intentarlo las veces que quieras.' : rec ? `Tu marca: nivel ${rec}` : 'Gratis, sin registrarte';
   pintarNiveles(yo, rec + 1);
   $('jugar').disabled = true;
   yo.kit.decir('');
@@ -123,7 +131,7 @@ function premiar(yo, r, antes, tenia, record) {
   const mas = pro.puntos() - antes, nuevas = ganadas().filter(m => !tenia.has(m));
   $('ganados').hidden = !mas; if (mas) contar($('ganados'), mas, 0, x => `+${x} puntos`);
   $('premio').hidden = !nuevas.length; if (nuevas.length) $('premio-n').textContent = nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`;
-  if (r.bien) confeti(record || nuevas.length > 0);
+  $('juego').classList.toggle('perdio', !r.bien); if (r.bien) confeti(record || nuevas.length > 0);
   const otros = JUEGOS.filter(j => j !== yo.def).sort((a, b) => pro.delJuego(a.id).jugadas - pro.delJuego(b.id).jugadas); $('otro').hidden = !!(yo.dia || yo.semana); $('otro').href = `#${otros[0].id}`; $('otro').textContent = `Probar ${otros[0].nombre}`;
 }
 async function jugar() {
@@ -144,7 +152,7 @@ async function jugar() {
   if (yo.dia) return finDelReto(yo, r, antes, tenia);
   yo.kit.decir(r.titulo, r.nota);
   if (yo.semana) pro.anotarSemana(yo.semana, r.bien);
-  $('record').textContent = yo.semana ? (r.bien ? '¡Superaste el reto de la semana! Ganaste 100 puntos.' : 'Todavía puedes superarlo esta semana.') : record ? `¡Nuevo récord: nivel ${yo.n}!` : pro.delJuego(yo.def.id).nivel ? `Tu récord: nivel ${pro.delJuego(yo.def.id).nivel}` : 'Casi. El primero siempre cuesta más.';
+  $('record').textContent = yo.semana ? (r.bien ? 'Reto de la semana superado. Ganaste 100 puntos.' : 'Todavía puedes superarlo esta semana.') : record ? `Nueva marca: nivel ${yo.n}` : pro.delJuego(yo.def.id).nivel ? `Tu marca: nivel ${pro.delJuego(yo.def.id).nivel}` : 'Sin marca todavía. Inténtalo otra vez.';
   $('record').classList.toggle('nuevo', record || (!!yo.semana && r.bien)); premiar(yo, r, antes, tenia, record);
   $('seguir').textContent = yo.semana && r.bien ? 'Volver a Hoy' : r.bien ? `Ir al nivel ${yo.n + 1}` : 'Reintentar';
   $('retar').textContent = 'Desafiar a un amigo';

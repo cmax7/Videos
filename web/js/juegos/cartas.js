@@ -80,7 +80,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       for (let i = 0; i < pedidas.length; i++) {
         const c = pedidas[i];
         kit.avance(i / pedidas.length);
-        kit.decir(`¿Dónde está ${articulo(c)} ${nombre(c)}?`);
+        kit.decir(`¿Dónde está ${articulo(c)} ${nombre(c)}?`, `Carta ${i + 1} de ${pedidas.length}`);
         const tocada = await new Promise(ok => cartas.forEach(x => { x.el.disabled = x.el.classList.contains('arriba'); x.el.onclick = () => { if (!reloj.pausado) ok(x); }; }));
         cartas.forEach(x => { x.el.disabled = true; });
         voltear(tocada, true);
@@ -97,7 +97,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       const bien = aciertos === pedidas.length;
       if (bien) son.gana();
       await reloj.espera(500);
-      return { bien, puntos: Math.round(100 * aciertos / pedidas.length), titulo: bien ? '¡Memoria limpia!' : `Recordaste ${aciertos} de ${pedidas.length}`, nota: bien ? `${pedidas.length} de ${pedidas.length}` : '' };
+      return { bien, puntos: Math.round(100 * aciertos / pedidas.length), titulo: bien ? 'Memoria limpia' : `Recordaste ${aciertos} de ${pedidas.length}`, nota: bien ? `Encontraste las ${pedidas.length} cartas` : 'Un error y se acaba' };
     },
     destruir() {},
     prueba: () => ({ cartas: cartas.map(c => ({ n: `${articulo(c)} ${nombre(c)}`, casilla: c.casilla })) }),

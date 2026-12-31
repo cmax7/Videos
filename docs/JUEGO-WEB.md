@@ -69,6 +69,15 @@ La persona: "si hay errores, como la ciudad y el volcán, donde no se percibe bi
 - Pingüinos: el hoyo mostraba su fondo por debajo y cortaba al pingüino en línea recta (ahora el borde de adelante es su propia imagen, `hoyo-frente`); puerta del iglú.
 - Guirnalda sobre el título, uniones en la repisa, cubo que se salía, planta y libros cortados, panel café de los vasos, "¡YA!" encima del tablero en pantalla ancha.
 
+## Revisión de los ocho juegos (30 de diciembre)
+La persona: los iconos de arriba en Retos "me gustaban como estaban antes" (círculos: NO cambiarlos) y "revisa qué necesita mejora de todos los juegos (...) quizás un 25 %, repasando errores y estética". Se jugaron en niveles 2, 3, 4 y 9, ganando y perdiendo.
+- **Todos:** los aciertos seguidos se cuentan ("×3") y suben de tono; perder una vida se nota (borde rojo y la vida que salta); el final de derrota se apaga y el de victoria celebra con brasas y oro sin tapar el texto; efectos de sonido más graves.
+- **Volcán:** al fallar, la roca cae, golpea la ciudad y deja fuego. Antes quedaba flotando.
+- **Letras:** hay que encontrar el 60 % para pasar (antes bastaba una); se oye el tiempo al final.
+- **Pingüinos:** dice por qué se pierde ("Se te fue uno", "Ese no era") y marca el hoyo; nieve lenta.
+- **Autos:** avisa la estrella perdida; el premio sale sobre el auto y no bajo el dedo.
+- **Baldosas:** cuenta los pasos ("3 de 5"). **Cartas:** "Carta 1 de 5". **Mapache:** tres robos desde el nivel 6 y repisa de 3 por 3 con nueve juguetes. **Vasos:** resultado más claro.
+
 ## Tonos y volumen (30 de diciembre)
 La persona: "demasiado y la música" (se entendió: demasiado fuerte) y "es demasiado claro y brillante la pantalla de inicio, bájale las tonalidades un poco". Cielo de Hoy en azul noche, nubes lila oscuro; camino, meta y botón menos claros. La música bajó a la mitad (`NIVEL` .15). Regla: en los menús, nada blanco ni pastel en superficies grandes; lo más claro es el texto.
 
