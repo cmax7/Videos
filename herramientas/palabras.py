@@ -25,4 +25,5 @@ if os.path.exists(g):
         else: dif.append((O[-1][1] if O else 0, '(la voz no lo dice)', ' '.join(G[k:l])))
     for t, u, v in dif: print(f'MIRAR {t:6.2f} s  voz: {u}  |  guion: {v}')
     W = O; print(f'{"OK   " if not dif else "MIRAR"} voz y guion: {len(dif)} diferencias')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from afina import afina; W, mov = afina(W, x); W, m2 = afina(W, x); print(len(mov) + len(m2), 'palabras calzadas con el silencio de la voz')
 json.dump(W, open(os.path.join(RZ, 'juegos', n, 'palabras.json'), 'w'), ensure_ascii=False); print(len(W), 'palabras,', W[-1][1], 's'); print(' '.join(f'{a}:{w}' for a, b, w in W))

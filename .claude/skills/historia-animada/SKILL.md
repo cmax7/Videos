@@ -21,20 +21,22 @@ Si dice que dejó algo en Drive, está en "Estilo historias 3D / 1 Entrada".
 `node herramientas/nueva-historia.mjs <nombre> "Título"` y llenar `guion.txt` (un párrafo por línea) y la lista de planos de la ficha: cada frase con su imagen, su chiste y su cámara.
 
 ## 3. Voz y tiempos
-`python3 herramientas/voz-historia.py <nombre>` (solo si no hay audio) y `python3 herramientas/palabras.py <nombre>`. Mirar las diferencias entre voz y guion.
+`python3 herramientas/voz-historia.py <nombre>` (solo si no hay audio) y `python3 herramientas/palabras.py <nombre>`. Mirar las diferencias entre voz y guion. Los tiempos se calzan solos con el silencio real de la voz (si el `palabras.json` es antiguo: `python3 herramientas/afina.py <nombre>`).
 
 ## 4. Planos
+Empezar `planos.mjs` con `export const FISICA = 1` y usar las ayudas de contacto de la guía ("Física"): nada se pone a ojo cerca de una mano. Si hay una pausa entre dos frases, la pausa es del plano anterior, para que la acción termine.
 Un plano por idea, de 1 a 3 s, que empieza en su palabra con `en('frase')`. Reutilizar escenarios, personajes y objetos de la biblioteca; crear lo que falte en `motor/historia/` si sirve para otras historias. Mirar cuadros sueltos mientras se arma: `JUEGO=<nombre> node motor/render.mjs still 3.2 5.1`.
 
 ## 5. Sonido
-`audio.py`: un clima por escena, silencio antes del remate y efectos en su frase. Voz cerca de 19 dB sobre el resto (la persona pidió bajar el fondo; no subirlo).
+`node herramientas/eventos-historia.mjs <nombre>` y `audio.py`: un clima por escena, silencio antes del remate y efectos en su frase. Voz cerca de 19 dB sobre el resto (la persona pidió bajar el fondo; no subirlo).
 
 ## 6. Revisión propia (no saltarse nada: aquí se cayó la primera versión)
 1. `node herramientas/fallas-historia.mjs <nombre>`: 0 "APARECE", "DESAPARECE" o "CRUZA EL MURO". Los "SALTA" se miran uno por uno.
-2. Borrador completo (`JUEGO=<nombre> ESCALA=.4 node motor/render.mjs video 12 4`) y mirarlo en tiras de 4 cuadros por segundo.
-3. En cada contacto (cama, sofá, mesa, puerta, ropa, otra persona), mirar de cerca por dónde pasan brazos y piernas.
-4. Nada tapa caras ni subtítulos. Los objetos siguen donde quedaron entre un plano y otro.
-5. `node herramientas/comprobar.mjs <nombre>` sin errores.
+2. `node herramientas/choques-historia.mjs <nombre>`: mirar cada aviso; solo quedan contactos buscados.
+3. Borrador completo (`JUEGO=<nombre> ESCALA=.4 node motor/render.mjs video 12 4`) y mirarlo en tiras de 4 cuadros por segundo.
+4. En cada contacto (cama, sofá, mesa, puerta, ropa, otra persona), mirar de cerca por dónde pasan brazos y piernas.
+5. Nada tapa caras ni subtítulos. Los objetos siguen donde quedaron entre un plano y otro.
+6. `node herramientas/comprobar.mjs <nombre>` sin errores.
 
 ## 7. Grabar y entregar
 `bash herramientas/final.sh <nombre>` en segundo plano (si se corta, repetirlo sigue donde iba). Entregar en un solo mensaje el video, qué se decidió y el texto para publicar. Subirlo a Drive, carpeta "Videos Reto / Estilo historias 3D / 4 Videos" (identificadores en el documento privado). Avisar al teléfono. Terminar con una sola pregunta.

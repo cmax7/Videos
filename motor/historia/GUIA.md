@@ -29,8 +29,19 @@ Un plano: `[en('frase'), 'escenario', 'luz', ({ S, g, s, u, t, d, luz }) => { ..
 - **Climas de música:** misterio, escondidas, pesadilla, fanfarria, romance, coqueto, tension, frenesi, puntillas, reloj, fracaso, noche, selva, alerta, magia, marcha, saltarin, golpe, caida, piano.
 
 ## Pose
-`g.el.pose(parado({ x, z, ry, mD: [x,y,z], mI, gD: 'abierta', f: {...} }), t)`. Mira hacia +z; su mano derecha (`mD`) queda en x negativo. Alturas: hombro 1,22; mentón 1,30; ojos 1,62. `sent()` sentado, `cama(inclina)` en cama, `ruta(puntos, distancia)` camina sin patinar, `escalon(q)` baja escaleras, `senda(puntos, u)` lleva una mano rodeando lo que tenga delante. Cara `f`: `abre` 0 a 1,25, `mira`, `ceja: [alto, inclina]`, `boca: [tipo, cuánto]` (linea, sonrisa, media, risa, o, triste, onda, dientes, mastica), `habla`, `rubor`, `sudor`, `coraz`, `pupila`, `fijo` (sin parpadeo).
+`g.el.pose(parado({ x, z, ry, mD: [x,y,z], mI, gD: 'abierta', f: {...} }), t)`. Mira hacia +z; su mano derecha (`mD`) queda en x negativo. Alturas: hombro 1,22; mentón 1,30; ojos 1,62. `sent()` sentado, `cama(inclina)` en cama, `ruta(puntos, distancia)` camina sin patinar, `escalon(q)` baja escaleras, `senda(puntos, u)` lleva una mano rodeando lo que tenga delante. Cara `f`: `abre` 0 a 1,25, `mira`, `ceja: [alto, inclina]` (inclina: + preocupación, - enojo), `boca: [tipo, cuánto]` (linea, sonrisa, media, risa, o, triste, onda, dientes, mastica), `habla`, `rubor`, `sudor`, `coraz`, `pupila`, `fijo` (sin parpadeo).
 Cámaras listas: `CAMARA.cara / medio / cuerpo / general([x, z], u)`.
+
+## Física (`export const FISICA = 1` en planos.mjs: usarla en TODA historia nueva; ejemplo en `juegos/hablar`)
+- **Qué enciende:** piernas rectas al estar de pie, pelo, cola y cordones con inercia, sonrisas corregidas y subtítulos que nunca cruzan un corte. "El incidente" no la usa y queda igual.
+- **`toca(P, pose, t, { 0: { w, largo } })`:** la punta de la mano llega exacta al lugar `w` del mundo. `largo`: puño .062, palma .03, dedo .155. Mano 0 derecha, 1 izquierda.
+- **`deCara(P, BOCA)`** y `FRENTE`, `OJO_D` o `[x, y, z]`: lugar de su cabeza en el mundo. Primero `P.pose({ ...o, ensayo: 1 }, t)`.
+- **`pega(P, mano, objeto, d, r)`:** objeto que gira con la mano. **`mazazo`** y **`golpes(s, [segundos])`:** martillo a dos manos con subida, caída y rebote.
+- **`planta(P, A, B, pose, q)`:** pasa de una postura a otra en dos pasos, sin patinar. Usarla al girar, al frenar y al moverse de lado.
+- **`pr(lugar)`** da el punto en pantalla: letreros, brillos y vapor se anclan al objeto, no a un número fijo.
+- **Sentados:** cámara de tres cuartos y desde arriba (`SOFA` en `juegos/hablar`). De frente parecen de pie.
+- **`EVENTOS`:** segundos de cada golpe. `node herramientas/eventos-historia.mjs <nombre>` los guarda y `audio.py` los lee: sonido e imagen caen en el mismo cuadro.
+- **Revisar:** `node herramientas/choques-historia.mjs <nombre>` (30 s). Aceptable: contactos buscados y brazos hasta 120 %.
 
 ## Estilo
 - **Ritmo:** un plano por idea, 1 a 3 s, el corte cae en la palabra. Abrir con algo enorme y cercano; el final empalma con el comienzo.

@@ -39,3 +39,8 @@ Cuando algo salga mal: anotarlo aquí con su causa y, si se puede medir, agregar
 - **Personajes que se borran a la vista** (incidente, v1): se ocultaban en un segundo fijo. Un personaje solo se oculta fuera de cuadro o tapado, y tiene que haber un lugar adonde ir (exterior real, no un cartel pintado). Lo mide `herramientas/fallas-historia.mjs`.
 - **Giros que saltan media vuelta:** `atan2` pasa de +180 a -180 grados. Llevar el ángulo a 0-360 antes de mezclarlo.
 - **Dibujos 2D pegados a un objeto 3D** (los ojos de las siluetas) se ven a través de lo que tengan delante: hacerlos en 3D.
+- **Cortes prematuros en las historias** (hablar, v1): el reconocedor pega el comienzo de una frase al final de la anterior y la imagen cambiaba con la voz todavía hablando (hasta 0,6 s antes). `palabras.py` ahora calza cada palabra con el silencio real (`herramientas/afina.py`).
+- **Manos que "toman" sin tocar, martillo dentro de la cabeza, brazos al 160 %** (hablar, v1): las posiciones se ponían a ojo. Con `FISICA = 1` se usan `toca`, `pega`, `mazazo` y `planta`, y `herramientas/choques-historia.mjs` mide lo que se atraviesa.
+- **Zapatos que faltaban** (hablar, v1): `c3` mezclaba listas de distinto largo y daba un número roto, así que el zapato no se dibujaba. Corregido, y el revisor lo avisa.
+- **Cejas al revés:** en `ceja: [alto, inclina]`, `+` es preocupación y `-` es enojo.
+- **Un cuadro que depende del cuadro anterior** (relojes, puertas, sombras): el plano que use un objeto movible fija su estado completo, porque el video se graba por trozos y en desorden.
