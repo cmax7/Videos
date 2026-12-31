@@ -45,13 +45,19 @@ export default async function crear({ caja, reloj, kit }) {
       hoyos.forEach(bajar);
     },
     muestra() { asomar(hoyos[1], 'roja'); asomar(hoyos[3], 'azul'); asomar(hoyos[5], ''); },
+    async demo() {
+      hoyos.forEach(bajar); const [a, b, c] = barajar(Math.random, hoyos), sobre = (h, t, k) => { const p = h.b.querySelector('.p'), q = p.getBoundingClientRect(); kit.senal(q.left + q.width / 2, q.bottom + q.height * .11 - p.firstChild.offsetHeight * .9, t, k); };
+      kit.paso(0); asomar(a, 'roja'); await reloj.espera(350); await kit.toca(a.b, .7); a.b.classList.add('bien'); await reloj.espera(600); bajar(a); kit.mano(null);
+      kit.paso(1); asomar(b, 'azul'); await reloj.espera(280); sobre(b, 'Este no', 'no'); await reloj.espera(1200); kit.senal(null); bajar(b); await reloj.espera(250);
+      kit.paso(2); asomar(c, 'azul'); await reloj.espera(280); sobre(c, '¡Cambio! Ahora este', 'plana'); await kit.toca(c.b, .7); c.b.classList.add('bien'); await reloj.espera(900); bajar(c);
+    },
     async jugar() {
       hoyos.forEach(bajar);
       let regla = 'roja', fallos = 0, aciertos = 0, metas = 0, hecho = 0;
       let aviso = 0; const pedir = (nota = aciertos ? `Llevas *${aciertos}*` : 'Toca *solo* esos') => { const fijo = nota.startsWith('Toca') || nota.startsWith('Llevas'); kit.decir(`Bufanda *${regla}*`, nota, muestra(regla)); const yo = ++aviso; if (!fijo) reloj.espera(1100).then(() => { if (yo === aviso && anotado) pedir(); }); kit.tinte({ roja: '#ff6a5e', azul: '#7fb2ff', amarilla: '#ffd45c' }[regla]); };
       kit.turno('mira', 'Prepárate'); pedir(); kit.vidas(3);
       await reloj.espera(1500);
-      kit.turno('tuya', '¡Rápido!'); kit.golpe('¡YA!');
+      kit.turno('tuya', '¡Rápido!');
       let ensena = kit.aprende ? { bien: 2, mal: 1 } : { bien: 0, mal: 0 }, senalado = null;
       await reloj.espera(400);
       const cambios = new Set();
@@ -80,8 +86,9 @@ export default async function crear({ caja, reloj, kit }) {
             const h = elegir(azar, libres), color = azar() < 0.52 ? regla : elegir(azar, cfg.colores.filter(c => c !== regla));
             const v = h.vivo = { color, regla, tocado: false };
             if (color === regla) metas++;
-            asomar(h, color); son.toque();
-            { const que = color === regla ? 'bien' : 'mal'; if (ensena[que] > 0 && (!senalado || que === 'bien')) { ensena[que]--; senalado = h; const p = h.b.querySelector('.p'), q = p.getBoundingClientRect(); kit.senal(q.left + q.width / 2, q.bottom + q.height * .11 - p.firstChild.offsetHeight * .9, que === 'bien' ? '¡Toca!' : 'Este no', que === 'bien' ? '' : 'no'); } }
+            asomar(h, color); son.asoma();
+            { const que = color === regla ? 'bien' : 'mal'; if (que === 'bien' && ensena.bien > 0) kit.mano(h.b.getBoundingClientRect().left + h.b.offsetWidth / 2, h.b.getBoundingClientRect().top + h.b.offsetHeight * .72, true);
+              if (ensena[que] > 0 && (!senalado || que === 'bien')) { ensena[que]--; senalado = h; const p = h.b.querySelector('.p'), q = p.getBoundingClientRect(); kit.senal(q.left + q.width / 2, q.bottom + q.height * .11 - p.firstChild.offsetHeight * .9, que === 'bien' ? '¡Toca!' : 'Este no', que === 'bien' ? '' : 'no'); } }
             reloj.animar(cfg.arriba).then(() => {
               if (senalado === h) { kit.senal(null); senalado = null; }
               if (h.vivo !== v) return;

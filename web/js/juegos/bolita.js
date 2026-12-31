@@ -29,6 +29,13 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       escena.armar(cfg, partida);
     },
     muestra() { escena.levantar(partida.bola, 1.05, 600, true); },
+    async demo() {
+      const v = partida.bola, m = partida.pasos.map(p => p.movimientos).filter(x => x.length).slice(0, 3), centro = () => { const p = escena.enPantalla().find(x => x.vaso === v); return [p.px, p.py]; };
+      kit.paso(0); await escena.levantar(v, 1.05, 420, true); await reloj.espera(700); await escena.levantar(v, 0, 260); await reloj.espera(200);
+      kit.paso(1); for (const x of m) { await escena.mover(x, 520); await reloj.espera(90); }
+      kit.paso(2); await kit.tocaEn(...centro()); await escena.levantar(v, 1.05, 420, true); await reloj.espera(1000); kit.mano(null); await escena.levantar(v, 0, 260);
+      for (const x of m.reverse()) await escena.mover(x.map(o => ({ ...o, de: o.a, a: o.de })), 420); // vuelve a su lugar para empezar de nuevo
+    },
     async jugar() {
       kit.turno('mira'); kit.decir('Mira *dónde está*');
       if (cfg.aviso) kit.golpe(cfg.aviso);

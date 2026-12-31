@@ -34,8 +34,16 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   const botones = lista => opciones.replaceChildren(...lista.map(o => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; return b; }));
 
   return {
-    preparar(n, a) { nivel = n; cfg = nivelVolcan(n); azar = a; roca.hidden = true; roca.className = 'roca'; opciones.replaceChildren(); },
+    preparar(n, a) { nivel = n; cfg = nivelVolcan(n); azar = a; roca.hidden = true; roca.className = 'roca'; opciones.replaceChildren(); llamas.forEach(l => l.classList.remove('arde')); },
     muestra() { roca.hidden = false; roca.lastChild.textContent = '7 + 5'; poner(0.22, 0); botones([11, 12, 15]); [...opciones.children].forEach(b => { b.disabled = true; }); },
+    async demo() {
+      const uno = async (texto, r, bien) => {
+        roca.className = 'roca'; poner(0, 0); roca.hidden = false; roca.lastChild.textContent = texto; botones(bien ? [r - 1, r, r + 3] : [r, r + 2, r - 2]); [...opciones.children].forEach(b => { b.disabled = true; }); lanzar();
+        if (bien) { await reloj.animar(1500, t => poner(t * .55, 0)); kit.paso(1); await kit.toca(opciones.children[1]); opciones.children[1].classList.add('bien'); roca.classList.add('rota'); const q = roca.getBoundingClientRect(); pedazos(q.left + q.width / 2, q.top + q.height / 2); await reloj.espera(1000); kit.mano(null); return; }
+        await reloj.animar(1700, t => poner(t * t * 1.15, 0)); roca.classList.add('choca'); llamas[0].style.left = estallido.style.left = '50%'; llamas[0].classList.add('arde'); estallido.classList.remove('va'); void estallido.offsetWidth; estallido.classList.add('va'); await reloj.espera(1300); llamas[0].classList.remove('arde');
+      };
+      kit.paso(0); await uno('7 + 5', 12, true); kit.paso(2); await uno('9 + 4', 13, false);
+    },
     async jugar() {
       let vidas = 3, aciertos = 0, hechas = 0;
       roca.hidden = true; opciones.replaceChildren(); llamas.forEach(l => l.classList.remove('arde')); kit.vidas(3);
@@ -45,7 +53,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       await reloj.espera(900);
       for (let i = 0; i < cfg.rocas && vidas; i++) {
         const c = cuenta(nivel, azar), x = (azar() - 0.5) * Math.min(cielo.clientWidth * 0.3, 380);
-        roca.className = 'roca'; roca.hidden = false; roca.lastChild.textContent = c.texto;
+        roca.className = 'roca'; poner(0, x); roca.hidden = false; roca.lastChild.textContent = c.texto;
         botones(c.opciones); lanzar(); if (!i) kit.turno('tuya', 'Calcula'); kit.decir('');
         kit.pista(i ? 4200 : 1500, () => { if (i) kit.apunta(opciones.children[c.opciones.indexOf(c.r)], 'Es esta'); else kit.apunta(opciones, 'Toca el resultado', 'plana', -.12); });
         let apuro = 0;
@@ -58,7 +66,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
         [...opciones.children].forEach((b, k) => { b.disabled = true; if (c.opciones[k] === c.r) b.classList.add('bien'); else if (b === elegida) b.classList.add('mal'); });
         // La cuenta resuelta queda a la vista: así también se aprende de las que se fallan.
         kit.decir(`${c.texto} = *${c.r}*`, r === null ? 'Se acabó el tiempo' : '');
-        if (bien) { aciertos++; roca.classList.add('rota'); { const q = roca.getBoundingClientRect(); pedazos(q.left + q.width / 2, q.top + q.height / 2); } son.acierto(); kit.vibrar(25); }
+        if (bien) { aciertos++; roca.classList.add('rota'); { const q = roca.getBoundingClientRect(); pedazos(q.left + q.width / 2, q.top + q.height / 2); } son.quiebra(); son.acierto(); kit.vibrar(25); }
         else { const t0 = va; son.deslizar(.3); await reloj.animar(90 + 240 * (1.2 - t0), t => poner(t0 + (1.2 - t0) * t * t, x)); roca.classList.add('choca'); vidas--; kit.vidas(vidas); llamas[2 - vidas].style.left = estallido.style.left = `calc(50% + ${x}px)`; llamas[2 - vidas].classList.add('arde'); estallido.classList.remove('va'); void estallido.offsetWidth; estallido.classList.add('va'); son.golpe(); kit.vibrar(150); if (!quieto) { cielo.classList.remove('tiembla'); void cielo.offsetWidth; cielo.classList.add('tiembla'); } }
         hechas = i + 1; kit.avance(hechas / cfg.rocas);
         await reloj.espera(bien ? 620 : 1300);

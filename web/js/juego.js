@@ -6,7 +6,7 @@ import * as pro from './base/progreso.js';
 import * as mus from './base/musica.js';
 import { medir, comparar } from './base/medir.js';
 import { JUEGOS, retoDe, imagen, tipoDe } from './juegos/lista.js';
-import { quieto, confeti, chispas, limpiar, contar } from './efectos.js';
+import { quieto, confeti, chispas, volar, limpiar, contar } from './efectos.js';
 
 const $ = id => document.getElementById(id);
 const local = ['localhost', '127.0.0.1'].includes(location.hostname) ? new URLSearchParams(location.search) : new URLSearchParams();
@@ -25,7 +25,7 @@ function sumar() {
   const e = $('combo'), x = Math.max(128, Math.min(innerWidth - 128, dedo[0])), y = Math.max(210, dedo[1] - 66);
   const larga = ['¡Bien!', '¡Bien!', '¡Eso!', '¡Eso!', '¡Genial!', '¡Imparable!'][Math.min(seguidos, 5)]; e.textContent = seguidos < 2 ? larga : `${larga} ×${seguidos}`; e.classList.remove('mal'); e.style.left = `${x}px`; e.style.top = `${y}px`; e.classList.toggle('alto', seguidos >= 5); repite(e, 'va');
 }
-const sonTactil = { ...son, acierto() { son.acierto(Math.min(seguidos, 8)); sumar(); chispas(...dedo); }, pierde() { seguidos = 0; son.pierde(); if (!quieto()) repite($('caja'), 'tiembla'); } };
+const sonTactil = { ...son, acierto() { son.acierto(Math.min(seguidos, 8)); sumar(); chispas(...dedo); const f = document.querySelector('#pasos:not([hidden]) .va, #pasos:not([hidden]) .si:last-child') || $('avance').querySelector('b'); volar(...dedo, f, son.llega); }, pierde() { seguidos = 0; son.pierde(); if (!quieto()) repite($('caja'), 'tiembla'); } };
 const enfocar = id => { if (teclado) $(id).focus({ preventScroll: true }); };
 
 let act = null; // { def, juego, reloj, n, dia, paso }
@@ -36,27 +36,35 @@ const nombreNivel = n => (n < 4 ? ['Normal', 0] : n < 8 ? ['Difícil', 1] : ['Ex
 const conClaves = (e, t) => e.replaceChildren(...String(t).split('*').map((x, i) => { if (!(i % 2)) return x; const m = document.createElement('mark'); m.textContent = x; return m; }));
 const OJO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-5 6.500-7 10-7s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg>', MANO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12V4.500a1.700 1.700 0 0 1 3.400 0V10l5.200 1.200a2.500 2.500 0 0 1 1.900 2.900l-.8 4A3.500 3.500 0 0 1 15.300 21h-3.200a4 4 0 0 1-3.200-1.600L5 14.500a1.600 1.600 0 0 1 2.400-2.100z"/></svg>';
 function kitDe(reloj) {
-  let ayuda = 0;
+  let ayuda = 0, vuelta = 0;
   return {
     // --- Guía: cuándo mirar, cuándo actuar, cuánto falta y dónde ---
     get aprende() { return act?.n <= 2; }, // en los primeros niveles el juego enseña
     turno(t, texto = '') { // 'mira' o 'tuya'
-      const p = $('placa'), antes = p.dataset.turno || ''; if (!t) { delete p.dataset.turno; $('juego').dataset.turno = ''; $('turno').replaceChildren(); return; }
+      const p = $('placa'), antes = p.dataset.turno || ''; if (!t) { delete p.dataset.turno; $('juego').dataset.turno = ''; $('turno').replaceChildren(); $('cambio').classList.remove('va'); return; }
       p.dataset.turno = $('juego').dataset.turno = t; $('turno').innerHTML = t === 'mira' ? OJO : MANO; $('turno').append(texto || (t === 'mira' ? 'Mira' : 'Tu turno'));
-      if (antes !== t) { repite(p, 'cambia'); if (t === 'mira') son.mira(); else son.ya(); }
+      if (antes === t) return; repite(p, 'cambia'); if (t === 'mira') return son.mira(); son.ya();
+      const c = $('cambio'); c.innerHTML = MANO; c.append((texto || 'Tu turno').replace(/[¡!]/g, '')); repite(c, 'va'); // una franja cruza la pantalla: ahora juega la persona
     },
     tiempo(ms) { let s = -1; const b = $('avance').querySelector('b'); return t => { $('avance').style.setProperty('--t', t); const q = t >= 1 ? 0 : Math.ceil((1 - t) * ms / 1000); if (q === s) return; s = q; b.textContent = q || ''; $('avance').classList.toggle('con', !!q); if (q && q <= 3) { son.tic(); repite(b, 'late'); } }; },
     pasos(total, hechos = 0) { const p = $('pasos'); p.hidden = !total; if (p.children.length !== total) p.replaceChildren(...Array.from({ length: total }, () => document.createElement('i'))); p.setAttribute('aria-label', `${hechos} de ${total}`); [...p.children].forEach((x, i) => { x.className = i < hechos ? 'si' : i === hechos ? 'va' : ''; }); },
-    senal(x, y, texto, clase = '') { const g = $('guia'); if (x === null) { g.hidden = true; return; } g.hidden = false; g.className = clase; g.firstChild.textContent = texto; const m = 30 + texto.length * 5; g.style.left = `${x}px`; g.style.top = `${y}px`; g.style.setProperty('--dx', `${Math.max(m, Math.min(innerWidth - m, x)) - x}px`); },
-    apunta(e, texto, clase, alto = .15) { if (!e) return this.senal(null); const q = e.getBoundingClientRect(); this.senal(q.left + q.width / 2, q.top + q.height * alto, texto, clase); },
+    senal(x, y, texto, clase = '') { const g = $('guia'); if (x === null) { g.hidden = true; this.mano(null); return; } g.hidden = false; g.className = clase; g.firstChild.textContent = texto; const m = 30 + texto.length * 5; g.style.left = `${x}px`; g.style.top = `${y}px`; g.style.setProperty('--dx', `${Math.max(m, Math.min(innerWidth - m, x)) - x}px`); },
+    apunta(e, texto, clase = '', alto = .15) { if (!e) return this.senal(null); const q = e.getBoundingClientRect(); this.senal(q.left + q.width / 2, q.top + q.height * alto, texto, clase); if (!clase) this.mano(q.left + q.width / 2, q.top + q.height * .55, true); },
+    // La mano que enseña. x nulo la esconde; "sola" la deja tocando en el lugar.
+    mano(x, y, sola = false) { const m = $('mano'); if (x === null) { m.hidden = true; m.className = ''; return; } const nueva = m.hidden; m.hidden = false; m.classList.toggle('nueva', nueva); m.classList.toggle('sola', sola); m.style.transform = `translate(${x}px,${y}px)`; },
+    async toca(e, alto = .55) { const q = e.getBoundingClientRect(); await this.tocaEn(q.left + q.width / 2, q.top + q.height * alto); },
+    async tocaEn(x, y) { this.mano(x, y); await reloj.espera(480); repite($('mano'), 'toca'); await reloj.espera(170); },
+    // En el inicio la partida se muestra sola, en bucle, y se ilumina la instrucción que está pasando.
+    paso(i) { const l = [...$('como').children]; $('como').classList.toggle('guia', i >= 0); l.forEach((x, k) => x.classList.toggle('va', k === i)); },
+    async demo(fn) { const yo = ++vuelta; if (!fn || quieto()) return; await reloj.espera(700); while (yo === vuelta && document.body.dataset.fase === 'inicio') { await fn(); this.mano(null); this.senal(null); await reloj.espera(500); } },
     pista(ms, fn) { const yo = ++ayuda; if (fn && this.aprende) reloj.espera(ms).then(() => { if (yo === ayuda && document.body.dataset.fase === 'juega') fn(); }); },
     palabra(t, x = dedo[0], y = dedo[1]) { const e = $('combo'); e.textContent = t; e.className = 'mal'; e.style.left = `${Math.max(92, Math.min(innerWidth - 92, x))}px`; e.style.top = `${Math.max(210, y - 60)}px`; repite(e, 'va'); },
-    quieta() { ayuda++; this.turno(''); this.senal(null); this.pasos(0); $('avance').classList.remove('con'); $('avance').querySelector('b').textContent = ''; },
+    quieta() { ayuda++; vuelta++; this.paso(-1); this.turno(''); this.senal(null); this.pasos(0); $('avance').classList.remove('con'); $('avance').querySelector('b').textContent = ''; },
 
     son: sonTactil,
     prisa(v) { $('avance').classList.toggle('prisa', v); },
     async cuenta() { for (const n of [3, 2, 1]) { this.golpe(n); son.tapa(); await reloj.espera(620); } this.golpe('¡YA!'); son.ya(); },
-    decir(t, nota = '', dibujo = null) { conClaves($('titulo'), t); if (dibujo) $('titulo').append(dibujo); conClaves($('nota'), nota); },
+    decir(t, nota = '', dibujo = null) { const T = $('titulo'), igual = T.dataset.t === t; if (!igual) { T.dataset.t = t; conClaves(T, t); if (dibujo) T.append(dibujo); repite(T, 'entra-t'); } if ($('nota').dataset.t !== nota) { $('nota').dataset.t = nota; conClaves($('nota'), nota); } },
     golpe(t) { const e = $('golpe'); e.textContent = t; e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); },
     avance: t => $('avance').style.setProperty('--t', t),
     donde(x, y) { dedo = [x, y]; }, // para que el premio salga donde pasó y no bajo el pulgar
@@ -105,7 +113,7 @@ function pintarNiveles(yo, tope) {
     b.setAttribute('aria-pressed', x === yo.n);
     b.setAttribute('aria-label', x > tope ? `Nivel ${x}, bloqueado` : `Nivel ${x}`);
     if (x > tope) { b.innerHTML = candado; b.disabled = true; } else b.textContent = x;
-    b.onclick = () => { son.despertar(); son.toque(); yo.n = x; preparar(); yo.juego?.muestra?.(); pintarNiveles(yo, tope); };
+    b.onclick = () => { son.despertar(); son.toque(); yo.n = x; preparar(); yo.juego?.muestra?.(); ensenar(yo); pintarNiveles(yo, tope); };
     return b;
   }));
 }
@@ -117,12 +125,12 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
   const yo = act = { def, reloj, dia, paso, semana, n: niv || Number(local.get('nivel')) || pro.delJuego(def.id).nivel + 1, seguidos: 0 };
   yo.kit = kitDe(reloj);
   if (local.has('rapido')) reloj.velocidad(Number(local.get('rapido')) || 6);
-  $('juego').hidden = false; $('juego').style.setProperty('--mundo', def.fondo); document.body.classList.add('cargando'); mus.poner(def.id);
+  $('juego').hidden = false; $('juego').style.setProperty('--mundo', def.fondo); $('juego').dataset.id = def.id; document.body.classList.add('cargando'); mus.poner(def.id);
   $('volver').href = dia ? '#hoy' : semana ? '#hoy' : '#retos';
   $('caja').className = `j-${def.id}`;
   $('entrena').textContent = dia ? `Reto ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : tipoDe(def);
   $('pregunta').textContent = def.pregunta;
-  $('como').replaceChildren(...def.como.map(t => { const li = document.createElement('li'); conClaves(li, t); return li; }));
+  $('como').replaceChildren(...def.como.map(t => { const li = document.createElement('li'), s = document.createElement('span'); conClaves(s, t); li.append(s); return li; })) /* el texto va junto en un span: la lista es una grilla y separaría cada palabra */;
   const rec = pro.delJuego(def.id).nivel;
   $('inicio-nota').textContent = dia ? 'Un solo intento. Hasta 100 puntos.' : semana ? 'Nivel 5. Puedes intentarlo las veces que quieras.' : rec ? `Tu marca: nivel ${rec}` : 'Gratis, sin registrarte';
   pintarNiveles(yo, rec + 1);
@@ -135,7 +143,7 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
     if (act !== yo) { juego.destruir(); return; }
     yo.juego = juego;
     preparar();
-    juego.muestra?.();
+    juego.muestra?.(); if (!directo) ensenar(yo);
     if (local.has('prueba')) window.prueba = () => ({ ...juego.prueba?.(), n: yo.n });
     $('jugar').disabled = false; document.body.classList.remove('cargando');
     if (directo) jugar(); else enfocar('jugar');
@@ -144,6 +152,7 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
     if (act === yo) { document.body.classList.remove('cargando'); cerrarParcial(); fase('error'); }
   }
 }
+const ensenar = yo => yo.kit.demo(yo.juego?.demo && (() => yo.juego.demo()));
 const cerrarParcial = () => { act.reloj.destruir(); $('caja').replaceChildren(); };
 
 const ganadas = () => pro.medallas(JUEGOS.map(j => j.id)).filter(m => m.si).map(m => m.nombre);

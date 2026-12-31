@@ -124,6 +124,13 @@ La persona: "a algunos les falta guiar al jugador con efectos, con palabras rema
 - `truco` por juego: una estrategia al perder, sin prometer resultados.
 Regla: un juego nuevo usa estas piezas desde el principio y responde siempre qué hago, cuándo, cuánto falta y cómo lo hice. La flecha nunca puede delatar la respuesta sin querer.
 
+**Segunda vuelta (miércoles 30):** "ahora estamos empezando a parecer realmente juegos; necesito que lo añadas mejor, lo pusiste pero está muy verde" (se entendió: poco integrado y sin terminar; además había mucho color verde). Cambios:
+- **El inicio se juega solo:** cada juego tiene `demo()`, que se repite en bucle; una mano 3D (`mano.webp`, `bloques.mjs mano`) toca y `kit.paso(i)` ilumina la instrucción que está pasando. Con "Menos movimiento" queda la foto fija.
+- **Colores por mundo:** `--m` (oscuro) y `--a` (acento) según `#juego[data-id]`; los usan la placa, las palabras clave, los carteles, la franja de turno y el borde de luz. Fichas de avance con objetos del mundo (losas, naipes).
+- **Franja de turno** que cruza la pantalla, título que entra con rebote, una luz que viaja del acierto al marcador.
+- **Sonido con cuerpo:** todo pasa por `mesa()` (sala y compresor) y hay golpes de material: naipe, piedra, roca, madera, nieve.
+- **Error grave que se escapó:** en `#como` cada `li` es una grilla y las palabras con `<mark>` caían una por línea. Va todo dentro de un `<span>`. Regla: después de cualquier cambio de texto, mirar también el INICIO de los ocho juegos, no solo la partida.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

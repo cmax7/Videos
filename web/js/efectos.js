@@ -40,3 +40,11 @@ export function tablero(caja, n) { // cada letra es una grilla de 5 por 7 luces,
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = Math.floor((x - 2) / 6), k = (x - 2) % 6, si = y > 1 && y < 9 && x > 1 && c < t.length && k < 5 && PUNTOS[t[c]][(y - 2) * 5 + k] === '1'; p += `<circle cx="${x + .5}" cy="${y + .5}" r="${si ? .44 : .28}"${si ? ` class="luz" style="animation-delay:${x * 14}ms"` : ''}/>`; }
   caja.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${p}</svg>`; caja.setAttribute('aria-label', `${n} puntos`);
 }
+
+// Una luz viaja desde donde se acertó hasta el marcador: el logro llega a alguna parte.
+export function volar(x, y, meta, alLlegar) {
+  if (!meta || quieto()) return; const q = meta.getBoundingClientRect(); if (!q.width) return;
+  const e = document.createElement('i'), X = q.left + q.width / 2, Y = q.top + q.height / 2, cx = (x + X) / 2 + (X > x ? -70 : 70), cy = Math.min(y, Y) + Math.abs(y - Y) * .35; e.className = 'orbe'; document.body.append(e);
+  const k = Array.from({ length: 13 }, (_, i) => { const t = i / 12, a = (1 - t) ** 2, b = 2 * t * (1 - t), c = t * t; return { transform: `translate(${a * x + b * cx + c * X}px,${a * y + b * cy + c * Y}px) scale(${1.25 - .55 * t})` }; });
+  e.animate(k, { duration: 460, easing: 'cubic-bezier(.4,0,.7,1)' }).finished.then(() => { e.remove(); meta.animate([{ scale: 1 }, { scale: 1.7 }, { scale: 1 }], { duration: 260 }); alLlegar?.(); }, () => e.remove());
+}

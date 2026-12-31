@@ -16,12 +16,25 @@ export function despertar() {
     }
   } catch { ctx = null; }
 }
+// Todo pasa por aquí: un poco de sala para que nada suene seco, y un freno para que nada sature.
+let sala = null;
+function mesa() {
+  if (sala) return sala;
+  const c = ctx.createDynamicsCompressor(), eco = ctx.createConvolver(), g = ctx.createGain(), largo = Math.floor(ctx.sampleRate * .9), b = ctx.createBuffer(2, largo, ctx.sampleRate);
+  for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); let z = 0; for (let i = 0; i < largo; i++) { z += .35 * ((Math.random() * 2 - 1) - z); d[i] = z * (1 - i / largo) ** 3.2; } }
+  eco.buffer = b; g.gain.value = .5; c.threshold.value = -16; c.ratio.value = 5; sala = ctx.createGain(); sala.connect(c); sala.connect(eco).connect(g).connect(c); c.connect(ctx.destination); return sala;
+}
+// Golpe de material: naipe, piedra, nieve, roca.
+function golpecito(tipo, f, dura, vol, q = .8) { if (!ctx || mudo) return; const s = ctx.createBufferSource(), fi = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = ruido; fi.type = tipo; fi.frequency.value = f; fi.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dura); s.connect(fi).connect(g).connect(mesa()); s.start(t, Math.random() * .2, dura + .02); }
 function nota(f, en, dura, tipo = 'triangle', vol = 0.16, hasta = f) {
   if (!ctx || mudo) return;
   const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + en;
   o.type = tipo; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(hasta, t + dura);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
-  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dura + 0.02);
+  o.connect(g).connect(mesa()); o.start(t); o.stop(t + dura + 0.02);
+  if (tipo === 'triangle' && f > 200) { // un toque de madera, como una marimba
+    const p = ctx.createOscillator(), h = ctx.createGain(), k = Math.min(dura, .12); p.frequency.value = f * 4; h.gain.setValueAtTime(vol * .28, t); h.gain.exponentialRampToValueAtTime(.0001, t + k); p.connect(h).connect(mesa()); p.start(t); p.stop(t + k + .02);
+  }
 }
 export function deslizar(seg) {
   if (!ctx || mudo) return;
@@ -29,7 +42,7 @@ export function deslizar(seg) {
   s.buffer = ruido; f.type = 'bandpass'; f.Q.value = 1.4;
   f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(1500 + Math.random() * 500, t + seg * 0.6);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.13, t + seg * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + seg);
-  s.connect(f).connect(g).connect(ctx.destination); s.start(t, Math.random() * 0.1, seg);
+  s.connect(f).connect(g).connect(mesa()); s.start(t, Math.random() * 0.1, seg);
 }
 export const tapa = () => nota(180, 0, 0.12, 'sine', 0.35, 70);
 export const ya = () => { nota(330, 0, 0.1, 'triangle', 0.17); nota(495, 0.09, 0.26, 'triangle', 0.17); nota(110, 0.09, 0.22, 'sine', 0.3, 55); };
@@ -44,6 +57,12 @@ export const tic = () => nota(1300, 0, 0.03, 'sine', 0.1, 900);
 export const golpe = () => { nota(150, 0, 0.25, 'sawtooth', 0.16, 45); deslizar(0.25); };
 export const tono = i => nota([392, 440, 523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093, 2349, 2637, 3136][i % 16] / 1.5, 0, 0.34, 'triangle', 0.2);
 export const mira = () => { nota(587, 0, 0.12, 'sine', 0.12); nota(440, 0.11, 0.24, 'sine', 0.12); };
+export const naipe = () => { golpecito('highpass', 2600, .07, .16); golpecito('bandpass', 900, .05, .1); };
+export const piedra = () => { golpecito('lowpass', 420, .12, .5); nota(120, 0, .1, 'sine', .22, 70); };
+export const asoma = () => { nota(260, 0, .09, 'sine', .14, 620); golpecito('highpass', 3200, .08, .05); };
+export const quiebra = () => { golpecito('lowpass', 900, .32, .6); golpecito('bandpass', 2400, .12, .2); nota(95, 0, .3, 'sine', .32, 40); };
+export const madera = () => { nota(520, 0, .06, 'triangle', .1); golpecito('bandpass', 1300, .03, .12, 2); };
+export const llega = () => nota(1175, 0, .12, 'sine', .07, 1568);
 export const pasa = () => deslizar(0.16);
 
 // --- El lugar: viento, lava, motor, gotas. Muy bajo, por debajo de la música. Se arma con ruido, sin archivos. ---

@@ -101,7 +101,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     if (destello && !quieto) { g.fillStyle = `rgba(255,60,80,${destello * 0.3})`; g.fillRect(0, 0, W, H); }
   }
   function choque(l) { fallos++; kit.vidas(3 - fallos); if (l !== null) autos[l].golpe = 700; destello = 1; son.golpe(); kit.vibrar(130); if (fallos >= 3) acabar(); }
-  let esquivadas = 0, cron = null;
+  let solo = false, esquivadas = 0, cron = null;
   let nota = 0; const avisa = t => { const yo = ++nota; kit.decir('', t); reloj.espera(1000).then(() => { if (yo === nota && corre) kit.decir(''); }); };
   function acabar() { corre = false; avisar?.(); }
   reloj.cadaCuadro(dt => {
@@ -117,6 +117,10 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       }
       if (corre && hora >= fin) acabar();
     }
+    if (solo) {
+      hora += dt; for (const o of obs) if (!o.hecho && o.t <= hora) o.hecho = o.estrella ? 'tomada' : 'pasó';
+      autos.forEach((a, l) => { const o = obs.find(o => !o.hecho && o.lado === l && o.t - hora < cfg.tarda * .42); if (o && (o.estrella ? o.carril !== a.carril : o.carril === a.carril)) { a.carril ^= 1; const [x, y] = punto(xDe(l, a.carril), 1); kit.mano(x, y - 8); const m = document.getElementById('mano'); m.classList.remove('toca'); void m.offsetWidth; m.classList.add('toca'); } });
+    }
     pintar(dt);
     // En los primeros niveles, el lado que tiene que moverse avisa a tiempo.
     if (corre && kit.aprende) [...mandos.children].forEach((b, l) => { const o = obs.find(o => !o.hecho && o.lado === l && o.t - hora < cfg.tarda * .5); b.classList.toggle('avisa', !!o && (o.estrella ? o.carril !== autos[l].carril : o.carril === autos[l].carril)); });
@@ -128,15 +132,17 @@ export default async function crear({ caja, reloj, kit, quieto }) {
 
   return {
     preparar(n, azar) {
-      cfg = nivelAutos(n); obs = camino(cfg, azar); hora = 0; fallos = 0; corre = false; fin = cfg.dura * 1000 + 500;
+      solo = false; cfg = nivelAutos(n); obs = camino(cfg, azar); hora = 0; fallos = 0; corre = false; fin = cfg.dura * 1000 + 500;
       autos = [0, 1].map(l => ({ carril: l, x: xDe(l, l), golpe: 0 }));
     },
     muestra() { hora = 2100; },
+    // El piloto automático juega; la mano marca qué lado se toca.
+    async demo() { hora = 0; fallos = 0; obs.forEach(o => { o.hecho = null; }); solo = true; for (const i of [0, 1, 2]) { kit.paso(i); await reloj.espera(2600); } solo = false; },
     async jugar(n) {
       hora = 0; kit.vidas(3); mandos.classList.add('ver');
       kit.turno('mira', 'Prepárate'); kit.decir('Un *pulgar* por auto', cfg.estrellas ? '*Esquiva* las vallas y *atrapa* las estrellas' : '*Toca* cada lado para cambiar de carril'); esquivadas = 0; cron = kit.tiempo(fin);
       await reloj.espera(2300);
-      kit.turno('tuya', 'Maneja'); kit.decir(''); kit.golpe('¡YA!'); mandos.classList.remove('ver');
+      kit.turno('tuya', 'Maneja'); kit.decir(''); mandos.classList.remove('ver');
       await new Promise(ok => { avisar = ok; corre = true; });
       [...mandos.children].forEach(b => b.classList.remove('avisa'));
       const bien = fallos < 3;

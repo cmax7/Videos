@@ -96,7 +96,7 @@ body:not([data-fase=web]) #web{display:none}
 .opciones{position:absolute;z-index:1;inset:auto 0 calc(26px + var(--abajo));margin:auto;width:min(100% - 28px,480px);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .opciones button{min-height:92px;border-radius:22px;background:linear-gradient(#fff,#f1dfc4);color:#4a1020;font:400 36px/1 Russo,sans-serif;box-shadow:0 7px 0 #a8744c,0 14px 20px #0008,inset 0 3px 0 #fff;animation:brota .28s both cubic-bezier(.3,1.5,.5,1)}.opciones button:active{transform:translateY(5px);box-shadow:0 2px 0 #a8744c}@keyframes brota{from{scale:.7;opacity:0}}
 .opciones .bien{background:linear-gradient(#6ff0b8,#2cc584);box-shadow:0 7px 0 #178057,0 0 26px #3ddc97}.opciones .mal{background:linear-gradient(#ff8377,#ee4438);box-shadow:0 7px 0 #97211a}
-[data-fase=inicio] .opciones{display:none}[data-fase=inicio] .roca{top:-40px}
+
 
 /* Encuentra la N: un tablero de letras de verdad, con ranuras y marco de madera */
 .muro,.templo,.tienda{position:absolute;inset:0;display:grid;place-items:center;padding:calc(168px + var(--arriba)) 16px calc(118px + var(--abajo))}

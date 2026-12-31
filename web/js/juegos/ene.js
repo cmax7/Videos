@@ -22,6 +22,12 @@ export default async function crear({ caja, reloj, kit }) {
   return {
     preparar(n, a) { cfg = nivelEne(n); azar = a; pares = n === 1 ? [PARES[0], ...barajar(azar, PARES.slice(1))] : barajar(azar, PARES); muro.replaceChildren(); muro.className = 'letras'; muro.style.cssText = `--c:${cfg.cols};--f:${cfg.filas}`; },
     muestra() { llenar(PARES[0]); },
+    async demo() {
+      const par = elegir(Math.random, PARES), meta = llenar(par), todas = [...muro.children];
+      kit.paso(0); await reloj.espera(1300);
+      kit.paso(1); await kit.toca(meta); meta.classList.add('bien'); muro.classList.add('visto'); await reloj.espera(1100); muro.classList.remove('visto'); kit.mano(null);
+      kit.paso(2); for (const b of barajar(Math.random, todas.filter(b => b !== meta)).slice(0, 2)) { await kit.toca(b); b.classList.add('mal'); await reloj.espera(250); } await reloj.espera(500);
+    },
     async jugar() {
       let vidas = 3, aciertos = 0;
       kit.vidas(3); muro.replaceChildren(); kit.turno('mira', 'Prepárate'); kit.decir('Busca la *distinta*'); await kit.cuenta(); await reloj.espera(950);

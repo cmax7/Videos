@@ -1,5 +1,5 @@
 // Memoria: repite el orden en que se encienden las baldosas del templo.
-import { entero } from '../base/azar.js';
+import { entero, barajar } from '../base/azar.js';
 export const nivelBaldosas = n => ({ lado: n < 5 ? 3 : 4, largo: Math.min(3 + Math.floor(n / 2), 12), ms: Math.max(620 - n * 28, 300), rondas: 2, reves: n >= 6 && n % 2 === 0 });
 
 export default async function crear({ caja, reloj, kit }) {
@@ -15,6 +15,12 @@ export default async function crear({ caja, reloj, kit }) {
       losas.replaceChildren(...Array.from({ length: cfg.lado ** 2 }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.disabled = true; b.setAttribute('aria-label', `Baldosa ${i + 1}`); b.style.setProperty('--n', i); return b; }));
     },
     muestra() { [1, 3, 5].forEach(i => losas.children[i]?.classList.add('luz')); },
+    async demo() {
+      const c = [...losas.children], t = barajar(Math.random, c).slice(0, 3); c.forEach(b => { b.className = ''; delete b.dataset.o; });
+      kit.paso(0); for (const [i, b] of t.entries()) { b.dataset.o = i + 1; await prende(b, 480); await reloj.espera(130); }
+      kit.paso(1); for (const b of t) { await kit.toca(b); b.classList.add('luz'); delete b.dataset.o; await reloj.espera(120); }
+      kit.mano(null); await reloj.espera(700); kit.paso(2); t.forEach(b => { b.className = ''; }); const mal = c.find(b => !t.includes(b)); await kit.toca(mal); mal.classList.add('mal'); await reloj.espera(900); mal.className = '';
+    },
     async jugar() {
       [...losas.children].forEach(b => { b.className = ''; });
       let bien = true, hechos = 0; const total = cfg.rondas * cfg.largo + cfg.rondas - 1;
@@ -34,7 +40,7 @@ export default async function crear({ caja, reloj, kit }) {
           if (reloj.pausado || k >= camino.length) return;
           kit.senal(null); kit.pista(0);
           if (i !== camino[k]) { kit.decir('Era *esta*'); bien = false; mira('mal'); b.classList.add('mal'); losas.children[camino[k]].classList.add('bien'); k = 99; return cerrar(); }
-          k++; hechos++; kit.avance(hechos / total); kit.pasos(camino.length, k); son.tono(i); kit.vibrar(15); b.classList.remove('toca'); void b.offsetWidth; b.classList.add('toca'); if (k === camino.length) cerrar(); else ayuda();
+          k++; hechos++; kit.avance(hechos / total); kit.pasos(camino.length, k); son.tono(i); son.piedra(); kit.vibrar(15); b.classList.remove('toca'); void b.offsetWidth; b.classList.add('toca'); if (k === camino.length) cerrar(); else ayuda();
         }; });
         await listo; [...losas.children].forEach(b => { b.disabled = true; });
         if (bien) { mira('bien'); kit.decir(r + 1 < cfg.rondas ? '¡Bien! Ahora *uno más*' : '¡Camino *completo*!'); await reloj.espera(250); [...losas.children].forEach(b => b.classList.add('luz')); son.acierto(); await reloj.espera(500); [...losas.children].forEach(b => { b.className = ''; }); } else { son.pierde(); kit.vibrar(150); await reloj.espera(1300); }

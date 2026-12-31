@@ -46,13 +46,19 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   return {
     preparar(n, a) { cfg = nivelMapache(n); azar = a; repisa.replaceChildren(); sospechas.replaceChildren(); noche.className = 'noche'; fugitivo.classList.remove('ve'); cara.classList.remove('sale'); },
     muestra() { poner(['robot', 'corona', 'tren', 'oso', 'cohete', 'reloj', 'hongo', 'pato', 'barco', 'cubo', 'aros', 'cactus'].slice(0, cfg.cosas)); },
+    async demo() {
+      const c = [...repisa.children].filter(d => d.querySelector('img')); c.forEach(d => d.classList.remove('hueco', 'roba'));
+      kit.paso(0); for (const d of c) { d.classList.add('foco'); await reloj.espera(230); d.classList.remove('foco'); }
+      kit.paso(1); const d = c[Math.floor(Math.random() * c.length)]; await reloj.espera(250); d.classList.add('roba'); await reloj.espera(420); d.classList.add('hueco'); await reloj.espera(700);
+      kit.paso(2); await kit.toca(d); d.classList.remove('hueco', 'roba'); d.classList.add('foco'); await reloj.espera(900); d.classList.remove('foco');
+    },
     async jugar() {
       let aciertos = 0;
       for (let r = 0; r < cfg.rondas; r++) {
         const todas = barajar(azar, Object.keys(COSAS)), hay = todas.slice(0, cfg.cosas), fuera = todas.slice(cfg.cosas); robada = hay[Math.floor(azar() * hay.length)];
         cara.classList.remove('sale'); sospechas.replaceChildren(); poner(hay, true); kit.turno('mira'); kit.decir('Memoriza los *juguetes*'); kit.pasos(cfg.rondas, r);
         // Al comienzo una luz los recorre uno a uno: enseña a mirar en orden.
-        const cron = kit.tiempo(cfg.ver); let va = -1; await reloj.animar(cfg.ver, t => { cron(t); if (!kit.aprende) return; const k = Math.floor((t * 1.35 - .12) * hay.length); if (k !== va) { repisa.children[va]?.classList.remove('foco'); va = k; if (k >= 0 && k < hay.length) { repisa.children[k].classList.add('foco'); son.toque(); } } });
+        const cron = kit.tiempo(cfg.ver); let va = -1; await reloj.animar(cfg.ver, t => { cron(t); if (!kit.aprende) return; const k = Math.floor((t * 1.35 - .12) * hay.length); if (k !== va) { repisa.children[va]?.classList.remove('foco'); va = k; if (k >= 0 && k < hay.length) { repisa.children[k].classList.add('foco'); son.madera(); } } });
         kit.decir('¿Quién anda *ahí*?'); luz(-300, 0, 10); noche.classList.add('cae'); son.apagon(); await reloj.espera(520);
         if (!quieto) await escurrirse();
         kit.decir(''); noche.classList.add('negra'); await reloj.espera(260); son.tapa(); await reloj.espera(420);

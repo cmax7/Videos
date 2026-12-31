@@ -54,11 +54,17 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       orden.forEach((_, i) => colocar(i)); mesa.classList.remove('reparte');
     },
     muestra() { cartas.forEach((c, i) => voltear(c, i % 2 === 0)); },
+    async demo() {
+      kit.paso(0); cartas.forEach(c => { c.el.classList.remove('bien'); voltear(c, true); }); await reloj.espera(1500);
+      kit.paso(1); cartas.forEach(c => voltear(c, false)); await reloj.espera(500);
+      const [a, b] = barajar(Math.random, orden.map((_, i) => i)); [orden[a], orden[b]] = [orden[b], orden[a]]; for (const x of [a, b]) cartas[orden[x]].el.classList.add('viaja'); colocar(a); colocar(b); await reloj.espera(1000); cartas.forEach(c => c.el.classList.remove('viaja'));
+      kit.paso(2); const c = cartas[orden[a]]; await kit.toca(c.el); voltear(c, true); await reloj.espera(260); c.el.classList.add('bien'); await reloj.espera(1100);
+    },
     async jugar() {
       cartas.forEach((c, i) => { voltear(c, false); c.el.style.setProperty('--n', i); }); mesa.classList.add('reparte');
       kit.turno('mira'); kit.decir('Memoriza *cada carta*'); await reloj.espera(cartas.length * 60 + 250);
       await reloj.espera(500);
-      for (const c of cartas) { voltear(c, true); son.toque(); await reloj.espera(70); }
+      for (const c of cartas) { voltear(c, true); son.naipe(); await reloj.espera(70); }
       await reloj.animar(cfg.ver, kit.tiempo(cfg.ver));
       kit.decir(cfg.cambios ? 'Sigue las que *se mueven*' : '');
       cartas.forEach(c => voltear(c, false)); son.tapa();
@@ -86,7 +92,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
         const tocada = await new Promise(ok => cartas.forEach(x => { x.el.disabled = x.el.classList.contains('arriba'); x.el.onclick = () => { if (!reloj.pausado) ok(x); }; }));
         kit.senal(null); kit.pista(0);
         cartas.forEach(x => { x.el.disabled = true; });
-        voltear(tocada, true);
+        voltear(tocada, true); son.naipe();
         const bien = tocada === c;
         await reloj.espera(320);
         tocada.el.classList.add(bien ? 'bien' : 'mal');
