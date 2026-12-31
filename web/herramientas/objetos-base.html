@@ -117,7 +117,7 @@ window.retratar = (id, tam) => {
 };
 
 // La pista del reto de hoy: las tres rayas del logo, vistas desde arriba, con tres paradas.
-window.pista = (w, h) => {
+window.pista = (w, h, oro) => {
   const e = new T.Scene(); e.environment = amb; e.environmentIntensity = 0.5; const s = new T.DirectionalLight(0xfff2de, 1.75); s.position.set(-5, 9, 3); s.castShadow = true; s.shadow.mapSize.set(4096, 4096); s.shadow.normalBias = 0.03; Object.assign(s.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 }); e.add(s);
   const paradas = [[-1.75, 2.95], [1.7, 1.0], [-1.7, -1.0], [1.25, -3.0]], V = (x, z) => new T.Vector3(x, 0, z), cur = new T.CurvePath();
   // Cada tramo entra y sale de su parada en la misma dirección: la curva no se quiebra nunca.
@@ -127,7 +127,7 @@ window.pista = (w, h) => {
     for (let i = 0; i <= N; i++) { const p = cur.getPointAt(i / N), t = cur.getTangentAt(i / N), nx = -t.z, nz = t.x; for (const [o, yy, l] of P) { v.push(p.x + nx * o, yy, p.z + nz * o); c.push(l, l, l); } }
     for (let i = 0; i < N; i++) for (let k = 0; k < K - 1; k++) { const q = i * K + k; ix.push(q, q + 1, q + K, q + 1, q + K + 1, q + K); }
     const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(v, 3)); geo.setAttribute('color', new T.Float32BufferAttribute(c, 3)); geo.setIndex(ix); geo.computeVertexNormals(); return malla(geo, mat(col, { side: T.DoubleSide, clearcoat: 0.25, vertexColors: true })); };
-  e.add(cinta(-0.62, 0.62, 0, 0.46, 0.05, 0x3038b0)); for (const o of [-0.4, 0, 0.4]) e.add(cinta(o - 0.15, o + 0.15, 0.07, 0.1, 0.035, CRE));
+  e.add(cinta(-0.62, 0.62, 0, 0.46, 0.05, 0x3038b0)); for (const o of [-0.4, 0, 0.4]) e.add(cinta(o - 0.15, o + 0.15, 0.07, 0.1, 0.035, oro ? 0xffb21f : CRE));
   paradas.forEach(([x, z], i) => { const m = i === 3; e.add(malla(new T.CylinderGeometry(1.0, 0.82, 0.62, 200), mat(m ? 0xc97a12 : 0x2a2f96), x, -0.1, z), malla(new T.CylinderGeometry(1.06, 1.06, 0.22, 200), mat(m ? 0xffb92e : NAR, m ? { metalness: 0.35 } : {}), x, 0.26, z), malla(new T.CylinderGeometry(0.93, 0.95, 0.12, 200), mat(m ? 0xffe08a : CRE), x, 0.4, z)); });
   const som = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ opacity: 0 })); som.rotation.x = -Math.PI / 2; som.position.y = -0.5; som.receiveShadow = true; e.add(som);
   const an = 6.5, al = an * h / w, c = new T.OrthographicCamera(-an / 2, an / 2, al / 2, -al / 2, 0.1, 60); c.position.set(0, 14, 8.65); c.lookAt(0, 0, -0.35); c.updateMatrixWorld(); r.setSize(w, h); r.render(e, c);

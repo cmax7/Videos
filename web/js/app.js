@@ -19,8 +19,10 @@ function pintarHoy() {
   const dia = pro.diaDe(), { juegos } = retoDe(dia), hecho = pro.delDia(dia).reto, [A, M, D] = dia.split('-').map(Number), ahora = new Date();
   const listo = i => Number.isFinite(hecho[i]), sigue = [0, 1, 2].find(i => !listo(i)), total = hecho.reduce((a, b) => a + (b || 0), 0);
   const h = Math.floor((new Date(A, M - 1, D + 1) - ahora) / 36e5), fecha = new Date(A, M - 1, D).toLocaleDateString('es', { weekday: 'long', day: 'numeric' });
-  $('hoy-nota').textContent = `${sigue === undefined ? `Completado. El próximo, en ${h > 0 ? `${h} h` : 'menos de 1 h'}.` : `${fecha[0].toUpperCase()}${fecha.slice(1).replace(',', '')} · ¿Llegas a 300?`}`;
-  contar($('h-puntos'), total); $('h-barra').style.setProperty('--t', total / 300); [...$('h-barra').querySelectorAll('b, img')].forEach((x, i) => x.classList.toggle('si', total >= (i + 1) * 100));
+  const dia1 = `${fecha[0].toUpperCase()}${fecha.slice(1).replace(',', '')}`;
+  $('hoy-nota').textContent = sigue === undefined ? `Completado. El próximo, en ${h > 0 ? `${h} h` : 'menos de 1 h'}.` : `${dia1} · ${sigue ? `${sigue === 1 ? 'te quedan 2 juegos' : 'te queda un juego'}` : 'tres juegos, hasta 300 puntos'}`;
+  // El camino es la barra de avance: se ilumina hasta la parada que toca.
+  $('pista-oro').style.setProperty('--y', `${sigue === undefined ? 0 : sigue ? LUGARES[sigue][1] : 100}%`);
   const paradas = juegos.map((j, i) => {
     const li = el('li', listo(i) ? 'hecha' : i === sigue ? 'toca' : 'luego'), b = el('a'), t = el('span', 'cartel');
     b.href = listo(i) || i === sigue ? '#reto' : '#hoy'; li.style.setProperty('--fondo-j', j.fondo);
@@ -31,7 +33,7 @@ function pintarHoy() {
     li.append(b); return li;
   });
   const meta = el('li', `meta ${sigue === undefined ? 'hecha' : ''}`), m = el('a'), tm = el('span', 'cartel'), tr = objeto('trofeo'); m.href = sigue === undefined ? '#reto' : '#hoy'; tr.style.top = '1cqw';
-  tm.append(el('b', '', sigue === undefined ? '¡Listo!' : 'Meta'), el('small', '', sigue === undefined ? `${total} de 300` : '300 puntos')); m.append(el('i', 'rayo'), tr, tm); if (sigue !== undefined) m.onclick = e => { e.preventDefault(); son.despertar(); son.acierto(); saltar(tr); }; meta.append(m); paradas.push(meta);
+  tm.append(el('b', '', sigue === undefined ? '¡Listo!' : 'Meta'), el('small', '', sigue ? `${total} de 300` : sigue === 0 ? '300 puntos' : `${total} de 300`)); m.append(el('i', 'rayo'), tr, tm); if (sigue !== undefined) m.onclick = e => { e.preventDefault(); son.despertar(); son.acierto(); saltar(tr); }; meta.append(m); paradas.push(meta);
   paradas.forEach((li, i) => { [li.style.left, li.style.top] = LUGARES[i].map(x => `${x}%`); li.style.setProperty('--n', i); li.style.zIndex = 9 - i; });
   $('paradas').replaceChildren(...paradas);
   const s = semanaDe(dia), r = pro.deSemana(s.clave), f = $('franja');
@@ -46,7 +48,7 @@ function pintarHoy() {
 let saludo = 0;
 function saludar(sigue, total, juegos) {
   const { racha } = pro.racha(), hora = new Date().getHours(), jugoAntes = Object.keys(pro.ver().juegos).length, hola = hora < 6 ? '¿Sigues con energía?' : hora < 13 ? 'Buenos días.' : hora < 20 ? 'Buenas tardes.' : 'Buenas noches.';
-  const f = sigue === undefined ? (total >= 240 ? `${total} de 300. ¿Lo repites mañana?` : `${total} de 300. Mañana, más.`) : sigue ? `Llevas ${total} puntos. ${sigue === 1 ? 'Te quedan 2 juegos.' : '¡Te queda uno!'}` : !jugoAntes ? 'Tres juegos y el trofeo es tuyo.' : racha > 1 ? `${hola} ${racha} días seguidos, ¡sigue así!` : `${hola} Hoy empiezas con ${juegos[0].entrena.toLowerCase()}.`;
+  const f = sigue === undefined ? (total >= 240 ? `${total} de 300. ¿Lo repites mañana?` : `${total} de 300. Mañana, más.`) : sigue ? sigue === 1 ? '¡Vas bien! Sigue así.' : '¡Uno más y llegas al trofeo!' : !jugoAntes ? 'Tres juegos y el trofeo es tuyo.' : racha > 1 ? `${hola} ${racha} días seguidos, ¡sigue así!` : `${hola} Hoy empiezas con ${juegos[0].entrena.toLowerCase()}.`;
   const g = $('globo'); g.textContent = f; clearTimeout(saludo); g.classList.remove('va'); void g.offsetWidth; g.classList.add('va'); const c = $('cara').firstElementChild; c.classList.remove('saluda'); void c.offsetWidth; c.classList.add('saluda');
 }
 
