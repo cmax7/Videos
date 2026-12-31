@@ -46,3 +46,11 @@ Probado: a la versión 1 le encuentra más de 50 fallas; la 4 pasa.
 - Funciona también en otra sesión: al entregar un video se sube `out/<id>-mudo.mp4` a Drive, "Estilo historias 3D / 5 Para editar por partes". De ahí se recuperan los pedazos.
 - Lo que sí obliga a grabar más: cambiar el audio o la duración (se corre todo lo que viene después) o a un personaje que sale en muchos planos.
 - El cambio se anota en `CAMBIOS.md` y, si sirve para otras historias, entra al control o a la lista de aquí. Así no se pide dos veces.
+
+## Textos de las publicaciones (jueves 31)
+En "El incidente" la persona pidió varias rondas y al final **se quedó con el primero de Instagram**: abre con una frase del video, la remata con humor, hace una pregunta para comentar y termina con "Mándaselo a...". Partir de ese modelo. Además, ofrecer una versión que empiece con la pregunta del video, cuente los pasos y lleve palabras clave (`herramientas/sugerencias.py`): la pidió, pero no la eligió. Rechazado: frases sueltas ingeniosas sin contexto.
+
+## Voz con ElevenLabs (conectado y probado, jueves 31)
+Con el conector: `creative_generate_speech` (modelo `eleven_v4`, voz de `creative_list_voices`), esperar con `creative_get_flow_run_status` y bajar el `content_url` con curl (el entorno ya permite `elevenlabsusercontent.com`). Medido: cerca de medio crédito por letra; una historia de 90 s, unos 700 por toma. Entrega el segundo de cada palabra. **Permiso dado por la persona (jueves 31): gastar unos 700 créditos por cada historia que pase, sin preguntar cada vez.** Cubre solo la voz de esa historia, una toma más una frase de prueba. Más tomas, historias mucho más largas u otros usos de ElevenLabs necesitan otro sí. Decir al final cuánto se gastó. 
+
+**Voz ELEGIDA por la persona para las historias: Antonio, "Antonio - Confident, Gentle and Clear"**, `voice_id` `htFfPSZGJwjBv1CL0aMD` (latina, joven). Es la que usó en "El incidente" y "Tenemos que hablar". Hay más voces llamadas Antonio: usar siempre ese `voice_id`. No se sabe con qué modelo ni ajustes grabó esos dos audios: en la primera historia, comparar una frase contra `prima 3.mp3` antes de hacer la voz completa. Las indicaciones de escena no van en el texto que se envía: la voz las lee.
