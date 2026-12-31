@@ -4,6 +4,7 @@ Prueba única pedida por la persona el miércoles 30: historia narrada con el es
 
 **Cómo está hecho:** 48 planos en 76,4 s, cada uno empieza con su palabra (`palabras.json`, segundo exacto de cada una). Dibujo 3D propio: contorno negro parejo, color en dos tonos, caras dibujadas a mano en un lienzo.
 - `toon.mjs` motor de dibujo · `cara.mjs` expresiones · `persona.mjs` esqueleto y reparto (él, prima, mamá, tía, estatua, corteza prefrontal, mono) · `sitios.mjs` escenarios · `planos.mjs` actuación y cámaras · `letra.mjs` subtítulos y dibujos encima · `audio.py` música por escenas y efectos.
+- **`fallas.mjs`: revisor de fallas.** Recorre los 60 cuadros por segundo sin dibujar y avisa si algo aparece, desaparece o salta a la vista dentro de un plano (25 s). Correrlo antes de grabar.
 - Sirve para otras historias: cambiar `palabras.json`, `planos.mjs` y los colores del reparto.
 
 **Decisiones:** los dos son adultos y se ve en pantalla (19 y 20 años). Lo íntimo nunca se muestra: se apaga la luz, aparece un mono contra la luna y entramos al cerebro. En pantalla la palabra va como "MAST*RBARTE" para que las redes no lo frenen. Ella no da ninguna señal: el chiste es solo de él.
@@ -29,7 +30,8 @@ Al llegar el audio: transcribir palabra por palabra (`palabras.json`), recalzar 
 ## Versiones
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
-| 1 | miércoles 30 | Primera completa |
+| 1 | miércoles 30 | Primera completa. "Me encantó, está muy bueno" |
+| 2 | miércoles 30 | Voz nueva (`prima 3.mp3`, 89 s) con la explicación del cerebro paso a paso, y pasada completa de fallas: jardín de verdad detrás de la puerta (antes un cartel: mamá, tía y prima se borraban), hojas del calendario que caen, brazo que rodea las cabezas, piedra que sube por el cuerpo, pies que calzan con los escalones y con el camino, escritorio de la cabina siempre presente, 18 s de cerebro en una sola toma. Además: fondo desenfocado, brillo suave, la prolactina y la dopamina como personajes, final en una sola toma |
 
 ## Aprobaciones
 - [ ] Video
