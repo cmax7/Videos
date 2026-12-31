@@ -3,6 +3,12 @@ import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 from musica import Historia
 h = Historia(__file__); en, fx, cl = h.en, h.fx, h.clima; h.voz()
 import json; E = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eventos.json')))   # segundos exactos de lo que se ve: node herramientas/eventos-historia.mjs hablar
+def en(f, *v, **o):                                                        # si la frase abre un plano, vale el corte (la imagen y la musica cambian juntas)
+    t = h.en(f, *v, **o)
+    if not o.get('fin') and not (len(v) > 1 and v[1]):
+        for c in E['cortes']:
+            if c - .05 <= t <= c + .65 and not any(c + .02 < p[0] < t - .01 for p in h.P): return c + .06
+    return t
 T = E['palabra0']; BIEN = E['cortes'][18]; QUE = en('De qué', 2); DES = E['fuera']
 # ---------- musica
 cl('misterio', 0, 2.1); cl('golpe', E['mensaje1']); cl('alerta', E['que'], 4.1)
@@ -23,7 +29,7 @@ a = C[4]; [fx(a + .10 + .29 * i, 'step_concrete', .10) for i in range(4)]; fx(a,
 a = E['choque']; fx(a - .16, 'whoosh_stick', .09); fx(a - .01, 'clap_hands', .20); fx(a, 'punch_body', .08); fx(a + .02, 'sparkle_burst', .07)
 a = C[6]; fx(a + .20, 'hit_metal', .07, 0, .5, .4); fx(a + .45, 'breath_pant', .14, 0, .6, -.5)
 a = C[7]; [fx(a + .05 + .16 * i, 'step_wood', .08, 0, None, -.3 if i % 2 else .3) for i in range(4)]; fx(a, 'breath_pant', .13, .5, .7, -.4)
-fx(C[8], 'cafe_busy', .05, 1, 4.0); fx(E['brindis'] - .01, 'glass_clink', .17); fx(E['sorbo'] + .05, 'sigh_person', .05, 0, .35)
+fx(C[8], 'cafe_busy', .05, 1, 4.0); fx(E['brindis'] - .01, 'glass_clink', .17)
 a = E['charla']; [fx(a + .12 + .63 * i, 'pop_bubble', .10) for i in range(4)]
 fx(C[10] + .1, 'cloth_rustle', .08); fx(C[11] + .10, 'error_fall', .10); fx(C[11] + .4, 'wind_open', .07, 1, 1.5)
 a = C[12]; [fx(a + .4 * i, 'clock_mechanical', .11) for i in range(5)]; fx(E['ficha3'], 'pop_mouth', .12)
@@ -44,19 +50,18 @@ while q < D:                                                               # el 
     m = math.floor(q * (2.6 + 2.6 * q / D))
     if m > n: fx(a + q, 'thump_soft', .24); n = m
     q += .01
-for i, a in enumerate(E['aprieta']): fx(a - .05, 'leather_grab', .15 + .03 * i, 0, .5); fx(a - .02, 'ratchet_wrench', .10, 0, .22); fx(a, 'floor_creak', .07 + .03 * i, 0, .5)
-fx(E['aprieta'][0] - .30, 'belt_buckle', .12, 0, .4); fx(E['aprieta'][2] + .15, 'drain_gurgle', .12, 0, .6)
-a = E['cortisol']; [fx(a + .05 + .34 * i, 'step_stone', .14) for i in range(3)]; fx(a + 1.0, 'step_stone', .09); fx(a + 1.20, 'step_stone', .09); fx(en('llega'), 'pop_mouth', .10); fx(E['maleta'] - .01, 'bag_drop', .18)
+a = E['aprieta']; fx(a - .12, 'belt_buckle', .12, 0, .4); fx(a - .08, 'leather_grab', .18, 0, .6); fx(a - .04, 'floor_creak', .12, 0, .5); fx(a + .40, 'drain_gurgle', .12, 0, .6)
+a = E['cortisol']; [fx(a + .08 + .34 * i, 'step_stone', .14) for i in range(4)]; fx(a + 1.36, 'step_stone', .08); fx(a + .42, 'pop_mouth', .10); fx(E['maleta'] - .01, 'bag_drop', .18)
 [fx(a, 'knock_door', .20, 0, .45, .3) for a in E['puerta']]; fx(C[39] + .1, 'wind_window', .05, 1, 2.2)
 a = C[40]; fx(a, 'power_up_synth', .08); fx(a, 'crackle_vinyl', .03, 0, 4); a = E['lab']; fx(a, 'switch_lamp', .16); [fx(a + .30 * i, 'click_double', .07) for i in range(9)]; fx(a + .2, 'teeth_chatter', .10, 0, 1.6); fx(C[43], 'heart_beat', .16, 0, .9)
 fx(C[44], 'success_done', .09); fx(C[44] + .3, 'cup_set', .07); a = E['descarga']; fx(a, 'switch_lamp', .20); fx(a + .03, 'glitch_burst', .18); fx(a + .02, 'hit_metal', .05, 0, .3)
-[fx(a + .21, 'knock_hollow', .10, 0, None, .4) for a in E['saltos']]; [fx(C[45] + .28 + .28 * i, 'step_wood', .08) for i in range(2)]; fx(en('mala noticia') + .10, 'leather_grab', .07, 0, .4); fx(en('mala noticia') + .22, 'kiss_lips', .14); a = E['esaNo']; fx(a, 'error_double', .12); fx(a + .23, 'knock_hollow', .10, 0, None, .4); fx(a + .57, 'knock_hollow', .10, 0, None, .3)
-a = E['palanca']; fx(a - .30, 'ratchet_wrench', .13, 0, .30); fx(a - .01, 'click_double', .12); fx(a, 'bicycle_freewheel', .12, 0, E['giro'][1] - a); fx(E['final'], 'stamp_press', .22); fx(E['final'] + .02, 'note_church_bell', .06, 0, .7)
+a = C[45]; [fx(a + .21 * i, 'knock_hollow', .05, 0, None, .4) for i in range(13)]; [fx(a + .68 + .24 * i, 'step_wood', .08) for i in range(2)]; fx(en('mala noticia') + .10, 'leather_grab', .07, 0, .4); fx(en('mala noticia') + .22, 'kiss_lips', .14); a = E['esaNo']; fx(a, 'error_double', .12)
+[fx(q, 'tick_wood', .14) for q in E['tarjetas']]; fx(E['final'], 'stamp_press', .22); fx(E['final'] + .02, 'note_church_bell', .06, 0, .7)
 a = C[47]; fx(a, 'swing_creak', .07, 0, 1.2); fx(a + .1, 'pop_mouth', .09); fx(E['lupa'] - .02, 'sting_reveal', .08); a = C[48]; fx(a, 'fire_large', .10, 0, 1.3); fx(a + .05, 'rumble_quake', .12, 0, 1.2); fx(a + .25, 'thunder_crack', .13, .2, .9)
 a = C[49]; fx(a, 'rain_leaves', .08, 1, 1.5); fx(a + .3, 'note_church_bell', .11, 0, 1.2); fx(C[50], 'siren_pass', .05, 1.5, 2.4); fx(en('la corteza'), 'pop_mouth', .11)
 fx(E['sorbo2'], 'sigh_person', .10, 0, .8); fx(C[51], 'chirp_robin', .05, 0, 1.4); a = E['error']; fx(a, 'power_down_synth', .13, 0, 1.0); fx(a + .1, 'glitch_data', .10); fx(a + .6, 'glitch_data', .08)
 fx(en('rechazo'), 'pop_mouth', .11); a = E['dolor']; fx(a - .02, 'punch_body', .20); fx(a, 'hurt_thud', .10)
 a = E['guante']; fx(a - .16, 'jump_spring', .13); fx(a - .10, 'whoosh_fast', .12); fx(a - .01, 'punch_body', .28); fx(a, 'impact_punch', .14); fx(a + .14, 'cough_person', .09, 0, .6)
-fx(E['respira'] + .04, 'rise_breath', .14, 0, .6); fx(E['respira'] + .62, 'sigh_person', .06, 0, .3); [fx(q, 'type_light', .11) for q in E['teclas']]; fx(E['envio'] - .03, 'tap_glass', .10); fx(E['envio'], 'send_lift', .14)
+fx(E['respira'] + .02, 'rise_breath', .14, 0, .42); fx(E['respira'] + .42, 'sigh_person', .06, 0, .25); [fx(q, 'type_light', .11) for q in E['teclas']]; fx(E['envio'] - .03, 'tap_glass', .10); fx(E['envio'], 'send_lift', .14)
 a = E['escribe']; fx(a + .10, 'pop_soft', .11); [fx(a + .10 + .35 * i, 'tick_glass', .05) for i in range(9) if a + .1 + .35 * i < DES]; fx(E['suda'], 'heart_beat', .20, 0, 1.2); fx(DES, 'shutdown_fall', .12); fx(DES + .02, 'close_drop', .12); fx(h.D - .50, 'gasp_breath', .08, 0, .45)
 h.escribe(sys.argv[1])

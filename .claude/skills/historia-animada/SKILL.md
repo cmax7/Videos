@@ -42,4 +42,5 @@ Un plano por idea, de 1 a 3 s, que empieza en su palabra con `en('frase')`. Reut
 `bash herramientas/final.sh <nombre>` en segundo plano (si se corta, repetirlo sigue donde iba). Entregar en un solo mensaje el video, qué se decidió y el texto para publicar. Subirlo a Drive, carpeta "Videos Reto / Estilo historias 3D / 4 Videos" (identificadores en el documento privado). Avisar al teléfono. Terminar con una sola pregunta.
 
 ## 8. Cambios
+**Corregir no es rediseñar.** Si a la persona le gustó el ritmo o el estilo, cortes, cámaras, chistes y subtítulos quedan congelados (`CORTES` en `juegos/hablar/planos.mjs`) y solo se toca el error. Antes de grabar, comparar lado a lado la versión anterior y la nueva en los mismos segundos.
 Anotar en `docs/CAMBIOS.md` la causa de fondo, aplicarla a todo el video y regrabar solo lo que cambió: copiar a `out/trozos-<id nuevo>/` los pedazos que siguen iguales (288 cuadros cada uno) con su `huella`. Publicar o programar SOLO con un sí explícito, y preguntar siempre en qué cuenta.
