@@ -43,4 +43,5 @@ Al llegar el audio: transcribir palabra por palabra (`palabras.json`), recalzar 
 ## Aprobaciones
 - [x] Video, versión 3 (jueves 31: "está estupendo")
 - [x] Texto de Instagram (jueves 31)
-- [ ] Textos de YouTube y TikTok, fecha y cuenta
+- [x] Publicado por la persona en su cuenta de historias
+- [ ] Textos de YouTube y TikTok, si los sube ahí

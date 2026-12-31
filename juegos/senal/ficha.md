@@ -14,3 +14,6 @@
 |---|---|---|
 | 1 | jueves 31 | Primera completa. En `unir.sh` se le subió 1,3 dB al sonido |
 | 2 | jueves 31 | "Tu prima te dice algo" en vez de "Ella", y el final dice dónde está el video. Voz en una sola toma, planos recalzados y gesto hacia el perfil |
+
+## Aprobaciones
+- [x] Versión 2: la subió la persona a Instagram el jueves 31. Falta saber cómo votaron.
