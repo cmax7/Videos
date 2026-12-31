@@ -32,6 +32,7 @@ Al llegar el audio: transcribir palabra por palabra (`palabras.json`), recalzar 
 |---|---|---|
 | 1 | miércoles 30 | Primera completa. "Me encantó, está muy bueno" |
 | 2 | miércoles 30 | Voz nueva (`prima 3.mp3`, 89 s) con la explicación del cerebro paso a paso, y pasada completa de fallas: jardín de verdad detrás de la puerta (antes un cartel: mamá, tía y prima se borraban), hojas del calendario que caen, brazo que rodea las cabezas, piedra que sube por el cuerpo, pies que calzan con los escalones y con el camino, escritorio de la cabina siempre presente, 18 s de cerebro en una sola toma. Además: fondo desenfocado, brillo suave, la prolactina y la dopamina como personajes, final en una sola toma |
+| 3 | miércoles 30 | Música y efectos 30 % más bajos (voz a 19 dB sobre el resto). En la cama sujeta la sábana con los puños (las mangas atravesaban la tela) y la manta lo tapa entero al despertar. Las manos y el megáfono ya no se hunden en el escritorio de la cabina |
 
 ## Aprobaciones
 - [ ] Video

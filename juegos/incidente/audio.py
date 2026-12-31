@@ -150,4 +150,6 @@ n('pizz', [62, 69], 84.55, .2, 80); n('pizz', [62, 70], 84.80, .2, 76); n('fagot
 for t, m, d, f in ((86.55, 45, 2.2, 52), (86.60, 64, .7, 58), (87.15, 60, .6, 54), (87.65, 57, 1, 52), (88.3, 41, 2.2, 50), (88.35, 60, .6, 54), (88.85, 57, .6, 50), (89.4, 53, 1.2, 48)): n('piano', m, t, d, f)
 y = Z.toca(N, {c: p for c, p in C.values()}, 70); nv = np.sqrt(np.maximum(sg.sosfiltfilt(sg.butter(1, .5, fs=R, output='sos'), (y ** 2).mean(1)), 1e-6)); y = y / np.maximum(nv, .02)[:, None] ** .45   # empareja escenas sin aplastarlas
 y = y[:Z.N]; Z.M[:Z.N] += y / np.sqrt((y ** 2).mean()) * .072
+MENOS = .70   # pedido de la persona (v2): musica y efectos 30 % mas bajos; la voz no cambia
+Z.M *= MENOS; Z.F *= MENOS
 Z.escribe(sys.argv[1])
