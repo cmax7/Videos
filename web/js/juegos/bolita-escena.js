@@ -5,9 +5,9 @@ const PASO = 1.12;
 const AZUL = 0x2029e6, CREMA = 0xf3ece2, NARANJA = 0xff5426, MARINO = 0x0d1030;
 
 const CIUDADES = [
-  { fondo: 0x1c8f9c, cubos: [0x3fc4bd, 0x1f98a6, 0xe9bd45, 0x2b49d8, 0x7fdccb] },
-  { fondo: 0x5a2a86, cubos: [0x7a3fb0, 0xff8a4c, 0x4a2a9a, 0xf5b84d, 0x9a5fd0] },
-  { fondo: 0xe07a5a, cubos: [0xf3a35c, 0xe2604a, 0xf6cf7a, 0x2f7f8c, 0xc94a5a] },
+  { fondo: 0x125c68, cubos: [0x23807f, 0x17636f, 0xb98a2c, 0x25389c, 0x3f9488] },
+  { fondo: 0x3c1c60, cubos: [0x5a2f88, 0xc4602f, 0x36217a, 0xb8852f, 0x6f429c] },
+  { fondo: 0x8f4538, cubos: [0xb86f3a, 0xa63f33, 0xc29a4c, 0x20606b, 0x8c3040] },
 ];
 
 const suave = t => t * t * (3 - 2 * t);
@@ -189,7 +189,7 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
     cam.userData.base = cam.position.clone();
   }
 
-  const oscuro = new T.Color(0x0a0820), cVaso = new T.Color(AZUL), cVasoN = new T.Color(0x3a34a0), cLosa = new T.Color(CREMA), cLosaN = new T.Color(0x8078c8), cPista = new T.Color(0xe6e9f6), cPistaN = new T.Color(0x4a4a90);
+  const oscuro = new T.Color(0x0a0820), cVaso = new T.Color(AZUL), cVasoN = new T.Color(0x3a34a0), cLosa = new T.Color(CREMA), cLosaN = new T.Color(0x8078c8), cPista = new T.Color(0xaeb2d0), cPistaN = new T.Color(0x4a4a90);
   function apagar(t) {
     cielo.intensity = 1.5 - 1.2 * t;
     sol.intensity = 1.75 - 1.6 * t;

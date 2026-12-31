@@ -68,7 +68,7 @@ export function cerrar() {
 const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
 function pintarNiveles(yo, tope) {
   const libre = !yo.dia && !yo.semana, desde = Math.max(1, tope - 3);
-  $('jugar').textContent = libre ? `Jugar nivel ${yo.n}` : 'Empezar';
+  $('jugar').textContent = libre ? `Enfrentar el nivel ${yo.n}` : 'Empezar';
   $('niveles').hidden = !libre;
   $('niveles').replaceChildren(...(libre ? [0, 1, 2, 3, 4] : []).map(k => {
     const x = desde + k, b = document.createElement('button'); b.type = 'button';

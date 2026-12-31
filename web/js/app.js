@@ -18,25 +18,25 @@ const LUGARES = [[23.1, 83.9], [76.2, 62.1], [23.8, 39.7], [69.2, 17.3]];
 function pintarHoy() {
   const dia = pro.diaDe(), { juegos } = retoDe(dia), hecho = pro.delDia(dia).reto, [A, M, D] = dia.split('-').map(Number), ahora = new Date();
   const listo = i => Number.isFinite(hecho[i]), sigue = [0, 1, 2].find(i => !listo(i)), total = hecho.reduce((a, b) => a + (b || 0), 0), van = hecho.filter(Number.isFinite).length;
-  const h = Math.floor((new Date(A, M - 1, D + 1) - ahora) / 36e5), fecha = new Date(A, M - 1, D).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('hoy-nota').textContent = `${sigue === undefined ? `¡Completado! El próximo llega en ${h > 0 ? `${h} h` : 'menos de 1 h'}.` : `${fecha[0].toUpperCase()}${fecha.slice(1).replace(',', '')} · 3 desafíos`}`;
+  const h = Math.floor((new Date(A, M - 1, D + 1) - ahora) / 36e5), fecha = new Date(A, M - 1, D).toLocaleDateString('es', { weekday: 'long', day: 'numeric' });
+  $('hoy-nota').textContent = `${sigue === undefined ? `Completado. El próximo llega en ${h > 0 ? `${h} h` : 'menos de 1 h'}.` : `${fecha[0].toUpperCase()}${fecha.slice(1).replace(',', '')} · ¿Llegas a 300?`}`;
   $('h-lleno').style.width = `${total / 3}%`; contar($('h-puntos'), total); $('h-van').textContent = `${van} de 3`;
   const paradas = juegos.map((j, i) => {
     const li = el('li', listo(i) ? 'hecha' : i === sigue ? 'toca' : 'luego'), b = el('a'), t = el('span', 'cartel');
     b.href = listo(i) || i === sigue ? '#reto' : '#hoy'; li.style.setProperty('--fondo-j', j.fondo);
     const o = objeto(j.id); o.style.top = `${(j.suelo * 18).toFixed(1)}cqw`;
-    t.append(el('b', '', j.entrena), el('small', '', listo(i) ? `${hecho[i]} puntos` : i === sigue ? '¡Te toca!' : j.corto));
+    t.append(el('b', '', j.entrena), el('small', '', listo(i) ? `${hecho[i]} puntos` : i === sigue ? 'Te toca' : j.corto));
     b.append(el('i', 'disco'), el('i', 'rayo'), o, t); if (!listo(i) && i !== sigue) { const c = el('i', 'cerrojo'); c.innerHTML = candado; b.append(c); }
     if (i !== sigue && !listo(i)) b.onclick = e => { e.preventDefault(); son.despertar(); son.tapa(); saltar(o); };
     li.append(b); return li;
   });
   const meta = el('li', `meta ${sigue === undefined ? 'hecha' : ''}`), m = el('a'), tm = el('span', 'cartel'), tr = objeto('trofeo'); m.href = sigue === undefined ? '#reto' : '#hoy'; tr.style.top = '1cqw';
-  tm.append(el('b', '', sigue === undefined ? '¡Meta!' : 'Meta'), el('small', '', sigue === undefined ? `${total} de 300` : '300 puntos')); m.append(el('i', 'rayo'), tr, tm); if (sigue !== undefined) m.onclick = e => { e.preventDefault(); son.despertar(); son.acierto(); saltar(tr); }; meta.append(m); paradas.push(meta);
+  tm.append(el('b', '', sigue === undefined ? 'Superada' : 'Meta'), el('small', '', sigue === undefined ? `${total} de 300` : '300 puntos')); m.append(el('i', 'rayo'), tr, tm); if (sigue !== undefined) m.onclick = e => { e.preventDefault(); son.despertar(); son.acierto(); saltar(tr); }; meta.append(m); paradas.push(meta);
   paradas.forEach((li, i) => { [li.style.left, li.style.top] = LUGARES[i].map(x => `${x}%`); li.style.setProperty('--n', i); li.style.zIndex = 9 - i; });
   $('paradas').replaceChildren(...paradas);
   const s = semanaDe(dia), r = pro.deSemana(s.clave), f = $('franja');
   f.style.setProperty('--fondo-j', s.juego.fondo); f.querySelector('img').src = `img/3d/${s.juego.id}.webp`;
-  $('s-titulo').textContent = 'Reto de la semana'; $('s-nota').textContent = r.bien ? '¡Superado! El lunes llega otro' : `${s.juego.nombre} · ${s.quedan === 1 ? 'termina hoy' : `quedan ${s.quedan} días`}`;
+  $('s-titulo').textContent = 'Reto de la semana'; $('s-nota').textContent = r.bien ? 'Superado. El lunes llega otro' : `${s.juego.nombre} · ${s.quedan === 1 ? 'termina hoy' : `quedan ${s.quedan} días`}`;
   f.classList.toggle('lista', r.bien);
   saludar(sigue, total, juegos);
   $('hoy-boton').textContent = sigue === undefined ? 'Ver mi resultado' : sigue ? `Seguir con ${juegos[sigue].entrena.toLowerCase()}` : 'Empezar el reto';
@@ -45,8 +45,8 @@ function pintarHoy() {
 // El personaje de la persona la recibe con algo que tenga que ver con ella, no con un saludo cualquiera.
 let saludo = 0;
 function saludar(sigue, total, juegos) {
-  const { racha } = pro.racha(), hora = new Date().getHours(), jugoAntes = Object.keys(pro.ver().juegos).length, hola = hora < 6 ? '¿Aún despierta tu mente?' : hora < 13 ? '¡Buenos días!' : hora < 20 ? '¡Buenas tardes!' : '¡Buenas noches!';
-  const f = sigue === undefined ? (total >= 240 ? `¡${total} puntos! Eso es tener la mente afilada.` : `¡Llegaste a la meta! ¿Subimos algún nivel?`) : sigue ? `¡Vas bien! Te ${sigue === 1 ? 'quedan 2 pruebas' : 'queda 1 prueba'} para la meta.` : !jugoAntes ? '¡Hola! Sube conmigo hasta el trofeo.' : racha > 1 ? `${hola} Llevas ${racha} días. ¡No la cortes!` : `${hola} Hoy parte con ${juegos[0].entrena.toLowerCase()}.`;
+  const { racha } = pro.racha(), hora = new Date().getHours(), jugoAntes = Object.keys(pro.ver().juegos).length, hola = hora < 6 ? '¿Sigues con energía?' : hora < 13 ? 'Buenos días.' : hora < 20 ? 'Buenas tardes.' : 'Buenas noches.';
+  const f = sigue === undefined ? (total >= 240 ? `${total} de 300. ¿Lo repites mañana?` : `${total} de 300. Puedes más que eso.`) : sigue ? `Llevas ${total}. ${sigue === 1 ? 'Quedan 2 pruebas' : 'Queda la última'}: no aflojes.` : !jugoAntes ? 'Tres pruebas te separan del trofeo.' : racha > 1 ? `${hola} ${racha} días seguidos. No la cortes hoy.` : `${hola} Hoy parte con ${juegos[0].entrena.toLowerCase()}. ¿Te atreves?`;
   const g = $('globo'); g.textContent = f; clearTimeout(saludo); g.classList.remove('va'); void g.offsetWidth; g.classList.add('va'); $('cara').classList.remove('saluda'); void $('cara').offsetWidth; $('cara').classList.add('saluda');
 }
 
@@ -85,7 +85,8 @@ function pintarMundo(i) {
   }));
   const [jugar, como] = s.querySelectorAll('.info>a');
   jugar.href = como.href = `#${j.id}`;
-  jugar.textContent = `Jugar nivel ${n}`;
+  jugar.textContent = n === tope ? `Superar el nivel ${n}` : `Repetir el nivel ${n}`;
+  s.querySelector('.chapa').innerHTML = `${j.entrena} <b>${nivel ? `Tu marca: nivel ${nivel}` : 'Sin marca todavía'}</b>`;
   jugar.onclick = () => { son.despertar(); pedido = { niv: n, directo: jugadas > 0 }; };
   como.onclick = () => { pedido = { niv: n }; };
   como.style.visibility = jugadas ? '' : 'hidden'; // la primera vez se explica solo
@@ -130,7 +131,7 @@ function pintarLogros() {
   const r = pro.racha(), hoy = pro.diaDe();
   contar($('l-racha'), r.racha); tablero($('led'), pro.puntos()); $('l-dias').textContent = r.racha === 1 ? 'día seguido' : 'días seguidos';
   $('fuego').classList.toggle('apagado', !r.racha);
-  $('l-mejor').textContent = r.racha ? `Tu mejor racha: ${r.mejor}` : 'Juega hoy y enciende la llama.';
+  $('l-mejor').textContent = r.racha ? `Tu mejor racha: ${r.mejor}` : 'Juega hoy y parte tu racha.';
   $('l-protector').textContent = r.protector ? 'Tienes un protector: si faltas un día, tu racha sigue.' : 'Con 6 días jugados ganas un protector para tu racha.';
   $('semana').replaceChildren(...[-6, -5, -4, -3, -2, -1, 0].map(n => {
     const d = pro.sumarDias(hoy, n), [a, m, x] = d.split('-').map(Number), si = pro.delDia(d).n > 0, p = r.usados.includes(d);

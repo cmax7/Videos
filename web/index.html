@@ -17,6 +17,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/web.css">
 <link rel="stylesheet" href="css/juego.css">
+<link rel="stylesheet" href="css/reto.css">
 </head>
 <body data-fase="web">
 <svg width="0" height="0" style="position:absolute" fill="none" aria-hidden="true"><defs><g id="n" fill="none"><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#f3ece2" stroke-width="88"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#0d1030" stroke-width="42"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#f3ece2" stroke-width="24"/><circle cx="485" cy="136" r="33" fill="#ff5426"/></g><g id="nejo" fill="none" stroke="currentColor" stroke-width="8.500" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42V19M6 29a10 10 0 0 1 20 0v13M35.500 30.500h22a11 11 0 1 0-3.500 8.500M71 19v25a7 7 0 0 1-8.500 6.700"/><circle cx="96" cy="30.500" r="11.500"/><circle cx="71" cy="6.500" r="5.500" fill="#ff5a26" stroke="none"/></g></defs></svg>
@@ -32,7 +33,7 @@
 
 <main>
 <section id="p-hoy" class="pag" hidden>
-  <div class="dicho"><h1>El reto de hoy</h1><p id="hoy-nota"></p></div>
+  <div class="dicho"><h1>La prueba de hoy</h1><p id="hoy-nota"></p></div>
   <div id="avance-hoy"><span><b id="h-puntos">0</b> de 300 puntos</span><i><i id="h-lleno"></i></i><span id="h-van"></span></div>
   <i class="nube-v"></i><i class="nube-v"></i><i class="nube-v"></i>
   <div id="camino"><div id="pista"><img src="img/3d/pista.webp" alt="" width="900" height="1040"><ol id="paradas"></ol></div></div>
@@ -65,9 +66,9 @@
 </section>
 
 <section id="p-yo" class="pag" hidden>
-  <div class="dicho"><h1>Tu mente, bloque a bloque</h1><p>Cada nivel que superas suma un bloque. Toca una torre para subirla.</p></div>
+  <div class="dicho"><h1>¿Hasta dónde llegas?</h1><p>Cada bloque es un nivel superado. Toca una torre para seguir subiendo.</p></div>
   <div id="torres"></div>
-  <h2>Tu entrenamiento</h2>
+  <h2>Tu marca por capacidad</h2>
   <ul id="capacidades"></ul>
   <h2>Tu personaje</h2>
   <div id="avatares" role="group" aria-label="Elige tu personaje"></div>

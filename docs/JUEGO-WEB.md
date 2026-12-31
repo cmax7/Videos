@@ -43,8 +43,16 @@ Pedido: "la pestaña de hoy necesito que la mejores", el volcán "aún está ver
 - También: sol y grilla de los autos, iglú de los pingüinos, brillo de las cartas.
 - Fondo e ídolo: `mundos.mjs hoy|idolo`. Camino: `bloques.mjs pista` (entrega las posiciones de las paradas para `LUGARES`).
 
+## EL CARÁCTER: desafiante, no infantil (30 de diciembre, versión de prueba)
+La persona: "la música suena un poco infantil, quiero que sea más seria, más desafiante" y "con esta temática que tenemos ahora, pero un poquito más serio; ahora tiene un tono infantil que no me gusta". Pidió una propuesta de qué significa desafiante. La definición que se probó:
+1. **Se siente como una prueba:** un foco sobre el objeto, el resto en sombra, colores hondos (`fondo` en `lista.js`).
+2. **Hay algo en juego:** la marca propia a la vista ("Tu marca: nivel 6" y "Superar el nivel 7").
+3. **Trata de igual a igual:** botones sobrios con esquinas firmes, frases cortas, casi sin signos de exclamación, sin burbujas ni caritas en los objetos.
+- La interfaz va en `web/css/reto.css`, aparte, para ajustarla o quitarla sin tocar el resto. No es volver a la interfaz oscura de paneles que rechazó: cada mundo conserva su color y su objeto.
+- Música: tono menor, registro grave, motivos cortos que insisten, piano, cuerdas y tambores hondos. Nada de xilófono, marimba, caja de música ni silbidos.
+
 ## EL ESTILO de la web (regla de la persona, 30 de diciembre)
-"El volcán parece de Play 2. Si ya tenemos un estilo, ¿por qué hacemos cosas que no lo respetan?" El estilo es el de los íconos del menú y vale para TODO lo que se vea:
+"El volcán parece de Play 2. Si ya tenemos un estilo, ¿por qué hacemos cosas que no lo respetan?" El estilo es el de los íconos del menú (ahora con el carácter de arriba) y vale para TODO lo que se vea:
 - Volúmenes lisos, redondos y brillantes, como de vinilo. Colores plenos y ricos, con un degradado suave.
 - Prohibido: texturas rugosas, ruido, caras facetadas, piedra o madera realista y dibujos planos. La única excepción es el pelaje del mapache.
 - Luz cálida desde arriba a la izquierda, contraluz de color y sombra suave.
