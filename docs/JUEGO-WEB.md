@@ -2,6 +2,8 @@
 
 Escrito el martes 29 de diciembre de 2026 en la noche. Se trabaja en su propia sesión, aparte de la de los videos. 
 
+**Cómo responderle en esta sesión (jueves 31):** pidió respuestas más breves e intuitivas, con emojis. Pocas líneas, un emoji por tema y una sola pregunta al final.
+
 ## Estado (miércoles 30 de diciembre)
 El código vive en `web/`. Partió de la web que otra sesión hizo el lunes 28 (artefacto privado "Nejo Shorts", el mismo enlace). 
 - **Interfaz rehecha según la imagen de referencia de la persona:** oscura con relieves, naranja encendido, barra flotante con Inicio, Explorar, Retos, Progreso y Perfil, tablero de luces con los puntos y vías del logo al fondo.
