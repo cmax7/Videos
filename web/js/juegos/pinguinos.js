@@ -20,6 +20,7 @@ export default async function crear({ caja, reloj, kit }) {
   caja.innerHTML = `<div class="nieve">${Array.from({ length: 12 }, (_, i) => `<i class="copo" style="--k:${i}"></i>`).join('')}<div class="hielo"></div></div>`;
   await Promise.all(['p-roja', 'p-azul', 'p-amarilla', 'p-nada', 'hoyo', 'hoyo-frente'].map(n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = `img/3d/${n}.webp`; })));
   const hielo = caja.querySelector('.hielo');
+  const muestra = c => { const i = new Image(); i.src = `img/3d/p-${c}.webp`; i.alt = ''; i.className = 'muestra'; return i; };
 
   function bajar(h) { h.b.classList.remove('sale', 'bien', 'mal'); h.vivo = null; h.b.setAttribute('aria-label', `Hoyo ${h.i + 1}, vacío`); }
   function asomar(h, color) {
@@ -47,10 +48,11 @@ export default async function crear({ caja, reloj, kit }) {
     async jugar() {
       hoyos.forEach(bajar);
       let regla = 'roja', fallos = 0, aciertos = 0, metas = 0, hecho = 0;
-      let aviso = 0; const pedir = (nota = 'Toca solo esos') => { kit.decir(`Bufanda ${regla}`, nota); const yo = ++aviso; if (nota !== 'Toca solo esos') reloj.espera(1100).then(() => { if (yo === aviso && anotado) pedir(); }); kit.tinte({ roja: '#ff6a5e', azul: '#7fb2ff', amarilla: '#ffd45c' }[regla]); };
-      pedir(); kit.vidas(3);
-      await reloj.espera(1300);
-      kit.golpe('¡YA!'); son.ya();
+      let aviso = 0; const pedir = (nota = aciertos ? `Llevas *${aciertos}*` : 'Toca *solo* esos') => { const fijo = nota.startsWith('Toca') || nota.startsWith('Llevas'); kit.decir(`Bufanda *${regla}*`, nota, muestra(regla)); const yo = ++aviso; if (!fijo) reloj.espera(1100).then(() => { if (yo === aviso && anotado) pedir(); }); kit.tinte({ roja: '#ff6a5e', azul: '#7fb2ff', amarilla: '#ffd45c' }[regla]); };
+      kit.turno('mira', 'Prepárate'); pedir(); kit.vidas(3);
+      await reloj.espera(1500);
+      kit.turno('tuya', '¡Rápido!'); kit.golpe('¡YA!');
+      let ensena = kit.aprende ? { bien: 2, mal: 1 } : { bien: 0, mal: 0 }, senalado = null;
       await reloj.espera(400);
       const cambios = new Set();
       for (let c = 1; c <= cfg.cambios; c++) cambios.add(Math.round(cfg.salidas * c / (cfg.cambios + 1)));
@@ -60,9 +62,9 @@ export default async function crear({ caja, reloj, kit }) {
       anotado = h => {
         const v = h.vivo;
         if (reloj.pausado || !v || v.tocado) return;
-        v.tocado = true;
-        if (v.color === v.regla) { aciertos++; h.b.classList.add('bien'); son.acierto(); kit.vibrar(20); }
-        else { h.b.classList.add('mal'); fallo(); if (fallos < 3) pedir('Ese no era'); }
+        v.tocado = true; if (senalado === h) { kit.senal(null); senalado = null; }
+        if (v.color === v.regla) { aciertos++; h.b.classList.add('bien'); son.acierto(); kit.vibrar(20); pedir(); }
+        else { h.b.classList.add('mal'); fallo(); kit.palabra('Ese no'); if (fallos < 3) pedir(`Ese ${v.color ? `tenía bufanda *${v.color}*` : 'iba *sin bufanda*'}`); }
         reloj.animar(180).then(() => { if (h.vivo === v) bajar(h); });
       };
       const tanda = (async () => {
@@ -70,8 +72,8 @@ export default async function crear({ caja, reloj, kit }) {
           if (cambios.has(k)) {
             await reloj.espera(cfg.arriba);
             regla = elegir(azar, cfg.colores.filter(c => c && c !== regla));
-            kit.golpe('¡CAMBIO!'); son.alto(); pedir();
-            await reloj.espera(1300);
+            kit.turno('mira', 'Cambio'); kit.golpe('¡CAMBIO!'); son.alto(); pedir('Ahora toca *estos*');
+            await reloj.espera(1400); kit.turno('tuya', '¡Rápido!');
           }
           const libres = hoyos.filter(h => !h.vivo && !h.b.classList.contains('sale'));
           if (libres.length) {
@@ -79,7 +81,9 @@ export default async function crear({ caja, reloj, kit }) {
             const v = h.vivo = { color, regla, tocado: false };
             if (color === regla) metas++;
             asomar(h, color); son.toque();
+            { const que = color === regla ? 'bien' : 'mal'; if (ensena[que] > 0 && (!senalado || que === 'bien')) { ensena[que]--; senalado = h; const p = h.b.querySelector('.p'), q = p.getBoundingClientRect(); kit.senal(q.left + q.width / 2, q.bottom + q.height * .11 - p.firstChild.offsetHeight * .9, que === 'bien' ? '¡Toca!' : 'Este no', que === 'bien' ? '' : 'no'); } }
             reloj.animar(cfg.arriba).then(() => {
+              if (senalado === h) { kit.senal(null); senalado = null; }
               if (h.vivo !== v) return;
               bajar(h);
               if (!v.tocado && v.color === v.regla && fallos < 3) { h.b.classList.add('tarde'); reloj.espera(600).then(() => h.b.classList.remove('tarde')); fallo(); if (fallos < 3) pedir('Se te fue uno'); }

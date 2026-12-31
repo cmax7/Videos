@@ -113,6 +113,17 @@ La persona: "el logo de las cartas en el juego de las cartas está cortado; revi
 - **Desalineado:** nombres del resultado del día, ícono de sonido, letra del signo menos (Russo no trae "−": se usa "–").
 Regla: ninguna pieza dentro de un círculo o marco puede tocar su borde, y lo que se muestra detrás de un panel tiene que caber sobre él. Tras tocar una escena, mirar inicio, juego y final en esos cuatro tamaños.
 
+## Que el juego enseñe (miércoles 30)
+La persona: "a algunos les falta guiar al jugador con efectos, con palabras remarcadas, con contadores, con efectos de sonido, que sea más didáctico; tiene que sentirse también inmersivo". Hay una sola capa de guía para los ocho (en `kitDe`, `juego.js`):
+- `turno('mira' | 'tuya', palabra)`: placa azul con ojo o verde con mano, con su sonido y un borde de luz.
+- `decir('texto con *clave*')`: las palabras entre asteriscos van en dorado. Sirve también en las instrucciones.
+- `tiempo(ms)`: segundos dentro de la bolita de la barra; los tres últimos laten y suenan. `pasos(total, hechos)`: puntos.
+- `apunta`/`senal`: flecha con palabra. `pista(ms, fn)`: ayuda si la persona se queda detenida. Ambas solo en niveles 1 y 2 (`aprende`), salvo al mostrar la respuesta.
+- Aciertos con palabra (¡Bien!, ¡Eso!, ¡Genial!) y errores que explican: la cuenta resuelta, la carta, la letra, la bufanda.
+- `ambiente(id)` en `sonido.js`: viento, lava, motor, gotas, tictac. Siempre por debajo de la música (medido con la música a .15).
+- `truco` por juego: una estrategia al perder, sin prometer resultados.
+Regla: un juego nuevo usa estas piezas desde el principio y responde siempre qué hago, cuándo, cuánto falta y cómo lo hice. La flecha nunca puede delatar la respuesta sin querer.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

@@ -30,22 +30,23 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     },
     muestra() { escena.levantar(partida.bola, 1.05, 600, true); },
     async jugar() {
-      kit.decir('Mira dónde está');
+      kit.turno('mira'); kit.decir('Mira *dónde está*');
       if (cfg.aviso) kit.golpe(cfg.aviso);
       await reloj.espera(350);
       await escena.levantar(partida.bola, 1.05, 420, true);
-      await reloj.espera(cfg.aviso ? 1100 : 800);
+      { const v = escena.enPantalla().find(v => v.vaso === partida.bola); if (kit.aprende && v) kit.senal(v.px, v.py - 6, 'Este es tu vaso'); }
+      await reloj.espera((cfg.aviso ? 1100 : 800) + (kit.aprende ? 700 : 0)); kit.senal(null);
       await escena.levantar(partida.bola, 0, 260);
       son.tapa();
       await reloj.espera(260);
-      kit.decir(''); kit.golpe('¡YA!'); son.ya();
+      kit.turno('mira', 'Síguelo'); kit.decir('No lo *pierdas*'); kit.golpe('¡YA!'); son.ya();
       await reloj.espera(380);
       const total = partida.pasos.length;
       for (let i = 0; i < total; i++) {
         const p = partida.pasos[i];
         if (p.apagon) { kit.golpe('¡APAGÓN!'); son.apagon(); reloj.animar(500, t => escena.apagar(t)); }
         if (p.giro) { kit.golpe('¡GIRA!'); escena.girar(p.giro, cfg.ms * 2.2 * Math.max(1, Math.abs(p.giro) * 0.8)); }
-        son.deslizar(cfg.ms / 1000);
+        son.deslizar(cfg.ms / 1000); if (i === 1) kit.decir('');
         reloj.animar(cfg.ms, t => kit.avance((i + t) / total));
         await escena.mover(p.movimientos, cfg.ms);
         await reloj.espera(cfg.ms * 0.16);
@@ -55,7 +56,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       son.alto(); kit.golpe('¡ALTO!');
       await reloj.espera(1050);
 
-      kit.decir('¿Dónde está la bolita?', 'Toca el vaso');
+      kit.turno('tuya'); kit.decir('¿Dónde está la *bolita*?', 'Toca su vaso');
       const lista = escena.enPantalla();
       const [vaso, elegido] = await new Promise(ok => {
         numeros.replaceChildren(...lista.map((v, i) => {
@@ -72,10 +73,10 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       botones.forEach((b, i) => { b.disabled = true; if (i + 1 !== elegido) b.classList.add('fuera'); });
       kit.decir('');
       await reloj.espera(200);
-      if (!bien) { await escena.levantar(vaso, 0.8, 380); son.pierde(); kit.vibrar(120); await reloj.espera(300); }
+      if (!bien) { kit.decir('Aquí *no estaba*'); await escena.levantar(vaso, 0.8, 380); son.pierde(); kit.vibrar(120); await reloj.espera(300); }
       botones.forEach((b, i) => b.classList.toggle('fuera', i + 1 !== correcto));
       botones[correcto - 1].classList.add('era');
-      escena.levantar(partida.bola, 1, 420, true);
+      escena.levantar(partida.bola, 1, 420, true); kit.decir(bien ? '¡*Aquí* estaba!' : `Estaba en el *${correcto}*`);
       if (bien) { son.gana(); kit.vibrar([30, 40, 30]); escena.confeti(partida.bola); }
       await reloj.espera(700);
       return { bien, puntos: bien ? 100 : 0, titulo: bien ? 'No la perdiste' : `Era el ${correcto}`, nota: bien ? `Estaba en el ${correcto}` : `Elegiste el ${elegido}` };

@@ -18,22 +18,26 @@ export default async function crear({ caja, reloj, kit }) {
     async jugar() {
       [...losas.children].forEach(b => { b.className = ''; });
       let bien = true, hechos = 0; const total = cfg.rondas * cfg.largo + cfg.rondas - 1;
-      mira('ve'); kit.decir(cfg.reves ? 'Memoriza, irá al revés' : 'Memoriza el camino'); await reloj.espera(1100);
+      mira('ve'); const pide = cfg.reves ? 'Memoriza, irá *al revés*' : 'Memoriza el *orden*', toca = cfg.reves ? 'Repítelo *al revés*' : 'Repite el *orden*';
+      kit.turno('mira'); kit.decir(pide); await reloj.espera(1100);
       for (let r = 0; r < cfg.rondas && bien; r++) {
         camino = []; for (let i = 0; i < cfg.largo + r; i++) { let x; do x = entero(azar, 0, losas.children.length - 1); while (x === camino.at(-1)); camino.push(x); }
-        kit.decir(cfg.reves ? 'Memoriza, irá al revés' : 'Memoriza el camino');
+        kit.turno('mira'); kit.decir(pide); kit.pasos(camino.length, 0);
         mira('ve'); await reloj.espera(500);
-        for (const x of camino) { son.tono(x); await prende(losas.children[x], cfg.ms); await reloj.espera(cfg.ms * .32); }
+        // Al comienzo cada baldosa trae su número; después hay que guardarlo en la cabeza.
+        for (const [i, x] of camino.entries()) { son.tono(x); kit.pasos(camino.length, i + 1); if (kit.aprende) losas.children[x].dataset.o = i + 1; await prende(losas.children[x], cfg.ms); delete losas.children[x].dataset.o; await reloj.espera(cfg.ms * .32); }
         if (cfg.reves) camino.reverse();
-        kit.decir(cfg.reves ? 'Ahora tú, al revés' : 'Ahora tú', `0 de ${camino.length}`); mira('tuya'); son.ya();
+        kit.turno('tuya'); kit.decir(toca); kit.pasos(camino.length, 0); mira('tuya');
         let cerrar, k = 0; const listo = new Promise(ok => { cerrar = ok; });
+        const ayuda = () => kit.pista(k ? 3500 : 2600, () => kit.apunta(losas.children[camino[k]], k ? 'Sigue aquí' : 'Empieza aquí')); ayuda();
         [...losas.children].forEach((b, i) => { b.disabled = false; b.onclick = () => {
           if (reloj.pausado || k >= camino.length) return;
-          if (i !== camino[k]) { bien = false; mira('mal'); b.classList.add('mal'); losas.children[camino[k]].classList.add('bien'); k = 99; return cerrar(); }
-          k++; hechos++; kit.avance(hechos / total); kit.decir(cfg.reves ? 'Ahora tú, al revés' : 'Ahora tú', `${k} de ${camino.length}`); son.tono(i); kit.vibrar(15); b.classList.remove('toca'); void b.offsetWidth; b.classList.add('toca'); if (k === camino.length) cerrar();
+          kit.senal(null); kit.pista(0);
+          if (i !== camino[k]) { kit.decir('Era *esta*'); bien = false; mira('mal'); b.classList.add('mal'); losas.children[camino[k]].classList.add('bien'); k = 99; return cerrar(); }
+          k++; hechos++; kit.avance(hechos / total); kit.pasos(camino.length, k); son.tono(i); kit.vibrar(15); b.classList.remove('toca'); void b.offsetWidth; b.classList.add('toca'); if (k === camino.length) cerrar(); else ayuda();
         }; });
         await listo; [...losas.children].forEach(b => { b.disabled = true; });
-        if (bien) { mira('bien'); await reloj.espera(250); [...losas.children].forEach(b => b.classList.add('luz')); son.acierto(); await reloj.espera(500); [...losas.children].forEach(b => { b.className = ''; }); } else { son.pierde(); kit.vibrar(150); await reloj.espera(1300); }
+        if (bien) { mira('bien'); kit.decir(r + 1 < cfg.rondas ? '¡Bien! Ahora *uno más*' : '¡Camino *completo*!'); await reloj.espera(250); [...losas.children].forEach(b => b.classList.add('luz')); son.acierto(); await reloj.espera(500); [...losas.children].forEach(b => { b.className = ''; }); } else { son.pierde(); kit.vibrar(150); await reloj.espera(1300); }
         await reloj.espera(300);
       }
       if (bien) son.gana();

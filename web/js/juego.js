@@ -21,9 +21,9 @@ const repite = (e, clase) => { e.classList.remove(clase); void e.offsetWidth; e.
 // Los aciertos seguidos suben de tono y se cuentan junto al dedo; un error corta la racha.
 let seguidos = 0;
 function sumar() {
-  seguidos++; if (seguidos < 2) return;
-  const e = $('combo'), x = Math.max(48, Math.min(innerWidth - 48, dedo[0])), y = Math.max(210, dedo[1] - 66);
-  e.textContent = `×${seguidos}`; e.style.left = `${x}px`; e.style.top = `${y}px`; e.classList.toggle('alto', seguidos >= 5); repite(e, 'va');
+  seguidos++;
+  const e = $('combo'), x = Math.max(128, Math.min(innerWidth - 128, dedo[0])), y = Math.max(210, dedo[1] - 66);
+  const larga = ['¡Bien!', '¡Bien!', '¡Eso!', '¡Eso!', '¡Genial!', '¡Imparable!'][Math.min(seguidos, 5)]; e.textContent = seguidos < 2 ? larga : `${larga} ×${seguidos}`; e.classList.remove('mal'); e.style.left = `${x}px`; e.style.top = `${y}px`; e.classList.toggle('alto', seguidos >= 5); repite(e, 'va');
 }
 const sonTactil = { ...son, acierto() { son.acierto(Math.min(seguidos, 8)); sumar(); chispas(...dedo); }, pierde() { seguidos = 0; son.pierde(); if (!quieto()) repite($('caja'), 'tiembla'); } };
 const enfocar = id => { if (teclado) $(id).focus({ preventScroll: true }); };
@@ -32,12 +32,31 @@ let act = null; // { def, juego, reloj, n, dia, paso }
 const fase = f => { document.body.dataset.fase = f; };
 const nombreNivel = n => (n < 4 ? ['Normal', 0] : n < 8 ? ['Difícil', 1] : ['Extremo', 2]);
 
+// Las palabras entre *asteriscos* se destacan: es lo que hay que mirar o hacer.
+const conClaves = (e, t) => e.replaceChildren(...String(t).split('*').map((x, i) => { if (!(i % 2)) return x; const m = document.createElement('mark'); m.textContent = x; return m; }));
+const OJO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-5 6.500-7 10-7s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg>', MANO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12V4.500a1.700 1.700 0 0 1 3.400 0V10l5.200 1.200a2.500 2.500 0 0 1 1.900 2.900l-.8 4A3.500 3.500 0 0 1 15.300 21h-3.200a4 4 0 0 1-3.200-1.600L5 14.500a1.600 1.600 0 0 1 2.400-2.100z"/></svg>';
 function kitDe(reloj) {
+  let ayuda = 0;
   return {
+    // --- Guía: cuándo mirar, cuándo actuar, cuánto falta y dónde ---
+    get aprende() { return act?.n <= 2; }, // en los primeros niveles el juego enseña
+    turno(t, texto = '') { // 'mira' o 'tuya'
+      const p = $('placa'), antes = p.dataset.turno || ''; if (!t) { delete p.dataset.turno; $('juego').dataset.turno = ''; $('turno').replaceChildren(); return; }
+      p.dataset.turno = $('juego').dataset.turno = t; $('turno').innerHTML = t === 'mira' ? OJO : MANO; $('turno').append(texto || (t === 'mira' ? 'Mira' : 'Tu turno'));
+      if (antes !== t) { repite(p, 'cambia'); if (t === 'mira') son.mira(); else son.ya(); }
+    },
+    tiempo(ms) { let s = -1; const b = $('avance').querySelector('b'); return t => { $('avance').style.setProperty('--t', t); const q = t >= 1 ? 0 : Math.ceil((1 - t) * ms / 1000); if (q === s) return; s = q; b.textContent = q || ''; $('avance').classList.toggle('con', !!q); if (q && q <= 3) { son.tic(); repite(b, 'late'); } }; },
+    pasos(total, hechos = 0) { const p = $('pasos'); p.hidden = !total; if (p.children.length !== total) p.replaceChildren(...Array.from({ length: total }, () => document.createElement('i'))); p.setAttribute('aria-label', `${hechos} de ${total}`); [...p.children].forEach((x, i) => { x.className = i < hechos ? 'si' : i === hechos ? 'va' : ''; }); },
+    senal(x, y, texto, clase = '') { const g = $('guia'); if (x === null) { g.hidden = true; return; } g.hidden = false; g.className = clase; g.firstChild.textContent = texto; const m = 30 + texto.length * 5; g.style.left = `${x}px`; g.style.top = `${y}px`; g.style.setProperty('--dx', `${Math.max(m, Math.min(innerWidth - m, x)) - x}px`); },
+    apunta(e, texto, clase, alto = .15) { if (!e) return this.senal(null); const q = e.getBoundingClientRect(); this.senal(q.left + q.width / 2, q.top + q.height * alto, texto, clase); },
+    pista(ms, fn) { const yo = ++ayuda; if (fn && this.aprende) reloj.espera(ms).then(() => { if (yo === ayuda && document.body.dataset.fase === 'juega') fn(); }); },
+    palabra(t, x = dedo[0], y = dedo[1]) { const e = $('combo'); e.textContent = t; e.className = 'mal'; e.style.left = `${Math.max(92, Math.min(innerWidth - 92, x))}px`; e.style.top = `${Math.max(210, y - 60)}px`; repite(e, 'va'); },
+    quieta() { ayuda++; this.turno(''); this.senal(null); this.pasos(0); $('avance').classList.remove('con'); $('avance').querySelector('b').textContent = ''; },
+
     son: sonTactil,
     prisa(v) { $('avance').classList.toggle('prisa', v); },
     async cuenta() { for (const n of [3, 2, 1]) { this.golpe(n); son.tapa(); await reloj.espera(620); } this.golpe('¡YA!'); son.ya(); },
-    decir(t, nota = '') { $('titulo').textContent = t; $('nota').textContent = nota; },
+    decir(t, nota = '', dibujo = null) { conClaves($('titulo'), t); if (dibujo) $('titulo').append(dibujo); conClaves($('nota'), nota); },
     golpe(t) { const e = $('golpe'); e.textContent = t; e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); },
     avance: t => $('avance').style.setProperty('--t', t),
     donde(x, y) { dedo = [x, y]; }, // para que el premio salga donde pasó y no bajo el pulgar
@@ -55,7 +74,7 @@ function marcador() {
   $('placa').dataset.tramo = tramo;
   [...$('barras').children].forEach((b, i) => b.classList.toggle('si', i <= tramo));
   $('vidas').hidden = true;
-  act.kit.avance(0); act.kit.tinte(''); act.kit.prisa(false);
+  act.kit.quieta(); act.kit.avance(0); act.kit.tinte(''); act.kit.prisa(false);
 }
 function preparar() {
   const { juego, n, dia, def, semana } = act;
@@ -66,7 +85,7 @@ function preparar() {
 
 export function cerrar() {
   if (!act) return;
-  const a = act; act = null;
+  const a = act; act = null; son.ambiente('');
   a.reloj.destruir(); a.juego?.destruir();
   $('caja').replaceChildren(); $('caja').className = '';
   $('pausa').close(); $('golpe').classList.remove('va'); document.body.classList.remove('cargando'); limpiar();
@@ -103,7 +122,7 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
   $('caja').className = `j-${def.id}`;
   $('entrena').textContent = dia ? `Reto ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : tipoDe(def);
   $('pregunta').textContent = def.pregunta;
-  $('como').replaceChildren(...def.como.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  $('como').replaceChildren(...def.como.map(t => { const li = document.createElement('li'); conClaves(li, t); return li; }));
   const rec = pro.delJuego(def.id).nivel;
   $('inicio-nota').textContent = dia ? 'Un solo intento. Hasta 100 puntos.' : semana ? 'Nivel 5. Puedes intentarlo las veces que quieras.' : rec ? `Tu marca: nivel ${rec}` : 'Gratis, sin registrarte';
   pintarNiveles(yo, rec + 1);
@@ -139,12 +158,14 @@ function premiar(yo, r, antes, tenia, record) {
 async function jugar() {
   const yo = act;
   if (!yo?.juego) return;
-  son.despertar();
+  son.despertar(); son.ambiente(yo.def.id);
   fase('juega'); preparar(); limpiar();
   const antes = pro.puntos(), tenia = new Set(ganadas());
   medir(yo.def.id, 'partida', { nivel: yo.n });
   const r = await yo.juego.jugar(yo.n);
   if (act !== yo) return;
+  yo.kit.quieta(); son.ambiente(yo.def.id, .4);
+  $('truco').hidden = r.bien; conClaves($('truco'), `*Truco:* ${yo.def.truco}`);
   mus.bajar(.45); setTimeout(() => mus.bajar(1), 1600);
   medir(yo.def.id, 'respuesta', { nivel: yo.n, bien: r.bien });
   const record = pro.anotar(yo.def.id, yo.dia || yo.semana ? Math.min(yo.n, pro.delJuego(yo.def.id).nivel) : yo.n, r.bien);
@@ -181,13 +202,13 @@ $('seguir').onclick = () => {
 // --- Pausa ---
 export function pausar() {
   if (!act || document.body.dataset.fase !== 'juega' || $('pausa').open) return;
-  act.reloj.pausar(true); mus.bajar(.3);
+  act.reloj.pausar(true); mus.bajar(.3); son.ambiente(act.def.id, 0);
   $('pausa-como').replaceChildren(...[...$('como').children].map(x => x.cloneNode(true)));
   $('reiniciar').hidden = !!act.dia;
   $('pausa').showModal();
 }
 $('b-pausa').onclick = pausar;
-$('pausa').addEventListener('close', () => { act?.reloj.pausar(false); mus.bajar(1); });
+$('pausa').addEventListener('close', () => { act?.reloj.pausar(false); mus.bajar(1); if (act && document.body.dataset.fase === 'juega') son.ambiente(act.def.id); });
 $('continuar').onclick = () => $('pausa').close();
 $('reiniciar').onclick = () => { $('pausa').close(); jugar(); };
 $('salir').onclick = () => { $('pausa').close(); location.hash = $('volver').hash; };

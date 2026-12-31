@@ -56,11 +56,11 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     muestra() { cartas.forEach((c, i) => voltear(c, i % 2 === 0)); },
     async jugar() {
       cartas.forEach((c, i) => { voltear(c, false); c.el.style.setProperty('--n', i); }); mesa.classList.add('reparte');
-      kit.decir('Memoriza las cartas'); await reloj.espera(cartas.length * 60 + 250);
+      kit.turno('mira'); kit.decir('Memoriza *cada carta*'); await reloj.espera(cartas.length * 60 + 250);
       await reloj.espera(500);
       for (const c of cartas) { voltear(c, true); son.toque(); await reloj.espera(70); }
-      await reloj.animar(cfg.ver, t => kit.avance(t));
-      kit.decir('');
+      await reloj.animar(cfg.ver, kit.tiempo(cfg.ver));
+      kit.decir(cfg.cambios ? 'Sigue las que *se mueven*' : '');
       cartas.forEach(c => voltear(c, false)); son.tapa();
       await reloj.espera(500);
       if (cfg.cambios) {
@@ -80,19 +80,22 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       for (let i = 0; i < pedidas.length; i++) {
         const c = pedidas[i];
         kit.avance(i / pedidas.length);
-        kit.decir(`¿Dónde está ${articulo(c)} ${nombre(c)}?`, `Carta ${i + 1} de ${pedidas.length}`);
+        const pinta = document.createElement('i'); pinta.className = `pinta${PALOS[c.p][2] ? ' roja' : ''}`; pinta.innerHTML = `${c.v}${palo(c.p)}`;
+        kit.turno('tuya'); kit.decir(`¿Dónde está ${articulo(c)} *${nombre(c)}*?`, '', pinta); kit.pasos(pedidas.length, i);
+        kit.pista(4500, () => kit.apunta(c.el, 'Prueba por aquí'));
         const tocada = await new Promise(ok => cartas.forEach(x => { x.el.disabled = x.el.classList.contains('arriba'); x.el.onclick = () => { if (!reloj.pausado) ok(x); }; }));
+        kit.senal(null); kit.pista(0);
         cartas.forEach(x => { x.el.disabled = true; });
         voltear(tocada, true);
         const bien = tocada === c;
         await reloj.espera(320);
         tocada.el.classList.add(bien ? 'bien' : 'mal');
         if (bien) { aciertos++; son.acierto(); kit.vibrar(25); }
-        else { son.pierde(); kit.vibrar(120); await reloj.espera(300); voltear(c, true); c.el.classList.add('bien'); }
+        else { son.pierde(); kit.vibrar(120); await reloj.espera(300); voltear(c, true); c.el.classList.add('bien'); kit.decir('Estaba *aquí*'); kit.apunta(c.el, 'Era esta'); await reloj.espera(700); kit.senal(null); }
         await reloj.espera(700);
         if (!bien) break;
       }
-      kit.avance(1);
+      kit.avance(1); if (aciertos === pedidas.length) kit.pasos(pedidas.length, aciertos);
       cartas.forEach(c => voltear(c, true));
       const bien = aciertos === pedidas.length;
       if (bien) son.gana();

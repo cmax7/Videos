@@ -39,25 +39,29 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     async jugar() {
       let vidas = 3, aciertos = 0, hechas = 0;
       roca.hidden = true; opciones.replaceChildren(); llamas.forEach(l => l.classList.remove('arde')); kit.vidas(3);
-      kit.decir('Resuelve y rompe la roca');
+      kit.turno('mira', 'Prepárate'); kit.decir('Resuelve y *rompe la roca*');
       await reloj.espera(1000);
       kit.decir(''); kit.golpe('¡ERUPCIÓN!'); son.golpe();
       await reloj.espera(900);
       for (let i = 0; i < cfg.rocas && vidas; i++) {
         const c = cuenta(nivel, azar), x = (azar() - 0.5) * Math.min(cielo.clientWidth * 0.3, 380);
         roca.className = 'roca'; roca.hidden = false; roca.lastChild.textContent = c.texto;
-        botones(c.opciones); lanzar();
+        botones(c.opciones); lanzar(); if (!i) kit.turno('tuya', 'Calcula'); kit.decir('');
+        kit.pista(i ? 4200 : 1500, () => { if (i) kit.apunta(opciones.children[c.opciones.indexOf(c.r)], 'Es esta'); else kit.apunta(opciones, 'Toca el resultado', 'plana', -.12); });
+        let apuro = 0;
         let elegida = null, cerrar;
         const toque = new Promise(ok => { cerrar = ok; });
         [...opciones.children].forEach((b, k) => { b.onclick = () => { if (reloj.pausado || elegida) return; elegida = b; cerrar(c.opciones[k]); }; });
-        const caida = reloj.animar(cfg.ms, t => { if (!elegida) poner(t, x); }).then(() => null);
-        const r = await Promise.race([toque, caida]); reloj.cancelar();
+        const caida = reloj.animar(cfg.ms, t => { if (elegida) return; poner(t, x); const q = Math.floor(t * cfg.ms / 420); if (t > .62 && q !== apuro) { apuro = q; son.tic(); } roca.classList.toggle('urge', t > .62); }).then(() => null);
+        const r = await Promise.race([toque, caida]); reloj.cancelar(); kit.senal(null); kit.pista(0);
         const bien = r === c.r;
         [...opciones.children].forEach((b, k) => { b.disabled = true; if (c.opciones[k] === c.r) b.classList.add('bien'); else if (b === elegida) b.classList.add('mal'); });
+        // La cuenta resuelta queda a la vista: así también se aprende de las que se fallan.
+        kit.decir(`${c.texto} = *${c.r}*`, r === null ? 'Se acabó el tiempo' : '');
         if (bien) { aciertos++; roca.classList.add('rota'); { const q = roca.getBoundingClientRect(); pedazos(q.left + q.width / 2, q.top + q.height / 2); } son.acierto(); kit.vibrar(25); }
         else { const t0 = va; son.deslizar(.3); await reloj.animar(90 + 240 * (1.2 - t0), t => poner(t0 + (1.2 - t0) * t * t, x)); roca.classList.add('choca'); vidas--; kit.vidas(vidas); llamas[2 - vidas].style.left = estallido.style.left = `calc(50% + ${x}px)`; llamas[2 - vidas].classList.add('arde'); estallido.classList.remove('va'); void estallido.offsetWidth; estallido.classList.add('va'); son.golpe(); kit.vibrar(150); if (!quieto) { cielo.classList.remove('tiembla'); void cielo.offsetWidth; cielo.classList.add('tiembla'); } }
         hechas = i + 1; kit.avance(hechas / cfg.rocas);
-        await reloj.espera(bien ? 480 : 1100);
+        await reloj.espera(bien ? 620 : 1300);
       }
       roca.hidden = true; opciones.replaceChildren();
       const bien = vidas > 0;

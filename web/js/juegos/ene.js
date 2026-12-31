@@ -23,21 +23,23 @@ export default async function crear({ caja, reloj, kit }) {
     preparar(n, a) { cfg = nivelEne(n); azar = a; pares = n === 1 ? [PARES[0], ...barajar(azar, PARES.slice(1))] : barajar(azar, PARES); muro.replaceChildren(); muro.className = 'letras'; muro.style.cssText = `--c:${cfg.cols};--f:${cfg.filas}`; },
     muestra() { llenar(PARES[0]); },
     async jugar() {
-      let vidas = 3, aciertos = 0, tic = 0;
-      kit.vidas(3); muro.replaceChildren(); kit.decir('Prepara la vista'); await kit.cuenta(); await reloj.espera(350);
+      let vidas = 3, aciertos = 0;
+      kit.vidas(3); muro.replaceChildren(); kit.turno('mira', 'Prepárate'); kit.decir('Busca la *distinta*'); await kit.cuenta(); await reloj.espera(950);
       for (let i = 0; i < cfg.rondas && vidas; i++) {
         const [si, no] = pares[i % pares.length], meta = llenar([si, no]);
-        kit.decir(`Encuentra ${DICHO[si] || `la ${si}`}`); son.ya();
+        kit.turno('tuya', 'Búscala'); kit.pasos(cfg.rondas, i); if (i) son.ya();
+        kit.decir(DICHO[si] ? `Encuentra el *${si}*` : `Encuentra la *${si}*`, `Está entre muchas ${no}`);
+        const cron = kit.tiempo(cfg.ms); kit.pista(cfg.ms * .5, () => { const f = Math.floor([...muro.children].indexOf(meta) / cfg.cols); [...muro.children].forEach((b, k) => b.classList.toggle('tibia', Math.floor(k / cfg.cols) === f)); kit.decir(`Está en *esta fila*`); });
         let cerrar; const listo = new Promise(ok => { cerrar = ok; });
         muro.onclick = e => {
           const b = e.target.closest('button'); if (!b || reloj.pausado || b.disabled) return;
           if (b === meta) return cerrar(true);
-          b.disabled = true; b.classList.add('mal'); vidas--; kit.vidas(vidas); kit.vibrar(120); son.tapa(); if (!vidas) cerrar(false);
+          b.disabled = true; b.classList.add('mal'); vidas--; kit.vidas(vidas); kit.vibrar(120); son.tapa(); kit.palabra('Esa no'); if (!vidas) cerrar(false);
         };
-        tic = 0; const bien = await Promise.race([listo, reloj.animar(cfg.ms, t => { kit.avance(t); kit.prisa(t > .7); const s = Math.floor(t * cfg.ms / 500); if (t > .7 && s !== tic) { tic = s; son.tic(); } }).then(() => false)]);
-        muro.onclick = null; reloj.cancelar(); kit.prisa(false); meta.classList.add('bien'); muro.classList.add('visto');
-        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); } else { if (vidas) { vidas--; kit.vidas(vidas); } son.pierde(); kit.decir('Aquí estaba'); }
-        await reloj.espera(bien ? 750 : 1700); muro.classList.remove('visto');
+        const bien = await Promise.race([listo, reloj.animar(cfg.ms, t => { cron(t); kit.prisa(t > .7); }).then(() => false)]);
+        muro.onclick = null; reloj.cancelar(); kit.pista(0); cron(1); kit.prisa(false); [...muro.children].forEach(b => b.classList.remove('tibia')); meta.classList.add('bien'); muro.classList.add('visto');
+        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); } else { if (vidas) { vidas--; kit.vidas(vidas); } son.pierde(); kit.decir('Estaba *aquí*'); kit.apunta(meta, si, 'chica', -.1); }
+        await reloj.espera(bien ? 750 : 1700); muro.classList.remove('visto'); kit.senal(null);
       }
       const pide = Math.ceil(cfg.rondas * .6), bien = vidas > 0 && aciertos >= pide; // antes bastaba con una
       if (bien) son.gana();

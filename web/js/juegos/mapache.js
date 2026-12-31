@@ -50,19 +50,22 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       let aciertos = 0;
       for (let r = 0; r < cfg.rondas; r++) {
         const todas = barajar(azar, Object.keys(COSAS)), hay = todas.slice(0, cfg.cosas), fuera = todas.slice(cfg.cosas); robada = hay[Math.floor(azar() * hay.length)];
-        cara.classList.remove('sale'); sospechas.replaceChildren(); poner(hay, true); kit.decir('Memoriza los juguetes');
-        await reloj.animar(cfg.ver, t => kit.avance(t));
-        kit.decir('¿Quién anda ahí?'); luz(-300, 0, 10); noche.classList.add('cae'); son.apagon(); await reloj.espera(520);
+        cara.classList.remove('sale'); sospechas.replaceChildren(); poner(hay, true); kit.turno('mira'); kit.decir('Memoriza los *juguetes*'); kit.pasos(cfg.rondas, r);
+        // Al comienzo una luz los recorre uno a uno: enseña a mirar en orden.
+        const cron = kit.tiempo(cfg.ver); let va = -1; await reloj.animar(cfg.ver, t => { cron(t); if (!kit.aprende) return; const k = Math.floor((t * 1.35 - .12) * hay.length); if (k !== va) { repisa.children[va]?.classList.remove('foco'); va = k; if (k >= 0 && k < hay.length) { repisa.children[k].classList.add('foco'); son.toque(); } } });
+        kit.decir('¿Quién anda *ahí*?'); luz(-300, 0, 10); noche.classList.add('cae'); son.apagon(); await reloj.espera(520);
         if (!quieto) await escurrirse();
         kit.decir(''); noche.classList.add('negra'); await reloj.espera(260); son.tapa(); await reloj.espera(420);
         const quedan = hay.map(c => (c === robada ? null : c)); poner(cfg.mezcla ? [...barajar(azar, quedan.filter(Boolean)), null] : quedan);
-        noche.className = 'noche'; son.ya(); kit.decir('¿Qué se robó?', `Robo ${r + 1} de ${cfg.rondas}`); if (!quieto) fuga();
+        noche.className = 'noche'; son.ya(); kit.turno('tuya'); kit.decir('¿Qué se *robó*?', cfg.mezcla ? 'Los juguetes cambiaron de lugar' : 'Mira el hueco'); if (!cfg.mezcla) repisa.children[hay.indexOf(robada)]?.classList.add('hueco'); if (!quieto) fuga();
         const lista = barajar(azar, [robada, ...fuera.slice(0, cfg.opciones - 1)]);
         sospechas.style.setProperty('--c', lista.length);
+        kit.pista(1600, () => kit.apunta(sospechas, '¿Cuál falta arriba?', '', 0));
         const elegida = await new Promise(ok => sospechas.replaceChildren(...lista.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--n', i); b.innerHTML = foto(c); b.onclick = () => { if (!reloj.pausado) ok(c); }; return b; })));
+        kit.senal(null); kit.pista(0);
         [...sospechas.children].forEach((b, i) => { b.disabled = true; if (lista[i] === robada) b.classList.add('bien'); else if (lista[i] === elegida) b.classList.add('mal'); });
         const bien = elegida === robada; asoma(bien ? 0 : 1);
-        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); kit.decir('Lo descubriste'); } else { son.pierde(); kit.vibrar(150); kit.decir(`Se robó ${COSAS[robada]}`); }
+        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); kit.decir(`Se llevó *${COSAS[robada]}*`, '¡Lo descubriste!'); } else { son.pierde(); kit.vibrar(150); kit.decir(`Se llevó *${COSAS[robada]}*`); }
         await reloj.espera(bien ? 1350 : 1900);
         if (!bien) break;
       }

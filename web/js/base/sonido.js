@@ -2,7 +2,7 @@
 let ctx = null, ruido = null;
 let mudo = false;
 export const motor = () => ctx;
-export const silenciar = v => { mudo = v; };
+export const silenciar = v => { mudo = v; if (v) ambiente(''); };
 
 // Los teléfonos solo dejan sonar después de un toque.
 export function despertar() {
@@ -43,3 +43,36 @@ export const acierto = (racha = 0) => { const k = 2 ** ((ESCALA[racha] || 0) / 1
 export const tic = () => nota(1300, 0, 0.03, 'sine', 0.1, 900);
 export const golpe = () => { nota(150, 0, 0.25, 'sawtooth', 0.16, 45); deslizar(0.25); };
 export const tono = i => nota([392, 440, 523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093, 2349, 2637, 3136][i % 16] / 1.5, 0, 0.34, 'triangle', 0.2);
+export const mira = () => { nota(587, 0, 0.12, 'sine', 0.12); nota(440, 0.11, 0.24, 'sine', 0.12); };
+export const pasa = () => deslizar(0.16);
+
+// --- El lugar: viento, lava, motor, gotas. Muy bajo, por debajo de la música. Se arma con ruido, sin archivos. ---
+const NIVEL = { pinguinos: .05, volcan: .045, baldosas: .05, autos: .035, mapache: .03, cartas: .03, bolita: .03, ene: .022 };
+let lugar = null;
+export function armarLugar(c, id, destino) {
+  const largo = 4 * c.sampleRate, b = c.createBuffer(1, largo, c.sampleRate), d = b.getChannelData(0); let z = 0;
+  for (let i = 0; i < largo; i++) { z = (z + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = z * 3.5; }
+  const mezcla = Math.floor(c.sampleRate * .3); for (let i = 0; i < mezcla; i++) { const k = i / mezcla; d[i] = d[i] * k + d[largo - mezcla + i] * (1 - k); } // el final empalma con el comienzo
+  const nodos = [], usa = n => { nodos.push(n); return n; };
+  const soplo = (tipo, f, q, vol, lento = 0, hondo = 0) => { const s = usa(c.createBufferSource()), fi = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; s.loop = true; s.loopEnd = 4 - .3; fi.type = tipo; fi.frequency.value = f; fi.Q.value = q; g.gain.value = vol; s.connect(fi).connect(g).connect(destino); s.start(); if (lento) { const o = usa(c.createOscillator()), h = c.createGain(); o.frequency.value = lento; h.gain.value = hondo; o.connect(h).connect(fi.frequency); o.start(); const h2 = c.createGain(); h2.gain.value = vol * .45; o.connect(h2).connect(g.gain); } };
+  const zumbido = (f, tipo, corte, vol) => { const o = usa(c.createOscillator()), fi = c.createBiquadFilter(), g = c.createGain(); o.type = tipo; o.frequency.value = f; fi.type = 'lowpass'; fi.frequency.value = corte; g.gain.value = vol; o.connect(fi).connect(g).connect(destino); o.start(); };
+  if (id === 'pinguinos') { soplo('bandpass', 520, 1.2, 1.5, .11, 260); soplo('lowpass', 240, .5, .6, .07, 60); }
+  else if (id === 'volcan') { soplo('lowpass', 130, .8, 1.3, .17, 40); soplo('bandpass', 900, .7, .5, .31, 300); }
+  else if (id === 'autos') { zumbido(55, 'sawtooth', 210, .55); zumbido(82.7, 'sawtooth', 240, .3); soplo('bandpass', 700, .6, .8, .23, 200); }
+  else if (id === 'baldosas') { soplo('lowpass', 210, .7, 1, .09, 60); soplo('bandpass', 1500, .8, .35, .4, 500); }
+  else if (id === 'mapache') { soplo('lowpass', 300, .6, .8, .06, 60); }
+  else soplo('lowpass', 420, .5, .8, .05, 90);
+  return () => nodos.forEach(n => { try { n.stop(); } catch {} });
+}
+export function ambiente(id, fuerza = 1) {
+  if (!ctx) return; const t = ctx.currentTime;
+  if (lugar && lugar.id !== id) { const l = lugar; lugar = null; l.g.gain.cancelScheduledValues(t); l.g.gain.setTargetAtTime(0, t, .15); clearInterval(l.reloj); setTimeout(() => { l.para(); l.g.disconnect(); }, 900); }
+  if (!NIVEL[id] || mudo) return;
+  if (!lugar) {
+    const g = ctx.createGain(); g.gain.value = 0; g.connect(ctx.destination); lugar = { id, g, fuerza: 1, para: armarLugar(ctx, id, g) };
+    // Detalles sueltos del lugar: una gota en el templo, el tictac de la tienda, una brasa que salta.
+    const yo = lugar, suelto = { baldosas: () => { const f = 900 + Math.random() * 700; nota(f, 0, .09, 'sine', .05, f * 1.5); nota(f, .18, .07, 'sine', .02, f * 1.5); }, mapache: () => nota(2100, 0, .02, 'square', .008, 1500), volcan: () => nota(160 + Math.random() * 120, 0, .08, 'triangle', .06, 60) }[id];
+    if (suelto) yo.reloj = setInterval(() => { if (yo.fuerza === 1 && !document.hidden && (id === 'mapache' || Math.random() < .4)) suelto(); }, id === 'mapache' ? 1000 : 1700);
+  }
+  lugar.fuerza = fuerza; lugar.g.gain.cancelScheduledValues(t); lugar.g.gain.setTargetAtTime(NIVEL[id] * fuerza, t, .5);
+}
