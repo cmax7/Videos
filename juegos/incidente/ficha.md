@@ -22,6 +22,10 @@ Sin la palabra completa en título ni texto: puede limitar el alcance. No es par
 ## Lo que dice sobre el cerebro (revisado el miércoles 30)
 Respaldado: la prolactina sube después del orgasmo y se cree que baja las ganas; la zona de la dopamina se activa. Simplificado: "apaga la corteza prefrontal" (los estudios se contradicen) y el orden exacto de oxitocina, endorfinas y dopamina. Sirve como humor; no presentarlo como dato médico.
 
+## Guion de la versión 2 (aprobado el miércoles 30; la persona graba el audio completo de nuevo)
+Todo igual hasta "dándote calma". Después: "Pero la calma dura poco. Sube la prolactina, la hormona que le avisa a tu cerebro que ya fue suficiente. Entonces la dopamina, la que te tenía con tantas ganas, cae de golpe. Y sin esas ganas, se vuelve a encender la corteza prefrontal, la misma que se había apagado. Vuelve la lógica... y quedas mirando el techo, repasando tu vida."
+Al llegar el audio: transcribir palabra por palabra (`palabras.json`), recalzar TODOS los planos y separar en imagen los cuatro pasos (líquido con "YA, SUFICIENTE", caen las bolitas, palanca a ENCENDIDA, despierta con su lista).
+
 ## Versiones
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
