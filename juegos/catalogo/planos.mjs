@@ -1,0 +1,11 @@
+import { parado, CAMARA, L, GENTE, cab, verPersona, sent } from '/motor/historia/acto.mjs';
+export const LETRA = { tapa: [['X', ' ']] }, DURA = 25;
+const nom = { el: 'ÉL', prima: 'PRIMA', mama: 'MAMÁ', tia: 'TÍA', mono: 'MONO', pre: 'CORTEZA PREFRONTAL', roca: 'ESTATUA' }, rot = (d, s) => d(x => L.T2(x, s, 540, 1700, 110, L.AM));
+const caras = [['SERIO', { abre: .55, boca: ['linea'] }], ['PÍCARO', { abre: .6, boca: ['media'], ceja: [.6, .3] }], ['FELIZ', { abre: .75, boca: ['risa', 1], rubor: .5, ceja: [.6, 0] }], ['MIEDO', { abre: 1.25, pupila: .55, boca: ['o', 1], ceja: [1, -.8] }], ['NERVIOS', { abre: 1.1, boca: ['dientes'], ceja: [.7, -.8], sudor: .5 }], ['ENAMORADO', { abre: 1.05, coraz: 1, boca: ['sonrisa', 1.2], rubor: 1, pupila: 1.5 }]];
+const sitio = (s, l, n, cam, f) => ['', s, l, a => { f?.(a); rot(a.d, n); return cam; }];
+export const PLANOS = [
+  ...Object.keys(nom).map(k => ['', 'sala', 'dia', ({ g, d }) => { g[k].pose(parado({ x: 0, z: 1, ry: .18, mI: [.42, 1.30, .2], gI: 'abierta', rI: -1.57, f: { boca: ['sonrisa'], fijo: 1 } }), .9); rot(d, nom[k]); return CAMARA.cuerpo([0, 1], .5); }]),
+  ...caras.map(([n, f]) => ['', 'sala', 'dia', ({ g, d }) => { g.el.pose(parado({ x: 0, z: 1, f: { ...f, fijo: 1 } }), .9); rot(d, n); return CAMARA.cara([0, 1], .5, { e: 0 }); }]),
+  sitio('sala', 'dia', 'SALA', { p: [0, 1.7, 8.4], l: [.1, 1.35, -.6], f: 34 }), sitio('sala', 'dia', 'PUERTA Y JARDÍN', { p: [1.8, 1.35, 1.9], l: [2.05, 1.15, -2], f: 40 }, ({ S }) => { S.sala.puerta.rotation.y = -1.9; }), sitio('pieza', 'manana', 'DORMITORIO', { p: [.2, 1.75, 3.9], l: [0, 1.05, -.9], f: 40 }), sitio('escalera', 'ocaso', 'ESCALERA', { p: [.18, 2.0, -1.45], l: [0, -.6, 2.4], f: 46 }), sitio('casa', 'luna', 'CASA DE NOCHE', { p: [0, 3.2, 16], l: [.1, 3.4, 0], f: 36 }), sitio('cerebro', 'mente', 'CEREBRO', { p: [0, .15, 5.4], l: [0, -.05, 0], f: 34 }, ({ S }) => { S.cerebro.cer.rotation.y = 1.5; S.cerebro.gesto('feliz'); }),
+  sitio('cabina', 'mente', 'CABINA DE LA MENTE', { p: [.55, 1.65, 7.4], l: [.55, 1.7, 0], f: 36 }, ({ S, g }) => { cab(S, 1, verPersona(GENTE.prima, 1), .6); S.cabina.pal.br.rotation.x = -.35; g.pre.pose({ x: 0, z: .02, y: .30, mD: [-.32, .80, .5], mI: [.32, .80, .5], f: { fijo: 1 } }, 1); }), sitio('calendario', 'dia', 'CALENDARIO', { p: [.1, 1.55, 4], l: [0, 1.5, 0], f: 34 }),
+].map((q, i) => [i, ...q.slice(1)]);

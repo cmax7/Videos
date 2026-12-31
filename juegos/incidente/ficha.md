@@ -3,8 +3,8 @@
 Prueba única pedida por la persona el miércoles 30: historia narrada con el estilo visual de la referencia del Sahara (`docs/REFERENCIAS.md`), con **su guion y su audio sin tocar** (`prima.mp3`, en la raíz de su Drive; hay otro, `prima 2.mp3`, no usado). No es un juego: no aplican las reglas de gancho, niveles ni llamados.
 
 **Cómo está hecho:** 48 planos en 76,4 s, cada uno empieza con su palabra (`palabras.json`, segundo exacto de cada una). Dibujo 3D propio: contorno negro parejo, color en dos tonos, caras dibujadas a mano en un lienzo.
-- `toon.mjs` motor de dibujo · `cara.mjs` expresiones · `persona.mjs` esqueleto y reparto (él, prima, mamá, tía, estatua, corteza prefrontal, mono) · `sitios.mjs` escenarios · `planos.mjs` actuación y cámaras · `letra.mjs` subtítulos y dibujos encima · `audio.py` música por escenas y efectos.
-- **`fallas.mjs`: revisor de fallas.** Recorre los 60 cuadros por segundo sin dibujar y avisa si algo aparece, desaparece o salta a la vista dentro de un plano (25 s). Correrlo antes de grabar.
+- El motor se mudó a `motor/historia/` (guía ahí). Aquí quedan `planos.mjs`, `audio.py` y los tiempos de la voz.
+- **`herramientas/fallas-historia.mjs`: revisor de fallas.** Recorre los 60 cuadros por segundo sin dibujar y avisa si algo aparece, desaparece o salta a la vista dentro de un plano (25 s). Correrlo antes de grabar.
 - Sirve para otras historias: cambiar `palabras.json`, `planos.mjs` y los colores del reparto.
 
 **Decisiones:** los dos son adultos y se ve en pantalla (19 y 20 años). Lo íntimo nunca se muestra: se apaga la luz, aparece un mono contra la luna y entramos al cerebro. En pantalla la palabra va como "MAST*RBARTE" para que las redes no lo frenen. Ella no da ninguna señal: el chiste es solo de él.
@@ -35,5 +35,5 @@ Al llegar el audio: transcribir palabra por palabra (`palabras.json`), recalzar 
 | 3 | miércoles 30 | Música y efectos 30 % más bajos (voz a 19 dB sobre el resto). En la cama sujeta la sábana con los puños (las mangas atravesaban la tela) y la manta lo tapa entero al despertar. Las manos y el megáfono ya no se hunden en el escritorio de la cabina |
 
 ## Aprobaciones
-- [ ] Video
+- [x] Video, versión 3 (jueves 31: "está estupendo")
 - [ ] Textos, fecha, redes y canal

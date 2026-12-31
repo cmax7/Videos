@@ -1,0 +1,46 @@
+# Motor de historias animadas
+Dibujo 3D propio (contorno negro parejo, color en dos tonos, caras dibujadas a mano, fondo desenfocado). Referencia de estilo: `docs/REFERENCIAS.md`, "Historia animada". No copiar personajes ajenos.
+
+## Piezas
+| Archivo | Qué trae |
+|---|---|
+| `escena.mjs` | `monta(H)`: arma todo a partir de `planos.mjs` |
+| `acto.mjs` | Poses, recorridos, luces y cámaras |
+| `persona.mjs` | Esqueleto y `GENTE` (reparto) |
+| `cara.mjs` | Expresiones |
+| `sitios.mjs` | Escenarios |
+| `objetos.mjs` | Objetos que se toman o caen |
+| `letra.mjs` | Subtítulos, letreros, globos, corazones, brillos |
+| `toon.mjs` | Materiales, contornos, formas (`caja`, `cil`, `esf`, `molde`, `Tubo`) |
+| `musica.py` | Voz, climas de música y efectos |
+
+## Qué exporta `planos.mjs`
+`PLANOS` (función que recibe `en` y devuelve la lista), `USA` (personajes que salen: carga más rápido), `REPARTO` (personajes nuevos), `SITIOS` (escenarios propios), `LUCES`, `OBJETOS`, `LETRA` (`clave`: palabras en amarillo; `tapa`: palabras que las redes limitan; `corrige`), `COLA` (segundos después de la última palabra).
+
+Un plano: `[en('frase'), 'escenario', 'luz', ({ S, g, s, u, t, d, luz }) => { ...; return { p, l, f, tiembla }; }]`. `en('frase', { vez: 2, mas: .3, fin: true })`.
+
+## Biblioteca
+- **Personajes:** `el` (19), `prima` (20), `mama`, `tia`, `mono`, `pre` (la corteza prefrontal), `roca` (estatua). Uno nuevo: `REPARTO = { jefe: { ...GENTE.el, k: 9, ropa: '#2f3a5a', pelo: '#777', corte: 'calvo', capucha: false } }`. Cortes: `despeinado`, `larga`, `mono`, `rizos`, `cerebro`, `simio`, `calvo`. Rasgos: `lentes`, `gafasPelo`, `collar`, `corbata`, `aros`, `vestido`, `barba`, `cola`, `capucha`, `ancho`, `s` (tamaño).
+- **Escenarios:** `sala` (sofá, puerta que abre a un jardín de verdad, reloj que marca), `pieza` (dormitorio), `escalera`, `casa` (exterior de noche), `cerebro` (con caras y bolitas), `cabina` (dentro de la cabeza), `calendario`.
+- **Luces:** `manana`, `dia`, `tarde`, `ocaso`, `noche`, `tele`, `susto`, `silueta`, `luna`, `mente`, `apagada`. `luz('noche', 'dia', k)` mezcla dos.
+- **Objetos:** `control`, `fono`, `bol`, `mega`, `lista`, `tela`, `paloma`.
+- **Climas de música:** misterio, escondidas, pesadilla, fanfarria, romance, coqueto, tension, frenesi, puntillas, reloj, fracaso, noche, selva, alerta, magia, marcha, saltarin, golpe, caida, piano.
+
+## Pose
+`g.el.pose(parado({ x, z, ry, mD: [x,y,z], mI, gD: 'abierta', f: {...} }), t)`. Mira hacia +z; su mano derecha (`mD`) queda en x negativo. Alturas: hombro 1,22; mentón 1,30; ojos 1,62. `sent()` sentado, `cama(inclina)` en cama, `ruta(puntos, distancia)` camina sin patinar, `escalon(q)` baja escaleras, `senda(puntos, u)` lleva una mano rodeando lo que tenga delante. Cara `f`: `abre` 0 a 1,25, `mira`, `ceja: [alto, inclina]`, `boca: [tipo, cuánto]` (linea, sonrisa, media, risa, o, triste, onda, dientes, mastica), `habla`, `rubor`, `sudor`, `coraz`, `pupila`, `fijo` (sin parpadeo).
+Cámaras listas: `CAMARA.cara / medio / cuerpo / general([x, z], u)`.
+
+## Estilo
+- **Ritmo:** un plano por idea, 1 a 3 s, el corte cae en la palabra. Abrir con algo enorme y cercano; el final empalma con el comienzo.
+- **Humor:** el protagonista se lo toma en serio y casi no cambia la cara; el mundo exagera. Cada frase tiene un gag visual que no repite lo que se dice.
+- **Cámara:** siempre se mueve un poco. Acercamiento lento en caras, general lejano para la soledad, sacudida corta en los golpes.
+- **Luz:** cada parte de la historia tiene su color.
+- **Escenario vivo:** lo que se nombra se ve, las cosas tienen peso y reaccionan, y lo que pasó antes sigue ahí (el bol vacío, la telaraña).
+
+## Errores que ya nos pasaron
+- Un personaje se va por un lugar REAL y solo se oculta tapado o fuera de cuadro.
+- Brazos y ropa no atraviesan sábanas, marcos, cabezas ni mesas. Con manta: puños en el borde (`ACOSTADO`) y `tapa(S, k)` para subirla o bajarla.
+- Entre planos, muebles y objetos quedan donde estaban.
+- Lo que cambia, cambia en el tiempo (`tr`, `mix`), no de un cuadro a otro.
+- Un dibujo 2D pegado a un objeto 3D se ve a través de las paredes: hacerlo en 3D.
+- Todo depende solo de `t`: nunca `Math.random` ni la hora; para azar, `az(i)`.

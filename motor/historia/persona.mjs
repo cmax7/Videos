@@ -39,6 +39,7 @@ export class Persona {
     if (D.corbata) this.corb = add(malla(molde('corbata', (x, y, z) => Math.max(Math.abs(x) - (y > .10 ? .030 - (y - .10) * .1 : y > .085 ? .016 : .020 + (.085 - y) * .11 - Math.max(0, -.12 - y) * .9), Math.abs(y + .02) - .16, Math.abs(z) - .008), [-.09, -.21, -.03], [.09, .17, .03], .009), col(D.corbata), { linea: .7 }));
     if (D.cola) this.cola = tubo(ropa, 16, 10);
     if (D.capucha) { this.cap = tubo(ropa, 18, 14); this.cor = [0, 1].map(() => tubo(col('#fff4dc'), 5, 8, { linea: .5 })); this.bol = add(malla(molde('bolsillo', (x, y, z) => Math.max(elip(x, y, z, [0, 0, -.10], [.150, .105, .142]), Math.abs(x) * .75 + y * .8 - .075, -y - .062), [-.15, -.10, -.02], [.15, .10, .06], .012), ropa, { linea: .7 })); }
+    { const b = this.brasas = new T.Group(), m = new T.MeshBasicMaterial({ color: new T.Color('#ffe98a').multiplyScalar(2.2) }); for (const s of [-1, 1]) { const q = new T.Mesh(new T.SphereGeometry(.026, 16, 12), m); q.position.set(s * .108, .012, .262); b.add(q); } b.visible = false; C.add(b); }   // ojos que brillan (silueta de miedo)
     G.traverse(o => { if (o.isMesh) o.receiveShadow = true; }); }
   piedra(m) { this.G.traverse(o => { if (o.isMesh && o.parent && !(o.parent.linea === o)) { o.guarda ??= o.material; o.material = m || o.guarda; } }); }
   // p: x, y, z, ry (hacia donde mira), cad (alto de cadera), dz (cadera atras), lean, roll, gira, cab [giro, baja, ladea], mD, mI (manos: [x,y,z]), gD, gI (gesto), rD, rI (giro de mano), pD, pI (pies: [x,y,z,punta]), f (cara), s (escala)
