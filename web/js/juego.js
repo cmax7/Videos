@@ -229,6 +229,7 @@ async function jugar() {
   if (yo.semana) { pro.anotarSemana(yo.semana, r.bien); enviar(); }
   $('record').textContent = yo.semana ? (r.bien ? '¡Ganaste el reto de la semana! 100 puntos más.' : 'Puedes volver a intentarlo esta semana.') : record ? `Nuevo récord: nivel ${yo.n}` : pro.delJuego(yo.def.id).nivel ? `Tu récord: nivel ${pro.delJuego(yo.def.id).nivel}` : 'Inténtalo otra vez.';
   $('record').classList.toggle('nuevo', record || (!!yo.semana && r.bien)); premiar(yo, r, antes, tenia, record);
+  if (record && yo.n % 5 === 0) { const m = pro.materialDe(yo.n / 5); $('record').textContent = `¡Piso de ${m.nombre}! Tu cofre está en Yo.`; if ($('premio').hidden) { const i = document.createElement('img'); i.src = `img/3d/cofre-${m.id}.webp`; i.alt = ''; i.width = i.height = 54; $('premio').firstElementChild.replaceWith(i); $('premio').hidden = false; $('premio').classList.remove('persona'); $('premio-n').textContent = `Cofre de ${m.nombre}: +${m.vale}`; } }
   $('seguir').textContent = yo.semana && r.bien ? 'Volver a Hoy' : r.bien ? 'Siguiente nivel' : 'Jugar otra vez';
   $('retar').textContent = yo.semana ? 'Desafiar a alguien' : `Desafiar con mis ${yo.mio}`; $('retar').hidden = !!yo.semana || !r.bien;
   fase('final');

@@ -67,7 +67,7 @@
   <p class="bajo">Se ganan con puntos y no se gastan. Toca uno para usarlo, o para ver cómo te quedaría.</p>
   <ol id="premios"></ol>
   <h2>Cómo ganar puntos</h2>
-  <ul id="ganar"><li><b>+20</b>Ganar un nivel</li><li><b>+10</b>Cada estrella extra</li><li><b>+30</b>Ganar un nivel especial</li><li><b>+50</b>Ganar un desafío</li><li><b>+100</b>Reto de la semana</li><li><b>+300</b>Hasta 300 en el reto de hoy</li><li><b>+300</b>Terminar arriba en el ranking</li><li><b>+1000</b>Medallas: de 20 a 1000</li></ul>
+  <ul id="ganar"><li><b>+20</b>Ganar un nivel</li><li><b>+10</b>Cada estrella extra</li><li><b>+30</b>Ganar un nivel especial</li><li><b>+40</b>Cofre de cada piso: hasta 150</li><li><b>+300</b>Todas las torres al mismo piso</li><li><b>+50</b>Ganar un desafío</li><li><b>+100</b>Reto de la semana</li><li><b>+300</b>Hasta 300 en el reto de hoy</li><li><b>+300</b>Terminar arriba en el ranking</li><li><b>+1000</b>Medallas: de 20 a 1000</li></ul>
   <h2>Medallas <small id="l-cuantas"></small></h2>
   <ul id="medallas"></ul>
 </section>
@@ -76,6 +76,7 @@
   <div class="dicho"><h1>Tu progreso</h1><button id="yo-mente" type="button" aria-label="Ver tu puntaje mental"><small>Puntaje mental</small><b></b></button><p id="yo-nota"></p></div>
   <div id="torres" role="group" aria-label="Tus torres, una por juego"></div>
   <div id="t-ficha"></div>
+  <div id="ciudad" role="group" aria-label="Premio por todas las torres"></div>
   <h2>Tu nivel en cada habilidad</h2>
   <p class="bajo">Gira la rueda con el dedo o toca una habilidad.</p>
   <div id="rueda-h" role="group" aria-label="Rueda de habilidades"><svg id="r-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div id="r-iconos"></div></div>
@@ -199,6 +200,7 @@
 <dialog id="pausa" aria-labelledby="t-pausa"><h2 id="t-pausa">En pausa</h2><ol id="pausa-como"></ol><button class="boton" id="continuar" type="button">Continuar</button><button class="boton claro" id="reiniciar" type="button">Reiniciar nivel</button><button class="enlace" id="salir" type="button">Salir</button></dialog>
 <dialog id="resultado" aria-labelledby="t-res"><h2 id="t-res">Tu reto de hoy</h2><p class="total"><span id="r-total"></span><small>de 300</small></p><ul id="r-lista"></ul><p id="r-gente"></p><p id="r-racha"></p><button class="boton" id="r-compartir" type="button">Compartir mi resultado</button><button class="boton claro" id="r-ranking" type="button">Ver el ranking semanal</button><button class="enlace" id="r-cerrar" type="button">Cerrar</button></dialog>
 <dialog id="bienvenida" aria-label="Bienvenida a Nejo Shorts"><header><svg class="bv-logo" viewBox="105 94 1056 512" aria-hidden="true"><use href="#nejo"/></svg><button id="bv-saltar" type="button">Saltar</button></header><div id="bv-caja" tabindex="-1" autofocus></div><div id="bv-puntos" aria-hidden="true"><i></i><i></i><i></i></div></dialog>
+<dialog id="cofre" aria-labelledby="cf-titulo"><i class="cf-rayos"></i><img id="cf-foto" alt="" width="320" height="320"><small id="cf-nota"></small><h2 id="cf-titulo"></h2><b id="cf-puntos" aria-live="polite"></b><button id="cf-va" class="boton" type="button">Abrir</button></dialog>
 <dialog id="seguro" aria-labelledby="t-seg"><h2 id="t-seg">¿Borrar tu progreso?</h2><p>Se pierden tus niveles, estrellas, personajes, racha y medallas. No se puede deshacer.</p><button class="boton" id="borrar-si" type="button">Borrar mi progreso</button><button class="enlace" id="borrar-no" type="button">Cancelar</button></dialog>
 
 <noscript>Activa JavaScript para jugar.</noscript>

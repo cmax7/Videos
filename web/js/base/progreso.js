@@ -78,11 +78,23 @@ export const racha = () => calcularRacha(Object.keys(datos.dias).filter(d => dat
 const extras = () => 10 * (estrellas() - Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0)) + 30 * Object.values(datos.juegos).reduce((a, j) => a + Math.floor(j.nivel / 5), 0);
 // 20 puntos por cada nivel superado, más lo ganado en los retos diarios y 100 por cada reto de la semana.
 export const puntos = () => (suma ??= calcular());
+// --- Pisos: cada 5 niveles de un juego completan un piso de su torre y dejan un cofre. Los puntos llegan al abrirlo. ---
+export const MATERIALES = [['piedra', 'piedra', 40, 300], ['bronce', 'bronce', 60, 400], ['plata', 'plata', 80, 500], ['oro', 'oro', 100, 600], ['cristal', 'cristal', 150, 800]].map(([id, nombre, vale, todas]) => ({ id, nombre, vale, todas }));
+export const materialDe = p => MATERIALES[Math.min(p, MATERIALES.length) - 1]; // el piso 1 es de piedra; del 5 en adelante, de cristal
+export const pisos = id => Math.floor(delJuego(id).nivel / 5);
+const TODAS = 'todas'; // el premio mayor: cuando todas las torres llegan al mismo piso
+export const parejo = () => Math.min(...JUEGOS.map(j => pisos(j.id)));
+const hasta = id => (id === TODAS ? parejo() : pisos(id)), abiertos = id => Math.min(datos.cofres?.[id] || 0, hasta(id));
+export const cofres = id => hasta(id) - abiertos(id); // cuántos esperan
+export const cofresTodos = () => [TODAS, ...JUEGOS.map(j => j.id)].reduce((a, id) => a + cofres(id), 0);
+export const cofreDe = id => { const piso = abiertos(id) + 1, m = materialDe(piso); return { piso, m, puntos: id === TODAS ? m.todas : m.vale }; };
+export function abrirCofre(id) { if (!cofres(id)) return null; const c = cofreDe(id); (datos.cofres ??= {})[id] = c.piso; guardar(); return c; }
+const deCofres = () => Object.keys(datos.cofres || {}).reduce((a, id) => { for (let p = 1; p <= abiertos(id); p++) { const m = materialDe(p); a += id === TODAS ? m.todas : m.vale; } return a; }, 0);
 // Terminar la semana arriba en el ranking también da puntos.
 export const premioLugar = l => (l === 1 ? 300 : l === 2 ? 200 : l === 3 ? 100 : l > 3 && l <= 10 ? 50 : 0);
 export const lugares = () => Object.values(datos.lugares || {});
 export function anotarLugar(sem, l) { if (datos.lugares?.[sem] !== undefined) return false; (datos.lugares ??= {})[sem] = l; guardar(); return true; }
-const calcular = () => medallas(JUEGOS.map(j => j.id)).reduce((a, m) => a + (m.si ? m.vale : 0), 0) + lugares().reduce((a, l) => a + premioLugar(l), 0) + extras() + 50 * ganadosA() + 20 * Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0) + Object.values(datos.dias).reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0) + 100 * Object.values(datos.semanas).filter(s => s.bien).length;
+const calcular = () => medallas(JUEGOS.map(j => j.id)).reduce((a, m) => a + (m.si ? m.vale : 0), 0) + lugares().reduce((a, l) => a + premioLugar(l), 0) + extras() + deCofres() + 50 * ganadosA() + 20 * Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0) + Object.values(datos.dias).reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0) + 100 * Object.values(datos.semanas).filter(s => s.bien).length;
 // Desafíos: se recuerda cuáles se ganaron. Cada uno vale 50 puntos una sola vez.
 export const ganadosA = () => Object.keys(datos.desafios || {}).length;
 export function anotarDesafio(clave) { const nuevo = !datos.desafios?.[clave]; (datos.desafios ??= {})[clave] = 1; guardar(); return nuevo; }

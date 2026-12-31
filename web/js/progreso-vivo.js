@@ -1,8 +1,8 @@
 // Tu progreso, para tocar: torres que suenan y se recorren con el dedo, la rueda de habilidades que gira y la evolución por semanas.
 import * as pro from './base/progreso.js';
 import * as son from './base/sonido.js';
-import { JUEGOS, CAPACIDADES, esEspecial } from './juegos/lista.js';
-import { quieto } from './efectos.js';
+import { JUEGOS, CAPACIDADES } from './juegos/lista.js';
+import { quieto, contar } from './efectos.js';
 import * as mente from './base/mente.js';
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const el = (t, c = '', x = '') => { const e = document.createElement(t); if (c) e.className = c; if (x !== '') e.textContent = x; if (t === 'button') e.type = 'button'; return e; };
@@ -17,17 +17,40 @@ function recorre(caja, cuantos, f) {
   caja.onpointerdown = e => { va = true; son.despertar(); if (e.pointerType === 'mouse') en(e); }; caja.onpointermove = e => { if (va) en(e); }; caja.onpointerup = caja.onpointercancel = caja.onpointerleave = () => { va = false; };
 }
 
-// --- Torres ---
+// --- Torres: cada nivel es una placa del color del juego; cinco placas se vuelven un piso, y cada piso es de un material mejor ---
+const ALTO = 5; // pisos que se dibujan; si hay más, se ven los de arriba, que son los mejores
 export function pintarTorres() {
-  const total = JUEGOS.reduce((a, j) => a + nivel(j), 0); $('yo-nota').textContent = total ? `Llevas ${uno(total, 'bloque', 'bloques')}, uno por cada nivel ganado. Desliza el dedo por tus torres.` : 'Cada nivel que ganes pone un bloque en su torre. Toca una para empezar.';
-  if (torre < 0) torre = JUEGOS.reduce((m, j, i) => (nivel(j) > nivel(JUEGOS[m]) ? i : m), 0);
+  const total = JUEGOS.reduce((a, j) => a + nivel(j), 0), esperan = pro.cofresTodos(); $('yo-nota').textContent = esperan ? `${esperan === 1 ? 'Un cofre te espera' : `${esperan} cofres te esperan`}. Ábrelo${esperan === 1 ? '' : 's'} y suma puntos.` : total ? `Llevas ${uno(total, 'bloque', 'bloques')}, uno por nivel. Cada 5 completas un piso y ganas un cofre.` : 'Cada nivel que ganes pone un bloque. Con 5 completas un piso y ganas un cofre.';
+  if (torre < 0) { const c = JUEGOS.findIndex(j => pro.cofres(j.id)); torre = c >= 0 ? c : JUEGOS.reduce((m, j, i) => (nivel(j) > nivel(JUEGOS[m]) ? i : m), 0); }
   $('torres').replaceChildren(...JUEGOS.map((j, i) => {
-    const n = Math.min(nivel(j), 7), b = el('button', 'torre'), pila = el('span', 'pila'); pila.style.setProperty('--i', i); b.style.setProperty('--fondo-j', j.fondo);
-    for (let k = 0; k < n; k++) { const x = img(`bloque-${j.id}`, 'bloque'); x.style.setProperty('--k', k); pila.append(x); } if (!n) pila.append(img(`bloque-${j.id}`, 'bloque vacio'));
-    const f = img(`bloque-${j.id}`, 'fantasma'), o = img(j.id, 'cima'); f.style.setProperty('--n', n); o.style.setProperty('--k', n); pila.append(f, o); b.append(pila, el('b', '', nivel(j)), el('span', '', j.corto)); b.setAttribute('aria-label', `${j.nombre}, nivel ${nivel(j)}`);
+    const n = nivel(j), P = pro.pisos(j.id), r = n % 5, ve = Math.min(P, ALTO), h = ve * 2.5 + r * .5, b = el('button', 'torre'), pila = el('span', 'pila'); pila.style.setProperty('--h', h);
+    const pone = (x, y, z) => { x.style.setProperty('--y', y); x.style.zIndex = z; pila.append(x); return x; };
+    for (let k = 0; k < ve; k++) pone(img(`piso-${pro.materialDe(P - ve + k + 1).id}`, 'bloque piso'), k * 2.5, k);
+    for (let k = 0; k < r; k++) pone(img(`bloque-${j.id}`, 'bloque'), ve * 2.5 + k * .5, ve + k); if (!n) pone(img(`bloque-${j.id}`, 'bloque vacio'), 0, 0);
+    pone(img(`bloque-${j.id}`, 'fantasma'), h, 15); const c = pro.cofres(j.id); pone(img(c ? `cofre-${pro.cofreDe(j.id).m.id}` : j.id, c ? 'cima cofrecito' : 'cima'), h, 20);
+    b.append(pila, el('b', '', n), el('span', '', j.corto)); b.setAttribute('aria-label', `${j.nombre}: ${uno(n, 'bloque', 'bloques')}, ${uno(P, 'piso', 'pisos')}${c ? ', con un cofre por abrir' : ''}`);
     b.onclick = () => { son.despertar(); if (i === torre) toca(i); else elige(i); }; return b;
   }));
-  recorre($('torres'), () => JUEGOS.length, (i, tipo) => { if (i !== torre && tipo === 'pointermove') elige(i); }); elige(torre, false);
+  recorre($('torres'), () => JUEGOS.length, (i, tipo) => { if (i !== torre && tipo === 'pointermove') elige(i); }); elige(torre, false); pintarCiudad();
+}
+// Tu ciudad: qué torres ya llegaron al piso que viene. Con todas, el cofre mayor.
+function pintarCiudad() {
+  const c = $('ciudad'), listo = pro.cofres('todas'), { piso, m, puntos } = pro.cofreDe('todas'), l = JUEGOS.map(j => pro.pisos(j.id) >= piso), van = l.filter(Boolean).length, cab = el('button', 'cd-cab'), t = el('span'), fila = el('div', 'cd-fila');
+  t.append(el('b', '', listo ? '¡Todas tus torres llegaron!' : `Todas al piso ${piso}`), el('small', '', listo ? `Toca el cofre real: ${puntos} puntos` : `${van} de ${JUEGOS.length} torres con piso de ${m.nombre}. Al completarlas ganas ${puntos} puntos.`)); cab.append(img('cofre-real', listo ? 'cofrecito' : ''), t); c.classList.toggle('lista', !!listo);
+  cab.onclick = () => { son.despertar(); if (listo) return abre('todas'); son.tapa(); salta(cab.firstElementChild, 6); };
+  fila.append(...JUEGOS.map((j, i) => { const b = el('button', l[i] ? 'si' : ''), falta = piso * 5 - nivel(j); b.append(img(j.id), el('small', '', l[i] ? '✓' : `${nivel(j)}/${piso * 5}`)); b.setAttribute('aria-label', `${j.nombre}: ${l[i] ? 'llegó' : `le faltan ${falta} niveles`}`); b.onclick = () => { son.despertar(); elige(i); sube(); }; return b; })); c.replaceChildren(cab, fila);
+}
+const sube = () => scrollTo({ top: Math.max(0, $('torres').getBoundingClientRect().top + scrollY - 90), behavior: quieto() ? 'instant' : 'smooth' });
+// Abrir un cofre: tiembla, se abre, saltan las chispas y los puntos cuentan hacia arriba.
+let alAbrir = () => {}; export const alAbrirCofre = f => { alAbrir = f; };
+function abre(id) {
+  const c = pro.cofres(id) && pro.cofreDe(id); if (!c) return; const d = $('cofre'), real = id === 'todas', n = real ? 'real' : c.m.id, foto = $('cf-foto'), va = $('cf-va'), j = JUEGOS.find(x => x.id === id); let abierto = false;
+  foto.src = `img/3d/cofre-${n}.webp`; new Image().src = `img/3d/cofre-${n}-abierto.webp`; d.dataset.m = n; d.classList.remove('abierto'); $('cf-titulo').textContent = real ? `Todas al piso ${c.piso}` : `Piso ${c.piso} de ${c.m.nombre}`; $('cf-nota').textContent = real ? 'Entrenaste toda tu mente por parejo.' : j.nombre; $('cf-puntos').textContent = ''; va.textContent = 'Abrir';
+  const accion = () => {
+    if (abierto) return d.close(); abierto = true; va.disabled = true; const t = quieto() ? 0 : 620; if (t) { foto.animate([0, -5, 6, -7, 8, -8, 8, 0].map((r, k) => ({ transform: `rotate(${r}deg) scale(${1 + k * .012})` })), { duration: t }); [0, 1, 2, 3].forEach(k => setTimeout(() => son.madera(), k * 140)); }
+    setTimeout(() => { pro.abrirCofre(id); foto.src = `img/3d/cofre-${n}-abierto.webp`; d.classList.add('abierto'); if (!quieto()) foto.animate([{ transform: 'scale(.82,1.1)' }, { transform: 'scale(1.16,.94)', offset: .45 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.3,1)' }); son.especial(); contar($('cf-puntos'), c.puntos, 0, x => `+${x} puntos`); va.disabled = false; va.textContent = 'Seguir'; va.focus({ preventScroll: true }); alAbrir(); }, t);
+  };
+  va.onclick = accion; foto.onclick = () => { if (!abierto) accion(); }; d.onclose = () => { pintarTorres(); if (real) return; toca(torre); }; d.showModal(); son.despertar(); son.llega();
 }
 // Cada bloque suena más alto que el de abajo: una torre grande es una melodía más larga.
 function toca(i) { const p = $('torres').children[i].firstElementChild, bl = p.querySelectorAll('.bloque:not(.vacio)'); bl.forEach((b, k) => { setTimeout(() => son.tono(k), k * 75); salta(b, 9, k * 75); }); salta(p.querySelector('.cima'), 26, bl.length * 75, 620); if (!bl.length) son.tapa(); else setTimeout(() => son.acierto(), bl.length * 75 + 60); }
@@ -35,11 +58,13 @@ function elige(i, suena = true) {
   torre = i; elegido = nivel(JUEGOS[i]) + 1; [...$('torres').children].forEach((x, k) => x.setAttribute('aria-pressed', k === i)); if (suena) { son.tono(Math.min(nivel(JUEGOS[i]), 12)); salta($('torres').children[i].querySelector('.cima'), 14); } ficha(suena);
 }
 function ficha(entra) {
-  const j = JUEGOS[torre], n = nivel(j), c = $('t-ficha'), cab = el('div', 'tf-cab'), t = el('div'), g = Array.from({ length: Math.min(5, Math.max(n, 0)) }, (_, k) => n - Math.min(5, n) + 1 + k);
-  c.style.setProperty('--fondo-j', j.fondo); c.style.setProperty('--x', `${(torre + .5) / JUEGOS.length * 100}%`); t.append(el('small', '', j.entrena), el('strong', '', j.nombre)); cab.append(img(j.id), t, el('span', 'tf-e', n ? `★ ${pro.sumaEstrellas(j.id)}` : 'Nuevo'));
+  const j = JUEGOS[torre], n = nivel(j), P = pro.pisos(j.id), falta = 5 - n % 5, mat = pro.materialDe(P + 1), espera = pro.cofres(j.id), c = $('t-ficha'), cab = el('div', 'tf-cab'), t = el('div'), g = Array.from({ length: Math.min(5, Math.max(n, 0)) }, (_, k) => n - Math.min(5, n) + 1 + k);
+  c.style.setProperty('--fondo-j', j.fondo); c.style.setProperty('--x', `${(torre + .5) / JUEGOS.length * 100}%`); t.append(el('small', '', P ? `${j.entrena} · Piso ${P}` : j.entrena), el('strong', '', j.nombre)); cab.append(img(j.id), t, el('span', 'tf-e', n ? `★ ${pro.sumaEstrellas(j.id)}` : 'Nuevo'));
   const fila = el('div', 'tf-niveles'); fila.append(...[...g, n + 1].map(k => { const b = el('button', k > n ? 'sig' : ''), e = k > n ? 0 : pro.estrellasDe(j.id, k); b.append(el('b', '', k), el('span', '', k > n ? (n ? 'nuevo' : 'empieza') : '★'.repeat(e) + '☆'.repeat(3 - e))); b.setAttribute('aria-pressed', k === elegido); b.setAttribute('aria-label', k > n ? `Nivel ${k}, por ganar` : `Nivel ${k}, ${e} de 3 estrellas`); b.onclick = () => { son.despertar(); son.toque(); elegido = k; ficha(false); }; return b; }));
-  const e = elegido <= n ? pro.estrellasDe(j.id, elegido) : 0, meta = !n ? 'Gana el nivel 1 y pon el primer bloque de esta torre.' : elegido <= n ? (e === 3 ? 'Ya tienes las 3 estrellas de este nivel.' : `Repítelo y gana ${3 - e === 1 ? 'la estrella que falta' : `las ${3 - e} estrellas que faltan`}: ${10 * (3 - e)} puntos más.`) : esEspecial(elegido) ? `El nivel ${elegido} es especial: vale 50 puntos y suma un bloque.` : `Gana el nivel ${elegido} y esta torre sube un bloque. Al especial le ${5 - n % 5 === 1 ? 'falta 1' : `faltan ${5 - n % 5}`}.`;
-  const ir = el('button', 'boton', `Jugar nivel ${elegido}`); ir.onclick = () => { son.despertar(); jugar(j, elegido); }; c.replaceChildren(cab, fila, el('p', '', meta), ir);
+  const e = elegido <= n ? pro.estrellasDe(j.id, elegido) : 0, meta = !n ? 'Gana el nivel 1 y pon el primer bloque de esta torre.' : elegido <= n ? (e === 3 ? 'Ya tienes las 3 estrellas de este nivel.' : `Repítelo y gana ${3 - e === 1 ? 'la estrella que falta' : `las ${3 - e} estrellas que faltan`}: ${10 * (3 - e)} puntos más.`) : falta === 1 ? `¡Un bloque más y completas el piso de ${mat.nombre}! Es un nivel especial y vale 50 puntos.` : `Gana el nivel ${elegido} y pon otro bloque. Faltan ${falta} para el piso de ${mat.nombre}.`;
+  const ir = el('button', 'boton', `Jugar nivel ${elegido}`); ir.onclick = () => { son.despertar(); jugar(j, elegido); }; const piso = el('div', 'tf-piso'), ba = el('span', 'tf-ba'), cf = el('button', espera ? 'tf-cofre si' : 'tf-cofre'), q = espera ? pro.cofreDe(j.id) : null; ba.append(...[0, 1, 2, 3, 4].map(k => el('i', espera || k < n % 5 ? 'si' : ''))); ba.setAttribute('role', 'img'); ba.setAttribute('aria-label', `${n % 5} de 5 bloques para el piso ${P + 1}`);
+  cf.append(img(`cofre-${(q?.m || mat).id}`, espera ? 'cofrecito' : ''), el('b', '', espera ? 'Abrir' : `+${mat.vale}`)); cf.setAttribute('aria-label', espera ? `Abrir el cofre del piso ${q.piso}` : `Cofre de ${mat.nombre}: ${mat.vale} puntos al completar el piso`); cf.onclick = () => { son.despertar(); if (espera) return abre(j.id); son.tapa(); salta(cf.firstElementChild, 6); };
+  const pt_ = el('span'); pt_.append(el('small', '', espera ? `¡Completaste el piso ${q.piso}!` : `Piso ${P + 1}, de ${mat.nombre}`), ba); piso.append(pt_, cf); piso.classList.toggle('lista', !!espera); c.replaceChildren(cab, piso, fila, el('p', '', meta), ir);
   if (entra && !quieto()) c.animate([{ opacity: .35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
 }
 
@@ -55,7 +80,7 @@ function apunta(i, suena = true, gira = true) {
   if (gira) { let d = -i * PASO - giro; d = Math.atan2(Math.sin(d), Math.cos(d)); lleva(giro + d); } if (i === capa && suena) return; capa = i; if (suena) son.tono(3 + i);
   [...$('r-iconos').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('r-puntos').childNodes.forEach((c, k) => c.classList.toggle('va', k === i)); [...$('capacidades').children].forEach((li, k) => li.firstElementChild.setAttribute('aria-pressed', k === i));
   const c = CAPACIDADES[i], v = vals[i], max = Math.max(...vals), min = Math.min(...vals), q = $('r-dice'), js = JUEGOS.filter(j => j.entrena === c), f = el('div', 'r-juegos');
-  f.append(...js.map(j => { const b = el('button'); b.append(img(j.id), el('span', '', j.corto), el('b', '', nivel(j))); b.setAttribute('aria-label', `Ver la torre de ${j.nombre}`); b.onclick = () => { son.despertar(); elige(JUEGOS.indexOf(j)); const y = $('torres').getBoundingClientRect().top + scrollY - 90; scrollTo({ top: y, behavior: quieto() ? 'instant' : 'smooth' }); setTimeout(() => toca(torre), quieto() ? 0 : 450); }; return b; }));
+  f.append(...js.map(j => { const b = el('button'); b.append(img(j.id), el('span', '', j.corto), el('b', '', nivel(j))); b.setAttribute('aria-label', `Ver la torre de ${j.nombre}`); b.onclick = () => { son.despertar(); elige(JUEGOS.indexOf(j)); sube(); setTimeout(() => toca(torre), quieto() ? 0 : 450); }; return b; }));
   const cab = el('div'); cab.append(el('strong', '', c), el('span', '', v ? `Nivel ${v}` : 'Sin jugar')); q.replaceChildren(cab, el('p', '', !v ? 'Todavía no la estrenas. Un nivel y esta punta empieza a crecer.' : v === max && min < max ? 'Es tu habilidad más alta en estos juegos.' : v === min ? 'Aquí es donde más puedes crecer.' : `Te faltan ${uno(max - v, 'nivel', 'niveles')} para alcanzar a tu mejor habilidad.`), f);
 }
 export function pintarRueda() {

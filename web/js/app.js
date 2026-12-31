@@ -6,7 +6,7 @@ import { JUEGOS, esEspecial, RANGOS, rangoDe, PREMIOS, CAPACIDADES, porId, tipoD
 import { leerReta, abrir, cerrar, empezarReto } from './juego.js';
 import { quieto, tablero, contar } from './efectos.js';
 import { figura, mia, pintarArmario, libre, usado, usar, conPremio, probar, nombreDe } from './figura.js';
-import { alJugar, pintarTorres, pintarRueda, saludar as saludarYo } from './progreso-vivo.js';
+import { alJugar, alAbrirCofre, pintarTorres, pintarRueda, saludar as saludarYo } from './progreso-vivo.js';
 import { pintarEvolucion } from './evolucion.js';
 import { pintarRanking, salir as salirRanking } from './ranking.js';
 import { deslizar } from './deslizar.js';
@@ -71,8 +71,9 @@ function armarMundos() {
   $('mundos').replaceChildren(...JUEGOS.map(j => {
     const s = el('article', 'mundo'), escena = el('button', 'escena'), info = el('div', 'info');
     s.style.setProperty('--tinta', j.tinta); s.dataset.id = j.id; s.style.setProperty('--s', j.suelo); s.setAttribute('aria-label', j.nombre);
-    escena.type = 'button'; escena.setAttribute('aria-label', `Tocar el dibujo de ${j.nombre}`); escena.append(el('i', 'suelo'), ...[0, 1, 2, 3, 4, 5].map(k => { const p = el('i', 'pompa'); p.style.setProperty('--k', k); return p; }), objeto(j.id, 'grande'));
-    escena.onclick = () => { son.despertar(); son.acierto(); saltar(escena.lastChild); };
+    escena.type = 'button'; escena.setAttribute('aria-label', `Tocar el dibujo de ${j.nombre}`); const polvo = el('i', 'polvo'), cuerpo = el('i', 'cuerpo'), dibujo = objeto(j.id, 'grande'); cuerpo.append(dibujo);
+    polvo.append(...[0, 1].map(g => { const d = el('i', 'deriva'); d.append(...[0, 1, 2].map(k => { const p = el('i', 'pompa'); p.style.setProperty('--k', k * 2 + g); return p; })); return d; })); escena.append(el('i', 'haz'), el('i', 'suelo'), polvo, cuerpo);
+    escena.onclick = () => { son.despertar(); son.acierto(); saltar(dibujo); };
     const usa = el('ul', 'usa'); usa.setAttribute('aria-label', 'Entrena'); usa.append(...j.ejercita.map(t => el('li', '', t)));
     info.append(el('span', 'chapa', tipoDe(j)), el('h2', '', j.nombre), el('p', '', j.frase), usa, el('ol', 'niveles'), el('a', 'boton'), el('a', 'enlace', '¿Cómo se juega?'));
     s.append(escena, info);
@@ -102,23 +103,32 @@ function pintarMundo(i) {
 }
 let destino = -1; // al tocar un icono la luz va directo a él, sin prender los del camino
 const irA = (i, suave = true) => { destino = suave && !quieto() && i !== mundo ? i : -1; $('mundos').scrollTo({ left: i * $('mundos').clientWidth, behavior: suave && !quieto() ? 'smooth' : 'instant' }); };
-// Al deslizar, por cuadro solo se mueven capas ya pintadas: dos fondos que se funden, el disco de luz y los dos mundos a la vista. Lo demás cambia una vez, al pasar de juego.
-const FONDOS_J = [$('fondo-a'), $('fondo-b')], foco = el('i', 'disco-luz'), tocado = new Set(); let par = '', centros = null, luz = -1;
-const medir_ = () => { centros = [...$('selector').children].filter(x => x.tagName === 'BUTTON').map(b => b.offsetLeft + b.offsetWidth / 2); };
+// El movimiento va atado al deslizamiento por el propio navegador (líneas de tiempo de scroll), sin código por cuadro: los fondos, el disco de luz y los dibujos.
+// Donde el teléfono no lo permita, se mueven las mismas capas a mano. Lo demás cambia una sola vez, al pasar de juego o al terminar de moverse.
+const FONDOS_J = [$('fondo-a'), $('fondo-b')], foco = el('i', 'disco-luz'), tocado = new Set(), SOLO = !!window.ScrollTimeline && CSS.supports('animation-timeline', 'view()'); let par = -1, centros = null, luz = -1, atados = [], reposo = 0;
+// Los juegos pares se pintan en un fondo y los impares en el otro: al pasar de uno a otro cambia de color el que no se ve.
+const pinta = i => { const f = FONDOS_J[i % 2], c = JUEGOS[i]?.fondo; if (c && f.dataset.c !== c) { f.dataset.c = c; f.style.setProperty('--fondo', c); } };
+const medir_ = () => {
+  centros = [...$('selector').children].filter(x => x.tagName === 'BUTTON').map(b => b.offsetLeft + b.offsetWidth / 2); if (!SOLO) return;
+  atados.forEach(a => a.cancel()); const timeline = new ScrollTimeline({ source: $('mundos'), axis: 'inline' }), o = { timeline, fill: 'both', easing: 'linear' };
+  atados = [foco.animate(centros.map(x => ({ transform: `translate3d(${x.toFixed(1)}px,0,0)` })), o), FONDOS_J[1].animate(centros.map((_, i) => ({ opacity: i % 2 })), o)];
+};
 function alDeslizar() {
   const m = $('mundos'), w = m.clientWidth; if (!w) return;
   const p = Math.max(0, Math.min(JUEGOS.length - 1, m.scrollLeft / w)), a = Math.floor(p), b = Math.min(a + 1, JUEGOS.length - 1), f = p - a;
-  if (par !== `${a}`) { par = `${a}`; FONDOS_J[0].style.setProperty('--fondo', JUEGOS[a].fondo); FONDOS_J[1].style.setProperty('--fondo', JUEGOS[b].fondo); }
-  FONDOS_J[1].style.opacity = f.toFixed(3);
-  if (!centros) medir_(); foco.style.transform = `translate3d(${(centros[a] + (centros[b] - centros[a]) * f).toFixed(1)}px,0,0)`;
-  if (!quieto()) { for (const i of tocado) if (i !== a && i !== b) { m.children[i].style.setProperty('--d', i < p ? -1 : 1); tocado.delete(i); } for (const i of [a, b]) { m.children[i].style.setProperty('--d', (i - p).toFixed(3)); tocado.add(i); } }
+  if (par !== a) { par = a; pinta(a); pinta(a + 1); } if (!centros) medir_();
+  if (!SOLO) {
+    FONDOS_J[1].style.opacity = (a % 2 ? 1 - f : f).toFixed(3); foco.style.transform = `translate3d(${(centros[a] + (centros[b] - centros[a]) * f).toFixed(1)}px,0,0)`;
+    if (!quieto()) { const lleva = (i, d) => { const [haz, , polvo, cuerpo] = m.children[i].firstElementChild.children; haz.style.transform = `translate3d(${(d * w * .2).toFixed(1)}px,0,0)`; polvo.style.transform = `translate3d(${(d * 125).toFixed(1)}px,0,0)`; cuerpo.style.transform = `translate3d(${(d * w * .34).toFixed(1)}px,0,0) rotate(${(d * 16).toFixed(2)}deg) scale(${(1 - Math.abs(d) * .3).toFixed(4)})`; }; for (const i of tocado) if (i !== a && i !== b) { lleva(i, i < p ? -1 : 1); tocado.delete(i); } for (const i of [a, b]) { lleva(i, i - p); tocado.add(i); } }
+  }
   const cerca = Math.round(p); if (destino >= 0 && cerca === destino) destino = -1; const prende = destino >= 0 ? destino : cerca;
   if (prende !== luz) { luz = prende; const s = $('selector'), t = [...s.children].filter(x => x.tagName === 'BUTTON'); t.forEach((x, i) => { const si = `${i === prende}`; if (x.getAttribute('aria-pressed') !== si) x.setAttribute('aria-pressed', si); }); s.scrollTo({ left: centros[prende] - s.clientWidth / 2, behavior: m.dataset.listo && !quieto() ? 'smooth' : 'instant' }); }
-  if (cerca !== mundo || !m.dataset.listo) {
-    m.dataset.listo = 1; [...m.children].forEach((x, i) => x.classList.toggle('vivo', i === cerca)); if (document.body.dataset.p === 'retos') tinta(cerca);
-    clearTimeout(tibio); tibio = setTimeout(() => { if (document.body.dataset.p !== 'retos') return; if (document.body.dataset.fase === 'web') mus.poner(JUEGOS[cerca].id); const f = JUEGOS[cerca].id, ancho = innerWidth >= innerHeight ? '-ancho' : ''; if (!['bolita', 'autos'].includes(f)) new Image().src = `img/fondos/${f}${ancho}.webp`; JUEGOS[cerca].cargar().catch(() => {}); }, 700);
-  }
-  mundo = cerca;
+  clearTimeout(reposo); if (cerca !== mundo || !m.dataset.listo) clearTimeout(tibio); if (m.dataset.listo) reposo = setTimeout(posar, 140); mundo = cerca; if (!m.dataset.listo) { m.dataset.listo = 1; posar(); }
+}
+// Recién cuando el dedo y la página se quedan quietos: el dibujo respira, cambia la música y se adelanta la descarga.
+function posar() {
+  const i = mundo; [...$('mundos').children].forEach((x, k) => { if (x.classList.contains('vivo') !== (k === i)) x.classList.toggle('vivo', k === i); }); if (document.body.dataset.p === 'retos') tinta(i); clearTimeout(tibio);
+  tibio = setTimeout(() => { if (document.body.dataset.p !== 'retos') return; if (document.body.dataset.fase === 'web') mus.poner(JUEGOS[i].id); enOcio(() => { if (i !== mundo || document.body.dataset.p !== 'retos') return; const f = JUEGOS[i].id, ancho = innerWidth >= innerHeight ? '-ancho' : ''; if (!['bolita', 'autos'].includes(f)) new Image().src = `img/fondos/${f}${ancho}.webp`; JUEGOS[i].cargar().catch(() => {}); }); }, 900);
 }
 const tinta = i => { const t = JUEGOS[i].tinta, b = document.body.style; if (/^#f+$/.test(t)) { if (b.getPropertyValue('--tinta')) b.removeProperty('--tinta'); } else if (b.getPropertyValue('--tinta') !== t) b.setProperty('--tinta', t); }; // el blanco ya es el color de siempre: ponerlo de nuevo obligaba a recalcular todo
 addEventListener('resize', () => { centros = null; });
@@ -187,6 +197,7 @@ function pintarCara() { $('cara').replaceChildren(figura(mia())); }
 
 // --- Yo: torres, rueda de habilidades y evolución están en progreso-vivo.js ---
 alJugar((j, niv) => { pedido = { niv, directo: pro.delJuego(j.id).jugadas > 0 }; location.hash = `#${j.id}`; });
+const avisar = () => { const n = pro.cofresTodos(), a = document.querySelector('#menu a[href="#yo"]'); if (n) a.dataset.aviso = n; else delete a.dataset.aviso; }; alAbrirCofre(avisar);
 function pintarYo() {
   pintarTorres(); pintarRueda();
   const prueba = pintarArmario(pintarCara, true); pintarEvolucion(); if (prueba) requestAnimationFrame(() => setTimeout(() => scrollTo({ top: $('escenario').getBoundingClientRect().top + scrollY - 70, behavior: 'instant' })));
@@ -213,9 +224,9 @@ const pestanas = [...document.querySelectorAll('#menu a')];
 let yaPintada = '', veniaDeJuego = false;
 const PINTA = { hoy: () => pintarHoy(), retos: () => { if (veniaDeJuego) for (const k in elegido) delete elegido[k]; JUEGOS.forEach((_, k) => pintarMundo(k)); delete $('mundos').dataset.listo; irA(mundo, false); alDeslizar(); }, todos: () => pintarTodos(), logros: () => pintarLogros(), yo: () => pintarYo(), ranking: () => pintarRanking() };
 // Las pestañas vecinas se pintan en un rato libre, para que al deslizar ya estén listas. Se repintan solo si algo cambió.
-const lista_ = {}, sello = p => { const { juegos, dias, ajustes, semanas, semanal, desafios, medallas, lugares } = pro.ver(); return JSON.stringify([pro.diaDe(), juegos, dias, ajustes, semanas, semanal, desafios, medallas, lugares, p === 'ranking' ? Math.floor(performance.now() / 9e4) : 0]); };
+const lista_ = {}, sello = p => { const { juegos, dias, ajustes, semanas, semanal, desafios, medallas, lugares, cofres } = pro.ver(); return JSON.stringify([pro.diaDe(), cofres, juegos, dias, ajustes, semanas, semanal, desafios, medallas, lugares, p === 'ranking' ? Math.floor(performance.now() / 9e4) : 0]); };
 function asegurar(p) { if (!PINTA[p]) return; if (p === 'retos') { if (lista_.retos !== sello(p) || veniaDeJuego) { PINTA.retos(); lista_.retos = sello(p); } else { irA(mundo, false); alDeslizar(); } return; } if (lista_[p] === sello(p)) return; PINTA[p](); lista_[p] = sello(p); }
-let ocio = 0; const enOcio = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1500 }) : f => setTimeout(f, 60);
+let ocio = 0; var enOcio = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1500 }) : f => setTimeout(f, 60);
 function adelantar() {
   clearTimeout(ocio); ocio = setTimeout(() => { const o = PAGINAS.slice(0, 5), i = o.indexOf(CABEZA[document.body.dataset.p] || document.body.dataset.p), cola = [i + 1, i - 1, i + 2, i - 2, i + 3, i - 3, i + 4, i - 4].map(k => o[k]).filter(Boolean);
     const sig = () => { const p = cola.shift(); if (!p || document.body.dataset.fase !== 'web') return; enOcio(() => { if (paso.ocupada()) return adelantar(); if (p !== document.body.dataset.p) { paso.alistar(p); if (lista_[p] !== sello(p)) { asegurar(p); paso.alistar(p); } } sig(); }); }; sig(); }, 500);
@@ -240,7 +251,7 @@ function ruta() {
   $('rueda').style.translate = `${i * 100}% 0`;
   pestanas.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const { racha } = pro.racha();
-  $('racha').hidden = !racha; $('racha-n').textContent = racha; pintarCara();
+  avisar(); $('racha').hidden = !racha; $('racha-n').textContent = racha; pintarCara();
   $('racha').setAttribute('aria-label', `Racha de ${racha} ${racha === 1 ? 'día' : 'días'}`);
   if (p === 'retos') tinta(mundo);
   if (lista !== p) { delete lista_[p]; if (veniaDeJuego) for (const k in lista_) delete lista_[k]; asegurar(p); if (!PINTA[p]) lista_[p] = 0; } else if (p === 'hoy') saludoListo?.(); if (p === 'yo' && antes !== p) saludarYo();

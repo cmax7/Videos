@@ -31,7 +31,7 @@ body::before,body[data-p=yo]::before,body[data-p=acerca]::before{background:radi
 /* Retos: el objeto en un escenario con un solo foco */
 .pompa{width:calc(2px + mod(var(--k),3)*1px);background:#ffd9a8!important;opacity:.55;box-shadow:0 0 6px 1px #ffb46a80}
 /* La luz: un haz de bordes blandos que cae sobre el suelo y lo aclara; la sombra, solo donde el objeto toca. */
-.escena::before{content:"";position:absolute;z-index:0;inset:0 -22px;translate:calc(var(--d)*20cqw);background:conic-gradient(from 146deg at 50% -24cqh,#fff0 0deg,#fff3da0a 7deg,#fff3da2e 20deg,#fff3da42 34deg,#fff3da2e 48deg,#fff3da0a 61deg,#fff0 68deg);-webkit-mask:linear-gradient(#0000,#000 26%,#000 70%,#0000 94%),linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 26%,#000 70%,#0000 94%),linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000);mask-composite:intersect;pointer-events:none}
+.haz{position:absolute;z-index:0;inset:0 -22px;background:url(../img/haz.webp) 50%/100% 100%;pointer-events:none}
 .escena img{filter:contrast(1.05) saturate(.96)}
 .suelo{background:radial-gradient(closest-side,#fff3da5c,#fff3da38 45%,#fff3da12 78%,#fff3da00)}.suelo::before{inset:-6% -4%;border:0;background:radial-gradient(closest-side,#0000 86%,#ffffff2e 91%,#0000 97%)}
 .suelo::after{content:"";position:absolute;inset:20% 17% 22%;border-radius:50%;background:radial-gradient(closest-side,#05061ab3,#05061a73 48%,#05061a00)}

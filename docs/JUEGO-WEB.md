@@ -242,6 +242,14 @@ Hecho (vista previa, falta publicar):
 - **Puntaje mental** (`js/base/mente.js`), de 0 a 1000: promedio de las seis habilidades. Cada juego vale 100: 60 por nivel, 20 por estrellas, 10 por aciertos y 10 por rapidez frente a la primera semana. Ocho etapas, de Primeros pasos a Leyenda. Muestra cuánto subió desde el primer día medido y en la semana, qué juego conviene ahora, y al terminar una partida cuánto subió. Se guarda uno por semana (`datos.mente`). Dice siempre que mide el avance en estos juegos y que no es un test de inteligencia.
 - Error repetido dos veces: un comentario `//` metido en medio de una línea larga anula el resto. En estos archivos, los comentarios van en su propia línea.
 
+### Pisos con premio y Juegos sin saltos (pedido de la persona)
+"¿Cuál es la finalidad de los bloques? Me gusta cómo se ven y es algo atractivo, pero ¿cuál es su finalidad?" Se le propuso: cada 5 bloques, un piso y un cofre con puntos; la torre cambia de material; premio mayor si todas llegan al mismo piso. "Perfecto. Aplica esos cambios. Además, al momento de deslizar en el apartado de juegos, se sigue viendo un poco los saltos de frames."
+Hecho (vista previa, falta publicar):
+- **Torres:** un nivel es una placa; cinco placas miden lo mismo que un piso (`piso-*`), así la torre nunca se achica. Piedra, bronce, plata, oro y cristal (del 5 en adelante). Se dibujan hasta 5 pisos: los de arriba.
+- **Cofres** (`cofre-*`): uno por piso (40, 60, 80, 100 y 150 puntos) y el real cuando todas las torres llegan al mismo piso (300, 400, 500, 600 y 800). Los puntos se suman al abrirlo. Se guarda en `datos.cofres` hasta qué piso se abrió; lo ya ganado antes también tiene su cofre. Aviso con número en la pestaña Yo y al terminar la partida.
+- **Saltos en Juegos, causa:** `--d` cambiaba en cada cuadro y obligaba a recalcular dos mundos enteros; el rayo de luz (degradado con máscara) y los dibujos girados se pintaban de nuevo cada vez; y al pasar la mitad se creaban capas y se descargaba el juego. **Arreglo:** todo va en capas propias atadas al deslizamiento por el navegador (`view-timeline` y `ScrollTimeline`), con respaldo a mano solo con `transform`; el rayo es una imagen (`img/haz.webp`); lo demás espera a que se quede quieto (`posar`). En el simulador, con el procesador 4 veces más lento, 10 pasadas: de 58 cuadros de más de 34 ms a 2. Falta confirmarlo en su teléfono.
+- **Regla:** nada que se mueva con el dedo cambia variables de CSS ni clases por cuadro.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
