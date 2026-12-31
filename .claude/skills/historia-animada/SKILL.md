@@ -11,6 +11,8 @@ Es un estilo aparte, para otras cuentas. Las reglas de los juegos (gancho en pre
 
 **Antes de empezar:** leer `docs/HISTORIAS-NIVEL.md` (la vara y lo que corrigió) y `motor/historia/GUIA.md`. Tener abierto `juegos/hablar/planos.mjs`: es el modelo de contactos, ritmo y chistes, y sus ayudas están en `motor/historia/ayudas.mjs`. Decir en una línea qué se entendió y cuánto tarda (medido: 96 s de video se graban y revisan en 45 a 55 minutos; armar los planos va aparte).
 
+**En una sesión nueva:** antes de nada, seguir "Preparar una sesión nueva" de `docs/COMO-SE-HACE.md` (entorno **videos-reto**, dependencias y `puente.local.json`) y `bash herramientas/sonidos.sh`. Para cambiar un video ya entregado, bajar su `<id>-mudo.mp4` de Drive a `out/`.
+
 **La cadena:** `nueva-historia.mjs` → `historia-completa.sh <nombre> preparar` → escribir planos y sonido → `historia-completa.sh <nombre> revisar` hasta que diga PASA → mirar las hojas y corregir → `historia-completa.sh <nombre> grabar` → mirar el video final → Drive, chat y aviso.
 
 ## 1. Qué trajo la persona
