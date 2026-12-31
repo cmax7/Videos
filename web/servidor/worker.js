@@ -32,11 +32,13 @@ async function diario(req, db, u) {
 // --- Ranking semanal. Voluntario: un apodo armado con dos palabras de una lista y un número, el personaje y los puntos. La clave que identifica a cada participante nace en su teléfono y aquí solo se guarda resumida. ---
 const lunes = f => { const n = Math.floor(Date.parse(f) / 864e5); return n - (n + 3) % 7; }, ent = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 const resumen = async c => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`nejo-ranking|${c}`)))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
-async function tabla(db, sem, yo) {
-  const { results } = await db.prepare('SELECT id, a, b, n, p, g, f, puntos FROM ranking WHERE semana = ? AND puntos > 0 ORDER BY puntos DESC, hora LIMIT 20').bind(sem).all(), { total } = await db.prepare('SELECT COUNT(*) total FROM ranking WHERE semana = ? AND puntos > 0').bind(sem).first();
-  const sale = r => ({ apodo: [r.a, r.b, r.n], p: r.p, g: r.g, f: r.f, puntos: r.puntos, ...(r.id === yo ? { yo: true } : {}) }), mio = yo && await db.prepare('SELECT * FROM ranking WHERE semana = ? AND id = ? AND puntos > 0').bind(sem, yo).first(); let lugar = 0;
+async function tabla(db, sem, yo) { return di({ ...await semanaDe(db, sem, yo), antes: await semanaDe(db, sem - 7, yo) }); }
+async function semanaDe(db, sem, yo) {
+  const { results } = await db.prepare('SELECT id, a, b, n, p, g, f, m, r, puntos FROM ranking WHERE semana = ? AND puntos > 0 ORDER BY puntos DESC, hora LIMIT 20').bind(sem).all(), { total } = await db.prepare('SELECT COUNT(*) total FROM ranking WHERE semana = ? AND puntos > 0').bind(sem).first();
+  const sale = r => ({ apodo: [r.a, r.b, r.n], p: r.p, g: r.g, f: r.f, m: r.m, r: r.r, puntos: r.puntos, ...(r.id === yo ? { yo: true } : {}) }), mio = yo && await db.prepare('SELECT * FROM ranking WHERE semana = ? AND id = ? AND puntos > 0').bind(sem, yo).first(); let lugar = 0, sigue = null;
   if (mio) lugar = 1 + (await db.prepare('SELECT COUNT(*) c FROM ranking WHERE semana = ?1 AND (puntos > ?2 OR (puntos = ?2 AND hora < ?3))').bind(sem, mio.puntos, mio.hora).first()).c;
-  return di({ total, lugar, top: results.map(sale), yo: mio && !results.some(r => r.id === yo) ? sale(mio) : null });
+  if (lugar > 1) { const s = await db.prepare('SELECT * FROM ranking WHERE semana = ?1 AND (puntos > ?2 OR (puntos = ?2 AND hora < ?3)) ORDER BY puntos, hora DESC LIMIT 1').bind(sem, mio.puntos, mio.hora).first(); if (s) sigue = sale({ ...s, id: '' }); } // a quién se puede alcanzar
+  return { total, lugar, sigue, top: results.map(sale), yo: mio && !results.some(r => r.id === yo) ? sale(mio) : null };
 }
 async function ranking(req, db, u) {
   const hoy = dia(), semanas = [dia(-1), hoy, dia(1)].map(lunes);
@@ -46,9 +48,9 @@ async function ranking(req, db, u) {
   const id = await resumen(e.clave); if (req.method === 'DELETE') { await db.prepare('DELETE FROM ranking WHERE id = ?').bind(id).run(); return di(null, 204); }
   // Nadie puede tener más puntos que los que se alcanzan a ganar hasta hoy: 300 por día y 100 del reto de la semana.
   const [a, b, n] = Array.isArray(e.apodo) ? e.apodo : [], van = lunes(dia(1)) === e.semana ? Math.floor(Date.parse(dia(1)) / 864e5) - e.semana + 1 : 7;
-  if (!semanas.includes(e.semana) || !ent(a, 0, 15) || !ent(b, 0, 11) || !ent(n, 10, 99) || !ent(e.p, 0, 7) || !ent(e.g, 0, 5) || !ent(e.f, 0, 7) || !ent(e.puntos, 0, van * 300 + 100)) return di({ error: 'dato' }, 400);
+  if (!semanas.includes(e.semana) || !ent(a, 0, 15) || !ent(b, 0, 11) || !ent(n, 10, 99) || !ent(e.p, 0, 15) || !ent(e.g, 0, 5) || !ent(e.f, 0, 11) || !ent(e.m, 0, 7) || !ent(e.r, 0, 6) || !ent(e.puntos, 0, van * 300 + 100)) return di({ error: 'dato' }, 400);
   const q = await quien(req, db, hoy), { n: veces } = await db.prepare('INSERT INTO personas (dia, id, n) VALUES (?1, ?2, 1) ON CONFLICT (dia, id) DO UPDATE SET n = n + 1 RETURNING n').bind(hoy, `r${q}`).first(); if (veces > 400) return di({ error: 'mucho' }, 429);
-  await db.batch([db.prepare('INSERT INTO ranking (semana, id, a, b, n, p, g, f, puntos, hora) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10) ON CONFLICT (semana, id) DO UPDATE SET a = ?3, b = ?4, n = ?5, p = ?6, g = ?7, f = ?8, hora = CASE WHEN ?9 > puntos THEN ?10 ELSE hora END, puntos = MAX(puntos, ?9)').bind(e.semana, id, a, b, n, e.p, e.g, e.f, e.puntos, Date.now()), db.prepare('DELETE FROM ranking WHERE semana < ?').bind(lunes(hoy) - 14)]);
+  await db.batch([db.prepare('INSERT INTO ranking (semana, id, a, b, n, p, g, f, puntos, hora, m, r) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12) ON CONFLICT (semana, id) DO UPDATE SET a = ?3, b = ?4, n = ?5, p = ?6, g = ?7, f = ?8, m = ?11, r = ?12, hora = CASE WHEN ?9 > puntos THEN ?10 ELSE hora END, puntos = MAX(puntos, ?9)').bind(e.semana, id, a, b, n, e.p, e.g, e.f, e.puntos, Date.now(), e.m, e.r), db.prepare('DELETE FROM ranking WHERE semana < ?').bind(lunes(hoy) - 14)]);
   return tabla(db, e.semana, id);
 }
 export default {

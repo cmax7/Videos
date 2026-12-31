@@ -1,4 +1,5 @@
 // Lo que la persona ha hecho. Vive solo en su teléfono.
+import { JUEGOS } from '../juegos/lista.js';
 const CLAVE = 'nejo-v1';
 export const diaDe = (d = new Date()) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-');
 export function sumarDias(dia, n) { const [a, m, d] = dia.split('-').map(Number); return diaDe(new Date(a, m - 1, d + n, 12)); }
@@ -30,7 +31,8 @@ export function cargar() {
   } catch {}
   return datos;
 }
-export const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); return true; } catch { return false; } };
+let suma = null; // los puntos se calculan una vez y se guardan hasta el próximo cambio
+export const guardar = () => { suma = null; try { localStorage.setItem(CLAVE, JSON.stringify(datos)); return true; } catch { return false; } };
 export const ver = () => datos;
 export function borrar() { const a = datos.ajustes; datos = vacio(); datos.ajustes = a; try { localStorage.removeItem('nejo-bolita-record'); } catch {} guardar(); }
 
@@ -70,7 +72,12 @@ export const racha = () => calcularRacha(Object.keys(datos.dias).filter(d => dat
 // Cada estrella extra vale 10 y cada nivel especial (uno de cada cinco) suma 30 más.
 const extras = () => 10 * (estrellas() - Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0)) + 30 * Object.values(datos.juegos).reduce((a, j) => a + Math.floor(j.nivel / 5), 0);
 // 20 puntos por cada nivel superado, más lo ganado en los retos diarios y 100 por cada reto de la semana.
-export const puntos = () => extras() + 50 * ganadosA() + 20 * Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0) + Object.values(datos.dias).reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0) + 100 * Object.values(datos.semanas).filter(s => s.bien).length;
+export const puntos = () => (suma ??= calcular());
+// Terminar la semana arriba en el ranking también da puntos.
+export const premioLugar = l => (l === 1 ? 300 : l === 2 ? 200 : l === 3 ? 100 : l > 3 && l <= 10 ? 50 : 0);
+export const lugares = () => Object.values(datos.lugares || {});
+export function anotarLugar(sem, l) { if (datos.lugares?.[sem] !== undefined) return false; (datos.lugares ??= {})[sem] = l; guardar(); return true; }
+const calcular = () => medallas(JUEGOS.map(j => j.id)).reduce((a, m) => a + (m.si ? m.vale : 0), 0) + lugares().reduce((a, l) => a + premioLugar(l), 0) + extras() + 50 * ganadosA() + 20 * Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0) + Object.values(datos.dias).reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0) + 100 * Object.values(datos.semanas).filter(s => s.bien).length;
 // Desafíos: se recuerda cuáles se ganaron. Cada uno vale 50 puntos una sola vez.
 export const ganadosA = () => Object.keys(datos.desafios || {}).length;
 export function anotarDesafio(clave) { const nuevo = !datos.desafios?.[clave]; (datos.desafios ??= {})[clave] = 1; guardar(); return nuevo; }
@@ -80,20 +87,23 @@ export function anotarSemana(clave, bien) { const s = deSemana(clave); s.intento
 export function medallas(ids) {
   const niveles = ids.map(i => delJuego(i).nivel), r = racha(), retos = Object.values(datos.dias).filter(d => d.reto?.length === 3 && d.reto.every(Number.isFinite));
   return [
-    ['Primer paso', 'Gana un nivel', Math.max(...niveles) >= 1],
-    ['Mente completa', 'Juega todos los juegos', ids.every(i => delJuego(i).jugadas > 0)],
-    ['Tres seguidos', 'Racha de 3 días', r.mejor >= 3],
-    ['Semana entera', 'Racha de 7 días', r.mejor >= 7],
-    ['Un mes', 'Racha de 30 días', r.mejor >= 30],
-    ['Nivel 5', 'Llega al nivel 5 en un juego', Math.max(...niveles) >= 5],
-    ['Nivel 10', 'Llega al nivel 10 en un juego', Math.max(...niveles) >= 10],
-    ['Equilibrio', 'Nivel 5 en todos', Math.min(...niveles) >= 5],
-    ['Brillante', 'Gana 3 estrellas en un nivel', ids.some(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
-    ['Todo dorado', 'Gana 3 estrellas en cada juego', ids.every(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
-    ['Cielo lleno', 'Junta 100 estrellas', estrellas() >= 100],
-    ['Desafiante', 'Gana un desafío', ganadosA() >= 1],
-    ['Invencible', 'Gana 5 desafíos', ganadosA() >= 5],
-    ['Nivel 20', 'Llega al nivel 20 en un juego', Math.max(...niveles) >= 20],
-    ['Reto perfecto', '300 puntos en el reto de hoy', retos.some(d => d.reto.reduce((a, b) => a + b, 0) === 300)],
-  ].map(([nombre, como, si]) => ({ nombre, como, si }));
+    ['Primer paso', 'Gana un nivel', 20, Math.max(...niveles) >= 1],
+    ['Mente completa', 'Juega todos los juegos', 80, ids.every(i => delJuego(i).jugadas > 0)],
+    ['Tres seguidos', 'Racha de 3 días', 30, r.mejor >= 3],
+    ['Semana entera', 'Racha de 7 días', 100, r.mejor >= 7],
+    ['Un mes', 'Racha de 30 días', 300, r.mejor >= 30],
+    ['Nivel 5', 'Llega al nivel 5 en un juego', 50, Math.max(...niveles) >= 5],
+    ['Nivel 10', 'Llega al nivel 10 en un juego', 100, Math.max(...niveles) >= 10],
+    ['Equilibrio', 'Nivel 5 en todos', 250, Math.min(...niveles) >= 5],
+    ['Brillante', 'Gana 3 estrellas en un nivel', 30, ids.some(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
+    ['Todo dorado', 'Gana 3 estrellas en cada juego', 150, ids.every(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
+    ['Cielo lleno', 'Junta 100 estrellas', 200, estrellas() >= 100],
+    ['Desafiante', 'Gana un desafío', 50, ganadosA() >= 1],
+    ['Invencible', 'Gana 5 desafíos', 150, ganadosA() >= 5],
+    ['Nivel 20', 'Llega al nivel 20 en un juego', 200, Math.max(...niveles) >= 20],
+    ['Reto perfecto', '300 puntos en el reto de hoy', 150, retos.some(d => d.reto.reduce((a, b) => a + b, 0) === 300)],
+    ['En el podio', 'Termina la semana entre los tres primeros', 200, lugares().some(l => l > 0 && l <= 3)],
+    ['Nivel 30', 'Llega al nivel 30 en un juego', 300, Math.max(...niveles) >= 30],
+    ['Cien días', 'Racha de 100 días', 1000, r.mejor >= 100],
+  ].map(([nombre, como, vale, si]) => ({ nombre, como, vale, si }));
 }

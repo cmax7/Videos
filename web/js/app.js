@@ -2,12 +2,12 @@ import * as pro from './base/progreso.js';
 import * as son from './base/sonido.js';
 import * as mus from './base/musica.js';
 import { medir } from './base/medir.js';
-import { JUEGOS, esEspecial, CAPACIDADES, porId, tipoDe, retoDe, semanaDe } from './juegos/lista.js';
+import { JUEGOS, esEspecial, RANGOS, rangoDe, PREMIOS, CAPACIDADES, porId, tipoDe, retoDe, semanaDe } from './juegos/lista.js';
 import { leerReta, abrir, cerrar, empezarReto } from './juego.js';
 import { quieto, tablero, contar } from './efectos.js';
-import { figura, mia, pintarArmario } from './figura.js';
+import { figura, mia, pintarArmario, libre, usado, usar, conPremio } from './figura.js';
 import { pintarEvolucion } from './evolucion.js';
-import { pintarRanking, participa, salir as salirRanking } from './ranking.js';
+import { pintarRanking, salir as salirRanking } from './ranking.js';
 import { abrirBienvenida, hace_falta } from './bienvenida.js';
 
 const $ = id => document.getElementById(id);
@@ -133,14 +133,26 @@ function pintarTodos() {
 $('busca').oninput = pintarTodos;
 
 // --- Logros ---
-const SIGNO = { 'Primer paso': '1', 'Mente completa': `${JUEGOS.length}/${JUEGOS.length}`, 'Tres seguidos': '3', 'Semana entera': '7', 'Un mes': '30', 'Nivel 5': 'N5', 'Nivel 10': 'N10', Equilibrio: '=', Brillante: '★', 'Todo dorado': `★${JUEGOS.length}`, 'Cielo lleno': '★100', Desafiante: 'VS', Invencible: 'VS5', 'Nivel 20': 'N20', 'Reto perfecto': '300' };
+const SIGNO = { 'Primer paso': '1', 'Mente completa': `${JUEGOS.length}/${JUEGOS.length}`, 'Tres seguidos': '3', 'Semana entera': '7', 'Un mes': '30', 'Nivel 5': 'N5', 'Nivel 10': 'N10', Equilibrio: '=', Brillante: '★', 'Todo dorado': `★${JUEGOS.length}`, 'Cielo lleno': '★100', Desafiante: 'VS', Invencible: 'VS5', 'Nivel 20': 'N20', 'Reto perfecto': '300', 'En el podio': '1-3', 'Nivel 30': 'N30', 'Cien días': '100' };
+// Los puntos dan un rango y van soltando premios: aquí se ve cuánto falta y se usan sin ir a otra pestaña.
+function pintarPuntos() {
+  const p = pro.puntos(), i = rangoDe(p), r = RANGOS[i], sig = RANGOS[i + 1], tira = $('premios'), x0 = tira.scrollLeft, ya = tira.children.length;
+  $('rg-insignia').src = `img/3d/r-${r.id}.webp`; $('rg-nombre').textContent = r.nombre; $('rango').dataset.r = r.id; $('rg-falta').textContent = sig ? `Te faltan ${sig.desde - p} puntos para ${sig.nombre}` : 'Llegaste al rango más alto'; $('rg-barra').firstElementChild.style.width = sig ? `${100 * (p - r.desde) / (sig.desde - r.desde)}%` : '100%';
+  $('rg-escala').replaceChildren(...RANGOS.map((q, k) => { const li = el('li', k === i ? 'va' : k < i ? 'si' : ''), im = el('img'); im.src = `img/3d/r-${q.id}.webp`; im.alt = ''; li.append(im, el('span', '', q.desde)); li.setAttribute('aria-label', `${q.nombre}, desde ${q.desde} puntos`); return li; }));
+  const hay = PREMIOS.filter(libre).length, prox = PREMIOS.findIndex(x => !libre(x)); $('l-premios').textContent = `${hay} de ${PREMIOS.length}`;
+  tira.replaceChildren(...PREMIOS.map((x, k) => {
+    const si = libre(x), en = si && usado(x), li = el('li', `${si ? 'si' : ''}${en ? ' en' : ''}${k === prox ? ' prox' : ''}`), b = el('button'); b.type = 'button'; const f = figura(conPremio(x)), nombre = x.nombre.replace(/^(el|la) /, ''); b.append(f, el('b', '', nombre[0].toUpperCase() + nombre.slice(1)), el('small', '', en ? 'En uso' : si ? 'Usar' : k === prox ? `Faltan ${x.cuesta - p}` : `${x.cuesta} puntos`)); if (!si) f.insertAdjacentHTML('beforeend', `<span class="cerrojo-p">${candado}</span>`);
+    b.onclick = () => { son.despertar(); if (!si) { son.tapa(); saltar(f); return; } usar(x); son.acierto(); pintarCara(); pintarPuntos(); $('premios').children[k].firstElementChild.focus({ preventScroll: true }); };
+    li.append(b); return li;
+  }));
+  if (ya) tira.scrollLeft = x0; else { const c = tira.children[Math.max(0, prox)]; tira.scrollLeft = c.offsetLeft - tira.clientWidth / 2 + c.offsetWidth / 2; }
+}
 function pintarLogros() {
   const r = pro.racha(), hoy = pro.diaDe();
-  contar($('l-racha'), r.racha); tablero($('led'), pro.puntos()); $('l-dias').textContent = r.racha === 1 ? 'día seguido' : 'días seguidos';
+  contar($('l-racha'), r.racha); tablero($('led'), pro.puntos()); pintarPuntos(); $('l-dias').textContent = r.racha === 1 ? 'día seguido' : 'días seguidos';
   $('fuego').classList.toggle('apagado', !r.racha);
   $('l-mejor').textContent = r.racha ? `Tu mejor racha: ${r.mejor}` : 'Juega hoy y empieza tu racha.';
   $('l-protector').textContent = r.protector ? 'Tienes un protector: si faltas un día, tu racha sigue.' : 'Juega 6 días y ganas un protector: si faltas uno, no pierdes la racha.';
-  $('rk-tarjeta').textContent = participa() ? `Esta semana llevas ${pro.semana(hoy).total} puntos` : 'Compite con quienes juegan esta semana';
   $('semana').replaceChildren(...[-6, -5, -4, -3, -2, -1, 0].map(n => {
     const d = pro.sumarDias(hoy, n), [a, m, x] = d.split('-').map(Number), si = pro.delDia(d).n > 0, p = r.usados.includes(d);
     const li = el('li', si ? 'si' : p ? 'prot' : ''), nombre = new Date(a, m - 1, x).toLocaleDateString('es', { weekday: 'long' });
@@ -154,7 +166,7 @@ function pintarLogros() {
     const li = el('li', m.si ? 'si' : ''), b = el('button', 'ficha'); b.type = 'button';
     b.append(objeto('medalla'), el('span', '', SIGNO[m.nombre])); b.setAttribute('aria-label', `${m.nombre}: ${m.si ? 'conseguida' : 'pendiente'}`);
     b.onclick = () => { son.despertar(); m.si ? son.acierto() : son.tapa(); saltar(b); };
-    li.append(b, el('b', '', m.nombre), el('small', '', m.si ? 'Conseguida' : m.como));
+    li.append(b, el('b', '', m.nombre), el('small', '', m.si ? 'Conseguida' : m.como), el('em', '', `+${m.vale}`));
     return li;
   }));
 }
@@ -193,7 +205,7 @@ $('borrar-si').onclick = () => { salirRanking(); pro.borrar(); $('seguro').close
 
 // --- Pestañas ---
 let primera = true;
-const PAGINAS = ['hoy', 'retos', 'logros', 'yo', 'todos', 'acerca', 'ranking'], ANTES = { inicio: 'hoy', explorar: 'todos', progreso: 'logros', perfil: 'yo', juegos: 'retos' };
+const PAGINAS = ['hoy', 'retos', 'ranking', 'logros', 'yo', 'todos', 'acerca'], ANTES = { inicio: 'hoy', explorar: 'todos', progreso: 'logros', perfil: 'yo', juegos: 'retos' };
 const pestanas = [...document.querySelectorAll('#menu a')];
 pestanas.forEach(a => a.addEventListener('click', () => { son.despertar(); son.toque(); }));
 function ruta() {
@@ -209,7 +221,7 @@ function ruta() {
   for (const x of PAGINAS) $(`p-${x}`).hidden = x !== p;
   document.body.dataset.p = p;
   document.body.style.removeProperty('--fondo'); document.body.style.removeProperty('--tinta');
-  const i = PAGINAS.indexOf({ acerca: 'yo', todos: 'retos', ranking: 'logros' }[p] || p);
+  const i = PAGINAS.indexOf({ acerca: 'yo', todos: 'retos' }[p] || p);
   $('rueda').style.setProperty('--i', i);
   pestanas.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const { racha } = pro.racha();

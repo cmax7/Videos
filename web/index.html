@@ -60,8 +60,13 @@
   <div id="fuego"><img src="img/3d/llama.webp" alt="" width="600" height="600"><div><h1><span id="l-racha"></span> <small id="l-dias"></small></h1><p id="l-mejor"></p></div></div>
   <ol id="semana"></ol>
   <p id="l-protector"></p>
-  <div id="led" role="img"></div>
-  <a class="tarjeta" href="#ranking"><img src="img/3d/trofeo.webp" alt="" width="600" height="600"><span><b>Ranking semanal</b><small id="rk-tarjeta"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <h2>Tus puntos</h2>
+  <div id="rango"><img id="rg-insignia" alt="" width="440" height="440"><div><small>Tu rango</small><b id="rg-nombre"></b><div id="led" role="img"></div></div><p id="rg-falta"></p><div id="rg-barra"><i></i></div><ol id="rg-escala"></ol></div>
+  <h2>Tus premios <small id="l-premios"></small></h2>
+  <p class="bajo">Se ganan con puntos y no se gastan. Toca uno para usarlo.</p>
+  <ol id="premios"></ol>
+  <h2>Cómo ganar puntos</h2>
+  <ul id="ganar"><li><b>+20</b>Ganar un nivel</li><li><b>+10</b>Cada estrella extra</li><li><b>+30</b>Ganar un nivel especial</li><li><b>+50</b>Ganar un desafío</li><li><b>+100</b>Reto de la semana</li><li><b>+300</b>Hasta 300 en el reto de hoy</li><li><b>+300</b>Terminar arriba en el ranking</li><li><b>+1000</b>Medallas: de 20 a 1000</li></ul>
   <h2>Medallas <small id="l-cuantas"></small></h2>
   <ul id="medallas"></ul>
 </section>
@@ -80,6 +85,7 @@
   <div id="escenario"></div>
   <div id="proximo"><span></span><i><i></i></i></div>
   <div id="tipos" role="group" aria-label="Qué quieres cambiar"></div>
+  <p id="av-nota" hidden></p>
   <div id="avatares" role="group" aria-label="Elige tu personaje"></div>
   <h2>Ajustes</h2>
   <label class="fila"><span>Sonido</span><input type="checkbox" role="switch" id="a-sonido"></label>
@@ -94,14 +100,17 @@
   <p id="borrado" role="status"></p>
 </section>
 <section id="p-ranking" class="pag" hidden>
-  <div class="volver-t"><a href="#logros" aria-label="Volver a Logros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Ranking semanal</h1></div>
-  <p class="lema" id="rk-nota"></p>
+  <div id="rk-cabeza"><h1>Ranking</h1><span id="rk-queda"></span></div>
+  <p id="rk-nota">Suma tus puntos del reto de cada día. Los mismos juegos para todo el mundo.</p>
   <p id="rk-ejemplo" hidden>Ejemplo: estas personas no son reales. En la página publicada verás a quienes jueguen de verdad.</p>
-  <div id="rk-entrar" hidden><div id="rk-cara"></div><div><small>Tu apodo</small><b id="rk-apodo"></b><button class="enlace" id="rk-otro" type="button">Cambiar apodo</button></div><button class="boton" id="rk-si" type="button">Participar</button><p>Solo se verán tu apodo, tu personaje y tus puntos.</p></div>
-  <p id="rk-lugar" role="status"></p>
-  <ol id="rk-podio"></ol>
-  <ol id="rk-lista"></ol>
+  <div id="rk-gano" role="status" hidden><img alt="" width="440" height="440"><span></span></div>
+  <div id="rk-tuyo" hidden></div>
+  <div id="rk-entrar" hidden><div id="rk-cara"></div><div><small>Tu apodo</small><b id="rk-apodo"></b><button class="enlace" id="rk-otro" type="button">Cambiar apodo</button></div><button class="boton" id="rk-si" type="button">Participar</button><p>Solo se verán tu apodo, tu personaje, tu rango y tus puntos.</p></div>
+  <div id="rk-cual" role="group" aria-label="Qué semana ver"><button type="button" aria-pressed="true">Esta semana</button><button type="button" aria-pressed="false">Semana pasada</button></div>
+  <div id="rk-podio" hidden><i class="rayos"></i><ol></ol><img src="img/3d/podio.webp" alt="" width="986" height="350"></div>
   <p id="rk-aviso" role="status"></p>
+  <ol id="rk-lista"></ol>
+  <div id="rk-premios"><h2>Premios del domingo</h2><ul><li><i>1</i><b>+300</b></li><li><i>2</i><b>+200</b></li><li><i>3</i><b>+100</b></li><li><i>4 a 10</i><b>+50</b></li></ul><p>Los puntos se suman a tu rango cuando vuelves la semana siguiente.</p></div>
   <button class="enlace" id="rk-salir" type="button" hidden>Salir del ranking</button>
 </section>
 <section id="p-acerca" class="pag" hidden>
@@ -112,7 +121,7 @@
   <p class="fuente">Fuente: <a href="https://news.illinois.edu/review-finds-little-evidence-that-brain-training-games-yield-real-world-benefits/">revisión de Simons y colegas, 2016</a>.</p>
   <h2>Tus datos</h2>
   <p>No hay registro ni cookies. Tu progreso se guarda solo en este teléfono: si borras los datos del navegador, se pierde. Cuando desafías a alguien, el enlace lleva el nivel, tu resultado y tu personaje, nunca tu nombre.</p>
-  <p>El ranking semanal es voluntario. Si participas, enviamos un apodo que eliges de una lista, tu personaje y tus puntos de la semana. Puedes salir cuando quieras y se borra al instante. Las semanas antiguas también se borran.</p>
+  <p>El ranking semanal es voluntario. Si participas, enviamos un apodo que eliges de una lista, tu personaje, tu rango y tus puntos de la semana. Puedes salir cuando quieras y se borra al instante. Las semanas antiguas también se borran.</p>
   <p>Contamos visitas y partidas para saber qué juegos gustan. Para no contar dos veces a la misma persona usamos un código que se calcula con tu conexión y cambia cada día. No guardamos tu dirección IP.</p>
 </section>
 </main>
@@ -120,6 +129,7 @@
 <nav id="menu" aria-label="Principal"><i id="rueda" aria-hidden="true"></i>
   <a href="#hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 2v4M16 2v4"/><path class="hueco" d="M8 13.500l3 3 5.500-6"/></svg>Hoy</a>
   <a href="#retos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1.200 5.500-3.200 5.500-1.800 0-2.300-2.500-4.300-2.500h-5C7.500 15.500 7 18 5.200 18 3.200 18 2.300 15.500 2 12.500A5 5 0 0 1 7 7z"/><path class="hueco" d="M6 11.500h4M8 9.500v4M16 11.500h.01"/></svg>Juegos</a>
+  <a href="#ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.500 4L12 5l4.500 7L21 8l-1.800 9H4.800zM5 20.500h14"/></svg>Ranking</a>
   <a href="#logros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM12 15v4M8 20.500h8"/><path class="linea" d="M7 5H3c0 4 1.500 6 4.500 6M17 5h4c0 4-1.500 6-4.500 6"/></svg>Logros</a>
   <a href="#yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5v7H3zM9.500 8h5v12h-5zM16 4h5v16h-5z"/></svg>Yo</a>
 </nav>

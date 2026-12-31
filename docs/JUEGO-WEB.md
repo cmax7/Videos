@@ -169,6 +169,14 @@ Hecho (en la vista previa, falta publicar):
 - **Gorros y fondos** (`figura.js`): se ganan con puntos, no se gastan. Aparecen en el círculo, los desafíos y el ranking. El orden de las listas no se cambia: su posición viaja en los enlaces.
 - **Bufandas:** roja lisa, azul de puntos, amarilla a rayas.
 
+## Ranking en su pestaña y puntos con valor (jueves 31)
+La persona: "quiero que el ranking sea una pestaña aparte; que se les dé valor a los puntos en los logros; más fotos de perfil de cosas más serias, no tan infantiles, ¿recuerdas?; más recompensas; y una segunda pulida a la nueva pestaña del ranking, sigue siendo muy simple". Causa de fondo: los puntos eran un número sin consecuencia y el armario repetía el tono de juguetería que ya había pedido evitar.
+Hecho (vista previa, falta publicar):
+- **Ranking** es la tercera pestaña de cinco. Tarjeta propia (lugar, cuánto subió o bajó, a quién se alcanza y puntos de cada día), podio en 3D, semana pasada y premios. Quedar entre los diez primeros da de 50 a 300 puntos, que se cobran una sola vez al volver.
+- **Rangos** (`RANGOS`): Bronce, Plata, Oro, Platino, Diamante, Maestría y Leyenda. Cada uno trae su marco. En Logros: rango, cuánto falta, tira de premios que se usan ahí mismo y cómo se ganan los puntos. Las medallas ahora dan puntos (`vale` en `progreso.js`).
+- **Ocho personajes sobrios** (`s-*`): lobo, piloto, ajedrez, astronauta, planeta, espartano, samurái y diamante. No llevan gorro. Fondos carbono, acero, rubí y neón.
+- Son 36 premios. Las posiciones viajan en base 36 en los enlaces de desafío: agregar siempre al final de cada lista. Si se agranda una lista, subir también el tope en `worker.js`.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
