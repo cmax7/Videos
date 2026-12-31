@@ -132,7 +132,12 @@ Regla: un juego nuevo usa estas piezas desde el principio y responde siempre qu�
 - **Error grave que se escapó:** en `#como` cada `li` es una grilla y las palabras con `<mark>` caían una por línea. Va todo dentro de un `<span>`. Regla: después de cualquier cambio de texto, mirar también el INICIO de los ocho juegos, no solo la partida.
 
 ## Cómo hablan los textos (miércoles 30)
-La persona: "hay cosas que pueden decirse de otras maneras, como los botones de superar el nivel 1. ¿Por qué? Jugar el nivel 1, que sea más normal"; y le causa duda el nombre "Bufanda roja". Regla: palabras de todos los días. Se dice **jugar**, **ganar**, **vidas**, **récord**, **juego** (cada uno de los ocho) y **reto** solo para el de hoy y el de la semana. No se dice superar, enfrentar, marca, prueba, fallos, impactos ni aflojar. Botones: "Jugar nivel 3", "Siguiente nivel", "Jugar otra vez". Nombres de los juegos: propuestos, esperando que elija.
+La persona: "hay cosas que pueden decirse de otras maneras, como los botones de superar el nivel 1. ¿Por qué? Jugar el nivel 1, que sea más normal"; y le causa duda el nombre "Bufanda roja". Regla: palabras de todos los días. Se dice **jugar**, **ganar**, **vidas**, **récord**, **juego** (cada uno de los ocho) y **reto** solo para el de hoy y el de la semana. No se dice superar, enfrentar, marca, prueba, fallos, impactos ni aflojar. Botones: "Jugar nivel 3", "Siguiente nivel", "Jugar otra vez". Nombres aprobados por la persona: El mapache ladrón, Atrapa al pingüino, ¿Dónde está la bolita?, La letra intrusa, El camino del templo, Dos autos a la vez, Cartas ocultas y Volcán de números. La pestaña "Retos" ahora es "Juegos" (la dirección sigue siendo `#retos`; `#juegos` también sirve).
+
+## Auditoría completa (jueves 31)
+Pidió: "¿Estás segura que solamente son esos o queda más por hacer? Haz una auditoría completa". Lighthouse en teléfono simulado: rendimiento 95, accesibilidad, buenas prácticas y buscadores 100. Sin textos que se salgan en 320, 360, 390, acostado y computador; ocho juegos ganados en nivel 25; dos vueltas de entrar, pausar, girar y salir sin errores ni memoria acumulada; "Menos movimiento" respeta la guía sin animación.
+Corregido: mensaje de compartir con doble puntuación, imagen de compartir con el logo antiguo (`compartir.jpg`), botón Jugar del catálogo con poco contraste, avisos que quedaban abiertos al salir, mapache de 175 KB cargado para un círculo de 38 px (ahora `mapache-m.webp`), descripciones que olvidaban rapidez o cálculo.
+Falta y solo se puede ver con personas: fluidez y sonido en un teléfono real, y si la dificultad es justa.
 
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:

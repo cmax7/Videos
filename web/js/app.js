@@ -8,7 +8,7 @@ import { quieto, tablero, contar } from './efectos.js';
 
 const $ = id => document.getElementById(id);
 const el = (etiqueta, clase = '', texto = '') => { const e = document.createElement(etiqueta); if (clase) e.className = clase; if (texto !== '') e.textContent = texto; return e; };
-const objeto = (id, clase = '') => { const i = el('img', clase); i.src = `img/3d/${id}.webp`; i.alt = ''; i.width = i.height = 600; i.draggable = false; return i; };
+const objeto = (id, clase = '') => { const i = el('img', clase); i.src = `img/3d/${id === 'mapache' && clase !== 'grande' ? 'mapache-m' : id}.webp`; i.alt = ''; i.width = i.height = 600; i.draggable = false; return i; };
 const saltar = e => { e.classList.remove('salta'); void e.offsetWidth; e.classList.add('salta'); };
 const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z" fill="currentColor"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.500"/></svg>';
 pro.cargar();
@@ -63,7 +63,7 @@ function armarMundos() {
   $('mundos').replaceChildren(...JUEGOS.map(j => {
     const s = el('article', 'mundo'), escena = el('button', 'escena'), info = el('div', 'info');
     s.style.setProperty('--tinta', j.tinta); s.dataset.id = j.id; s.style.setProperty('--s', j.suelo); s.setAttribute('aria-label', j.nombre);
-    escena.type = 'button'; escena.setAttribute('aria-label', `Objeto de ${j.nombre}`); escena.append(el('i', 'suelo'), ...[0, 1, 2, 3, 4, 5].map(k => { const p = el('i', 'pompa'); p.style.setProperty('--k', k); return p; }), objeto(j.id));
+    escena.type = 'button'; escena.setAttribute('aria-label', `Tocar el dibujo de ${j.nombre}`); escena.append(el('i', 'suelo'), ...[0, 1, 2, 3, 4, 5].map(k => { const p = el('i', 'pompa'); p.style.setProperty('--k', k); return p; }), objeto(j.id, 'grande'));
     escena.onclick = () => { son.despertar(); son.acierto(); saltar(escena.lastChild); };
     const usa = el('ul', 'usa'); usa.setAttribute('aria-label', 'Entrena'); usa.append(...j.ejercita.map(t => el('li', '', t)));
     info.append(el('span', 'chapa', tipoDe(j)), el('h2', '', j.nombre), el('p', '', j.frase), usa, el('ol', 'niveles'), el('a', 'boton'), el('a', 'enlace', '¿Cómo se juega?'));
@@ -78,7 +78,7 @@ function pintarMundo(i) {
     const x = desde + k, li = el('li'), b = el('button', x <= nivel ? 'pasado' : x === tope ? 'actual' : 'cerrado');
     b.type = 'button';
     if (x > tope) { b.innerHTML = candado; b.setAttribute('aria-label', `Nivel ${x}, bloqueado`); }
-    else { b.textContent = x; b.setAttribute('aria-label', `Nivel ${x}${x <= nivel ? ', superado' : ''}`); }
+    else { b.textContent = x; b.setAttribute('aria-label', `Nivel ${x}${x <= nivel ? ', ganado' : ''}`); }
     if (x === n) b.setAttribute('aria-pressed', 'true');
     b.onclick = () => { son.despertar(); if (x > tope) { son.tapa(); saltar(b); return; } son.toque(); elegido[j.id] = x; pintarMundo(i); };
     li.append(b); return li;
@@ -132,7 +132,7 @@ function pintarLogros() {
   contar($('l-racha'), r.racha); tablero($('led'), pro.puntos()); $('l-dias').textContent = r.racha === 1 ? 'día seguido' : 'días seguidos';
   $('fuego').classList.toggle('apagado', !r.racha);
   $('l-mejor').textContent = r.racha ? `Tu mejor racha: ${r.mejor}` : 'Juega hoy y empieza tu racha.';
-  $('l-protector').textContent = r.protector ? 'Tienes un protector: si faltas un día, tu racha sigue.' : 'Con 6 días jugados ganas un protector para tu racha.';
+  $('l-protector').textContent = r.protector ? 'Tienes un protector: si faltas un día, tu racha sigue.' : 'Juega 6 días y ganas un protector: si faltas uno, no pierdes la racha.';
   $('semana').replaceChildren(...[-6, -5, -4, -3, -2, -1, 0].map(n => {
     const d = pro.sumarDias(hoy, n), [a, m, x] = d.split('-').map(Number), si = pro.delDia(d).n > 0, p = r.usados.includes(d);
     const li = el('li', si ? 'si' : p ? 'prot' : ''), nombre = new Date(a, m - 1, x).toLocaleDateString('es', { weekday: 'long' });
@@ -189,7 +189,7 @@ $('borrar-no').onclick = () => $('seguro').close();
 $('borrar-si').onclick = () => { pro.borrar(); $('seguro').close(); ruta(); $('borrado').textContent = 'Listo, empezaste de cero.'; };
 
 // --- Pestañas ---
-const PAGINAS = ['hoy', 'retos', 'logros', 'yo', 'todos', 'acerca'], ANTES = { inicio: 'hoy', explorar: 'todos', progreso: 'logros', perfil: 'yo' };
+const PAGINAS = ['hoy', 'retos', 'logros', 'yo', 'todos', 'acerca'], ANTES = { inicio: 'hoy', explorar: 'todos', progreso: 'logros', perfil: 'yo', juegos: 'retos' };
 const pestanas = [...document.querySelectorAll('#menu a')];
 pestanas.forEach(a => a.addEventListener('click', () => { son.despertar(); son.toque(); }));
 function ruta() {

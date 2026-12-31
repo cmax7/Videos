@@ -93,7 +93,7 @@ function preparar() {
 
 export function cerrar() {
   if (!act) return;
-  const a = act; act = null; son.ambiente('');
+  const a = act; a.kit.quieta(); act = null; son.ambiente('');
   a.reloj.destruir(); a.juego?.destruir();
   $('caja').replaceChildren(); $('caja').className = '';
   $('pausa').close(); $('golpe').classList.remove('va'); document.body.classList.remove('cargando'); limpiar();
@@ -240,7 +240,7 @@ export async function compartir(texto, ruta, boton) {
   try { if (navigator.share) return await navigator.share({ text: texto, url }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(`${texto}\n${url}`); listo('Copiado, pégalo donde quieras'); } catch { listo('No se pudo compartir'); }
 }
-$('retar').onclick = () => compartir(`Llegué al nivel ${Math.max(pro.delJuego(act.def.id).nivel, 1)} en ${act.def.nombre}. ${act.def.pregunta}`, `#${act.def.id}`, $('retar'));
+$('retar').onclick = () => compartir(`Llegué al nivel ${Math.max(pro.delJuego(act.def.id).nivel, 1)} en “${act.def.nombre}”. ¿Puedes ganarme?`, `#${act.def.id}`, $('retar'));
 
 const cuadros = p => (p >= 90 ? '🟩🟩🟩' : p >= 60 ? '🟩🟩⬜' : p >= 25 ? '🟩⬜⬜' : '⬜⬜⬜');
 async function resultadoReto(dia) {
