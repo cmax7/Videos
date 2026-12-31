@@ -2,9 +2,9 @@
 import { barajar, entero, elegir } from '../base/azar.js';
 import { pedazos } from '../efectos.js';
 
-export function cuenta(n, azar) {
+export function cuenta(n, azar, jefe) {
   const tipos = n < 2 ? ['+'] : n < 4 ? ['+', '-'] : n < 7 ? ['+', '-', '×'] : ['+', '-', '×', '×+'];
-  const t = elegir(azar, tipos), tope = Math.min(8 + n * 4, 60);
+  const t = jefe ? '×+' : elegir(azar, tipos), tope = Math.min(8 + n * 4, 60);
   let texto, r;
   if (t === '+') { const a = entero(azar, 2, tope), b = entero(azar, 2, tope); r = a + b; texto = `${a} + ${b}`; }
   if (t === '-') { const a = entero(azar, 5, tope + 6), b = entero(azar, 1, a - 1); r = a - b; texto = `${a} – ${b}`; }
@@ -34,7 +34,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   const botones = lista => opciones.replaceChildren(...lista.map(o => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; return b; }));
 
   return {
-    preparar(n, a) { nivel = n; cfg = nivelVolcan(n); azar = a; roca.hidden = true; roca.className = 'roca'; opciones.replaceChildren(); llamas.forEach(l => l.classList.remove('arde')); },
+    preparar(n, a, esp) { nivel = n; cfg = nivelVolcan(n); cfg.jefe = esp; azar = a; roca.hidden = true; roca.className = 'roca'; opciones.replaceChildren(); llamas.forEach(l => l.classList.remove('arde')); },
     muestra() { roca.hidden = false; roca.lastChild.textContent = '7 + 5'; poner(0.22, 0); botones([11, 12, 15]); [...opciones.children].forEach(b => { b.disabled = true; }); },
     async demo() {
       const uno = async (texto, r, bien) => {
@@ -52,15 +52,17 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       kit.decir(''); kit.golpe('¡ERUPCIÓN!'); son.golpe();
       await reloj.espera(900);
       for (let i = 0; i < cfg.rocas && vidas; i++) {
-        const c = cuenta(nivel, azar), x = (azar() - 0.5) * Math.min(cielo.clientWidth * 0.3, 380);
-        roca.className = 'roca'; poner(0, x); roca.hidden = false; roca.lastChild.textContent = c.texto;
+        const jefe = cfg.jefe && i === cfg.rocas - 1, c = cuenta(jefe ? 99 : nivel, azar, jefe), x = jefe ? 0 : (azar() - 0.5) * Math.min(cielo.clientWidth * 0.3, 380);
+        if (jefe) { kit.golpe('¡ROCA GIGANTE!'); son.especial(); await reloj.espera(900); }
+        const ms = jefe ? Math.max(cfg.ms * 2.2, 9000) : cfg.ms;
+        roca.className = jefe ? 'roca jefe' : 'roca'; poner(0, x); roca.hidden = false; roca.lastChild.textContent = c.texto;
         botones(c.opciones); lanzar(); if (!i) kit.turno('tuya', 'Calcula'); kit.decir('');
         kit.pista(i ? 4200 : 1500, () => { if (i) kit.apunta(opciones.children[c.opciones.indexOf(c.r)], 'Es esta'); else kit.apunta(opciones, 'Toca el resultado', 'plana', -.12); });
         let apuro = 0;
         let elegida = null, cerrar;
         const toque = new Promise(ok => { cerrar = ok; });
         [...opciones.children].forEach((b, k) => { b.onclick = () => { if (reloj.pausado || elegida) return; elegida = b; cerrar(c.opciones[k]); }; });
-        const caida = reloj.animar(cfg.ms, t => { if (elegida) return; poner(t, x); const q = Math.floor(t * cfg.ms / 420); if (t > .62 && q !== apuro) { apuro = q; son.tic(); } roca.classList.toggle('urge', t > .62); }).then(() => null);
+        const caida = reloj.animar(ms, t => { if (elegida) return; poner(t, x); const q = Math.floor(t * ms / 420); if (t > .62 && q !== apuro) { apuro = q; son.tic(); } roca.classList.toggle('urge', t > .62); }).then(() => null);
         const r = await Promise.race([toque, caida]); reloj.cancelar(); kit.senal(null); kit.pista(0);
         const bien = r === c.r;
         [...opciones.children].forEach((b, k) => { b.disabled = true; if (c.opciones[k] === c.r) b.classList.add('bien'); else if (b === elegida) b.classList.add('mal'); });
@@ -74,7 +76,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       roca.hidden = true; opciones.replaceChildren();
       const bien = vidas > 0;
       if (bien) son.gana();
-      return { bien, puntos: Math.round(100 * aciertos / cfg.rocas), titulo: bien ? '¡Salvaste la ciudad!' : 'Ganó el volcán', nota: `${aciertos} de ${bien ? cfg.rocas : hechas} rocas rotas` };
+      return { bien, fallos: 3 - vidas, puntos: Math.round(100 * aciertos / cfg.rocas), titulo: bien ? '¡Salvaste la ciudad!' : 'Ganó el volcán', nota: `${aciertos} de ${bien ? cfg.rocas : hechas} rocas rotas` };
     },
     destruir() {},
   };

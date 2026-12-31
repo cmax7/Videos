@@ -63,6 +63,8 @@ export const asoma = () => { nota(260, 0, .09, 'sine', .14, 620); golpecito('hig
 export const quiebra = () => { golpecito('lowpass', 900, .32, .6); golpecito('bandpass', 2400, .12, .2); nota(95, 0, .3, 'sine', .32, 40); };
 export const madera = () => { nota(520, 0, .06, 'triangle', .1); golpecito('bandpass', 1300, .03, .12, 2); };
 export const llega = () => nota(1175, 0, .12, 'sine', .07, 1568);
+export const estrella = i => { const f = [523, 659, 880][i]; nota(f, 0, .16, 'triangle', .2); nota(f * 1.5, .05, .34, 'triangle', .16); nota(f * 3, .08, .3, 'sine', .05); };
+export const especial = () => { [220, 262, 330, 440].forEach((f, i) => nota(f, i * .13, .32, 'triangle', .18)); nota(880, .55, .6, 'triangle', .14); nota(55, .5, .7, 'sine', .3, 40); };
 export const pasa = () => deslizar(0.16);
 
 // --- El lugar: viento, lava, motor, gotas. Muy bajo, por debajo de la música. Se arma con ruido, sin archivos. ---

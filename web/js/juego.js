@@ -5,7 +5,7 @@ import * as son from './base/sonido.js';
 import * as pro from './base/progreso.js';
 import * as mus from './base/musica.js';
 import { medir, comparar } from './base/medir.js';
-import { JUEGOS, retoDe, imagen, tipoDe } from './juegos/lista.js';
+import { JUEGOS, PERSONAJES, esEspecial, retoDe, imagen, tipoDe } from './juegos/lista.js';
 import { quieto, confeti, chispas, volar, limpiar, contar } from './efectos.js';
 
 const $ = id => document.getElementById(id);
@@ -36,8 +36,11 @@ const nombreNivel = n => (n < 4 ? ['Normal', 0] : n < 8 ? ['Difícil', 1] : ['Ex
 const conClaves = (e, t) => e.replaceChildren(...String(t).split('*').map((x, i) => { if (!(i % 2)) return x; const m = document.createElement('mark'); m.textContent = x; return m; }));
 const OJO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-5 6.500-7 10-7s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg>', MANO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12V4.500a1.700 1.700 0 0 1 3.400 0V10l5.200 1.200a2.500 2.500 0 0 1 1.900 2.900l-.8 4A3.500 3.500 0 0 1 15.300 21h-3.200a4 4 0 0 1-3.200-1.600L5 14.500a1.600 1.600 0 0 1 2.400-2.100z"/></svg>';
 function kitDe(reloj) {
-  let ayuda = 0, vuelta = 0;
+  let ayuda = 0, vuelta = 0, hora = 0, desde = 0, lapsos = [];
+  reloj.cadaCuadro(dt => { hora += dt; });
   return {
+    // Cuánto se demora en responder: decide las estrellas en los juegos de pensar.
+    pensar() { desde = hora; }, penso() { lapsos.push((hora - desde) / 1000); desde = hora; }, ritmo: () => lapsos.reduce((a, b) => a + b, 0) / (lapsos.length || 1), denuevo() { lapsos = []; },
     // --- Guía: cuándo mirar, cuándo actuar, cuánto falta y dónde ---
     get aprende() { return act?.n <= 2; }, // en los primeros niveles el juego enseña
     turno(t, texto = '') { // 'mira' o 'tuya'
@@ -58,7 +61,7 @@ function kitDe(reloj) {
     paso(i) { const l = [...$('como').children]; $('como').classList.toggle('guia', i >= 0); l.forEach((x, k) => x.classList.toggle('va', k === i)); },
     async demo(fn) { const yo = ++vuelta; if (!fn || quieto()) return; await reloj.espera(700); while (yo === vuelta && document.body.dataset.fase === 'inicio') { await fn(); this.mano(null); this.senal(null); await reloj.espera(500); } },
     pista(ms, fn) { const yo = ++ayuda; if (fn && this.aprende) reloj.espera(ms).then(() => { if (yo === ayuda && document.body.dataset.fase === 'juega') fn(); }); },
-    palabra(t, x = dedo[0], y = dedo[1]) { const e = $('combo'); e.textContent = t; e.className = 'mal'; e.style.left = `${Math.max(92, Math.min(innerWidth - 92, x))}px`; e.style.top = `${Math.max(210, y - 60)}px`; repite(e, 'va'); },
+    palabra(t, clase = 'mal', x = dedo[0], y = dedo[1]) { const e = $('combo'); e.textContent = t; e.className = clase; e.style.left = `${Math.max(92, Math.min(innerWidth - 92, x))}px`; e.style.top = `${Math.max(210, y - 60)}px`; repite(e, 'va'); },
     quieta() { ayuda++; vuelta++; this.paso(-1); this.turno(''); this.senal(null); this.pasos(0); $('avance').classList.remove('con'); $('avance').querySelector('b').textContent = ''; },
 
     son: sonTactil,
@@ -78,7 +81,7 @@ function kitDe(reloj) {
 const medirPie = new ResizeObserver(() => { for (const [id, v] of [['p-inicio', '--pie'], ['p-final', '--pie-f']]) { const h = $(id).offsetHeight; if (h) $('juego').style.setProperty(v, `${h}px`); } }); medirPie.observe($('p-inicio')); medirPie.observe($('p-final'));
 function marcador() {
   const { n, dia, paso, semana } = act, [nombre, tramo] = nombreNivel(n);
-  $('nivel').textContent = dia ? `Juego ${paso + 1} de 3` : semana ? 'Reto de la semana' : `Nivel ${n} · ${nombre}`;
+  $('nivel').textContent = dia ? `Juego ${paso + 1} de 3` : semana ? 'Reto de la semana' : `Nivel ${n} · ${esEspecial(n) ? 'Especial' : nombre}`;
   $('placa').dataset.tramo = tramo;
   [...$('barras').children].forEach((b, i) => b.classList.toggle('si', i <= tramo));
   $('vidas').hidden = true;
@@ -87,7 +90,9 @@ function marcador() {
 function preparar() {
   const { juego, n, dia, def, semana } = act;
   act.reloj.cancelar(); seguidos = 0; $('juego').classList.remove('perdio', 'dano'); $('combo').classList.remove('va');
-  juego.preparar(n, dia || semana ? azarDe(`${dia || semana}/${def.id}`) : Math.random);
+  const especial = !dia && !semana && esEspecial(n); act.kit.denuevo();
+  $('juego').classList.toggle('especial', especial);
+  juego.preparar(n, dia || semana ? azarDe(`${dia || semana}/${def.id}`) : Math.random, especial);
   marcador();
 }
 
@@ -104,6 +109,8 @@ export function cerrar() {
 // En la portada se elige el nivel: los superados se repiten y los que faltan tienen candado.
 const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
 function pintarNiveles(yo, tope) {
+  const esp = !yo.dia && !yo.semana && esEspecial(yo.n); $('meta').hidden = !!(yo.dia || yo.semana);
+  conClaves($('meta'), esp ? `*${yo.def.especial[0]}:* ${yo.def.especial[1]}` : `*3 estrellas:* ${yo.def.ritmo ? 'responde rápido' : 'no pierdas vidas'}`); $('meta').classList.toggle('especial', esp);
   const libre = !yo.dia && !yo.semana, desde = Math.max(1, tope - 3);
   $('jugar').textContent = libre ? `Jugar nivel ${yo.n}` : 'Empezar';
   $('niveles').hidden = !libre;
@@ -111,7 +118,8 @@ function pintarNiveles(yo, tope) {
     const x = desde + k, b = document.createElement('button'); b.type = 'button';
     b.className = x < tope ? 'pasado' : x === tope ? 'actual' : 'cerrado';
     b.setAttribute('aria-pressed', x === yo.n);
-    b.setAttribute('aria-label', x > tope ? `Nivel ${x}, bloqueado` : `Nivel ${x}`);
+    b.setAttribute('aria-label', x > tope ? `Nivel ${x}, bloqueado` : `Nivel ${x}${x < tope ? `, ${pro.estrellasDe(yo.def.id, x)} de 3 estrellas` : ''}`);
+    b.classList.toggle('especial', esEspecial(x)); if (x < tope) b.style.setProperty('--e', pro.estrellasDe(yo.def.id, x));
     if (x > tope) { b.innerHTML = candado; b.disabled = true; } else b.textContent = x;
     b.onclick = () => { son.despertar(); son.toque(); yo.n = x; preparar(); yo.juego?.muestra?.(); ensenar(yo); pintarNiveles(yo, tope); };
     return b;
@@ -155,12 +163,20 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
 const ensenar = yo => yo.kit.demo(yo.juego?.demo && (() => yo.juego.demo()));
 const cerrarParcial = () => { act.reloj.destruir(); $('caja').replaceChildren(); };
 
-const ganadas = () => pro.medallas(JUEGOS.map(j => j.id)).filter(m => m.si).map(m => m.nombre);
+const ganadas = () => [...PERSONAJES.filter(p => p.cuesta <= pro.puntos()).map(p => p.id), ...pro.medallas(JUEGOS.map(j => j.id)).filter(m => m.si).map(m => m.nombre)];
+const brillo = (r, def, kit) => { if (!r.bien) return 0; if (!def.ritmo) return 3 - Math.min(2, r.fallos || 0); const s = kit.ritmo(); return s <= def.ritmo[0] ? 3 : s <= def.ritmo[1] ? 2 : 1; };
+// Las estrellas caen una por una; la que falta queda en sombra y se dice cómo ganarla.
+function mostrarEstrellas(yo, n) {
+  const e = $('estrellas'); e.hidden = !n; $('falta').hidden = !n || n === 3; if (!n) return;
+  e.setAttribute('aria-label', `${n} de 3 estrellas`); [...e.children].forEach((x, i) => { x.className = ''; void x.offsetWidth; x.className = i < n ? 'si' : ''; if (i < n) setTimeout(() => { if (act === yo) son.estrella(i); }, 380 + i * 300); });
+  $('falta').textContent = yo.def.ritmo ? 'Responde más rápido y ganas las 3' : 'Sin perder vidas ganas las 3';
+}
 // Lo que se ganó: puntos que suben, medalla nueva y fiesta.
 function premiar(yo, r, antes, tenia, record) {
   const mas = pro.puntos() - antes, nuevas = ganadas().filter(m => !tenia.has(m));
   $('ganados').hidden = !mas; if (mas) contar($('ganados'), mas, 0, x => `+${x} puntos`);
-  $('premio').hidden = !nuevas.length; if (nuevas.length) $('premio-n').textContent = nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`;
+  const per = PERSONAJES.find(p => p.id === nuevas[0]); $('premio').hidden = !nuevas.length; $('premio').classList.toggle('persona', !!per);
+  if (nuevas.length) { $('premio').firstElementChild.src = per ? `img/3d/${per.id === 'mapache' ? 'mapache-m' : per.id}.webp` : 'img/3d/medalla.webp'; $('premio-n').textContent = per ? `Nuevo personaje: ${per.nombre}` : nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`; }
   $('juego').classList.toggle('perdio', !r.bien); if (r.bien) confeti(record || nuevas.length > 0);
   const otros = JUEGOS.filter(j => j !== yo.def).sort((a, b) => pro.delJuego(a.id).jugadas - pro.delJuego(b.id).jugadas); $('otro').hidden = !!(yo.dia || yo.semana); $('otro').href = `#${otros[0].id}`; $('otro').textContent = `Otro juego: ${otros[0].nombre}`;
 }
@@ -171,13 +187,15 @@ async function jugar() {
   fase('juega'); preparar(); limpiar();
   const antes = pro.puntos(), tenia = new Set(ganadas());
   medir(yo.def.id, 'partida', { nivel: yo.n });
+  if ($('juego').classList.contains('especial')) { $('juego').dataset.turno = ''; const c = $('presenta'); c.replaceChildren(); const a = document.createElement('small'), b = document.createElement('b'), t = document.createElement('span'); a.textContent = 'Nivel especial'; b.textContent = yo.def.especial[0]; t.textContent = yo.def.especial[1][0].toUpperCase() + yo.def.especial[1].slice(1) + '.'; c.append(a, b, t); repite(c, 'va'); son.especial(); await yo.reloj.espera(2100); c.classList.remove('va'); if (act !== yo) return; }
   const r = await yo.juego.jugar(yo.n);
   if (act !== yo) return;
   yo.kit.quieta(); son.ambiente(yo.def.id, .4);
   $('truco').hidden = r.bien; conClaves($('truco'), `*Truco:* ${yo.def.truco}`);
   mus.bajar(.45); setTimeout(() => mus.bajar(1), 1600);
   medir(yo.def.id, 'respuesta', { nivel: yo.n, bien: r.bien });
-  const record = pro.anotar(yo.def.id, yo.dia || yo.semana ? Math.min(yo.n, pro.delJuego(yo.def.id).nivel) : yo.n, r.bien);
+  const libre = !yo.dia && !yo.semana, luces = libre ? brillo(r, yo.def, yo.kit) : 0;
+  const record = pro.anotar(yo.def.id, libre ? yo.n : Math.min(yo.n, pro.delJuego(yo.def.id).nivel), r.bien, luces); mostrarEstrellas(yo, luces);
   yo.seguidos = r.bien ? yo.seguidos + 1 : 0;
   yo.ultimo = r;
   if (yo.dia) return finDelReto(yo, r, antes, tenia);

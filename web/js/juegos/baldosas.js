@@ -10,8 +10,8 @@ export default async function crear({ caja, reloj, kit }) {
   const templo = caja.firstChild, mira = v => { templo.dataset.ojos = v; };
   const prende = async (b, ms, clase = 'luz') => { b.classList.add(clase); await reloj.espera(ms); b.classList.remove(clase); };
   return {
-    preparar(n, a) {
-      cfg = nivelBaldosas(n); azar = a; mira(''); losas.style.setProperty('--c', cfg.lado);
+    preparar(n, a, esp) {
+      cfg = nivelBaldosas(n); if (esp) { cfg.rondas = 3; cfg.reves = false; } azar = a; mira(''); losas.style.setProperty('--c', cfg.lado);
       losas.replaceChildren(...Array.from({ length: cfg.lado ** 2 }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.disabled = true; b.setAttribute('aria-label', `Baldosa ${i + 1}`); b.style.setProperty('--n', i); return b; }));
     },
     muestra() { [1, 3, 5].forEach(i => losas.children[i]?.classList.add('luz')); },
@@ -23,7 +23,7 @@ export default async function crear({ caja, reloj, kit }) {
     },
     async jugar() {
       [...losas.children].forEach(b => { b.className = ''; });
-      let bien = true, hechos = 0; const total = cfg.rondas * cfg.largo + cfg.rondas - 1;
+      let bien = true, hechos = 0; const total = cfg.rondas * cfg.largo + cfg.rondas * (cfg.rondas - 1) / 2;
       mira('ve'); const pide = cfg.reves ? 'Memoriza, irá *al revés*' : 'Memoriza el *orden*', toca = cfg.reves ? 'Repítelo *al revés*' : 'Repite el *orden*';
       kit.turno('mira'); kit.decir(pide); await reloj.espera(1100);
       for (let r = 0; r < cfg.rondas && bien; r++) {
@@ -35,10 +35,10 @@ export default async function crear({ caja, reloj, kit }) {
         if (cfg.reves) camino.reverse();
         kit.turno('tuya'); kit.decir(toca); kit.pasos(camino.length, 0); mira('tuya');
         let cerrar, k = 0; const listo = new Promise(ok => { cerrar = ok; });
-        const ayuda = () => kit.pista(k ? 3500 : 2600, () => kit.apunta(losas.children[camino[k]], k ? 'Sigue aquí' : 'Empieza aquí')); ayuda();
+        const ayuda = () => kit.pista(k ? 3500 : 2600, () => kit.apunta(losas.children[camino[k]], k ? 'Sigue aquí' : 'Empieza aquí')); ayuda(); kit.pensar();
         [...losas.children].forEach((b, i) => { b.disabled = false; b.onclick = () => {
           if (reloj.pausado || k >= camino.length) return;
-          kit.senal(null); kit.pista(0);
+          kit.senal(null); kit.pista(0); kit.penso();
           if (i !== camino[k]) { kit.decir('Era *esta*'); bien = false; mira('mal'); b.classList.add('mal'); losas.children[camino[k]].classList.add('bien'); k = 99; return cerrar(); }
           k++; hechos++; kit.avance(hechos / total); kit.pasos(camino.length, k); son.tono(i); son.piedra(); kit.vibrar(15); b.classList.remove('toca'); void b.offsetWidth; b.classList.add('toca'); if (k === camino.length) cerrar(); else ayuda();
         }; });

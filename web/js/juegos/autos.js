@@ -11,7 +11,7 @@ export function camino(cfg, azar) {
   for (const lado of [0, 1]) {
     let t = cfg.tarda + 300 + lado * cfg.cada * 0.5;
     while (t < cfg.dura * 1000) {
-      lista.push({ lado, carril: entero(azar, 0, 1), t, estrella: cfg.estrellas && azar() < 0.35 });
+      lista.push({ lado, carril: entero(azar, 0, 1), t, estrella: cfg.estrellas && azar() < (cfg.lluvia ? 0.75 : 0.35) });
       t += cfg.cada * (0.85 + azar() * 0.6);
     }
   }
@@ -101,7 +101,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     if (destello && !quieto) { g.fillStyle = `rgba(255,60,80,${destello * 0.3})`; g.fillRect(0, 0, W, H); }
   }
   function choque(l) { fallos++; kit.vidas(3 - fallos); if (l !== null) autos[l].golpe = 700; destello = 1; son.golpe(); kit.vibrar(130); if (fallos >= 3) acabar(); }
-  let solo = false, esquivadas = 0, cron = null;
+  let solo = false, esquivadas = 0, luces = 0, cron = null;
   let nota = 0; const avisa = t => { const yo = ++nota; kit.decir('', t); reloj.espera(1000).then(() => { if (yo === nota && corre) kit.decir(''); }); };
   function acabar() { corre = false; avisar?.(); }
   reloj.cadaCuadro(dt => {
@@ -111,7 +111,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
         if (o.hecho || o.t > hora) continue;
         // Se decide al llegar, según dónde se ve el auto y no solo el toque.
         const mismo = Math.abs(autos[o.lado].x - xDe(o.lado, o.carril)) < 0.25;
-        if (o.estrella) { o.hecho = mismo ? 'tomada' : 'pasó'; if (mismo) { const [x, y] = punto(autos[o.lado].x, 1); kit.donde(x, y - 40); son.acierto(); } else { choque(null); if (fallos < 3) avisa('Se te fue una *estrella*'); } }
+        if (o.estrella) { o.hecho = mismo ? 'tomada' : 'pasó'; if (mismo) { const [x, y] = punto(autos[o.lado].x, 1); kit.donde(x, y - 40); luces++; son.acierto(); } else { choque(null); if (fallos < 3) avisa('Se te fue una *estrella*'); } }
         else { o.hecho = mismo ? 'rota' : 'pasó'; if (!mismo) { esquivadas++; son.pasa(); } if (mismo) { const [x, y] = punto(autos[o.lado].x, 1), q = lienzo.getBoundingClientRect(); pedazos(q.left + x, q.top + y - 20); choque(o.lado); } }
         if (!corre) break;
       }
@@ -131,8 +131,8 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   addEventListener('keydown', tecla);
 
   return {
-    preparar(n, azar) {
-      solo = false; cfg = nivelAutos(n); obs = camino(cfg, azar); hora = 0; fallos = 0; corre = false; fin = cfg.dura * 1000 + 500;
+    preparar(n, azar, esp) {
+      solo = false; cfg = nivelAutos(n); cfg.lluvia = esp; obs = camino(cfg, azar); hora = 0; fallos = 0; corre = false; fin = cfg.dura * 1000 + 500;
       autos = [0, 1].map(l => ({ carril: l, x: xDe(l, l), golpe: 0 }));
     },
     muestra() { hora = 2100; },
@@ -140,7 +140,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     async demo() { hora = 0; fallos = 0; obs.forEach(o => { o.hecho = null; }); solo = true; for (const i of [0, 1, 2]) { kit.paso(i); await reloj.espera(2600); } solo = false; },
     async jugar(n) {
       hora = 0; kit.vidas(3); mandos.classList.add('ver');
-      kit.turno('mira', 'Prepárate'); kit.decir('Un *pulgar* por auto', cfg.estrellas ? '*Esquiva* las vallas y *atrapa* las estrellas' : '*Toca* cada lado para cambiar de carril'); esquivadas = 0; cron = kit.tiempo(fin);
+      kit.turno('mira', 'Prepárate'); kit.decir('Un *pulgar* por auto', cfg.estrellas ? '*Esquiva* las vallas y *atrapa* las estrellas' : '*Toca* cada lado para cambiar de carril'); esquivadas = luces = 0; cron = kit.tiempo(fin);
       await reloj.espera(2300);
       kit.turno('tuya', 'Maneja'); kit.decir(''); mandos.classList.remove('ver');
       await new Promise(ok => { avisar = ok; corre = true; });
@@ -148,7 +148,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       const bien = fallos < 3;
       if (bien) son.gana();
       await reloj.espera(600);
-      return { bien, puntos: bien ? 100 - fallos * 20 : Math.round(50 * hora / fin), titulo: bien ? (fallos ? '¡Llegaste!' : '¡Sin errores!') : 'Sin vidas', nota: bien ? `Esquivaste ${esquivadas} vallas` : `Aguantaste ${Math.round(hora / 1000)} de ${Math.round(fin / 1000)} segundos` };
+      return { bien, puntos: bien ? 100 - fallos * 20 : Math.round(50 * hora / fin), titulo: bien ? (fallos ? '¡Llegaste!' : '¡Sin errores!') : 'Sin vidas', fallos, nota: bien ? (cfg.lluvia ? `Atrapaste ${luces} estrellas` : `Esquivaste ${esquivadas} vallas`) : `Aguantaste ${Math.round(hora / 1000)} de ${Math.round(fin / 1000)} segundos` };
     },
     destruir() { ojo.disconnect(); removeEventListener('keydown', tecla); corre = false; },
     prueba: () => { const sig = [0, 1].map(l => obs.find(o => !o.hecho && o.lado === l && o.t - hora < cfg.cada * 0.7)); return { mover: sig.map((o, l) => corre && !!o && (o.estrella ? o.carril !== autos[l].carril : o.carril === autos[l].carril)) }; },

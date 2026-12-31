@@ -36,8 +36,8 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   const voltear = (c, arriba) => c.el.classList.toggle('arriba', arriba);
 
   return {
-    preparar(n, a) {
-      cfg = nivelCartas(n); azar = a;
+    preparar(n, a, esp) {
+      cfg = nivelCartas(n); if (esp) { cfg.cambios += 3; cfg.loca = true; } azar = a;
       const todas = VALORES.flatMap(v => [0, 1, 2, 3].map(p => ({ v, p })));
       cartas = barajar(azar, todas).slice(0, cfg.cartas);
       if (n === 1 && !cartas.some(c => c.v === 'A' && c.p === 0)) cartas[0] = { v: 'A', p: 0 };
@@ -77,7 +77,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
           [orden[a], orden[b]] = [orden[b], orden[a]];
           for (const x of [a, b]) cartas[orden[x]].el.classList.add('viaja');
           colocar(a); colocar(b); son.deslizar(0.6);
-          await reloj.espera(820);
+          await reloj.espera(cfg.loca ? 640 : 820);
           cartas.forEach(c => c.el.classList.remove('viaja'));
         }
       }
@@ -89,8 +89,9 @@ export default async function crear({ caja, reloj, kit, quieto }) {
         const pinta = document.createElement('i'); pinta.className = `pinta${PALOS[c.p][2] ? ' roja' : ''}`; pinta.innerHTML = `${c.v}${palo(c.p)}`;
         kit.turno('tuya'); kit.decir(`¿Dónde está ${articulo(c)} *${nombre(c)}*?`, '', pinta); kit.pasos(pedidas.length, i);
         kit.pista(4500, () => kit.apunta(c.el, 'Prueba por aquí'));
+        kit.pensar();
         const tocada = await new Promise(ok => cartas.forEach(x => { x.el.disabled = x.el.classList.contains('arriba'); x.el.onclick = () => { if (!reloj.pausado) ok(x); }; }));
-        kit.senal(null); kit.pista(0);
+        kit.senal(null); kit.pista(0); kit.penso();
         cartas.forEach(x => { x.el.disabled = true; });
         voltear(tocada, true); son.naipe();
         const bien = tocada === c;

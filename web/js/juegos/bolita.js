@@ -22,8 +22,8 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   }
 
   return {
-    preparar(n, azar) {
-      cfg = nivel(n);
+    preparar(n, azar, esp) {
+      cfg = nivel(n); if (esp) Object.assign(cfg, { apagon: true, giros: Math.max(1, cfg.giros), juntos: 1, aviso: '' });
       partida = generar(cfg, azar);
       numeros.replaceChildren();
       escena.armar(cfg, partida);
@@ -64,7 +64,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       await reloj.espera(1050);
 
       kit.turno('tuya'); kit.decir('¿Dónde está la *bolita*?', 'Toca su vaso');
-      const lista = escena.enPantalla();
+      const lista = escena.enPantalla(); kit.pensar();
       const [vaso, elegido] = await new Promise(ok => {
         numeros.replaceChildren(...lista.map((v, i) => {
           const b = document.createElement('button');
@@ -75,6 +75,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
         }));
         colocar();
       });
+      kit.penso();
       const bien = vaso === partida.bola, botones = [...numeros.children];
       const correcto = lista.findIndex(v => v.vaso === partida.bola) + 1;
       botones.forEach((b, i) => { b.disabled = true; if (i + 1 !== elegido) b.classList.add('fuera'); });

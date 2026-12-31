@@ -18,7 +18,7 @@ export default async function crear({ caja, reloj, kit }) {
   const { son } = kit;
   let cfg, azar, hoyos = [], anotado = null;
   caja.innerHTML = `<div class="nieve">${Array.from({ length: 12 }, (_, i) => `<i class="copo" style="--k:${i}"></i>`).join('')}<div class="hielo"></div></div>`;
-  await Promise.all(['p-roja', 'p-azul', 'p-amarilla', 'p-nada', 'hoyo', 'hoyo-frente'].map(n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = `img/3d/${n}.webp`; })));
+  await Promise.all(['p-roja', 'p-azul', 'p-amarilla', 'p-nada', 'p-dorada', 'hoyo', 'hoyo-frente'].map(n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = `img/3d/${n}.webp`; })));
   const hielo = caja.querySelector('.hielo');
   const muestra = c => { const i = new Image(); i.src = `img/3d/p-${c}.webp`; i.alt = ''; i.className = 'muestra'; return i; };
 
@@ -30,8 +30,8 @@ export default async function crear({ caja, reloj, kit }) {
     h.b.dataset.color = color || 'nada';
   }
   return {
-    preparar(n, a) {
-      cfg = nivelPinguinos(n); azar = a;
+    preparar(n, a, esp) {
+      cfg = nivelPinguinos(n); cfg.oro = esp; azar = a;
       hielo.style.setProperty('--f', cfg.hoyos / 3);
       hoyos = Array.from({ length: cfg.hoyos }, (_, i) => {
         const b = document.createElement('button');
@@ -53,7 +53,7 @@ export default async function crear({ caja, reloj, kit }) {
     },
     async jugar() {
       hoyos.forEach(bajar);
-      let regla = 'roja', fallos = 0, aciertos = 0, metas = 0, hecho = 0;
+      let regla = 'roja', fallos = 0, aciertos = 0, metas = 0, hecho = 0, oros = 0;
       let aviso = 0; const pedir = (nota = aciertos ? `Llevas *${aciertos}*` : 'Toca *solo* esos') => { const fijo = nota.startsWith('Toca') || nota.startsWith('Llevas'); kit.decir(`Bufanda *${regla}*`, nota, muestra(regla)); const yo = ++aviso; if (!fijo) reloj.espera(1100).then(() => { if (yo === aviso && anotado) pedir(); }); kit.tinte({ roja: '#ff6a5e', azul: '#7fb2ff', amarilla: '#ffd45c' }[regla]); };
       kit.turno('mira', 'Prepárate'); pedir(); kit.vidas(3);
       await reloj.espera(1500);
@@ -69,7 +69,8 @@ export default async function crear({ caja, reloj, kit }) {
         const v = h.vivo;
         if (reloj.pausado || !v || v.tocado) return;
         v.tocado = true; if (senalado === h) { kit.senal(null); senalado = null; }
-        if (v.color === v.regla) { aciertos++; h.b.classList.add('bien'); son.acierto(); kit.vibrar(20); pedir(); }
+        if (v.color === 'dorada') { oros++; aciertos++; h.b.classList.add('bien'); son.acierto(); son.estrella(2); kit.vibrar([20, 30, 40]); kit.palabra('¡DORADO!', 'alto'); pedir(); }
+        else if (v.color === v.regla) { aciertos++; h.b.classList.add('bien'); son.acierto(); kit.vibrar(20); pedir(); }
         else { h.b.classList.add('mal'); fallo(); kit.palabra('Ese no'); if (fallos < 3) pedir(`Ese ${v.color ? `tenía bufanda *${v.color}*` : 'iba *sin bufanda*'}`); }
         reloj.animar(180).then(() => { if (h.vivo === v) bajar(h); });
       };
@@ -83,7 +84,7 @@ export default async function crear({ caja, reloj, kit }) {
           }
           const libres = hoyos.filter(h => !h.vivo && !h.b.classList.contains('sale'));
           if (libres.length) {
-            const h = elegir(azar, libres), color = azar() < 0.52 ? regla : elegir(azar, cfg.colores.filter(c => c !== regla));
+            const h = elegir(azar, libres), color = cfg.oro && k % 4 === 2 ? 'dorada' : azar() < 0.52 ? regla : elegir(azar, cfg.colores.filter(c => c !== regla));
             const v = h.vivo = { color, regla, tocado: false };
             if (color === regla) metas++;
             asomar(h, color); son.asoma();
@@ -109,7 +110,7 @@ export default async function crear({ caja, reloj, kit }) {
       if (!bien) reloj.cancelar();
       hoyos.forEach(bajar);
       await reloj.espera(400);
-      return { bien, puntos: bien ? 100 - fallos * 15 : Math.round(60 * hecho / cfg.salidas), titulo: bien ? (fallos ? '¡Buenos reflejos!' : '¡Sin errores!') : 'Sin vidas', nota: `${aciertos} pingüinos atrapados` };
+      return { bien, puntos: bien ? 100 - fallos * 15 : Math.round(60 * hecho / cfg.salidas), titulo: bien ? (fallos ? '¡Buenos reflejos!' : '¡Sin errores!') : 'Sin vidas', fallos, nota: `${aciertos} pingüinos atrapados${oros ? `, ${oros} dorado${oros > 1 ? 's' : ''}` : ''}` };
     },
     destruir() { anotado = null; },
     prueba: () => ({ hoyos: hoyos.map(h => !!h.vivo && !h.vivo.tocado && h.vivo.color === h.vivo.regla) }),

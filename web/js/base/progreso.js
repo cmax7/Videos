@@ -36,11 +36,16 @@ export function borrar() { const a = datos.ajustes; datos = vacio(); datos.ajust
 
 export const delJuego = id => ({ nivel: 0, jugadas: 0, ...datos.juegos[id] });
 export const delDia = (dia = diaDe()) => ({ n: 0, reto: [], ...datos.dias[dia] });
-export function anotar(id, nivel, bien) {
+// Estrellas: de una a tres por nivel ganado. Un nivel ganado antes de que existieran vale una.
+export const estrellasDe = (id, n) => { const j = delJuego(id); return n > j.nivel ? 0 : j.estrellas?.[n] || 1; };
+export const sumaEstrellas = id => { const j = delJuego(id); return j.nivel + Object.entries(j.estrellas || {}).reduce((a, [n, e]) => a + (n <= j.nivel ? e - 1 : 0), 0); };
+export const estrellas = () => Object.keys(datos.juegos).reduce((a, id) => a + sumaEstrellas(id), 0);
+export function anotar(id, nivel, bien, brillo = 0) {
   const j = delJuego(id);
   j.jugadas++;
   const nuevo = bien && nivel > j.nivel;
   if (nuevo) j.nivel = nivel;
+  if (bien && brillo && nivel <= j.nivel) (j.estrellas ??= {})[nivel] = Math.max(j.estrellas[nivel] || 1, brillo);
   datos.juegos[id] = j;
   const d = delDia(); d.n++; datos.dias[diaDe()] = d;
   guardar();
@@ -49,8 +54,10 @@ export function anotar(id, nivel, bien) {
 export function anotarReto(dia, i, puntos) { const d = delDia(dia); d.reto[i] = puntos; datos.dias[dia] = d; guardar(); }
 export const racha = () => calcularRacha(Object.keys(datos.dias).filter(d => datos.dias[d].n > 0), diaDe());
 
+// Cada estrella extra vale 10 y cada nivel especial (uno de cada cinco) suma 30 más.
+const extras = () => 10 * (estrellas() - Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0)) + 30 * Object.values(datos.juegos).reduce((a, j) => a + Math.floor(j.nivel / 5), 0);
 // 20 puntos por cada nivel superado, más lo ganado en los retos diarios y 100 por cada reto de la semana.
-export const puntos = () => 20 * Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0) + Object.values(datos.dias).reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0) + 100 * Object.values(datos.semanas).filter(s => s.bien).length;
+export const puntos = () => extras() + 20 * Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0) + Object.values(datos.dias).reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0) + 100 * Object.values(datos.semanas).filter(s => s.bien).length;
 export const deSemana = clave => ({ intentos: 0, bien: false, ...datos.semanas[clave] });
 export function anotarSemana(clave, bien) { const s = deSemana(clave); s.intentos++; s.bien ||= bien; datos.semanas[clave] = s; guardar(); }
 
@@ -65,6 +72,9 @@ export function medallas(ids) {
     ['Nivel 5', 'Llega al nivel 5 en un juego', Math.max(...niveles) >= 5],
     ['Nivel 10', 'Llega al nivel 10 en un juego', Math.max(...niveles) >= 10],
     ['Equilibrio', 'Nivel 5 en todos', Math.min(...niveles) >= 5],
+    ['Brillante', 'Gana 3 estrellas en un nivel', ids.some(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
+    ['Ocho dorados', 'Gana 3 estrellas en cada juego', ids.every(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
+    ['Cielo lleno', 'Junta 100 estrellas', estrellas() >= 100],
     ['Reto perfecto', '300 puntos en el reto de hoy', retos.some(d => d.reto.reduce((a, b) => a + b, 0) === 300)],
   ].map(([nombre, como, si]) => ({ nombre, como, si }));
 }

@@ -8,7 +8,7 @@ const foto = c => `<img src="img/3d/j-${c}.webp" alt="${COSAS[c]}" width="320" h
 
 export default async function crear({ caja, reloj, kit, quieto }) {
   const { son } = kit;
-  let cfg, azar, robada = null;
+  let cfg, azar, robada = null, robadas = [];
   caja.innerHTML = '<div class="tienda"><div class="repisa"></div><div class="sospechas"></div><i class="ladron huye"></i><div class="noche"></div><i class="ladron asoma"></i></div>';
   const tienda = caja.firstChild, repisa = caja.querySelector('.repisa'), sospechas = caja.querySelector('.sospechas'), noche = caja.querySelector('.noche'), fugitivo = caja.querySelector('.huye'), cara = caja.querySelector('.asoma');
   const ladron = document.createElement('i'); ladron.className = 'ladron';
@@ -44,7 +44,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   }
   const asoma = col => { cuadro(cara, col, 2); cara.classList.remove('sale'); void cara.offsetWidth; cara.classList.add('sale'); };
   return {
-    preparar(n, a) { cfg = nivelMapache(n); azar = a; repisa.replaceChildren(); sospechas.replaceChildren(); noche.className = 'noche'; fugitivo.classList.remove('ve'); cara.classList.remove('sale'); },
+    preparar(n, a, esp) { cfg = nivelMapache(n); cfg.roba = esp ? 2 : 1; cfg.mezcla ||= esp; azar = a; repisa.replaceChildren(); sospechas.replaceChildren(); noche.className = 'noche'; fugitivo.classList.remove('ve'); cara.classList.remove('sale'); },
     muestra() { poner(['robot', 'corona', 'tren', 'oso', 'cohete', 'reloj', 'hongo', 'pato', 'barco', 'cubo', 'aros', 'cactus'].slice(0, cfg.cosas)); },
     async demo() {
       const c = [...repisa.children].filter(d => d.querySelector('img')); c.forEach(d => d.classList.remove('hueco', 'roba'));
@@ -55,23 +55,24 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     async jugar() {
       let aciertos = 0;
       for (let r = 0; r < cfg.rondas; r++) {
-        const todas = barajar(azar, Object.keys(COSAS)), hay = todas.slice(0, cfg.cosas), fuera = todas.slice(cfg.cosas); robada = hay[Math.floor(azar() * hay.length)];
+        const todas = barajar(azar, Object.keys(COSAS)), hay = todas.slice(0, cfg.cosas), fuera = todas.slice(cfg.cosas); robadas = barajar(azar, hay).slice(0, cfg.roba); robada = robadas[0];
         cara.classList.remove('sale'); sospechas.replaceChildren(); poner(hay, true); kit.turno('mira'); kit.decir('Memoriza los *juguetes*'); kit.pasos(cfg.rondas, r);
         // Al comienzo una luz los recorre uno a uno: enseña a mirar en orden.
         const cron = kit.tiempo(cfg.ver); let va = -1; await reloj.animar(cfg.ver, t => { cron(t); if (!kit.aprende) return; const k = Math.floor((t * 1.35 - .12) * hay.length); if (k !== va) { repisa.children[va]?.classList.remove('foco'); va = k; if (k >= 0 && k < hay.length) { repisa.children[k].classList.add('foco'); son.madera(); } } });
         kit.decir('¿Quién anda *ahí*?'); luz(-300, 0, 10); noche.classList.add('cae'); son.apagon(); await reloj.espera(520);
         if (!quieto) await escurrirse();
         kit.decir(''); noche.classList.add('negra'); await reloj.espera(260); son.tapa(); await reloj.espera(420);
-        const quedan = hay.map(c => (c === robada ? null : c)); poner(cfg.mezcla ? [...barajar(azar, quedan.filter(Boolean)), null] : quedan);
-        noche.className = 'noche'; son.ya(); kit.turno('tuya'); kit.decir('¿Qué se *robó*?', cfg.mezcla ? 'Los juguetes cambiaron de lugar' : 'Mira el hueco'); if (!cfg.mezcla) repisa.children[hay.indexOf(robada)]?.classList.add('hueco'); if (!quieto) fuga();
-        const lista = barajar(azar, [robada, ...fuera.slice(0, cfg.opciones - 1)]);
+        const quedan = hay.map(c => (robadas.includes(c) ? null : c)); poner(cfg.mezcla ? [...barajar(azar, quedan.filter(Boolean)), ...robadas.map(() => null)] : quedan);
+        noche.className = 'noche'; son.ya(); kit.turno('tuya'); kit.decir(cfg.roba > 1 ? '¿Qué *dos* se robó?' : '¿Qué se *robó*?', cfg.mezcla ? 'Los juguetes cambiaron de lugar' : 'Mira el hueco'); if (!cfg.mezcla) repisa.children[hay.indexOf(robada)]?.classList.add('hueco'); if (!quieto) fuga();
+        const lista = barajar(azar, [...robadas, ...fuera.slice(0, cfg.opciones - robadas.length)]);
         sospechas.style.setProperty('--c', lista.length);
         kit.pista(1600, () => kit.apunta(sospechas, '¿Cuál falta arriba?', '', 0));
-        const elegida = await new Promise(ok => sospechas.replaceChildren(...lista.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--n', i); b.innerHTML = foto(c); b.onclick = () => { if (!reloj.pausado) ok(c); }; return b; })));
-        kit.senal(null); kit.pista(0);
-        [...sospechas.children].forEach((b, i) => { b.disabled = true; if (lista[i] === robada) b.classList.add('bien'); else if (lista[i] === elegida) b.classList.add('mal'); });
-        const bien = elegida === robada; asoma(bien ? 0 : 1);
-        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); kit.decir(`Se llevó *${COSAS[robada]}*`, '¡Lo descubriste!'); } else { son.pierde(); kit.vibrar(150); kit.decir(`Se llevó *${COSAS[robada]}*`); }
+        kit.pensar(); let queda = robadas.length;
+        const elegida = await new Promise(ok => sospechas.replaceChildren(...lista.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--n', i); b.innerHTML = foto(c); b.onclick = () => { if (reloj.pausado || b.disabled) return; if (robadas.includes(c) && --queda) { b.disabled = true; b.classList.add('bien'); robada = robadas.find(x => x !== c); kit.decir('¡Bien! Falta *uno*'); son.acierto(); return; } ok(c); }; return b; })));
+        kit.senal(null); kit.pista(0); kit.penso();
+        [...sospechas.children].forEach((b, i) => { b.disabled = true; if (robadas.includes(lista[i])) b.classList.add('bien'); else if (lista[i] === elegida) b.classList.add('mal'); });
+        const bien = robadas.includes(elegida); asoma(bien ? 0 : 1);
+        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); kit.decir(`Se llevó ${robadas.map(x => `*${COSAS[x]}*`).join(' y ')}`, '¡Lo descubriste!'); } else { son.pierde(); kit.vibrar(150); kit.decir(`Se llevó ${robadas.map(x => `*${COSAS[x]}*`).join(' y ')}`); }
         await reloj.espera(bien ? 1350 : 1900);
         if (!bien) break;
       }

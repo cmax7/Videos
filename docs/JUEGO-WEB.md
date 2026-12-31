@@ -141,6 +141,14 @@ Pidió: "¿Estás segura que solamente son esos o queda más por hacer? Haz una 
 Corregido: mensaje de compartir con doble puntuación, imagen de compartir con el logo antiguo (`compartir.jpg`), botón Jugar del catálogo con poco contraste, avisos que quedaban abiertos al salir, mapache de 175 KB cargado para un círculo de 38 px (ahora `mapache-m.webp`), descripciones que olvidaban rapidez o cálculo.
 Falta y solo se puede ver con personas: fluidez y sonido en un teléfono real, y si la dificultad es justa.
 
+## Etapa 1: estrellas y premios (jueves 31)
+La persona aprobó completar la página en cuatro etapas: (1) estrellas por nivel, personajes que se ganan y nivel especial cada cinco; (2) desafiar a alguien con el mismo nivel; (3) más juegos; (4) bienvenida y pocos anuncios. "Sí, parte con las estrellas y premios".
+Hecho:
+- **Estrellas** (`brillo()` en `juego.js`): en pingüinos, letras, autos y volcán, 3 sin perder vidas y una menos por cada vida; en los de memoria y vasos, según el promedio de respuesta (`ritmo: [para 3, para 2]` en segundos, en `lista.js`; son un cálculo mío, falta probarlos con personas). No se cuentan en el reto de hoy ni en el de la semana. Un nivel ganado antes de existir las estrellas vale una.
+- **Personajes con puntos** (`PERSONAJES` en `lista.js`): 0, 100, 250, 450, 700, 1000, 1500 y 2500. Cada estrella extra vale 10 puntos y cada nivel especial suma 30 más.
+- **Nivel especial cada cinco** (`preparar(n, azar, especial)`): doble robo, pingüino dorado, a oscuras, dos intrusas, tres caminos, lluvia de estrellas, baraja loca y roca gigante.
+- Tres medallas nuevas: Brillante, Ocho dorados y Cielo lleno.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
