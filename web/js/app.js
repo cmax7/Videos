@@ -5,7 +5,7 @@ import { medir } from './base/medir.js';
 import { JUEGOS, esEspecial, RANGOS, rangoDe, PREMIOS, CAPACIDADES, porId, tipoDe, retoDe, semanaDe } from './juegos/lista.js';
 import { leerReta, abrir, cerrar, empezarReto } from './juego.js';
 import { quieto, tablero, contar } from './efectos.js';
-import { figura, mia, pintarArmario, libre, usado, usar, conPremio, probar } from './figura.js';
+import { figura, mia, pintarArmario, libre, usado, usar, conPremio, probar, nombreDe } from './figura.js';
 import { alJugar, pintarTorres, pintarRueda, saludar as saludarYo } from './progreso-vivo.js';
 import { pintarEvolucion } from './evolucion.js';
 import { pintarRanking, salir as salirRanking } from './ranking.js';
@@ -153,7 +153,7 @@ function pintarPuntos() {
   $('rg-escala').replaceChildren(...RANGOS.map((q, k) => { const li = el('li', k === i ? 'va' : k < i ? 'si' : ''), im = el('img'); im.src = `img/3d/r-${q.id}.webp`; im.alt = ''; li.append(im, el('span', '', q.desde)); li.setAttribute('aria-label', `${q.nombre}, desde ${q.desde} puntos`); return li; }));
   const hay = PREMIOS.filter(libre).length, prox = PREMIOS.findIndex(x => !libre(x)); $('l-premios').textContent = `${hay} de ${PREMIOS.length}`;
   tira.replaceChildren(...PREMIOS.map((x, k) => {
-    const si = libre(x), en = si && usado(x), li = el('li', `${si ? 'si' : ''}${en ? ' en' : ''}${k === prox ? ' prox' : ''}`), b = el('button'); b.type = 'button'; const f = figura(conPremio(x)), nombre = x.nombre.replace(/^(el|la) /, ''); b.append(f, el('b', '', nombre[0].toUpperCase() + nombre.slice(1)), el('small', '', en ? 'En uso' : si ? 'Usar' : k === prox ? `Faltan ${x.cuesta - p}` : `${x.cuesta} puntos`)); if (!si) f.insertAdjacentHTML('beforeend', `<span class="cerrojo-p">${candado}</span>`);
+    const si = libre(x), en = si && usado(x), li = el('li', `${si ? 'si' : ''}${en ? ' en' : ''}${k === prox ? ' prox' : ''}`), b = el('button'); b.type = 'button'; const f = figura(conPremio(x)), nombre = nombreDe(x).replace(/^(el|la) /, ''); b.append(f, el('b', '', nombre[0].toUpperCase() + nombre.slice(1)), el('small', '', en ? 'En uso' : si ? 'Usar' : k === prox ? `Faltan ${x.cuesta - p}` : `${x.cuesta} puntos`)); if (!si) f.insertAdjacentHTML('beforeend', `<span class="cerrojo-p">${candado}</span>`);
     b.onclick = () => { son.despertar(); if (!si) { son.toque(); probar(x); location.hash = '#yo'; return; } usar(x); son.acierto(); pintarCara(); pintarPuntos(); $('premios').children[k].firstElementChild.focus({ preventScroll: true }); };
     li.append(b); return li;
   }));

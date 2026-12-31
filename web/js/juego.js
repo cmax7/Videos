@@ -5,8 +5,9 @@ import * as son from './base/sonido.js';
 import * as pro from './base/progreso.js';
 import * as mus from './base/musica.js';
 import { medir, comparar } from './base/medir.js';
+import * as mente from './base/mente.js';
 import { JUEGOS, PERSONAJES, MARCOS, RANGOS, PREMIOS, esEspecial, retoDe, imagen, tipoDe } from './juegos/lista.js';
-import { figura, mia, conPremio } from './figura.js';
+import { figura, mia, conPremio, nombreDe } from './figura.js';
 import { enviar } from './ranking.js';
 import { quieto, confeti, chispas, volar, limpiar, contar } from './efectos.js';
 
@@ -195,10 +196,11 @@ function mostrarEstrellas(yo, n) {
 // Lo que se ganó: puntos que suben, medalla nueva y fiesta.
 function premiar(yo, r, antes, tenia, record) {
   const mas = pro.puntos() - antes, nuevas = ganadas().filter(m => !tenia.has(m));
+  const m1 = mente.anotar(), m0 = yo.mente ?? m1; $('mental').hidden = m1 <= m0; if (m1 > m0) contar($('mental').lastElementChild, m1, m0);
   $('ganados').hidden = !mas; if (mas) contar($('ganados'), mas, 0, x => `+${x} puntos`);
   const deRango = x => MARCOS.includes(x) && RANGOS.some(r => r.id === x.id); nuevas.sort((a, b) => deRango(b) - deRango(a)); const per = PREMIOS.find(p => p === nuevas[0]), sube = MARCOS.includes(per) && RANGOS.find(r => r.id === per.id); $('premio').hidden = !nuevas.length; $('premio').classList.toggle('persona', !!per);
   // Un gorro o un fondo nuevo se muestra puesto en el personaje de la persona.
-  if (nuevas.length) { const v = $('premio').firstElementChild; let n; if (per && !sube) n = figura(conPremio(per)); else { n = document.createElement('img'); n.src = sube ? `img/3d/r-${sube.id}.webp` : 'img/3d/medalla.webp'; n.alt = ''; n.width = n.height = 54; } v.replaceWith(n); $('premio-n').textContent = sube ? `¡Subiste a rango ${sube.nombre}!` : per ? `Ganaste ${per.nombre}` : nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`; }
+  if (nuevas.length) { const v = $('premio').firstElementChild; let n; if (per && !sube) n = figura(conPremio(per)); else { n = document.createElement('img'); n.src = sube ? `img/3d/r-${sube.id}.webp` : 'img/3d/medalla.webp'; n.alt = ''; n.width = n.height = 54; } v.replaceWith(n); $('premio-n').textContent = sube ? `¡Subiste a rango ${sube.nombre}!` : per ? `Ganaste ${nombreDe(per)}` : nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`; }
   $('juego').classList.toggle('perdio', !r.bien); if (r.bien) confeti(record || nuevas.length > 0);
   const otros = JUEGOS.filter(j => j !== yo.def).sort((a, b) => pro.delJuego(a.id).jugadas - pro.delJuego(b.id).jugadas); $('otro').hidden = !!(yo.dia || yo.semana); $('otro').href = `#${otros[0].id}`; $('otro').textContent = `Otro juego: ${otros[0].nombre}`;
 }
@@ -210,7 +212,7 @@ async function jugar() {
   const antes = pro.puntos(), tenia = new Set(ganadas());
   medir(yo.def.id, 'partida', { nivel: yo.n });
   if ($('juego').classList.contains('especial')) { $('juego').dataset.turno = ''; const c = $('presenta'); c.replaceChildren(); const a = document.createElement('small'), b = document.createElement('b'), t = document.createElement('span'); a.textContent = 'Nivel especial'; b.textContent = yo.def.especial[0]; t.textContent = yo.def.especial[1][0].toUpperCase() + yo.def.especial[1].slice(1) + '.'; c.append(a, b, t); repite(c, 'va'); son.especial(); await yo.reloj.espera(2100); c.classList.remove('va'); if (act !== yo) return; }
-  const r = await yo.juego.jugar(yo.n);
+  yo.mente = mente.puntaje(); const r = await yo.juego.jugar(yo.n);
   if (act !== yo) return;
   yo.kit.quieta(); son.ambiente(yo.def.id, .4);
   $('truco').hidden = r.bien; conClaves($('truco'), `*Truco:* ${yo.def.truco}`);

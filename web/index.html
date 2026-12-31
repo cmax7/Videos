@@ -73,7 +73,7 @@
 </section>
 
 <section id="p-yo" class="pag" hidden>
-  <div class="dicho"><h1>Tu progreso</h1><p id="yo-nota"></p></div>
+  <div class="dicho"><h1>Tu progreso</h1><button id="yo-mente" type="button" aria-label="Ver tu puntaje mental"><small>Puntaje mental</small><b></b></button><p id="yo-nota"></p></div>
   <div id="torres" role="group" aria-label="Tus torres, una por juego"></div>
   <div id="t-ficha"></div>
   <h2>Tu nivel en cada habilidad</h2>
@@ -82,6 +82,12 @@
   <div id="r-dice" aria-live="polite"></div>
   <ul id="capacidades"></ul>
   <h2>Tu evolución</h2>
+  <div id="mente" role="img"><svg viewBox="-125 -125 250 210" aria-hidden="true"><defs><linearGradient id="mt-g" gradientUnits="userSpaceOnUse" x1="-100" y1="0" x2="100" y2="0" gradientTransform="rotate(216)"><stop offset="0" stop-color="#f4562a"/><stop offset=".55" stop-color="#ffb52e"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient></defs><circle id="mt-fondo" r="100"/><circle id="mt-arco" r="100"/><g id="mt-marcas"></g><circle id="mt-punta" r="9"/></svg><div><small>Puntaje mental</small><strong id="mt-n">0</strong><span>de 1000</span></div></div>
+  <div id="mt-dice"><b id="mt-etapa"></b><p id="mt-falta"></p><div id="mt-cambio"></div></div>
+  <button id="mt-sube" type="button"></button>
+  <ul id="mt-partes"></ul>
+  <p id="mt-pista">Toca una parte para ver cómo se sube.</p>
+  <p class="bajo">Mide cuánto avanzas en estos juegos, comparado solo contigo. No es un test de inteligencia.</p>
   <p id="ev-nota"></p>
   <ul id="ev-resumen"></ul>
   <div id="ev-graf"><div id="ev-cab"><small id="ev-que"></small><strong id="ev-valor" aria-live="polite"></strong><span id="ev-cuando"></span></div><div id="ev-barras" role="group" aria-label="Tus últimas ocho semanas"></div><div id="ev-pie"><span>Hace 7 semanas</span><b id="ev-pista"></b><span>Ahora</span></div></div>
@@ -182,6 +188,7 @@
     <p id="record"></p>
     <p id="truco" hidden></p>
     <p id="ganados" hidden></p>
+    <p id="mental" hidden>Puntaje mental <b></b></p>
     <p id="premio" hidden><img src="img/3d/medalla.webp" alt="" width="54" height="54"><span id="premio-n"></span></p>
     <button class="boton" id="seguir" type="button"></button>
     <button class="boton claro" id="retar" type="button">Desafiar a alguien</button>

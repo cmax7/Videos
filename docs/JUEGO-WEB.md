@@ -234,6 +234,14 @@ Hecho en `js/progreso-vivo.js` (vista previa, falta publicar), con el mismo dise
 - Lo que se mueve hacia el lado dentro de la página lleva `data-propio`, para que no cambie de pestaña. Los iconos de la rueda no mueven la página (`touch-action:none`); el centro sí.
 - Deslizar: las pestañas vecinas esperan justo al lado y ya dibujadas, no lejos de la pantalla.
 
+## Gorros con pose, diseños y puntaje mental (jueves 31)
+La persona: "me encanta, me sorprendes cada vez más". Lo que falta: (1) más gorros, y que los personajes tengan una pose, no exagerada, al ponérselos ("que no solamente sea un gorro y ya"); (2) los que no pueden usar gorro (corona, diamante, etc.) necesitan otro accesorio o diseño propio; (3) en Tu evolución, un medidor de cuánto hemos mejorado: "ese es mi punto referente para crear esta aplicación: entrenar la mente y darle un puntaje a qué tanto puedes llegar a entrenar tu mente, cómo va aumentando tu nivel".
+Hecho (vista previa, falta publicar):
+- **Gorros con pose** (`herramientas/gorros.js`, retratos `h-<personaje>-<gorro>`): 10 gorros para mapache, pingüino, oso, lobo, pato, hongo, caballo y robot. El gorro está puesto en la escena 3D y cada uno trae una actitud (`POSE`): saluda con la gorra de capitán, guiña con el de vaquero, se inclina con el de copa. Nuevos: detective, vaquero, capitán, birrete y pirata.
+- **Diseños** (`d-<personaje>-<diseño>`): 10 acabados para los que no llevan gorro (cohete, corona, casco de piloto, astronauta, planeta, gladiador, samurái y diamante): cromo, cobre, esmeralda, oro, galaxia, carbono, hielo, rubí, neón y lava. Ocupan el mismo lugar y precio que los gorros (`DISENOS` va en el mismo orden que `GORROS`): un premio sirve para todos, y en el enlace o el ranking sigue viajando un solo número. El servidor acepta hasta el 10.
+- **Puntaje mental** (`js/base/mente.js`), de 0 a 1000: promedio de las seis habilidades. Cada juego vale 100: 60 por nivel, 20 por estrellas, 10 por aciertos y 10 por rapidez frente a la primera semana. Ocho etapas, de Primeros pasos a Leyenda. Muestra cuánto subió desde el primer día medido y en la semana, qué juego conviene ahora, y al terminar una partida cuánto subió. Se guarda uno por semana (`datos.mente`). Dice siempre que mide el avance en estos juegos y que no es un test de inteligencia.
+- Error repetido dos veces: un comentario `//` metido en medio de una línea larga anula el resto. En estos archivos, los comentarios van en su propia línea.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

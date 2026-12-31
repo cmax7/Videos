@@ -8,6 +8,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { serios, azar } from './serios.js';
 import { marcos } from './marcos.js';
+import { gorrosNuevos, conGorro, conDiseno, RI, DISENO } from './gorros.js';
 await document.fonts.load('40px Russo');
 const r = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
 document.body.append(r.domElement);
@@ -140,7 +141,13 @@ function insignia([, c, o, n]) { // escudo con canto doble; con el rango crecen 
   return g;
 }
 function podio() { const g = new T.Group(), P = [[0, 1.5, 0xf2b02c, 0xffd873, '1'], [-1.5, 1.05, 0xaeb8d6, 0xe6ebfa, '2'], [1.5, 0.74, 0xb8703a, 0xe8a672, '3']]; for (const [x, h, c, l, n] of P) { g.add(caja(1.46, h, 1.2, c, x, h / 2, 0, 0.07, { metalness: 0.45, roughness: 0.32 }), caja(1.56, 0.14, 1.32, l, x, h, 0, 0.05, { metalness: 0.4, roughness: 0.26 })); const k = document.createElement('canvas'); k.width = k.height = 256; const q = k.getContext('2d'); q.font = '210px Russo'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = '#ffffff'; q.fillText(n, 128, 140); const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(new T.PlaneGeometry(0.62, 0.62), new T.MeshBasicMaterial({ map: t, transparent: true })); m.position.set(x, h * 0.46, 0.612); g.add(m); } return g; }
+// Esculpir es lo lento: cada pieza se hace una vez y después se copia.
+const UNA = (f, par) => { const ya = {}; return (...a) => { const k = a.join() + '', r = ya[k] ??= f(...a); return par ? [r[0].clone(true), ...r.slice(1)] : r.clone(true); }; }, HECHO = Object.fromEntries(Object.entries(SERIO).map(([k, f]) => [k, UNA(f, true)]));
+const NUEVOS = gorrosNuevos({ mat, malla, G }), gorroHecho = UNA(id => (NUEVOS[id] || G_[id])()), PUESTO = conGorro({ S: HECHO, pinguino, hacer: gorroHecho, esfera, mat, malla, G }), OTRO = conDiseno(HECHO);
 const OBJ = {
+  ...Object.fromEntries(Object.keys(NUEVOS).map(k => ['g-' + k, () => [NUEVOS[k](), [0, .3, 0], 3.2, [0, .35, 3]]])),
+  ...Object.fromEntries(Object.keys(PUESTO).flatMap(p => Object.keys(RI).map(h => [`h-${p}-${h}`, () => PUESTO[p](h)]))),
+  ...Object.fromEntries(['robot', 'cohete', 'corona', 'piloto', 'astronauta', 'planeta', 'espartano', 'samurai', 'diamante'].flatMap(p => Object.keys(DISENO).map(d => [`d-${p}-${d}`, () => OTRO(p, d)]))),
   ...Object.fromEntries(Object.entries(marcos({ mat, malla, G })).map(([k, f]) => ['m-' + k, () => [f(), [0, 0, 0], 2.44, [0, 0, 3]]])),
   ...Object.fromEntries(Object.entries(SERIO).map(([k, f]) => [(/oso|pato|hongo|robot|cohete|corona/.test(k) ? 'a-' : 's-') + k, f])),
   ...Object.fromEntries(INSIG.map(x => ['r-' + x[0], () => [insignia(x), [0, x[3] > 3 ? 0.24 : -0.02, 0], x[3] > 3 ? 3.2 : x[3] ? 2.75 : 2.4, [-0.3, 0.16, 3]]])),
@@ -167,8 +174,9 @@ const OBJ = {
 for (const [k, c] of Object.entries(COL)) OBJ['bloque-' + k] = () => [caja(1, 1, 1, c, 0, 0, 0, 0.09), [0, 0, 0], 1.65, [1, 0.85, 1.35]];
 
 window.retratar = (id, tam) => {
-  const [g, mira, alto, desde] = OBJ[id](), e = new T.Scene(); e.environment = amb; e.environmentIntensity = 0.55; e.add(g);
+  let [g, mira, alto, desde, , pelaje] = OBJ[id](); if (/^h-/.test(id)) alto *= 1.6; const e = new T.Scene(); e.environment = amb; e.environmentIntensity = 0.55; e.add(g);
   const s = new T.DirectionalLight(0xfff2de, 2); s.position.set(-3, 5, 4.5); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.normalBias = 0.02; s.shadow.radius = 5; Object.assign(s.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); e.add(s);
+  r.toneMapping = pelaje ? T.NeutralToneMapping : T.NoToneMapping; if (pelaje) { g.scale.setScalar(.5); mira = mira.map(v => v / 2); alto /= 2; e.environmentIntensity = .38; s.intensity = 1.25; const b = new T.DirectionalLight(0xff6a2e, 2.2); b.position.set(5, 3, -5); e.add(b, new T.HemisphereLight(0xffe9d8, 0x3a2f60, .35)); }
   const c2 = new T.DirectionalLight(0x9db4ff, 1.1); c2.position.set(4, 1, -2); e.add(c2);
   const c = /^(bloque|losa|m-)/.test(id) ? new T.OrthographicCamera(-alto / 2, alto / 2, alto / 2, -alto / 2, 0.1, 50) : new T.PerspectiveCamera(24, 1, 0.1, 50);
   const m = new T.Vector3(...mira), d = new T.Vector3(...desde).normalize().multiplyScalar(alto / 2 / Math.tan(12 * Math.PI / 180)); c.position.copy(m).add(d); c.lookAt(m);

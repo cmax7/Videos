@@ -47,8 +47,13 @@ const lunesDe = dia => { const [a, m, d] = dia.split('-').map(Number), n = Math.
 const diaN = n => new Date(n * 864e5).toISOString().slice(0, 10);
 export function semana(dia) {
   const l = lunesDe(dia), ds = [0, 1, 2, 3, 4, 5, 6].map(i => delDia(diaN(l + i))), puntos = ds.reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0);
-  return { dias: ds.filter(d => d.n > 0).length, partidas: ds.reduce((a, d) => a + d.n, 0), puntos, total: puntos + (deSemana(`s${l}`).bien ? 100 : 0), juegos: datos.semanal?.[l] || {} };
+  return { dias: ds.filter(d => d.n > 0).length, partidas: ds.reduce((a, d) => a + d.n, 0), puntos, total: puntos + (deSemana(`s${l}`).bien ? 100 : 0), juegos: datos.semanal?.[l] || {}, mente: datos.mente?.sem?.[l] ?? null };
 }
+// Todas las semanas guardadas de un juego, de la más vieja a la última.
+export const semanasDe = id => Object.keys(datos.semanal || {}).map(Number).sort((a, b) => a - b).map(k => datos.semanal[k][id]).filter(Boolean);
+// El puntaje mental de cada semana (el último de esa semana) y el del primer día en que se midió.
+export function anotarMente(v) { const m = (datos.mente ??= { ini: { d: diaDe(), v }, sem: {} }), l = lunesDe(diaDe()); if (m.sem[l] === v) return; m.sem[l] = v; Object.keys(m.sem).map(Number).sort((a, b) => b - a).slice(60).forEach(k => delete m.sem[k]); guardar(); }
+export const mente = () => datos.mente || null;
 export const semanaAnterior = (dia, id) => { const l = lunesDe(dia), k = Object.keys(datos.semanal || {}).map(Number).filter(x => x < l && datos.semanal[x][id]).sort((a, b) => b - a)[0]; return k === undefined ? null : datos.semanal[k][id]; };
 function anotarSemanal(id, bien, seg) {
   const l = lunesDe(diaDe()), s = (datos.semanal ??= {}), j = ((s[l] ??= {})[id] ??= { k: 0, g: 0, t: 0, m: 0 }); j.k++; if (bien) j.g++; if (seg > 0) { j.t = +(j.t + seg).toFixed(2); j.m++; }

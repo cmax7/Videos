@@ -3,6 +3,7 @@ import * as pro from './base/progreso.js';
 import * as son from './base/sonido.js';
 import { JUEGOS, CAPACIDADES, esEspecial } from './juegos/lista.js';
 import { quieto } from './efectos.js';
+import * as mente from './base/mente.js';
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const el = (t, c = '', x = '') => { const e = document.createElement(t); if (c) e.className = c; if (x !== '') e.textContent = x; if (t === 'button') e.type = 'button'; return e; };
 const img = (n, c = '') => { const i = el('img', c); i.src = `img/3d/${n === 'mapache' ? 'mapache-m' : n}.webp`; i.alt = ''; i.draggable = false; return i; };
@@ -74,21 +75,39 @@ function armarRueda() {
 }
 
 // --- Evolución: hasta ocho semanas. Se elige qué mirar y se recorre con el dedo ---
-let que = 'puntos', sem = 7; const seg = s => `${s.toFixed(s < 10 ? 1 : 0).replace('.', ',')} s`;
-const MIRA = { dias: ['Días que jugaste', w => w.dias, n => uno(n, 'día', 'días')], partidas: ['Partidas jugadas', w => w.partidas, n => uno(n, 'partida', 'partidas')], puntos: ['Puntos en el reto de cada día', w => w.puntos, n => uno(n, 'punto', 'puntos')] };
+let que = 'mente', sem = 7; const seg = s => `${s.toFixed(s < 10 ? 1 : 0).replace('.', ',')} s`;
+const MIRA = { mente: ['Tu puntaje mental', w => w.mente, n => uno(n, 'punto', 'puntos')], dias: ['Días que jugaste', w => w.dias, n => uno(n, 'día', 'días')], partidas: ['Partidas jugadas', w => w.partidas, n => uno(n, 'partida', 'partidas')], puntos: ['Puntos en el reto de cada día', w => w.puntos, n => uno(n, 'punto', 'puntos')] };
 export function mirar(k) { que = k; sem = 7; grafico(true); }
 export const mirando = () => que;
 export function grafico(entra) {
-  const hoy = pro.diaDe(), ws = Array.from({ length: 8 }, (_, i) => pro.semana(pro.sumarDias(hoy, -7 * (7 - i)))), j = JUEGOS.find(x => x.id === que), conT = j && ws.some(w => w.juegos[que]?.m), [tit, f, di] = j ? [conT ? `${j.nombre}: segundos por respuesta` : `${j.nombre}: partidas ganadas`, w => { const x = w.juegos[que]; return !x ? null : conT ? (x.m ? x.t / x.m : null) : Math.round(100 * x.g / x.k); }, conT ? seg : n => `${n} de cada 100`] : MIRA[que] || MIRA.puntos;
-  $('ev-graf').hidden = !ws.some(w => w.partidas);
+  const hoy = pro.diaDe(), ws = Array.from({ length: 8 }, (_, i) => pro.semana(pro.sumarDias(hoy, -7 * (7 - i)))), j = JUEGOS.find(x => x.id === que), conT = j && ws.some(w => w.juegos[que]?.m), [tit, f, di] = j ? [conT ? `${j.nombre}: segundos por respuesta` : `${j.nombre}: partidas ganadas`, w => { const x = w.juegos[que]; return !x ? null : conT ? (x.m ? x.t / x.m : null) : Math.round(100 * x.g / x.k); }, conT ? seg : n => `${n} de cada 100`] : MIRA[que] || MIRA.mente;
+  $('ev-graf').hidden = !ws.some(w => w.partidas || w.mente);
   const v = ws.map(f), max = Math.max(...v.map(x => x || 0), 1), c = $('ev-barras'); $('ev-que').textContent = tit; $('ev-pista').textContent = conT ? 'Más bajo es más rápido' : '';
   c.replaceChildren(...v.map((x, i) => { const b = el('button'), k = el('i'); k.style.height = `${x ? Math.max(5, 100 * x / max) : 0}%`; b.append(k); b.classList.toggle('nada', !x); b.setAttribute('aria-label', `${cuando(i)}: ${x === null ? 'sin jugar' : di(x)}`); b.onclick = () => { son.despertar(); senala(i, true); }; return b; }));
-  const senala = (i, suena) => { if (suena && i !== sem) son.tono(Math.round(12 * (v[i] || 0) / max)); sem = i; [...c.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('ev-valor').textContent = v[i] === null ? 'Sin jugar' : di(v[i]); $('ev-cuando').textContent = cuando(i); };
-  recorre(c, () => 8, i => { if (i !== sem) senala(i, true); }); senala(sem, false); document.querySelectorAll('#ev-resumen button,#ev-juegos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === que));
+  const senala = (i, suena) => { if (suena && i !== sem) son.tono(Math.round(12 * (v[i] || 0) / max)); sem = i; [...c.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('ev-valor').textContent = v[i] === null ? (que === 'mente' ? 'Sin medir' : 'Sin jugar') : di(v[i]); $('ev-cuando').textContent = cuando(i); };
+  recorre(c, () => 8, i => { if (i !== sem) senala(i, true); }); senala(sem, false); document.querySelectorAll('#ev-resumen button,#ev-juegos button,#mt-ver').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === que));
   if (entra && !quieto()) [...c.querySelectorAll('i')].forEach((k, i) => k.animate([{ transform: 'scaleY(.1)' }, { transform: 'scaleY(1.06)', offset: .7 }, { transform: 'none' }], { duration: 420, delay: i * 28, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }));
 }
 const cuando = i => (i === 7 ? 'Esta semana' : i === 6 ? 'La semana pasada' : `Hace ${7 - i} semanas`);
 
+// --- El medidor: un arco de 0 a 1000 que se llena, la etapa en que va y qué conviene jugar para subir ---
+const LARGO = Math.PI * 100 * 1.4, arco = f => `${(LARGO * f).toFixed(1)} 999`; let visto = 0;
+export function pintarMente() {
+  const v = mente.anotar(), m = pro.mente(), i = mente.etapa(v), sig = mente.ETAPAS[i + 1], semanas = Object.keys(m.sem).map(Number).sort((a, b) => a - b), antes = semanas.length > 1 ? m.sem[semanas.at(-2)] : null, desde = v - m.ini.v, c = $('mente');
+  $('yo-mente').lastElementChild.textContent = v; $('mt-etapa').textContent = mente.ETAPAS[i][1]; $('mt-falta').textContent = sig ? `Te faltan ${sig[0] - v} para ${sig[1]}` : 'Llegaste a la etapa más alta'; c.setAttribute('aria-label', `Puntaje mental: ${v} de 1000. ${mente.ETAPAS[i][1]}`);
+  const fecha = new Date(`${m.ini.d}T12:00`).toLocaleDateString('es', { day: 'numeric', month: 'long' }), hoy = m.ini.d === pro.diaDe(), d = $('mt-cambio'); d.replaceChildren();
+  const chapa = (n, t) => { const e = el('div', n > 0 ? 'mt-mas' : ''); e.append(el('b', '', n > 0 ? `+${n}` : n < 0 ? `${n}` : '0'), el('span', '', t)); return e; }; if (hoy) d.append(el('p', '', v ? 'Hoy se midió por primera vez. Desde ahora verás cuánto subes.' : 'Gana tu primer nivel y empieza a medirse.')); else { d.append(chapa(desde, `desde el ${fecha}`)); if (antes !== null) d.append(chapa(v - antes, 'en esta semana')); }
+  $('mt-marcas').replaceChildren(...mente.ETAPAS.slice(1).map(([p]) => { const a = (-216 + 252 * p / 1000) * Math.PI / 180, e = document.createElementNS(NS, 'line'); for (const [k, r] of [['1', 90], ['2', 110]]) { e.setAttribute(`x${k}`, Math.cos(a) * r); e.setAttribute(`y${k}`, Math.sin(a) * r); } e.classList.toggle('si', v >= p); return e; }));
+  const T = { nivel: ['Niveles', 'Sube ganando niveles nuevos'], estrellas: ['Estrellas', 'Sube repitiendo niveles hasta ganar las 3'], precision: ['Aciertos', 'Sube ganando más partidas de las que pierdes'], rapidez: ['Rapidez', 'Sube al responder más rápido que tu primera semana'] };
+  $('mt-partes').replaceChildren(...mente.partes().map(([k, n, max]) => { const li = el('li'), b = el('button'), r = el('i'), s = el('i'); s.style.width = `${Math.max(n ? 3 : 0, 100 * n / max)}%`; r.append(s); b.append(el('span', '', T[k][0]), r, el('b', '', n)); b.onclick = () => { son.despertar(); son.toque(); $('mt-pista').textContent = T[k][1]; [...$('mt-partes').querySelectorAll('button')].forEach(x => x.setAttribute('aria-pressed', x === b)); }; b.setAttribute('aria-label', `${T[k][0]}: ${n} de ${max}. ${T[k][1]}`); li.append(b); return li; }));
+  const q = mente.conviene(), n = nivel(q.j) + 1, a = $('mt-sube'), t = el('span'); t.append(el('small', '', 'Lo que más te sube ahora'), el('b', '', `${q.j.corto}, nivel ${n}`)); a.replaceChildren(img(q.j.id), t, el('strong', '', `+${Math.max(1, Math.round(q.sube))}`)); a.onclick = () => { son.despertar(); jugar(q.j, n); };
+  if (visto !== v) llena(v, visto === 0 ? 0 : 1); else pon(v);
+}
+const pon = v => { $('mt-arco').style.strokeDasharray = arco(v / 1000); $('mt-n').textContent = Math.round(v); const a = (-216 + 252 * v / 1000) * Math.PI / 180; $('mt-punta').setAttribute('cx', Math.cos(a) * 100); $('mt-punta').setAttribute('cy', Math.sin(a) * 100); };
+function llena(v, anima = 1) { const de = visto; visto = v; if (!anima || quieto()) return pon(v); const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 900); pon(de + (v - de) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+// La primera vez que el medidor aparece en pantalla se llena desde cero.
+new IntersectionObserver((l, o) => { if (l[0].isIntersecting && document.body.dataset.p === 'yo' && !$('p-yo').classList.contains('alista')) { o.disconnect(); const v = visto; visto = 0; llena(v); if (v) for (let i = 0; i < 6; i++) setTimeout(() => son.tono(i), i * 110); } }, { threshold: .6 }).observe($('mente'));
+
 // Al llegar a la pestaña, una ola recorre las torres. No se desarma nada: solo saluda.
 export function saludar() { if (quieto()) return; [...$('torres').children].forEach((t, i) => t.querySelectorAll('.bloque,.cima').forEach((b, k) => salta(b, 5 + k * 1.6, 60 + i * 45 + k * 32))); const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 700); crece = 1 - .28 * (1 - k) ** 2 * Math.cos(k * 7); dibuja(); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
-armarRueda();
+armarRueda(); $('yo-mente').onclick = () => { son.despertar(); son.toque(); scrollTo({ top: $('mente').getBoundingClientRect().top + scrollY - 110, behavior: quieto() ? 'instant' : 'smooth' }); };

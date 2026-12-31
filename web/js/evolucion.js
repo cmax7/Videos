@@ -2,11 +2,12 @@
 import * as pro from './base/progreso.js';
 import { JUEGOS } from './juegos/lista.js';
 import * as son from './base/sonido.js';
-import { grafico, mirar } from './progreso-vivo.js';
+import { grafico, mirar, pintarMente } from './progreso-vivo.js';
 const $ = id => document.getElementById(id);
 const el = (t, c = '', x = '') => { const e = document.createElement(t); if (c) e.className = c; if (x !== '') e.textContent = x; return e; };
 const seg = s => `${s.toFixed(s < 10 ? 1 : 0).replace('.', ',')} s`;
 export function pintarEvolucion() {
+  pintarMente();
   const hoy = pro.diaDe(), a = pro.semana(hoy), b = pro.semana(pro.sumarDias(hoy, -7)), dato = (q, n, t, antes) => { const li = el('li'), d = el('button'), x = el('small', '', t); d.append(el('b', '', n), x); if (antes !== undefined) { const c = n - antes; d.append(el('span', c > 0 ? 'sube' : '', c > 0 ? `+${c}` : c < 0 ? `antes, ${antes}` : 'igual')); } d.type = 'button'; d.dataset.q = q; d.onclick = () => { son.despertar(); son.toque(); mirar(q); }; li.append(d); return li; };
   const hubo = b.dias > 0; $('ev-resumen').replaceChildren(dato('dias', a.dias, a.dias === 1 ? 'día' : 'días', hubo ? b.dias : undefined), dato('partidas', a.partidas, a.partidas === 1 ? 'partida' : 'partidas', hubo ? b.partidas : undefined), dato('puntos', a.puntos, 'puntos del reto', hubo ? b.puntos : undefined));
   $('ev-nota').textContent = hubo ? 'Comparado con la semana pasada. Toca un dato o un juego para ver sus semanas.' : 'Toca un dato o un juego para ver sus semanas.';
