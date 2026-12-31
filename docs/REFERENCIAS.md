@@ -26,6 +26,25 @@ Silueta de una persona hecha con una línea de luz, fondo azul casi vacío, cám
 
 Medido: las pelotas van solo cerca de 45 % más rápido al final que al comienzo (la barra lo hace sentir mayor). Mientras se juega, el sonido queda cerca de 15 dB por debajo de la voz. Siguiendo las pelotas cuadro a cuadro, la respuesta da 3 (con algunos cruces dudosos). Subtítulo palabra por palabra, arriba, con una sola palabra destacada.
 
+## Historia animada: "El hombre más inteligente en el Sahara" (vertical, 90 s, vista el miércoles 30 de diciembre)
+Prueba única pedida por la persona: solo su estilo visual, para un video narrado (no un juego). No copiar sus personajes.
+
+**Estructura:** 54 planos en 90 s; mediana de 1,5 s, el más corto 0,5 y el más largo 3,5. Un plano por idea, y el corte cae al empezar la frase. Gancho (0 a 3,5), problema y plan (a 21), explicación con pista (a 33), noche y tormenta (a 47), todo perdido (a 65), hallazgo y giro final (a 90). Sin pedir seguir ni comentar.
+
+**Imagen:** 3D con aspecto de dibujo: contorno negro de grosor variable, dos o tres tonos por material, degradado pintado suave y viñeta. Fondos pintados y borrosos, casi sin objetos: suelo, horizonte, cielo. Todo lo que está en pantalla importa.
+
+**Personajes:** cabeza cerca de un tercio del cuerpo, ojos enormes, boca de una línea, manos simples. Cada uno es un color plano y una silueta (verde, azul, rojo). El protagonista NUNCA cambia la cara: párpados a media asta; los demás exageran. El humor sale de ese contraste. Parpadean, respiran y se balancean siempre; la boca solo se mueve cuando hablan.
+
+**Personaje y escenario:** pies apoyados con sombra larga; huellas, polvo al frenar o caer, ropa y objetos que se balancean. Toman, dan, muerden y tiran de cosas; el objeto cambia de verdad (el pan se cubre, la cuerda se deshilacha). El escenario actúa: el viento borra huellas y la tormenta tapa al personaje.
+
+**Cámara:** nunca quieta. Cinco gestos: (1) alejamiento gigante sin corte, del ojo al desierto en 3 s; (2) acercamiento lento de 10 a 25 % en cada cara; (3) detalle a objeto; (4) por encima del hombro; (5) general con figuras diminutas para soledad. Cierra alejándose hasta el cielo.
+
+**Luz como capítulo:** día amarillo, noche azul, tormenta naranja, amanecer rosado. El anochecer ocurre en 1 s sin cortar.
+
+**Texto:** 1 a 3 palabras, mayúsculas gruesas blancas con borde oscuro, al 68 % de la altura; amarillas las que importan. Sonidos dibujados con arcos amarillos.
+
+**Sonido (medido):** narrador continuo, -17,1 LUFS y poca diferencia entre fuerte y suave (3,6 LU); música y efectos muy por debajo.
+
 ## Diez canales pequeños con un video disparado (estudio de fines de diciembre de 2026, pedido por la persona)
 Se leyeron los videos cortos de unos 750 canales del tema (datos públicos). Diez, de 24 a 1.830 suscriptores, tienen un video con 10 a 37 veces lo normal de ese canal: Código Animal, Blinkproof, Hidden Ball, Cup QuesT, Focus Test, EntrenoMental, RETOS MENTHALES, Ojo al Reto, Entrena Tu Mente y Hecho y Reto. Son pistas, no causas probadas: muestra chica, elegida a mano y con vistas redondeadas.
 - **Se repite:** una sola tarea que se entiende en un segundo (10 de 10); en 6 de 10 hay que seguir algo con la vista. El objetivo resalta por color entre piezas iguales y se muestra al partir, casi siempre con texto muy corto.
