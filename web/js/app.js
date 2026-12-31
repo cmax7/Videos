@@ -17,10 +17,10 @@ pro.cargar();
 const LUGARES = [[23.1, 83.9], [76.2, 62.1], [23.8, 39.7], [69.2, 17.3]];
 function pintarHoy() {
   const dia = pro.diaDe(), { juegos } = retoDe(dia), hecho = pro.delDia(dia).reto, [A, M, D] = dia.split('-').map(Number), ahora = new Date();
-  const listo = i => Number.isFinite(hecho[i]), sigue = [0, 1, 2].find(i => !listo(i)), total = hecho.reduce((a, b) => a + (b || 0), 0), van = hecho.filter(Number.isFinite).length;
+  const listo = i => Number.isFinite(hecho[i]), sigue = [0, 1, 2].find(i => !listo(i)), total = hecho.reduce((a, b) => a + (b || 0), 0);
   const h = Math.floor((new Date(A, M - 1, D + 1) - ahora) / 36e5), fecha = new Date(A, M - 1, D).toLocaleDateString('es', { weekday: 'long', day: 'numeric' });
-  $('hoy-nota').textContent = `${sigue === undefined ? `Completado. El próximo llega en ${h > 0 ? `${h} h` : 'menos de 1 h'}.` : `${fecha[0].toUpperCase()}${fecha.slice(1).replace(',', '')} · ¿Llegas a 300?`}`;
-  $('h-lleno').style.width = `${total / 3}%`; contar($('h-puntos'), total); $('h-van').textContent = `${van} de 3`;
+  $('hoy-nota').textContent = `${sigue === undefined ? `Completado. El próximo, en ${h > 0 ? `${h} h` : 'menos de 1 h'}.` : `${fecha[0].toUpperCase()}${fecha.slice(1).replace(',', '')} · ¿Llegas a 300?`}`;
+  contar($('h-puntos'), total); [...$('h-tramos').children].forEach((t, i) => { t.className = listo(i) ? 'hecho' : i === sigue ? 'sigue' : ''; t.firstChild.style.width = `${hecho[i] || 0}%`; });
   const paradas = juegos.map((j, i) => {
     const li = el('li', listo(i) ? 'hecha' : i === sigue ? 'toca' : 'luego'), b = el('a'), t = el('span', 'cartel');
     b.href = listo(i) || i === sigue ? '#reto' : '#hoy'; li.style.setProperty('--fondo-j', j.fondo);

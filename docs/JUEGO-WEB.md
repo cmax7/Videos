@@ -95,6 +95,9 @@ La persona: "demasiado y la música" (se entendió: demasiado fuerte) y "es dema
 ## Por qué
 La persona quiere **ganar dinero** con este contenido ("si no, sería tiempo perdido"). Vender videos a marcas quedó **descartado por la persona**: no volver a proponerlo. El foco es que el dinero venga de la gente que juega.
 
+## La copa y la barra de Hoy (miércoles 30)
+La persona: "hay un choque visual entre el trofeo y la barrita de progreso de arriba; debería haber algún tipo de separación o algún tipo de diseño ahí diferente". Causa: la barra era una línea suelta en el cielo, sin cuerpo propio, y la copa y su luz quedaban pegadas o la cruzaban. Ahora es un marcador: placa oscura, puntaje grande y un tramo por prueba, el que toca con borde naranja. La copa queda separada en todos los tamaños y su luz pasa por detrás. El globo del personaje tampoco la pisa en pantallas anchas. Regla: lo informativo va en su placa; los objetos del mundo no la tocan.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
