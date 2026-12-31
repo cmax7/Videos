@@ -73,15 +73,11 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
   }
 
   // --- Cubos ---
-  const cara = document.createElement('canvas');
-  cara.width = cara.height = 128;
-  const c2 = cara.getContext('2d');
-  c2.fillStyle = '#fff'; c2.fillRect(0, 0, 128, 128);
-  { const q = c2.createLinearGradient(0, 0, 0, 128); q.addColorStop(0, '#f2f2f6'); q.addColorStop(1, '#a9a9bd'); c2.fillStyle = q; c2.fillRect(4, 4, 120, 120); c2.fillStyle = 'rgba(255,255,255,.55)'; c2.fillRect(4, 4, 120, 5); c2.fillRect(4, 4, 4, 120); }
-  const texCubo = new T.CanvasTexture(cara);
-  texCubo.colorSpace = T.SRGBColorSpace;
+  const cuadra = new T.Shape(), lc = 0.68, rc = 0.2;
+  cuadra.moveTo(-lc + rc, -lc); cuadra.lineTo(lc - rc, -lc); cuadra.quadraticCurveTo(lc, -lc, lc, -lc + rc); cuadra.lineTo(lc, lc - rc); cuadra.quadraticCurveTo(lc, lc, lc - rc, lc); cuadra.lineTo(-lc + rc, lc); cuadra.quadraticCurveTo(-lc, lc, -lc, lc - rc); cuadra.lineTo(-lc, -lc + rc); cuadra.quadraticCurveTo(-lc, -lc, -lc + rc, -lc);
+  const geoCubo = new T.ExtrudeGeometry(cuadra, { depth: 2.7, bevelSize: 0.13, bevelThickness: 0.13, bevelSegments: 3, curveSegments: 4 }); geoCubo.rotateX(-Math.PI / 2); geoCubo.translate(0, -1.35, 0);
   const FILAS_C = 30, POR_LADO = 4, PASO_C = 1.75, LARGO_C = FILAS_C * PASO_C;
-  const cubos = new T.InstancedMesh(new T.BoxGeometry(1.66, 3, 1.66), new T.MeshLambertMaterial({ map: texCubo }), FILAS_C * POR_LADO * 2);
+  const cubos = new T.InstancedMesh(geoCubo, new T.MeshPhongMaterial({ shininess: 60, specular: 0x555566 }), FILAS_C * POR_LADO * 2);
   cubos.frustumCulled = false;
   esc.add(cubos);
   const datos = [];

@@ -64,11 +64,12 @@ body:not([data-fase=web]) #web{display:none}
 .bien i{box-shadow:0 0 0 5px var(--verde),0 0 26px #3ddc97b0,0 7px 0 5px #0006}.mal i{box-shadow:0 0 0 5px #ff4438,0 7px 0 5px #0006}
 
 /* Dos volantes */
-.mandos{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;touch-action:none}.mandos button{display:grid;align-items:end;justify-items:center;padding-bottom:calc(20px + var(--abajo));touch-action:none;outline-offset:-8px}
+.mandos{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;touch-action:none}.mandos button{display:grid;align-content:end;align-items:end;justify-items:center;padding-bottom:calc(20px + var(--abajo));touch-action:none;outline-offset:-8px}
 .mandos.ver button::after{content:"Toca aquí";padding:12px 18px;border-radius:99px;background:#ff4a5e;color:#16081a;font:400 18px/1 Russo,sans-serif}.mandos.ver button+button::after{background:#2fe0e3}
 [data-fase=inicio] .mandos,[data-fase^=final] .mandos{pointer-events:none}
 
 /* Bufanda roja */
+#juego:has(.j-pinguinos) #golpe{top:calc(196px + var(--arriba))}
 .nieve{position:absolute;inset:0;display:grid;align-items:end;justify-items:center}
 .hielo{position:absolute;z-index:1;inset:calc(196px + var(--arriba)) 0 calc(30px + var(--abajo));margin:auto;width:min(100% - 20px,540px);max-height:610px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(var(--f),1fr);gap:4px 8px}
 [data-fase=inicio] .hielo{bottom:392px;top:96px}

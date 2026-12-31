@@ -19,7 +19,7 @@ export function calcularRacha(dias, hoy) {
   return { racha, mejor, protector: racha > 0 && desdePerdon >= 6, usados };
 }
 
-const vacio = () => ({ juegos: {}, dias: {}, semanas: {}, ajustes: { sonido: true, vibrar: true, quieto: false, avatar: 'mapache' } });
+const vacio = () => ({ juegos: {}, dias: {}, semanas: {}, ajustes: { sonido: true, musica: true, vibrar: true, quieto: false, avatar: 'mapache' } });
 let datos = vacio();
 export function cargar() {
   try {

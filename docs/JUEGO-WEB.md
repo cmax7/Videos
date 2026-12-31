@@ -43,6 +43,18 @@ Pedido: "la pestaña de hoy necesito que la mejores", el volcán "aún está ver
 - También: sol y grilla de los autos, iglú de los pingüinos, brillo de las cartas.
 - Fondo e ídolo: `mundos.mjs hoy|idolo`. Camino: `bloques.mjs pista` (entrega las posiciones de las paradas para `LUGARES`).
 
+## EL ESTILO de la web (regla de la persona, 30 de diciembre)
+"El volcán parece de Play 2. Si ya tenemos un estilo, ¿por qué hacemos cosas que no lo respetan?" El estilo es el de los íconos del menú y vale para TODO lo que se vea:
+- Volúmenes lisos, redondos y brillantes, como de vinilo. Colores plenos y ricos, con un degradado suave.
+- Prohibido: texturas rugosas, ruido, caras facetadas, piedra o madera realista y dibujos planos. La única excepción es el pelaje del mapache.
+- Luz cálida desde arriba a la izquierda, contraluz de color y sombra suave.
+- **Antes de mostrar una escena nueva:** ponerla al lado de su ícono del menú y de la pestaña Hoy. Si parecen de juegos distintos, no está lista.
+
+## Música y vida (30 de diciembre)
+- Una canción por mundo y otra para los menús (`web/herramientas/musica.py`, instrumentos grabados y sala de los videos; `js/base/musica.js` la reproduce sin corte). Parte con el primer toque, baja en pausa y se apaga en Yo > Música. No se puede escuchar desde aquí: se midió volumen, empalme y cambios.
+- El personaje saluda en Hoy según la hora, la racha y lo que falta. Nubes que pasan.
+- **Lo que falta para que la gente vuelva (propuesto, sin aprobar):** 1) personajes que se desbloquean con puntos (hoy se regalan todos), 2) estrellas por nivel, 3) desafiar a un amigo con el mismo nivel y comparar puntajes, 4) vasos de agua y un juego nuevo cada cierto tiempo.
+
 ## Decisiones de la persona (miércoles 30 de diciembre)
 1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.
 2. **Después, la página propia con nuestros juegos, ANTES de publicar en un portal conocido:** quiere darle la bienvenida a la gente en su propio espacio. Reemplaza el orden de "La idea".

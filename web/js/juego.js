@@ -3,6 +3,7 @@ import { crearReloj } from './base/reloj.js';
 import { azarDe } from './base/azar.js';
 import * as son from './base/sonido.js';
 import * as pro from './base/progreso.js';
+import * as mus from './base/musica.js';
 import { medir, comparar } from './base/medir.js';
 import { JUEGOS, retoDe, imagen, tipoDe } from './juegos/lista.js';
 import { quieto, confeti, chispas, limpiar, contar } from './efectos.js';
@@ -87,7 +88,7 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
   const yo = act = { def, reloj, dia, paso, semana, n: niv || Number(local.get('nivel')) || pro.delJuego(def.id).nivel + 1, seguidos: 0 };
   yo.kit = kitDe(reloj);
   if (local.has('rapido')) reloj.velocidad(Number(local.get('rapido')) || 6);
-  $('juego').hidden = false; $('juego').style.setProperty('--mundo', def.fondo); document.body.classList.add('cargando');
+  $('juego').hidden = false; $('juego').style.setProperty('--mundo', def.fondo); document.body.classList.add('cargando'); mus.poner(def.id);
   $('volver').href = dia ? '#hoy' : semana ? '#hoy' : '#retos';
   $('caja').className = `j-${def.id}`;
   $('entrena').textContent = dia ? `Reto ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : tipoDe(def);
@@ -135,6 +136,7 @@ async function jugar() {
   medir(yo.def.id, 'partida', { nivel: yo.n });
   const r = await yo.juego.jugar(yo.n);
   if (act !== yo) return;
+  mus.bajar(.45); setTimeout(() => mus.bajar(1), 1600);
   medir(yo.def.id, 'respuesta', { nivel: yo.n, bien: r.bien });
   const record = pro.anotar(yo.def.id, yo.dia || yo.semana ? Math.min(yo.n, pro.delJuego(yo.def.id).nivel) : yo.n, r.bien);
   yo.seguidos = r.bien ? yo.seguidos + 1 : 0;
@@ -170,13 +172,13 @@ $('seguir').onclick = () => {
 // --- Pausa ---
 export function pausar() {
   if (!act || document.body.dataset.fase !== 'juega' || $('pausa').open) return;
-  act.reloj.pausar(true);
+  act.reloj.pausar(true); mus.bajar(.3);
   $('pausa-como').replaceChildren(...[...$('como').children].map(x => x.cloneNode(true)));
   $('reiniciar').hidden = !!act.dia;
   $('pausa').showModal();
 }
 $('b-pausa').onclick = pausar;
-$('pausa').addEventListener('close', () => { act?.reloj.pausar(false); });
+$('pausa').addEventListener('close', () => { act?.reloj.pausar(false); mus.bajar(1); });
 $('continuar').onclick = () => $('pausa').close();
 $('reiniciar').onclick = () => { $('pausa').close(); jugar(); };
 $('salir').onclick = () => { $('pausa').close(); location.hash = $('volver').hash; };

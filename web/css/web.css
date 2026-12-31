@@ -58,6 +58,12 @@ body[data-p=hoy]{--fondo:#343cc4}body[data-p=hoy]::before{background:url(../img/
 #hoy-boton{position:relative;z-index:1}
 #franja{display:flex;align-items:center;gap:10px;margin-top:20px;padding:7px 14px 7px 8px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(100deg,color-mix(in srgb,var(--fondo-j) 80%,#0d1030),#1b2257);box-shadow:0 5px 0 #1a1f5c,inset 0 2px 0 #ffffff40}#franja:active{transform:translateY(3px);box-shadow:0 2px 0 #1a1f5c}#franja img{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 4px 3px #0005)}#franja span{flex:1;display:grid;line-height:1.25}#franja b{font:400 17px/1.2 Russo,sans-serif}#franja small{color:#ffffffd9}#franja>svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
+/* El personaje saluda */
+#globo{display:none;position:absolute;right:72px;top:calc(7px + var(--arriba));z-index:4;width:max-content;max-width:min(54vw,270px);padding:8px 14px 9px;border-radius:18px 18px 4px 18px;background:#fff;color:var(--marino);font-size:14.5px;line-height:1.22;font-weight:700;box-shadow:0 4px 0 #14175e59,0 12px 22px #0d103040;pointer-events:none;opacity:0;transform-origin:100% 80%}body[data-p=hoy] #globo{display:block}#globo.va{animation:globo 5.2s .5s both}@keyframes globo{0%{opacity:0;transform:scale(.3)}7%{opacity:1;transform:scale(1.06)}11%,92%{opacity:1;transform:none}100%{opacity:0;transform:scale(.8)}}
+.cara.saluda{animation:saluda 1s .45s}@keyframes saluda{20%,60%{transform:rotate(-13deg) scale(1.14)}40%,80%{transform:rotate(11deg) scale(1.14)}}
+.nube-v{position:fixed;z-index:-1;left:0;top:30%;width:150px;height:84px;background:url(../img/3d/nube.webp) center/contain no-repeat;opacity:.92;animation:nube-v 62s linear infinite!important}.nube-v+.nube-v{top:52%;width:104px;height:58px;animation-duration:84s!important;animation-delay:-40s!important;opacity:.75}.nube-v+.nube-v+.nube-v{top:17%;width:82px;height:46px;animation-duration:110s!important;animation-delay:-75s!important;opacity:.6}@keyframes nube-v{from{transform:translateX(-170px)}to{transform:translateX(calc(100vw + 20px))}}
+@media (prefers-reduced-motion:reduce){.nube-v{display:none}}.quieto .nube-v{display:none}
+
 /* Retos */
 body[data-p=retos][data-fase=web]{overflow:hidden}
 #p-retos{height:calc(100dvh - var(--cab));display:flex;flex-direction:column}

@@ -1,5 +1,6 @@
 import * as pro from './base/progreso.js';
 import * as son from './base/sonido.js';
+import * as mus from './base/musica.js';
 import { medir } from './base/medir.js';
 import { JUEGOS, CAPACIDADES, porId, tipoDe, retoDe, semanaDe } from './juegos/lista.js';
 import { abrir, cerrar, empezarReto } from './juego.js';
@@ -37,7 +38,16 @@ function pintarHoy() {
   f.style.setProperty('--fondo-j', s.juego.fondo); f.querySelector('img').src = `img/3d/${s.juego.id}.webp`;
   $('s-titulo').textContent = 'Reto de la semana'; $('s-nota').textContent = r.bien ? '¡Superado! El lunes llega otro' : `${s.juego.nombre} · ${s.quedan === 1 ? 'termina hoy' : `quedan ${s.quedan} días`}`;
   f.classList.toggle('lista', r.bien);
+  saludar(sigue, total, juegos);
   $('hoy-boton').textContent = sigue === undefined ? 'Ver mi resultado' : sigue ? `Seguir con ${juegos[sigue].entrena.toLowerCase()}` : 'Empezar el reto';
+}
+
+// El personaje de la persona la recibe con algo que tenga que ver con ella, no con un saludo cualquiera.
+let saludo = 0;
+function saludar(sigue, total, juegos) {
+  const { racha } = pro.racha(), hora = new Date().getHours(), jugoAntes = Object.keys(pro.ver().juegos).length, hola = hora < 6 ? '¿Aún despierta tu mente?' : hora < 13 ? '¡Buenos días!' : hora < 20 ? '¡Buenas tardes!' : '¡Buenas noches!';
+  const f = sigue === undefined ? (total >= 240 ? `¡${total} puntos! Eso es tener la mente afilada.` : `¡Llegaste a la meta! ¿Subimos algún nivel?`) : sigue ? `¡Vas bien! Te ${sigue === 1 ? 'quedan 2 pruebas' : 'queda 1 prueba'} para la meta.` : !jugoAntes ? '¡Hola! Sube conmigo hasta el trofeo.' : racha > 1 ? `${hola} Llevas ${racha} días. ¡No la cortes!` : `${hola} Hoy parte con ${juegos[0].entrena.toLowerCase()}.`;
+  const g = $('globo'); g.textContent = f; clearTimeout(saludo); g.classList.remove('va'); void g.offsetWidth; g.classList.add('va'); $('cara').classList.remove('saluda'); void $('cara').offsetWidth; $('cara').classList.add('saluda');
 }
 
 // --- Retos: un mundo por capacidad, se pasa deslizando ---
@@ -89,7 +99,7 @@ function alDeslizar() {
   const cerca = Math.round(p);
   document.body.style.setProperty('--tinta', JUEGOS[cerca].tinta);
   [...$('selector').children].slice(1).forEach((x, i) => x.setAttribute('aria-pressed', i === cerca));
-  if (cerca !== mundo || !m.dataset.listo) { m.dataset.listo = 1; const s = $('selector'), b = s.children[cerca + 1]; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: quieto() ? 'instant' : 'smooth' }); [...m.children].forEach((x, i) => x.classList.toggle('vivo', i === cerca)); clearTimeout(tibio); tibio = setTimeout(() => { const f = JUEGOS[cerca].id, ancho = innerWidth >= innerHeight ? '-ancho' : ''; if (!['bolita', 'autos'].includes(f)) new Image().src = `img/fondos/${f}${ancho}.webp`; JUEGOS[cerca].cargar().catch(() => {}); }, 700); }
+  if (cerca !== mundo || !m.dataset.listo) { m.dataset.listo = 1; const s = $('selector'), b = s.children[cerca + 1]; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: quieto() ? 'instant' : 'smooth' }); [...m.children].forEach((x, i) => x.classList.toggle('vivo', i === cerca)); clearTimeout(tibio); tibio = setTimeout(() => { if (document.body.dataset.p === 'retos' && document.body.dataset.fase === 'web') mus.poner(JUEGOS[cerca].id); const f = JUEGOS[cerca].id, ancho = innerWidth >= innerHeight ? '-ancho' : ''; if (!['bolita', 'autos'].includes(f)) new Image().src = `img/fondos/${f}${ancho}.webp`; JUEGOS[cerca].cargar().catch(() => {}); }, 700); }
   mundo = cerca;
 }
 $('mundos').addEventListener('scroll', alDeslizar, { passive: true });
@@ -165,13 +175,13 @@ function pintarYo() {
 
 function aplicarAjustes() {
   const a = pro.ver().ajustes;
-  son.silenciar(!a.sonido);
-  for (const k of ['sonido', 'vibrar', 'quieto']) $(`a-${k}`).checked = a[k];
+  son.silenciar(!a.sonido); mus.encendida(a.musica && a.sonido);
+  for (const k of ['sonido', 'musica', 'vibrar', 'quieto']) $(`a-${k}`).checked = a[k];
   $('sonido').setAttribute('aria-pressed', a.sonido);
   $('sonido').setAttribute('aria-label', a.sonido ? 'Quitar sonido' : 'Activar sonido');
   document.documentElement.classList.toggle('quieto', a.quieto);
 }
-for (const k of ['sonido', 'vibrar', 'quieto']) $(`a-${k}`).onchange = e => { pro.ver().ajustes[k] = e.target.checked; pro.guardar(); aplicarAjustes(); son.despertar(); son.toque(); };
+for (const k of ['sonido', 'musica', 'vibrar', 'quieto']) $(`a-${k}`).onchange = e => { pro.ver().ajustes[k] = e.target.checked; pro.guardar(); aplicarAjustes(); son.despertar(); son.toque(); };
 $('sonido').onclick = () => { const a = pro.ver().ajustes; a.sonido = !a.sonido; pro.guardar(); aplicarAjustes(); son.despertar(); };
 $('borrar').onclick = () => $('seguro').showModal();
 $('borrar-no').onclick = () => $('seguro').close();
@@ -187,7 +197,7 @@ function ruta() {
   if (h === 'reto') { empezarReto(); document.title = 'El reto de hoy · Nejo Shorts'; return; }
   if (h === 'semana') { const s = semanaDe(pro.diaDe()); abrir(s.juego, { semana: s.clave, niv: s.nivel }); document.title = 'Reto de la semana · Nejo Shorts'; return; }
   const deJuego = document.body.dataset.fase !== 'web';
-  cerrar();
+  cerrar(); mus.poner('menu');
   const v = ANTES[h] || h, p = PAGINAS.includes(v) ? v : 'hoy', antes = document.body.dataset.p;
   document.title = 'Nejo Shorts';
   for (const x of PAGINAS) $(`p-${x}`).hidden = x !== p;
@@ -211,6 +221,8 @@ function ruta() {
 $('vias').innerHTML = [0, 1, 2, 3, 4].map(k => { const d = k * 11; return `<path d="M-20 ${660 + d}H${150 + d}a${60 - d * .6} ${60 - d * .6} 0 0 0 ${60 - d * .6} -${60 - d * .6}V${520 + d}a${60 + d * .6} ${60 + d * .6} 0 0 1 ${60 + d * .6} -${60 + d * .6}H560"/><path d="M1620 ${250 - d}H${1450 - d}a${60 - d * .6} ${60 - d * .6} 0 0 0 -${60 - d * .6} ${60 - d * .6}V${390 - d}a${60 + d * .6} ${60 + d * .6} 0 0 1 -${60 + d * .6} ${60 + d * .6}H1040"/>`; }).join('');
 addEventListener('hashchange', ruta);
 aplicarAjustes();
+// El primer toque en cualquier parte enciende la música.
+for (const t of ['pointerup', 'keydown', 'touchend']) addEventListener(t, () => { son.despertar(); mus.abrir(son.motor()); }, { passive: true });
 ruta();
 medir(porId(location.hash.slice(1))?.id || 'inicio', 'visita');
 

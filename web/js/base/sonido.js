@@ -1,6 +1,7 @@
 // Sonidos hechos en el momento: no hay archivos que descargar.
 let ctx = null, ruido = null;
 let mudo = false;
+export const motor = () => ctx;
 export const silenciar = v => { mudo = v; };
 
 // Los teléfonos solo dejan sonar después de un toque.
