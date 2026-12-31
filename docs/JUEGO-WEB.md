@@ -98,6 +98,8 @@ La persona quiere **ganar dinero** con este contenido ("si no, sería tiempo per
 ## La copa y la barra de Hoy (miércoles 30)
 La persona: "hay un choque visual entre el trofeo y la barrita de progreso de arriba; debería haber algún tipo de separación o algún tipo de diseño ahí diferente". Causa: la barra era una línea suelta en el cielo, sin cuerpo propio, y la copa y su luz quedaban pegadas o la cruzaban. Ahora es un marcador: placa oscura, puntaje grande y un tramo por prueba, el que toca con borde naranja. La copa queda separada en todos los tamaños y su luz pasa por detrás. El globo del personaje tampoco la pisa en pantallas anchas. Regla: lo informativo va en su placa; los objetos del mundo no la tocan.
 
+**La curva de Hoy (miércoles 30):** "perdió calidad la curva, se nota". Causas: imagen chica para pantallas nítidas, trazado con quiebres leves, costado plano y un filtro de CSS (tono y sombra) sobre algo que se mueve, que puede verse borroso en el teléfono. Ahora mide 1500 px, cada tramo entra y sale de su parada en la misma dirección, tiene canto redondeado, y el tono y la sombra van dentro de las imágenes (`bloques.mjs pista`). Error evitado: una sombra que sobresale de la pantalla ensancha la página y esconde el menú; al revisar, comprobar que `innerHeight` sea el alto real.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
