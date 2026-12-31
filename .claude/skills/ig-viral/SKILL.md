@@ -1,5 +1,6 @@
 ---
 name: ig-viral
+disable-model-invocation: true
 description: >-
   Go and find the reels that are actually working right now in the user's
   niche, rank them by how far each beat its own account, name the hook formula

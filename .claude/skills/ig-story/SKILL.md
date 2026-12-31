@@ -1,5 +1,6 @@
 ---
 name: ig-story
+disable-model-invocation: true
 description: >-
   Write the day's Instagram Stories - the frame-by-frame sequence, which
   stickers to use where, and the one that moves people into the DMs. Use when
