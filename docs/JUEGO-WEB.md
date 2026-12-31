@@ -59,6 +59,9 @@ La persona: "si hay errores, como la ciudad y el volcán, donde no se percibe bi
 - Pingüinos: el hoyo mostraba su fondo por debajo y cortaba al pingüino en línea recta (ahora el borde de adelante es su propia imagen, `hoyo-frente`); puerta del iglú.
 - Guirnalda sobre el título, uniones en la repisa, cubo que se salía, planta y libros cortados, panel café de los vasos, "¡YA!" encima del tablero en pantalla ancha.
 
+## Tonos y volumen (30 de diciembre)
+La persona: "demasiado y la música" (se entendió: demasiado fuerte) y "es demasiado claro y brillante la pantalla de inicio, bájale las tonalidades un poco". Cielo de Hoy en azul noche, nubes lila oscuro; camino, meta y botón menos claros. La música bajó a la mitad (`NIVEL` .15). Regla: en los menús, nada blanco ni pastel en superficies grandes; lo más claro es el texto.
+
 ## Música y vida (30 de diciembre)
 - Una canción por mundo y otra para los menús (`web/herramientas/musica.py`, instrumentos grabados y sala de los videos; `js/base/musica.js` la reproduce sin corte). Parte con el primer toque, baja en pausa y se apaga en Yo > Música. No se puede escuchar desde aquí: se midió volumen, empalme y cambios.
 - El personaje saluda en Hoy según la hora, la racha y lo que falta. Nubes que pasan.
