@@ -5,7 +5,9 @@ import * as son from './base/sonido.js';
 import * as pro from './base/progreso.js';
 import * as mus from './base/musica.js';
 import { medir, comparar } from './base/medir.js';
-import { JUEGOS, PERSONAJES, esEspecial, retoDe, imagen, tipoDe } from './juegos/lista.js';
+import { JUEGOS, PERSONAJES, GORROS, FONDOS, PREMIOS, esEspecial, retoDe, imagen, tipoDe } from './juegos/lista.js';
+import { figura, mia } from './figura.js';
+import { enviar } from './ranking.js';
 import { quieto, confeti, chispas, volar, limpiar, contar } from './efectos.js';
 
 const $ = id => document.getElementById(id);
@@ -31,10 +33,9 @@ const enfocar = id => { if (teclado) $(id).focus({ preventScroll: true }); };
 // --- Desafíos: un enlace con el juego, el nivel, la semilla y el resultado. No lleva nombres ni datos de nadie. ---
 const nuevaSemilla = () => Math.random().toString(36).slice(2, 8).padEnd(6, '0');
 export function leerReta(h) {
-  const m = /^desafio-([a-z]+)-(\d{1,2})-([a-z0-9]{6})-(\d{1,4})-(\d)$/.exec(h), def = m && JUEGOS.find(j => j.id === m[1]); if (!def) return null;
-  const n = Number(m[2]), suyo = Number(m[4]); return n < 1 || suyo > 1000 ? null : { def, n, semilla: m[3], suyo, quien: PERSONAJES[Number(m[5])] || PERSONAJES[0] };
+  const m = /^desafio-([a-z]+)-(\d{1,2})-([a-z0-9]{6})-(\d{1,4})-(\d)(?:-(\d)(\d))?$/.exec(h), def = m && JUEGOS.find(j => j.id === m[1]); if (!def) return null;
+  const n = Number(m[2]), suyo = Number(m[4]); return n < 1 || suyo > 1000 ? null : { def, n, semilla: m[3], suyo, quien: { p: Number(m[5]), g: Number(m[6] || 0), f: Number(m[7] || 0) } };
 }
-const miPersonaje = () => PERSONAJES.find(p => p.id === pro.ver().ajustes.avatar) || PERSONAJES[0];
 // El resultado va de 0 a 1000: ganar vale 600; el resto sale de las vidas que quedan y de la rapidez.
 function resultado(r, def, kit) {
   if (!r.bien) return Math.round(Math.min(r.puntos, 99) * 5);
@@ -42,9 +43,9 @@ function resultado(r, def, kit) {
   return Math.min(1000, Math.round(600 + 400 * l.reduce((a, b) => a + b, 0) / l.length));
 }
 function pintarDuelo(e, yo, mio) {
-  const { suyo, quien } = yo.reta, lado = (p, n, t, clase) => { const d = document.createElement('div'), i = document.createElement('img'), b = document.createElement('b'), s = document.createElement('small'); d.className = `lado ${clase}`; i.src = `img/3d/${p.id === 'mapache' ? 'mapache-m' : p.id}.webp`; i.alt = ''; b.textContent = n; s.textContent = t; d.append(i, b, s); return d; };
+  const { suyo, quien } = yo.reta, lado = (p, n, t, clase) => { const d = document.createElement('div'), i = figura(p), b = document.createElement('b'), s = document.createElement('small'); d.className = `lado ${clase}`; b.textContent = n; s.textContent = t; d.append(i, b, s); return d; };
   const vs = document.createElement('i'); vs.textContent = 'VS'; const g = mio === null ? '' : mio > suyo ? 'yo' : mio < suyo ? 'el' : 'empate';
-  e.hidden = false; e.replaceChildren(lado(quien, suyo, 'Te desafía', g === 'el' ? 'gana' : g === 'yo' ? 'pierde' : ''), vs, lado(miPersonaje(), mio ?? '?', 'Tú', g === 'yo' ? 'gana' : g === 'el' ? 'pierde' : ''));
+  e.hidden = false; e.replaceChildren(lado(quien, suyo, 'Te desafía', g === 'el' ? 'gana' : g === 'yo' ? 'pierde' : ''), vs, lado(mia(), mio ?? '?', 'Tú', g === 'yo' ? 'gana' : g === 'el' ? 'pierde' : ''));
   if (mio) contar(e.lastChild.querySelector('b'), mio);
 }
 let act = null; // { def, juego, reloj, n, dia, paso }
@@ -183,7 +184,8 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
 const ensenar = yo => yo.kit.demo(yo.juego?.demo && (() => yo.juego.demo()));
 const cerrarParcial = () => { act.reloj.destruir(); $('caja').replaceChildren(); };
 
-const ganadas = () => [...PERSONAJES.filter(p => p.cuesta <= pro.puntos()).map(p => p.id), ...pro.medallas(JUEGOS.map(j => j.id)).filter(m => m.si).map(m => m.nombre)];
+const donde = (l, x, si) => { const i = l.indexOf(x); return i < 0 ? si : i; }, gorroDe = (x, si) => donde(GORROS, x, si), fondoDe = (x, si) => donde(FONDOS, x, si);
+const ganadas = () => [...PREMIOS.filter(p => p.cuesta <= pro.puntos()).map(p => p.id), ...pro.medallas(JUEGOS.map(j => j.id)).filter(m => m.si).map(m => m.nombre)];
 const brillo = (r, def, kit) => { if (!r.bien) return 0; if (!def.ritmo) return 3 - Math.min(2, r.fallos || 0); const s = kit.ritmo(); return s <= def.ritmo[0] ? 3 : s <= def.ritmo[1] ? 2 : 1; };
 // Las estrellas caen una por una; la que falta queda en sombra y se dice cómo ganarla.
 function mostrarEstrellas(yo, n) {
@@ -195,8 +197,9 @@ function mostrarEstrellas(yo, n) {
 function premiar(yo, r, antes, tenia, record) {
   const mas = pro.puntos() - antes, nuevas = ganadas().filter(m => !tenia.has(m));
   $('ganados').hidden = !mas; if (mas) contar($('ganados'), mas, 0, x => `+${x} puntos`);
-  const per = PERSONAJES.find(p => p.id === nuevas[0]); $('premio').hidden = !nuevas.length; $('premio').classList.toggle('persona', !!per);
-  if (nuevas.length) { $('premio').firstElementChild.src = per ? `img/3d/${per.id === 'mapache' ? 'mapache-m' : per.id}.webp` : 'img/3d/medalla.webp'; $('premio-n').textContent = per ? `Nuevo personaje: ${per.nombre}` : nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`; }
+  const per = PREMIOS.find(p => p.id === nuevas[0]), gorro = per && !PERSONAJES.includes(per); $('premio').hidden = !nuevas.length; $('premio').classList.toggle('persona', !!per);
+  // Un gorro o un fondo nuevo se muestra puesto en el personaje de la persona.
+  if (nuevas.length) { const v = $('premio').firstElementChild; let n; if (per) { const yo2 = mia(), i = PERSONAJES.indexOf(per); n = figura(gorro ? { ...yo2, g: gorroDe(per, yo2.g), f: fondoDe(per, yo2.f) } : { ...yo2, p: i }); } else { n = document.createElement('img'); n.src = 'img/3d/medalla.webp'; n.alt = ''; n.width = n.height = 54; } v.replaceWith(n); $('premio-n').textContent = per ? `Ganaste ${per.nombre}` : nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`; }
   $('juego').classList.toggle('perdio', !r.bien); if (r.bien) confeti(record || nuevas.length > 0);
   const otros = JUEGOS.filter(j => j !== yo.def).sort((a, b) => pro.delJuego(a.id).jugadas - pro.delJuego(b.id).jugadas); $('otro').hidden = !!(yo.dia || yo.semana); $('otro').href = `#${otros[0].id}`; $('otro').textContent = `Otro juego: ${otros[0].nombre}`;
 }
@@ -216,13 +219,13 @@ async function jugar() {
   medir(yo.def.id, 'respuesta', { nivel: yo.n, bien: r.bien });
   const libre = !yo.dia && !yo.semana && !yo.reta; yo.mio = resultado(r, yo.def, yo.kit);
   const luces = libre ? brillo(r, yo.def, yo.kit) : 0;
-  const record = pro.anotar(yo.def.id, libre ? yo.n : Math.min(yo.n, pro.delJuego(yo.def.id).nivel), r.bien, luces); mostrarEstrellas(yo, luces);
+  const record = pro.anotar(yo.def.id, libre ? yo.n : Math.min(yo.n, pro.delJuego(yo.def.id).nivel), r.bien, luces, yo.def.medio ? yo.kit.ritmo() : 0); mostrarEstrellas(yo, luces);
   yo.seguidos = r.bien ? yo.seguidos + 1 : 0;
   yo.ultimo = r;
   $('duelo-f').hidden = true; if (yo.dia) return finDelReto(yo, r, antes, tenia);
   if (yo.reta) return finDelDesafio(yo, r, antes, tenia);
   yo.kit.decir(r.titulo, r.nota);
-  if (yo.semana) pro.anotarSemana(yo.semana, r.bien);
+  if (yo.semana) { pro.anotarSemana(yo.semana, r.bien); enviar(); }
   $('record').textContent = yo.semana ? (r.bien ? '¡Ganaste el reto de la semana! 100 puntos más.' : 'Puedes volver a intentarlo esta semana.') : record ? `Nuevo récord: nivel ${yo.n}` : pro.delJuego(yo.def.id).nivel ? `Tu récord: nivel ${pro.delJuego(yo.def.id).nivel}` : 'Inténtalo otra vez.';
   $('record').classList.toggle('nuevo', record || (!!yo.semana && r.bien)); premiar(yo, r, antes, tenia, record);
   $('seguir').textContent = yo.semana && r.bien ? 'Volver a Hoy' : r.bien ? 'Siguiente nivel' : 'Jugar otra vez';
@@ -241,7 +244,7 @@ function finDelDesafio(yo, r, antes, tenia) {
   fase('final'); enfocar('seguir');
 }
 function finDelReto(yo, r, antes, tenia) {
-  pro.anotarReto(yo.dia, yo.paso, r.puntos); premiar(yo, r, antes, tenia, false);
+  pro.anotarReto(yo.dia, yo.paso, r.puntos); enviar(); premiar(yo, r, antes, tenia, false);
   yo.kit.decir(r.titulo, `${r.puntos} de 100 puntos`);
   $('record').textContent = '';
   $('seguir').textContent = yo.paso < 2 ? 'Siguiente juego' : 'Ver mi resultado';
@@ -293,7 +296,7 @@ export async function compartir(texto, ruta, boton) {
 }
 // En la vista previa el enlace no le serviría a nadie más: ahí se abre el desafío tal como lo vería quien lo recibe.
 function desafiar(boton) {
-  const { def, n, semilla, mio } = act, ruta = `#desafio-${def.id}-${n}-${semilla}-${mio}-${PERSONAJES.indexOf(miPersonaje())}`;
+  const { def, n, semilla, mio } = act, ruta = `#desafio-${def.id}-${n}-${semilla}-${mio}-${(({ p, g, f }) => `${p}-${g}${f}`)(mia())}`;
   if (/claude/.test(location.hostname) || local.has('vista')) { if (location.hash === ruta) return abrir(def, { reta: leerReta(ruta.slice(1)), niv: n }); location.hash = ruta; return; }
   return compartir(`Hice ${mio} de 1000 en “${def.nombre}”, nivel ${n}. ¿Me ganas?`, ruta, boton);
 }
@@ -315,4 +318,5 @@ async function resultadoReto(dia) {
   if (s !== null) $('r-gente').textContent = `Te fue mejor que al ${s} % de quienes jugaron hoy.`;
 }
 $('resultado').addEventListener('close', () => { location.hash = '#hoy'; });
+$('r-ranking').onclick = () => { $('resultado').close(); setTimeout(() => { location.hash = '#ranking'; }); };
 $('r-cerrar').onclick = () => $('resultado').close();

@@ -161,6 +161,13 @@ Hecho:
 
 ## Etapa 3 y más: seis mejoras (jueves 31)
 La persona, sobre la lista de siete ideas: "añade todos esos cambios, los 7 puntos que me propusiste, excepto el 3". Son: (1) bienvenida para quien llega por primera vez; (2) ranking semanal con apodo; (4) juego nuevo "¿Qué vaso se llena primero?"; (5) tu evolución; (6) gorros, colores y fondos que se ganan con puntos; (7) bufandas que se distinguen sin depender del color. Queda fuera "El juego del video".
+Hecho (en la vista previa, falta publicar):
+- **¿Qué vaso se llena primero?** (`agua.js`, `agua-logica.js`): redes hechas al azar que nunca se atraviesan sin querer; el agua se calcula de verdad y el ganador siempre llega con ventaja clara. Tapones desde el nivel 1, vasos con salida desde el 4 y cañerías que se cruzan desde el 6. Nivel especial: elegir el primero y el segundo. Suma la habilidad **Lógica** al reto de hoy. Al fallar se dice por qué.
+- **Bienvenida** (`bienvenida.js`): solo en la primera visita a Hoy; quien llega por un enlace a un juego o desafío entra directo. Se juega antes de leer. Se puede ver otra vez desde Yo o en `#bienvenida`.
+- **Ranking semanal** (`ranking.js`, `worker.js`, tabla `ranking`): suma los puntos del reto de cada día, porque es igual para todo el mundo. Voluntario. El apodo se arma con dos palabras de una lista y un número: nadie puede escribir insultos ni datos personales. Tope de puntos por día, freno a robots, salir borra al instante. En la vista previa muestra un ejemplo y lo dice. Se prueba con `herramientas/ver-ranking.mjs`. **Al publicar hay que correr antes `servidor/esquema.sql`** en la base.
+- **Tu evolución** (`evolucion.js`): esta semana contra la anterior, solo con datos del teléfono (se guardan ocho semanas).
+- **Gorros y fondos** (`figura.js`): se ganan con puntos, no se gastan. Aparecen en el círculo, los desafíos y el ranking. El orden de las listas no se cambia: su posición viaja en los enlaces.
+- **Bufandas:** roja lisa, azul de puntos, amarilla a rayas.
 
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:

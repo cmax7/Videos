@@ -48,7 +48,7 @@
 </section>
 
 <section id="p-todos" class="pag" hidden>
-  <div id="volver-t"><a href="#retos" aria-label="Volver a los juegos en grande"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Todos los juegos</h1></div>
+  <div class="volver-t"><a href="#retos" aria-label="Volver a los juegos en grande"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Todos los juegos</h1></div>
   <p class="lema">Juegos cortos para entrenar tu memoria, atención, rapidez, coordinación, cálculo y lógica.</p>
   <label id="buscar"><span class="oculto">Buscar juego</span><input id="busca" type="search" placeholder="Buscar juego..." autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></label>
   <div id="filtros" role="group" aria-label="Filtrar por capacidad"></div>
@@ -61,6 +61,7 @@
   <ol id="semana"></ol>
   <p id="l-protector"></p>
   <div id="led" role="img"></div>
+  <a class="tarjeta" href="#ranking"><img src="img/3d/trofeo.webp" alt="" width="600" height="600"><span><b>Ranking semanal</b><small id="rk-tarjeta"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   <h2>Medallas <small id="l-cuantas"></small></h2>
   <ul id="medallas"></ul>
 </section>
@@ -70,8 +71,15 @@
   <div id="torres"></div>
   <h2>Tu nivel en cada habilidad</h2>
   <ul id="capacidades"></ul>
+  <h2>Tu evolución</h2>
+  <p id="ev-nota"></p>
+  <ul id="ev-resumen"></ul>
+  <ul id="ev-juegos"></ul>
+  <p id="ev-vacio">Juega una partida y aquí verás tu tiempo en cada juego.</p>
   <h2>Tu personaje</h2>
+  <div id="escenario"></div>
   <div id="proximo"><span></span><i><i></i></i></div>
+  <div id="tipos" role="group" aria-label="Qué quieres cambiar"></div>
   <div id="avatares" role="group" aria-label="Elige tu personaje"></div>
   <h2>Ajustes</h2>
   <label class="fila"><span>Sonido</span><input type="checkbox" role="switch" id="a-sonido"></label>
@@ -80,9 +88,21 @@
   <label class="fila"><span>Menos movimiento<small>Quita animaciones y temblores</small></span><input type="checkbox" role="switch" id="a-quieto"></label>
   <button class="fila" id="instalar" type="button" hidden>Instalar en mi teléfono</button>
   <a class="fila" href="https://www.youtube.com/@nejo-shorts">Ver el canal de YouTube</a>
+  <a class="fila" href="#bienvenida">Ver la bienvenida otra vez</a>
   <a class="fila" href="#acerca">Acerca de Nejo Shorts y tus datos</a>
   <button class="fila peligro" id="borrar" type="button">Borrar mi progreso</button>
   <p id="borrado" role="status"></p>
+</section>
+<section id="p-ranking" class="pag" hidden>
+  <div class="volver-t"><a href="#logros" aria-label="Volver a Logros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Ranking semanal</h1></div>
+  <p class="lema" id="rk-nota"></p>
+  <p id="rk-ejemplo" hidden>Ejemplo: estas personas no son reales. En la página publicada verás a quienes jueguen de verdad.</p>
+  <div id="rk-entrar" hidden><div id="rk-cara"></div><div><small>Tu apodo</small><b id="rk-apodo"></b><button class="enlace" id="rk-otro" type="button">Cambiar apodo</button></div><button class="boton" id="rk-si" type="button">Participar</button><p>Solo se verán tu apodo, tu personaje y tus puntos.</p></div>
+  <p id="rk-lugar" role="status"></p>
+  <ol id="rk-podio"></ol>
+  <ol id="rk-lista"></ol>
+  <p id="rk-aviso" role="status"></p>
+  <button class="enlace" id="rk-salir" type="button" hidden>Salir del ranking</button>
 </section>
 <section id="p-acerca" class="pag" hidden>
   <h1>Acerca de Nejo Shorts</h1>
@@ -92,6 +112,7 @@
   <p class="fuente">Fuente: <a href="https://news.illinois.edu/review-finds-little-evidence-that-brain-training-games-yield-real-world-benefits/">revisión de Simons y colegas, 2016</a>.</p>
   <h2>Tus datos</h2>
   <p>No hay registro ni cookies. Tu progreso se guarda solo en este teléfono: si borras los datos del navegador, se pierde. Cuando desafías a alguien, el enlace lleva el nivel, tu resultado y tu personaje, nunca tu nombre.</p>
+  <p>El ranking semanal es voluntario. Si participas, enviamos un apodo que eliges de una lista, tu personaje y tus puntos de la semana. Puedes salir cuando quieras y se borra al instante. Las semanas antiguas también se borran.</p>
   <p>Contamos visitas y partidas para saber qué juegos gustan. Para no contar dos veces a la misma persona usamos un código que se calcula con tu conexión y cambia cada día. No guardamos tu dirección IP.</p>
 </section>
 </main>
@@ -152,7 +173,8 @@
 </div>
 
 <dialog id="pausa" aria-labelledby="t-pausa"><h2 id="t-pausa">En pausa</h2><ol id="pausa-como"></ol><button class="boton" id="continuar" type="button">Continuar</button><button class="boton claro" id="reiniciar" type="button">Reiniciar nivel</button><button class="enlace" id="salir" type="button">Salir</button></dialog>
-<dialog id="resultado" aria-labelledby="t-res"><h2 id="t-res">Tu reto de hoy</h2><p class="total"><span id="r-total"></span><small>de 300</small></p><ul id="r-lista"></ul><p id="r-gente"></p><p id="r-racha"></p><button class="boton" id="r-compartir" type="button">Compartir mi resultado</button><button class="enlace" id="r-cerrar" type="button">Cerrar</button></dialog>
+<dialog id="resultado" aria-labelledby="t-res"><h2 id="t-res">Tu reto de hoy</h2><p class="total"><span id="r-total"></span><small>de 300</small></p><ul id="r-lista"></ul><p id="r-gente"></p><p id="r-racha"></p><button class="boton" id="r-compartir" type="button">Compartir mi resultado</button><button class="boton claro" id="r-ranking" type="button">Ver el ranking semanal</button><button class="enlace" id="r-cerrar" type="button">Cerrar</button></dialog>
+<dialog id="bienvenida" aria-label="Bienvenida a Nejo Shorts"><header><svg class="bv-logo" viewBox="105 94 1056 512" aria-hidden="true"><use href="#nejo"/></svg><button id="bv-saltar" type="button">Saltar</button></header><div id="bv-caja" tabindex="-1" autofocus></div><div id="bv-puntos" aria-hidden="true"><i></i><i></i><i></i></div></dialog>
 <dialog id="seguro" aria-labelledby="t-seg"><h2 id="t-seg">¿Borrar tu progreso?</h2><p>Se pierden tus niveles, estrellas, personajes, racha y medallas. No se puede deshacer.</p><button class="boton" id="borrar-si" type="button">Borrar mi progreso</button><button class="enlace" id="borrar-no" type="button">Cancelar</button></dialog>
 
 <noscript>Activa JavaScript para jugar.</noscript>

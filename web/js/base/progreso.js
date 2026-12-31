@@ -40,7 +40,20 @@ export const delDia = (dia = diaDe()) => ({ n: 0, reto: [], ...datos.dias[dia] }
 export const estrellasDe = (id, n) => { const j = delJuego(id); return n > j.nivel ? 0 : j.estrellas?.[n] || 1; };
 export const sumaEstrellas = id => { const j = delJuego(id); return j.nivel + Object.entries(j.estrellas || {}).reduce((a, [n, e]) => a + (n <= j.nivel ? e - 1 : 0), 0); };
 export const estrellas = () => Object.keys(datos.juegos).reduce((a, id) => a + sumaEstrellas(id), 0);
-export function anotar(id, nivel, bien, brillo = 0) {
+// --- Semanas, de lunes a domingo. Se guardan las últimas ocho para ver cómo va cambiando la persona. ---
+const lunesDe = dia => { const [a, m, d] = dia.split('-').map(Number), n = Math.floor(Date.UTC(a, m - 1, d) / 864e5); return n - (n + 3) % 7; };
+const diaN = n => new Date(n * 864e5).toISOString().slice(0, 10);
+export function semana(dia) {
+  const l = lunesDe(dia), ds = [0, 1, 2, 3, 4, 5, 6].map(i => delDia(diaN(l + i))), puntos = ds.reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0);
+  return { dias: ds.filter(d => d.n > 0).length, partidas: ds.reduce((a, d) => a + d.n, 0), puntos, total: puntos + (deSemana(`s${l}`).bien ? 100 : 0), juegos: datos.semanal?.[l] || {} };
+}
+export const semanaAnterior = (dia, id) => { const l = lunesDe(dia), k = Object.keys(datos.semanal || {}).map(Number).filter(x => x < l && datos.semanal[x][id]).sort((a, b) => b - a)[0]; return k === undefined ? null : datos.semanal[k][id]; };
+function anotarSemanal(id, bien, seg) {
+  const l = lunesDe(diaDe()), s = (datos.semanal ??= {}), j = ((s[l] ??= {})[id] ??= { k: 0, g: 0, t: 0, m: 0 }); j.k++; if (bien) j.g++; if (seg > 0) { j.t = +(j.t + seg).toFixed(2); j.m++; }
+  Object.keys(s).map(Number).sort((a, b) => b - a).slice(8).forEach(k => delete s[k]);
+}
+export function anotar(id, nivel, bien, brillo = 0, seg = 0) {
+  anotarSemanal(id, bien, seg);
   const j = delJuego(id);
   j.jugadas++;
   const nuevo = bien && nivel > j.nivel;

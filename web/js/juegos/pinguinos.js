@@ -11,6 +11,7 @@ export function nivelPinguinos(n) {
     cambios: n < 4 ? 0 : n < 8 ? 1 : 2,
   };
 }
+const SENA = { roja: 'la *lisa*', azul: 'la de *puntos*', amarilla: 'la de *rayas*' }; // para no depender del color
 const dibujo = c => `<img src="img/3d/p-${c || 'nada'}.webp" alt="" width="320" height="320" draggable="false">`;
 const HOYO = '<img class="hoyo" src="img/3d/hoyo.webp" alt="" width="320" height="320"><i class="agua"></i><span class="p"></span><img class="hoyo frente" src="img/3d/hoyo-frente.webp" alt="" width="320" height="320">';
 
@@ -54,7 +55,7 @@ export default async function crear({ caja, reloj, kit }) {
     async jugar() {
       hoyos.forEach(bajar);
       let regla = 'roja', fallos = 0, aciertos = 0, metas = 0, hecho = 0, oros = 0;
-      let aviso = 0; const pedir = (nota = aciertos ? `Llevas *${aciertos}*` : 'Toca *solo* esos') => { const fijo = nota.startsWith('Toca') || nota.startsWith('Llevas'); kit.decir(`Bufanda *${regla}*`, nota, muestra(regla)); const yo = ++aviso; if (!fijo) reloj.espera(1100).then(() => { if (yo === aviso && anotado) pedir(); }); kit.tinte({ roja: '#ff6a5e', azul: '#7fb2ff', amarilla: '#ffd45c' }[regla]); };
+      let aviso = 0; const pedir = (nota = aciertos ? `Llevas *${aciertos}*` : `Toca solo ${SENA[regla]}`) => { const fijo = nota.startsWith('Toca') || nota.startsWith('Llevas'); kit.decir(`Bufanda *${regla}*`, nota, muestra(regla)); const yo = ++aviso; if (!fijo) reloj.espera(1100).then(() => { if (yo === aviso && anotado) pedir(); }); kit.tinte({ roja: '#ff6a5e', azul: '#7fb2ff', amarilla: '#ffd45c' }[regla]); };
       kit.turno('mira', 'Prepárate'); pedir(); kit.vidas(3);
       await reloj.espera(1500);
       kit.turno('tuya', '¡Rápido!');
@@ -79,7 +80,7 @@ export default async function crear({ caja, reloj, kit }) {
           if (cambios.has(k)) {
             await reloj.espera(cfg.arriba);
             regla = elegir(azar, cfg.colores.filter(c => c && c !== regla));
-            kit.turno('mira', 'Cambio'); kit.golpe('¡CAMBIO!'); son.alto(); pedir('Ahora toca *estos*');
+            kit.turno('mira', 'Cambio'); kit.golpe('¡CAMBIO!'); son.alto(); pedir(`Ahora, ${SENA[regla]}`);
             await reloj.espera(1400); kit.turno('tuya', '¡Rápido!');
           }
           const libres = hoyos.filter(h => !h.vivo && !h.b.classList.contains('sale'));

@@ -2,9 +2,13 @@ import * as pro from './base/progreso.js';
 import * as son from './base/sonido.js';
 import * as mus from './base/musica.js';
 import { medir } from './base/medir.js';
-import { JUEGOS, PERSONAJES, proximo, esEspecial, CAPACIDADES, porId, tipoDe, retoDe, semanaDe } from './juegos/lista.js';
+import { JUEGOS, esEspecial, CAPACIDADES, porId, tipoDe, retoDe, semanaDe } from './juegos/lista.js';
 import { leerReta, abrir, cerrar, empezarReto } from './juego.js';
 import { quieto, tablero, contar } from './efectos.js';
+import { figura, mia, pintarArmario } from './figura.js';
+import { pintarEvolucion } from './evolucion.js';
+import { pintarRanking, participa, salir as salirRanking } from './ranking.js';
+import { abrirBienvenida, hace_falta } from './bienvenida.js';
 
 const $ = id => document.getElementById(id);
 const el = (etiqueta, clase = '', texto = '') => { const e = document.createElement(etiqueta); if (clase) e.className = clase; if (texto !== '') e.textContent = texto; return e; };
@@ -136,6 +140,7 @@ function pintarLogros() {
   $('fuego').classList.toggle('apagado', !r.racha);
   $('l-mejor').textContent = r.racha ? `Tu mejor racha: ${r.mejor}` : 'Juega hoy y empieza tu racha.';
   $('l-protector').textContent = r.protector ? 'Tienes un protector: si faltas un día, tu racha sigue.' : 'Juega 6 días y ganas un protector: si faltas uno, no pierdes la racha.';
+  $('rk-tarjeta').textContent = participa() ? `Esta semana llevas ${pro.semana(hoy).total} puntos` : 'Compite con quienes juegan esta semana';
   $('semana').replaceChildren(...[-6, -5, -4, -3, -2, -1, 0].map(n => {
     const d = pro.sumarDias(hoy, n), [a, m, x] = d.split('-').map(Number), si = pro.delDia(d).n > 0, p = r.usados.includes(d);
     const li = el('li', si ? 'si' : p ? 'prot' : ''), nombre = new Date(a, m - 1, x).toLocaleDateString('es', { weekday: 'long' });
@@ -154,20 +159,7 @@ function pintarLogros() {
   }));
 }
 
-const AVATARES = PERSONAJES.map(p => p.id);
-const miCara = () => (AVATARES.includes(pro.ver().ajustes.avatar) ? pro.ver().ajustes.avatar : 'mapache');
-function pintarCara() { const c = $('cara').firstElementChild; c.dataset.a = miCara(); c.replaceChildren(objeto(miCara())); }
-function pintarAvatares() {
-  const p = pro.puntos(), sig = proximo(p), antes = PERSONAJES[PERSONAJES.indexOf(sig) - 1]?.cuesta || 0, q = $('proximo');
-  q.firstElementChild.textContent = sig ? `Te faltan ${sig.cuesta - p} puntos para ganar ${sig.nombre}` : '¡Tienes todos los personajes!'; q.lastElementChild.firstElementChild.style.width = sig ? `${100 * (p - antes) / (sig.cuesta - antes)}%` : '100%';
-  $('avatares').replaceChildren(...PERSONAJES.map(({ id, nombre, cuesta }) => {
-    const b = el('button', 'cara'), falta = cuesta - p, libre = falta <= 0 || id === miCara(); b.type = 'button'; b.dataset.a = id; b.append(objeto(id));
-    b.setAttribute('aria-label', `${nombre}${libre ? '' : `, se gana con ${cuesta} puntos`}`); b.setAttribute('aria-pressed', id === miCara());
-    if (!libre) { b.classList.add('cerrada'); const c = el('span', 'cuesta', cuesta); c.insertAdjacentHTML('afterbegin', candado); b.append(c); }
-    b.onclick = () => { son.despertar(); if (!libre) { son.tapa(); saltar(b); q.firstElementChild.textContent = `Te faltan ${falta} puntos para ganar ${nombre}`; return; } pro.ver().ajustes.avatar = id; pro.guardar(); son.acierto(); pintarAvatares(); pintarCara(); };
-    return b;
-  }));
-}
+function pintarCara() { $('cara').replaceChildren(figura(mia())); }
 
 // --- Yo: una torre por capacidad ---
 function pintarYo() {
@@ -182,7 +174,7 @@ function pintarYo() {
     return a;
   }));
   $('capacidades').replaceChildren(...CAPACIDADES.map(c => { const n = Math.max(...JUEGOS.filter(j => j.entrena === c).map(j => pro.delJuego(j.id).nivel)), li = el('li'), b = el('span', 'barra-c'); b.append(...Array.from({ length: 10 }, (_, i) => { const k = el('i', i < n ? 'si' : ''); k.style.setProperty('--c', i / 9); k.style.setProperty('--k', i); return k; })); li.append(el('span', '', c), b, el('b', '', n ? `Nivel ${n}` : 'Sin jugar')); return li; }));
-  pintarAvatares();
+  pintarArmario(pintarCara); pintarEvolucion();
 }
 
 function aplicarAjustes() {
@@ -197,10 +189,11 @@ for (const k of ['sonido', 'musica', 'vibrar', 'quieto']) $(`a-${k}`).onchange =
 $('sonido').onclick = () => { const a = pro.ver().ajustes; a.sonido = !a.sonido; pro.guardar(); aplicarAjustes(); son.despertar(); };
 $('borrar').onclick = () => $('seguro').showModal();
 $('borrar-no').onclick = () => $('seguro').close();
-$('borrar-si').onclick = () => { pro.borrar(); $('seguro').close(); ruta(); $('borrado').textContent = 'Listo, empezaste de cero.'; };
+$('borrar-si').onclick = () => { salirRanking(); pro.borrar(); $('seguro').close(); ruta(); $('borrado').textContent = 'Listo, empezaste de cero.'; };
 
 // --- Pestañas ---
-const PAGINAS = ['hoy', 'retos', 'logros', 'yo', 'todos', 'acerca'], ANTES = { inicio: 'hoy', explorar: 'todos', progreso: 'logros', perfil: 'yo', juegos: 'retos' };
+let primera = true;
+const PAGINAS = ['hoy', 'retos', 'logros', 'yo', 'todos', 'acerca', 'ranking'], ANTES = { inicio: 'hoy', explorar: 'todos', progreso: 'logros', perfil: 'yo', juegos: 'retos' };
 const pestanas = [...document.querySelectorAll('#menu a')];
 pestanas.forEach(a => a.addEventListener('click', () => { son.despertar(); son.toque(); }));
 function ruta() {
@@ -216,7 +209,7 @@ function ruta() {
   for (const x of PAGINAS) $(`p-${x}`).hidden = x !== p;
   document.body.dataset.p = p;
   document.body.style.removeProperty('--fondo'); document.body.style.removeProperty('--tinta');
-  const i = PAGINAS.indexOf({ acerca: 'yo', todos: 'retos' }[p] || p);
+  const i = PAGINAS.indexOf({ acerca: 'yo', todos: 'retos', ranking: 'logros' }[p] || p);
   $('rueda').style.setProperty('--i', i);
   pestanas.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const { racha } = pro.racha();
@@ -227,6 +220,9 @@ function ruta() {
   if (p === 'todos') pintarTodos();
   if (p === 'logros') pintarLogros();
   if (p === 'yo') pintarYo();
+  if (p === 'ranking') pintarRanking();
+  if (h === 'bienvenida' || primera && p === 'hoy' && hace_falta()) abrirBienvenida(d => { if (d && d !== location.hash) location.hash = d; else if (location.hash === '#bienvenida') location.hash = '#hoy'; else ruta(); });
+  primera = false;
   $('borrado').textContent = '';
   if (antes !== p) scrollTo(0, 0);
 }

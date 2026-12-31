@@ -12,7 +12,11 @@ export const JUEGOS = [
 ];
 // Los personajes se ganan con puntos.
 export const PERSONAJES = [['mapache', 'el mapache', 0], ['pinguinos', 'el pingüino', 100], ['j-oso', 'el oso', 250], ['j-pato', 'el pato', 450], ['j-hongo', 'el hongo', 700], ['j-robot', 'el robot', 1000], ['j-cohete', 'el cohete', 1500], ['j-corona', 'la corona', 2500]].map(([id, nombre, cuesta]) => ({ id, nombre, cuesta }));
-export const proximo = puntos => PERSONAJES.find(p => p.cuesta > puntos);
+// Gorros y fondos también se ganan con puntos. No se gastan: lo ganado queda para siempre. El orden no se cambia, porque su posición viaja en los enlaces.
+const lista = l => l.map(([id, nombre, cuesta]) => ({ id, nombre, cuesta }));
+export const GORROS = lista([['', 'sin gorro', 0], ['lana', 'el gorro de lana', 50], ['fiesta', 'el gorro de fiesta', 180], ['copa', 'el sombrero de copa', 350], ['vikingo', 'el casco vikingo', 850], ['mago', 'el gorro de mago', 1800]]);
+export const FONDOS = lista([['noche', 'el fondo noche', 0], ['sol', 'el fondo sol', 0], ['menta', 'el fondo menta', 80], ['fucsia', 'el fondo fucsia', 140], ['atardecer', 'el fondo atardecer', 550], ['aurora', 'el fondo aurora', 1200], ['galaxia', 'el fondo galaxia', 2000], ['oro', 'el fondo de oro', 3000]]);
+export const PREMIOS = [...PERSONAJES, ...GORROS, ...FONDOS].filter(x => x.cuesta).sort((a, b) => a.cuesta - b.cuesta);
 export const esEspecial = n => n % 5 === 0;
 export const CAPACIDADES = [...new Set(['Memoria', 'Atención', 'Rapidez', 'Coordinación', 'Cálculo', 'Lógica'])];
 export const tipoDe = j => `Juego de ${j.entrena.toLowerCase()}`;

@@ -3,3 +3,6 @@ CREATE TABLE IF NOT EXISTS llegadas (dia TEXT, origen TEXT, n INTEGER, PRIMARY K
 CREATE TABLE IF NOT EXISTS personas (dia TEXT, id TEXT, n INTEGER, PRIMARY KEY (dia, id));
 CREATE TABLE IF NOT EXISTS diario (dia TEXT, id TEXT, puntos INTEGER, PRIMARY KEY (dia, id));
 CREATE TABLE IF NOT EXISTS sal (dia TEXT PRIMARY KEY, valor TEXT);
+
+CREATE TABLE IF NOT EXISTS ranking (semana INTEGER, id TEXT, a INTEGER, b INTEGER, n INTEGER, p INTEGER, g INTEGER, f INTEGER, puntos INTEGER, hora INTEGER, PRIMARY KEY (semana, id));
+CREATE INDEX IF NOT EXISTS ranking_orden ON ranking (semana, puntos DESC, hora);
