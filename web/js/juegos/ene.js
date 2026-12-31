@@ -36,7 +36,7 @@ export default async function crear({ caja, reloj, kit }) {
         kit.turno('tuya', 'Búscala'); kit.pasos(cfg.rondas, i); if (i) son.ya();
         kit.decir(cfg.dos ? `Encuentra ${DICHO[si] ? 'los' : 'las'} *dos ${si}*` : DICHO[si] ? `Encuentra el *${si}*` : `Encuentra la *${si}*`, `Está entre muchas ${no}`);
         const cron = kit.tiempo(cfg.ms); kit.pista(cfg.ms * .5, () => { const f = Math.floor([...muro.children].indexOf(meta) / cfg.cols); [...muro.children].forEach((b, k) => b.classList.toggle('tibia', Math.floor(k / cfg.cols) === f)); kit.decir(`Está en *esta fila*`); });
-        let cerrar; const listo = new Promise(ok => { cerrar = ok; });
+        let cerrar; const listo = new Promise(ok => { cerrar = ok; }); kit.pensar();
         muro.onclick = e => {
           const b = e.target.closest('button'); if (!b || reloj.pausado || b.disabled) return;
           if (metas.includes(b)) { metas = metas.filter(x => x !== b); unica = metas[0]; if (!metas.length) return cerrar(true); b.disabled = true; b.classList.add('bien'); son.acierto(); kit.decir('¡Bien! Falta *una*'); return; }
@@ -44,7 +44,7 @@ export default async function crear({ caja, reloj, kit }) {
         };
         const bien = await Promise.race([listo, reloj.animar(cfg.ms, t => { cron(t); kit.prisa(t > .7); }).then(() => false)]);
         muro.onclick = null; reloj.cancelar(); kit.pista(0); cron(1); kit.prisa(false); [...muro.children].forEach(b => b.classList.remove('tibia')); (metas.length ? metas : [meta]).forEach(b => b.classList.add('bien')); muro.classList.add('visto');
-        if (bien) { aciertos++; son.acierto(); kit.vibrar(25); } else { if (vidas) { vidas--; kit.vidas(vidas); } son.pierde(); kit.decir('Estaba *aquí*'); kit.apunta(metas[0] || meta, si, 'chica', -.1); }
+        if (bien) { aciertos++; kit.penso(); son.acierto(); kit.vibrar(25); } else { if (vidas) { vidas--; kit.vidas(vidas); } son.pierde(); kit.decir('Estaba *aquí*'); kit.apunta(metas[0] || meta, si, 'chica', -.1); }
         await reloj.espera(bien ? 750 : 1700); muro.classList.remove('visto'); kit.senal(null);
       }
       const pide = Math.ceil(cfg.rondas * .6), bien = vidas > 0 && aciertos >= pide; // antes bastaba con una

@@ -60,11 +60,11 @@ export default async function crear({ caja, reloj, kit, quieto }) {
         kit.pista(i ? 4200 : 1500, () => { if (i) kit.apunta(opciones.children[c.opciones.indexOf(c.r)], 'Es esta'); else kit.apunta(opciones, 'Toca el resultado', 'plana', -.12); });
         let apuro = 0;
         let elegida = null, cerrar;
-        const toque = new Promise(ok => { cerrar = ok; });
+        const toque = new Promise(ok => { cerrar = ok; }); kit.pensar();
         [...opciones.children].forEach((b, k) => { b.onclick = () => { if (reloj.pausado || elegida) return; elegida = b; cerrar(c.opciones[k]); }; });
         const caida = reloj.animar(ms, t => { if (elegida) return; poner(t, x); const q = Math.floor(t * ms / 420); if (t > .62 && q !== apuro) { apuro = q; son.tic(); } roca.classList.toggle('urge', t > .62); }).then(() => null);
         const r = await Promise.race([toque, caida]); reloj.cancelar(); kit.senal(null); kit.pista(0);
-        const bien = r === c.r;
+        const bien = r === c.r; if (bien) kit.penso();
         [...opciones.children].forEach((b, k) => { b.disabled = true; if (c.opciones[k] === c.r) b.classList.add('bien'); else if (b === elegida) b.classList.add('mal'); });
         // La cuenta resuelta queda a la vista: así también se aprende de las que se fallan.
         kit.decir(`${c.texto} = *${c.r}*`, r === null ? 'Se acabó el tiempo' : '');

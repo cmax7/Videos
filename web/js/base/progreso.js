@@ -57,7 +57,10 @@ export const racha = () => calcularRacha(Object.keys(datos.dias).filter(d => dat
 // Cada estrella extra vale 10 y cada nivel especial (uno de cada cinco) suma 30 más.
 const extras = () => 10 * (estrellas() - Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0)) + 30 * Object.values(datos.juegos).reduce((a, j) => a + Math.floor(j.nivel / 5), 0);
 // 20 puntos por cada nivel superado, más lo ganado en los retos diarios y 100 por cada reto de la semana.
-export const puntos = () => extras() + 20 * Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0) + Object.values(datos.dias).reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0) + 100 * Object.values(datos.semanas).filter(s => s.bien).length;
+export const puntos = () => extras() + 50 * ganadosA() + 20 * Object.values(datos.juegos).reduce((a, j) => a + j.nivel, 0) + Object.values(datos.dias).reduce((a, d) => a + (d.reto || []).reduce((x, y) => x + (y || 0), 0), 0) + 100 * Object.values(datos.semanas).filter(s => s.bien).length;
+// Desafíos: se recuerda cuáles se ganaron. Cada uno vale 50 puntos una sola vez.
+export const ganadosA = () => Object.keys(datos.desafios || {}).length;
+export function anotarDesafio(clave) { const nuevo = !datos.desafios?.[clave]; (datos.desafios ??= {})[clave] = 1; guardar(); return nuevo; }
 export const deSemana = clave => ({ intentos: 0, bien: false, ...datos.semanas[clave] });
 export function anotarSemana(clave, bien) { const s = deSemana(clave); s.intentos++; s.bien ||= bien; datos.semanas[clave] = s; guardar(); }
 
@@ -75,6 +78,9 @@ export function medallas(ids) {
     ['Brillante', 'Gana 3 estrellas en un nivel', ids.some(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
     ['Ocho dorados', 'Gana 3 estrellas en cada juego', ids.every(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
     ['Cielo lleno', 'Junta 100 estrellas', estrellas() >= 100],
+    ['Desafiante', 'Gana un desafío', ganadosA() >= 1],
+    ['Invencible', 'Gana 5 desafíos', ganadosA() >= 5],
+    ['Nivel 20', 'Llega al nivel 20 en un juego', Math.max(...niveles) >= 20],
     ['Reto perfecto', '300 puntos en el reto de hoy', retos.some(d => d.reto.reduce((a, b) => a + b, 0) === 300)],
   ].map(([nombre, como, si]) => ({ nombre, como, si }));
 }

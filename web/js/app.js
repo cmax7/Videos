@@ -3,7 +3,7 @@ import * as son from './base/sonido.js';
 import * as mus from './base/musica.js';
 import { medir } from './base/medir.js';
 import { JUEGOS, PERSONAJES, proximo, esEspecial, CAPACIDADES, porId, tipoDe, retoDe, semanaDe } from './juegos/lista.js';
-import { abrir, cerrar, empezarReto } from './juego.js';
+import { leerReta, abrir, cerrar, empezarReto } from './juego.js';
 import { quieto, tablero, contar } from './efectos.js';
 
 const $ = id => document.getElementById(id);
@@ -127,7 +127,7 @@ function pintarTodos() {
 $('busca').oninput = pintarTodos;
 
 // --- Logros ---
-const SIGNO = { 'Primer paso': '1', 'Mente completa': `${JUEGOS.length}/${JUEGOS.length}`, 'Tres seguidos': '3', 'Semana entera': '7', 'Un mes': '30', 'Nivel 5': 'N5', 'Nivel 10': 'N10', Equilibrio: '=', Brillante: '★', 'Ocho dorados': '★8', 'Cielo lleno': '★100', 'Reto perfecto': '300' };
+const SIGNO = { 'Primer paso': '1', 'Mente completa': `${JUEGOS.length}/${JUEGOS.length}`, 'Tres seguidos': '3', 'Semana entera': '7', 'Un mes': '30', 'Nivel 5': 'N5', 'Nivel 10': 'N10', Equilibrio: '=', Brillante: '★', 'Ocho dorados': '★8', 'Cielo lleno': '★100', Desafiante: 'VS', Invencible: 'VS5', 'Nivel 20': 'N20', 'Reto perfecto': '300' };
 function pintarLogros() {
   const r = pro.racha(), hoy = pro.diaDe();
   contar($('l-racha'), r.racha); tablero($('led'), pro.puntos()); $('l-dias').textContent = r.racha === 1 ? 'día seguido' : 'días seguidos';
@@ -204,6 +204,7 @@ pestanas.forEach(a => a.addEventListener('click', () => { son.despertar(); son.t
 function ruta() {
   const h = location.hash.slice(1), juego = porId(h), pide = pedido; pedido = null;
   if (juego) { mundo = JUEGOS.indexOf(juego); abrir(juego, pide || {}); document.title = `${juego.nombre} · Nejo Shorts`; return; }
+  const reta = leerReta(h); if (reta) { mundo = JUEGOS.indexOf(reta.def); abrir(reta.def, { reta, niv: reta.n }); document.title = `Te desafían en ${reta.def.nombre} · Nejo Shorts`; return; }
   if (h === 'reto') { empezarReto(); document.title = 'El reto de hoy · Nejo Shorts'; return; }
   if (h === 'semana') { const s = semanaDe(pro.diaDe()); abrir(s.juego, { semana: s.clave, niv: s.nivel }); document.title = 'Reto de la semana · Nejo Shorts'; return; }
   const deJuego = document.body.dataset.fase !== 'web';

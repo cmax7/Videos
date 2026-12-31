@@ -70,7 +70,7 @@ export default async function crear({ caja, reloj, kit }) {
         if (reloj.pausado || !v || v.tocado) return;
         v.tocado = true; if (senalado === h) { kit.senal(null); senalado = null; }
         if (v.color === 'dorada') { oros++; aciertos++; h.b.classList.add('bien'); son.acierto(); son.estrella(2); kit.vibrar([20, 30, 40]); kit.palabra('¡DORADO!', 'alto'); pedir(); }
-        else if (v.color === v.regla) { aciertos++; h.b.classList.add('bien'); son.acierto(); kit.vibrar(20); pedir(); }
+        else if (v.color === v.regla) { kit.lapso(kit.hora() - v.desde); aciertos++; h.b.classList.add('bien'); son.acierto(); kit.vibrar(20); pedir(); }
         else { h.b.classList.add('mal'); fallo(); kit.palabra('Ese no'); if (fallos < 3) pedir(`Ese ${v.color ? `tenía bufanda *${v.color}*` : 'iba *sin bufanda*'}`); }
         reloj.animar(180).then(() => { if (h.vivo === v) bajar(h); });
       };
@@ -85,7 +85,7 @@ export default async function crear({ caja, reloj, kit }) {
           const libres = hoyos.filter(h => !h.vivo && !h.b.classList.contains('sale'));
           if (libres.length) {
             const h = elegir(azar, libres), color = cfg.oro && k % 4 === 2 ? 'dorada' : azar() < 0.52 ? regla : elegir(azar, cfg.colores.filter(c => c !== regla));
-            const v = h.vivo = { color, regla, tocado: false };
+            const v = h.vivo = { color, regla, tocado: false, desde: kit.hora() };
             if (color === regla) metas++;
             asomar(h, color); son.asoma();
             { const que = color === regla ? 'bien' : 'mal'; if (que === 'bien' && ensena.bien > 0) kit.mano(h.b.getBoundingClientRect().left + h.b.offsetWidth / 2, h.b.getBoundingClientRect().top + h.b.offsetHeight * .72, true);

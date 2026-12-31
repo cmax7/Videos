@@ -192,3 +192,11 @@ mark{background:none;color:#ffcf5a}#nota mark{font-weight:800}#como mark,#pausa 
 @media (prefers-reduced-motion:reduce){#presenta.va{animation:none!important}}.quieto #estrellas .si,.quieto #presenta.va,.quieto #presenta b{animation:none!important}
 .pie-j small{display:grid;line-height:1.25}.pie-j .luz{color:#ffd566;font-weight:800;white-space:nowrap}
 @media (max-height:700px) and (orientation:portrait){#p-final{gap:5px}#record.nuevo{font-size:19px}#ganados{font-size:22px}#premio{padding:2px 14px 2px 6px;font-size:15px}#premio img,#premio.persona img{width:38px;height:38px}#p-final .boton{min-height:46px;padding-block:8px}}
+
+/* --- Desafíos --- */
+.duelo{position:relative;display:flex;align-items:stretch;justify-content:center;gap:26px;width:100%;max-width:340px}.duelo[hidden]{display:none}.lado{flex:1;display:grid;justify-items:center;padding:8px 6px 9px;border-radius:14px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff2b}.lado img{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 5px 6px #05061a80)}.lado b{font:400 31px/1.05 Russo,sans-serif;color:#fff}.lado small{font-size:13px}
+.duelo>i{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(#ff6a35,#d24413);box-shadow:0 0 0 4px #0b0f2e;font:400 17px/1 Russo,sans-serif;color:#fff}
+.lado.gana{position:relative;background:linear-gradient(#f2c14a40,#c5821a40);box-shadow:inset 0 0 0 2.5px #ffcf5a,0 0 26px #ffb52e59}.lado.gana b{color:#ffcf5a}.lado.gana::before{content:"";position:absolute;top:-15px;left:50%;translate:-50%;width:34px;height:23px;background:#ffcf5a;clip-path:polygon(0 22%,26% 55%,50% 0,74% 55%,100% 22%,88% 100%,12% 100%);animation:cae-e .5s .5s both}.lado.pierde{opacity:.62}
+#p-final .duelo{margin-top:12px}
+@media (max-height:700px) and (orientation:portrait){.lado{padding:4px}.lado img{width:42px;height:42px}.lado b{font-size:24px}.duelo{max-width:290px}}
+@media (orientation:landscape) and (max-height:520px){.lado{padding:3px}.lado img{width:38px;height:38px}.lado b{font-size:22px}.lado small{font-size:11.500px}.duelo>i{width:36px;height:36px;font-size:13px}#p-final .duelo{margin-top:4px}}

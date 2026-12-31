@@ -149,6 +149,13 @@ Hecho:
 - **Nivel especial cada cinco** (`preparar(n, azar, especial)`): doble robo, pingüino dorado, a oscuras, dos intrusas, tres caminos, lluvia de estrellas, baraja loca y roca gigante.
 - Tres medallas nuevas: Brillante, Ocho dorados y Cielo lleno.
 
+## Etapa 2: desafiar a alguien (jueves 31)
+"Sí, sigue con la etapa 2". Enlace `#desafio-<juego>-<nivel>-<semilla>-<resultado>-<personaje>`: sin nombres ni servidor. Toda partida libre nace de una semilla (`act.semilla`), así que se puede repetir igual; comprobado en los ocho. En pingüinos los colores y tiempos son iguales, pero el hoyo puede cambiar según cuáles estén libres.
+- Resultado de 0 a 1000 (`resultado()`): ganar vale 600 y el resto sale de vidas y rapidez (`medio` por juego en `lista.js`). En autos solo cuentan las vidas, así que puede haber empates.
+- El botón aparece solo si se ganó. Ganar un desafío da 50 puntos una vez; se puede devolver. No suma niveles ni estrellas.
+- En la vista previa de claude.ai el enlace no le sirve a otra persona: ahí el botón abre el desafío como lo vería quien lo recibe (en local, `?vista`).
+- Medallas nuevas: Desafiante, Invencible y Nivel 20.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

@@ -28,6 +28,25 @@ function sumar() {
 const sonTactil = { ...son, acierto() { son.acierto(Math.min(seguidos, 8)); sumar(); chispas(...dedo); const f = document.querySelector('#pasos:not([hidden]) .va, #pasos:not([hidden]) .si:last-child') || $('avance').querySelector('b'); volar(...dedo, f, son.llega); }, pierde() { seguidos = 0; son.pierde(); if (!quieto()) repite($('caja'), 'tiembla'); } };
 const enfocar = id => { if (teclado) $(id).focus({ preventScroll: true }); };
 
+// --- Desafíos: un enlace con el juego, el nivel, la semilla y el resultado. No lleva nombres ni datos de nadie. ---
+const nuevaSemilla = () => Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+export function leerReta(h) {
+  const m = /^desafio-([a-z]+)-(\d{1,2})-([a-z0-9]{6})-(\d{1,4})-(\d)$/.exec(h), def = m && JUEGOS.find(j => j.id === m[1]); if (!def) return null;
+  const n = Number(m[2]), suyo = Number(m[4]); return n < 1 || suyo > 1000 ? null : { def, n, semilla: m[3], suyo, quien: PERSONAJES[Number(m[5])] || PERSONAJES[0] };
+}
+const miPersonaje = () => PERSONAJES.find(p => p.id === pro.ver().ajustes.avatar) || PERSONAJES[0];
+// El resultado va de 0 a 1000: ganar vale 600; el resto sale de las vidas que quedan y de la rapidez.
+function resultado(r, def, kit) {
+  if (!r.bien) return Math.round(Math.min(r.puntos, 99) * 5);
+  const vidas = r.fallos === undefined ? null : 1 - r.fallos / 3, veloz = def.medio ? 1 / (1 + kit.ritmo() / def.medio) : null, l = [vidas, veloz].filter(x => x !== null);
+  return Math.min(1000, Math.round(600 + 400 * l.reduce((a, b) => a + b, 0) / l.length));
+}
+function pintarDuelo(e, yo, mio) {
+  const { suyo, quien } = yo.reta, lado = (p, n, t, clase) => { const d = document.createElement('div'), i = document.createElement('img'), b = document.createElement('b'), s = document.createElement('small'); d.className = `lado ${clase}`; i.src = `img/3d/${p.id === 'mapache' ? 'mapache-m' : p.id}.webp`; i.alt = ''; b.textContent = n; s.textContent = t; d.append(i, b, s); return d; };
+  const vs = document.createElement('i'); vs.textContent = 'VS'; const g = mio === null ? '' : mio > suyo ? 'yo' : mio < suyo ? 'el' : 'empate';
+  e.hidden = false; e.replaceChildren(lado(quien, suyo, 'Te desafía', g === 'el' ? 'gana' : g === 'yo' ? 'pierde' : ''), vs, lado(miPersonaje(), mio ?? '?', 'Tú', g === 'yo' ? 'gana' : g === 'el' ? 'pierde' : ''));
+  if (mio) contar(e.lastChild.querySelector('b'), mio);
+}
 let act = null; // { def, juego, reloj, n, dia, paso }
 const fase = f => { document.body.dataset.fase = f; };
 const nombreNivel = n => (n < 4 ? ['Normal', 0] : n < 8 ? ['Difícil', 1] : ['Extremo', 2]);
@@ -40,7 +59,7 @@ function kitDe(reloj) {
   reloj.cadaCuadro(dt => { hora += dt; });
   return {
     // Cuánto se demora en responder: decide las estrellas en los juegos de pensar.
-    pensar() { desde = hora; }, penso() { lapsos.push((hora - desde) / 1000); desde = hora; }, ritmo: () => lapsos.reduce((a, b) => a + b, 0) / (lapsos.length || 1), denuevo() { lapsos = []; },
+    pensar() { desde = hora; }, penso() { lapsos.push((hora - desde) / 1000); desde = hora; }, hora: () => hora, lapso(ms) { lapsos.push(ms / 1000); }, ritmo: () => lapsos.reduce((a, b) => a + b, 0) / (lapsos.length || 1), denuevo() { lapsos = []; },
     // --- Guía: cuándo mirar, cuándo actuar, cuánto falta y dónde ---
     get aprende() { return act?.n <= 2; }, // en los primeros niveles el juego enseña
     turno(t, texto = '') { // 'mira' o 'tuya'
@@ -81,7 +100,7 @@ function kitDe(reloj) {
 const medirPie = new ResizeObserver(() => { for (const [id, v] of [['p-inicio', '--pie'], ['p-final', '--pie-f']]) { const h = $(id).offsetHeight; if (h) $('juego').style.setProperty(v, `${h}px`); } }); medirPie.observe($('p-inicio')); medirPie.observe($('p-final'));
 function marcador() {
   const { n, dia, paso, semana } = act, [nombre, tramo] = nombreNivel(n);
-  $('nivel').textContent = dia ? `Juego ${paso + 1} de 3` : semana ? 'Reto de la semana' : `Nivel ${n} · ${esEspecial(n) ? 'Especial' : nombre}`;
+  $('nivel').textContent = dia ? `Juego ${paso + 1} de 3` : semana ? 'Reto de la semana' : act.reta ? `Desafío · Nivel ${n}` : `Nivel ${n} · ${esEspecial(n) ? 'Especial' : nombre}`;
   $('placa').dataset.tramo = tramo;
   [...$('barras').children].forEach((b, i) => b.classList.toggle('si', i <= tramo));
   $('vidas').hidden = true;
@@ -92,7 +111,8 @@ function preparar() {
   act.reloj.cancelar(); seguidos = 0; $('juego').classList.remove('perdio', 'dano'); $('combo').classList.remove('va');
   const especial = !dia && !semana && esEspecial(n); act.kit.denuevo();
   $('juego').classList.toggle('especial', especial);
-  juego.preparar(n, dia || semana ? azarDe(`${dia || semana}/${def.id}`) : Math.random, especial);
+  act.semilla = act.reta?.semilla || nuevaSemilla(); // el nivel sale entero de aquí: por eso se puede compartir
+  juego.preparar(n, azarDe(dia || semana ? `${dia || semana}/${def.id}` : `${act.semilla}/${def.id}/${n}`), especial);
   marcador();
 }
 
@@ -109,10 +129,10 @@ export function cerrar() {
 // En la portada se elige el nivel: los superados se repiten y los que faltan tienen candado.
 const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
 function pintarNiveles(yo, tope) {
-  const esp = !yo.dia && !yo.semana && esEspecial(yo.n); $('meta').hidden = !!(yo.dia || yo.semana);
+  const esp = !yo.dia && !yo.semana && esEspecial(yo.n); $('meta').hidden = !!(yo.dia || yo.semana || yo.reta && !esp); if (yo.reta) pintarDuelo($('duelo-i'), yo, null); else $('duelo-i').hidden = true;
   conClaves($('meta'), esp ? `*${yo.def.especial[0]}:* ${yo.def.especial[1]}` : `*3 estrellas:* ${yo.def.ritmo ? 'responde rápido' : 'no pierdas vidas'}`); $('meta').classList.toggle('especial', esp);
-  const libre = !yo.dia && !yo.semana, desde = Math.max(1, tope - 3);
-  $('jugar').textContent = libre ? `Jugar nivel ${yo.n}` : 'Empezar';
+  const libre = !yo.dia && !yo.semana && !yo.reta, desde = Math.max(1, tope - 3);
+  $('jugar').textContent = libre ? `Jugar nivel ${yo.n}` : yo.reta ? 'Aceptar el desafío' : 'Empezar';
   $('niveles').hidden = !libre;
   $('niveles').replaceChildren(...(libre ? [0, 1, 2, 3, 4] : []).map(k => {
     const x = desde + k, b = document.createElement('button'); b.type = 'button';
@@ -127,20 +147,20 @@ function pintarNiveles(yo, tope) {
 }
 
 // dia: si viene, es el reto de hoy y se juega una sola vez.
-export async function abrir(def, { dia = null, paso = 0, niv = null, semana = null, directo = false } = {}) {
+export async function abrir(def, { dia = null, paso = 0, niv = null, semana = null, reta = null, directo = false } = {}) {
   cerrar();
   const reloj = crearReloj();
-  const yo = act = { def, reloj, dia, paso, semana, n: niv || Number(local.get('nivel')) || pro.delJuego(def.id).nivel + 1, seguidos: 0 };
+  const yo = act = { def, reloj, dia, paso, semana, reta, n: niv || Number(local.get('nivel')) || pro.delJuego(def.id).nivel + 1, seguidos: 0 };
   yo.kit = kitDe(reloj);
   if (local.has('rapido')) reloj.velocidad(Number(local.get('rapido')) || 6);
   $('juego').hidden = false; $('juego').style.setProperty('--mundo', def.fondo); $('juego').dataset.id = def.id; document.body.classList.add('cargando'); mus.poner(def.id);
   $('volver').href = dia ? '#hoy' : semana ? '#hoy' : '#retos';
   $('caja').className = `j-${def.id}`;
-  $('entrena').textContent = dia ? `Juego ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : tipoDe(def);
+  $('entrena').textContent = dia ? `Juego ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : reta ? `Te desafían en “${def.nombre}”` : tipoDe(def);
   $('pregunta').textContent = def.pregunta;
   $('como').replaceChildren(...def.como.map(t => { const li = document.createElement('li'), s = document.createElement('span'); conClaves(s, t); li.append(s); return li; })) /* el texto va junto en un span: la lista es una grilla y separaría cada palabra */;
   const rec = pro.delJuego(def.id).nivel;
-  $('inicio-nota').textContent = dia ? 'Un solo intento, hasta 100 puntos.' : semana ? 'Nivel 5. Juega las veces que quieras.' : rec ? `Tu récord: nivel ${rec}` : 'Gratis, sin registrarte';
+  $('inicio-nota').textContent = dia ? 'Un solo intento, hasta 100 puntos.' : semana ? 'Nivel 5. Juega las veces que quieras.' : reta ? `El mismo nivel ${reta.n} para los dos` : rec ? `Tu récord: nivel ${rec}` : 'Gratis, sin registrarte';
   pintarNiveles(yo, rec + 1);
   $('jugar').disabled = true;
   yo.kit.decir('');
@@ -194,19 +214,31 @@ async function jugar() {
   $('truco').hidden = r.bien; conClaves($('truco'), `*Truco:* ${yo.def.truco}`);
   mus.bajar(.45); setTimeout(() => mus.bajar(1), 1600);
   medir(yo.def.id, 'respuesta', { nivel: yo.n, bien: r.bien });
-  const libre = !yo.dia && !yo.semana, luces = libre ? brillo(r, yo.def, yo.kit) : 0;
+  const libre = !yo.dia && !yo.semana && !yo.reta; yo.mio = resultado(r, yo.def, yo.kit);
+  const luces = libre ? brillo(r, yo.def, yo.kit) : 0;
   const record = pro.anotar(yo.def.id, libre ? yo.n : Math.min(yo.n, pro.delJuego(yo.def.id).nivel), r.bien, luces); mostrarEstrellas(yo, luces);
   yo.seguidos = r.bien ? yo.seguidos + 1 : 0;
   yo.ultimo = r;
-  if (yo.dia) return finDelReto(yo, r, antes, tenia);
+  $('duelo-f').hidden = true; if (yo.dia) return finDelReto(yo, r, antes, tenia);
+  if (yo.reta) return finDelDesafio(yo, r, antes, tenia);
   yo.kit.decir(r.titulo, r.nota);
   if (yo.semana) pro.anotarSemana(yo.semana, r.bien);
   $('record').textContent = yo.semana ? (r.bien ? '¡Ganaste el reto de la semana! 100 puntos más.' : 'Puedes volver a intentarlo esta semana.') : record ? `Nuevo récord: nivel ${yo.n}` : pro.delJuego(yo.def.id).nivel ? `Tu récord: nivel ${pro.delJuego(yo.def.id).nivel}` : 'Inténtalo otra vez.';
   $('record').classList.toggle('nuevo', record || (!!yo.semana && r.bien)); premiar(yo, r, antes, tenia, record);
   $('seguir').textContent = yo.semana && r.bien ? 'Volver a Hoy' : r.bien ? 'Siguiente nivel' : 'Jugar otra vez';
-  $('retar').textContent = 'Desafiar a alguien';
+  $('retar').textContent = yo.semana ? 'Desafiar a alguien' : `Desafiar con mis ${yo.mio}`; $('retar').hidden = !!yo.semana || !r.bien;
   fase('final');
   enfocar('seguir');
+}
+function finDelDesafio(yo, r, antes, tenia) {
+  const { suyo, semilla } = yo.reta, gana = yo.mio > suyo, igual = yo.mio === suyo, dif = Math.abs(yo.mio - suyo); yo.gano = gana;
+  if (gana) pro.anotarDesafio(`${yo.def.id}${semilla}`);
+  premiar(yo, { ...r, bien: gana }, antes, tenia, false); $('juego').classList.toggle('perdio', !gana && !igual); $('truco').hidden = gana;
+  yo.kit.decir(gana ? '¡Ganaste el desafío!' : igual ? '¡Empate!' : r.bien ? 'Te ganó por poco' : 'Te ganó esta vez', igual ? 'Juega otra vez para desempatar' : `Por ${dif} puntos`); if (!gana && !igual && r.bien && dif > 60) yo.kit.decir('Te ganó esta vez', `Por ${dif} puntos`);
+  pintarDuelo($('duelo-f'), yo, yo.mio); if (gana) son.especial(); $('record').textContent = '';
+  $('seguir').textContent = gana ? 'Devolver el desafío' : 'Jugar otra vez'; $('retar').hidden = !r.bien; $('retar').textContent = gana ? 'Jugar otra vez' : 'Desafiar a otra persona';
+  $('otro').href = '#retos'; $('otro').textContent = 'Ver todos los juegos'; $('otro').hidden = false;
+  fase('final'); enfocar('seguir');
 }
 function finDelReto(yo, r, antes, tenia) {
   pro.anotarReto(yo.dia, yo.paso, r.puntos); premiar(yo, r, antes, tenia, false);
@@ -221,6 +253,7 @@ $('jugar').onclick = () => { jugar(); };
 $('seguir').onclick = () => {
   son.despertar();
   if (act.dia) return seguirReto();
+  if (act.reta) return act.gano ? desafiar($('seguir')) : jugar();
   if (act.semana) { if (act.ultimo.bien) location.hash = '#hoy'; else jugar(); return; }
   if (act.ultimo.bien) act.n++;
   jugar();
@@ -258,7 +291,13 @@ export async function compartir(texto, ruta, boton) {
   try { if (navigator.share) return await navigator.share({ text: texto, url }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(`${texto}\n${url}`); listo('Copiado, pégalo donde quieras'); } catch { listo('No se pudo compartir'); }
 }
-$('retar').onclick = () => compartir(`Llegué al nivel ${Math.max(pro.delJuego(act.def.id).nivel, 1)} en “${act.def.nombre}”. ¿Puedes ganarme?`, `#${act.def.id}`, $('retar'));
+// En la vista previa el enlace no le serviría a nadie más: ahí se abre el desafío tal como lo vería quien lo recibe.
+function desafiar(boton) {
+  const { def, n, semilla, mio } = act, ruta = `#desafio-${def.id}-${n}-${semilla}-${mio}-${PERSONAJES.indexOf(miPersonaje())}`;
+  if (/claude/.test(location.hostname) || local.has('vista')) { if (location.hash === ruta) return abrir(def, { reta: leerReta(ruta.slice(1)), niv: n }); location.hash = ruta; return; }
+  return compartir(`Hice ${mio} de 1000 en “${def.nombre}”, nivel ${n}. ¿Me ganas?`, ruta, boton);
+}
+$('retar').onclick = () => (act.reta && act.gano ? jugar() : desafiar($('retar')));
 
 const cuadros = p => (p >= 90 ? '🟩🟩🟩' : p >= 60 ? '🟩🟩⬜' : p >= 25 ? '🟩⬜⬜' : '⬜⬜⬜');
 async function resultadoReto(dia) {
