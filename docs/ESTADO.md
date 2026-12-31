@@ -53,7 +53,7 @@ La bolita que salta (`juegos/bolita`) quedó aprobada y programada el martes 29.
 ## Pendientes
 1. **Auditoría:** hecha el lunes 28 en `docs/AUDITORIA.md`; cifras en el documento privado. Aprobó las cuatro propuestas (lista del gancho y estilo de textos ya en `CLAUDE.md`). La persona NO quiere usar vidIQ para esto.
 2. **Todos los textos se rehacen después de la auditoría** (pedido de la persona, lunes 28), incluidos los del templo y el karting 3. NO programarlos.
-3. **TikTok va muy por debajo de Instagram y YouTube con los mismos videos.** Consejo dado: no crear otra cuenta y comparar el martes 5 de enero. Prueba ofrecida, sin respuesta: que suba a mano desde la app el de la N entre las M, cancelando solo ese en TikTok. Sin su sí, sale como está programado.
+3. **TikTok ya no se toma en consideración** (decisión de la persona, jueves 31: "no está funcionando este contenido ahí"). No se mide, no entra en el informe diario ni en las conclusiones, y queda anulada la comparación del martes 5. Lo ya programado sigue saliendo ahí mientras no pida cancelarlo; preguntado el jueves 31 si se deja de publicar.
 4. **Historias de Instagram:** las maneja Claude por Metricool (sin probar), cada una con su sí. La persona descartó el adelanto recortado de un video (lunes 28): una historia tiene que dar algo por sí sola, no ser un aviso. Se le dieron opciones y falta que elija. Para el archivo hace falta un enlace público: su Drive es privado.
 5. **Cuando salga cada video:** comprobarlo con `vidiq_social_post_status` (gratis; los postId están en el documento privado) y mover su archivo a "1 Publicados".
 6. **Cuando se publique el templo:** comparar su retención con los anteriores.

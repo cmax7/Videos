@@ -19,7 +19,8 @@ Solo con un sí explícito de la persona sobre el video, el texto, la fecha y la
 - Mover la hora de un video ya subido a YouTube cuesta 5 créditos con `vidiq_update_video`. Sin créditos, la persona lo cambia en YouTube Studio; no usar `draft_update`, que lo vuelve a subir y deja un duplicado.
 - Nunca publicar el auto verde.
 - Las historias de Instagram no se pueden publicar por vidIQ. Con Metricool sí (sin probar): ver `docs/AUDITORIA.md`.
-- **TikTok:** la persona decidió el viernes 25 esperar a tener más de 10 videos antes de juzgarlo, y el sábado 26 revisó y no había ningún aviso en la cuenta. No volver a pedírselo.
+- **TikTok (vigente, jueves 31):** la persona decidió no tomarlo en consideración. No se mide ni se analiza.
+- **TikTok (antes):** la persona decidió el viernes 25 esperar a tener más de 10 videos antes de juzgarlo, y el sábado 26 revisó y no había ningún aviso en la cuenta. No volver a pedírselo.
 
 ## Videos largos (solo YouTube)
 - `subir-vidiq.sh` sube por partes de 64 MB (446 MB en menos de dos minutos).

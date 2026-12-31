@@ -1,6 +1,6 @@
 # Nejo Shorts
 
-Videos verticales de juegos, retos visuales y test de atención, hechos solo con código (three.js, ffmpeg, música sintetizada). Se publican en YouTube, Instagram y TikTok. Facebook está descartado.
+Videos verticales de juegos, retos visuales y test de atención, hechos solo con código (three.js, ffmpeg, música sintetizada). Se publican en YouTube, Instagram y TikTok. Facebook está descartado. **TikTok no cuenta para medir ni decidir** (la persona, jueves 31): las varas son Instagram y YouTube.
 
 **Al empezar una sesión:** `docs/ESTADO.md`. **Antes de producir:** la orden `nuevo-video` (`.claude/skills/nuevo-video/SKILL.md`), `docs/CAMBIOS.md` y `docs/ERRORES.md`. **Antes de publicar:** `docs/PUBLICAR.md` y `docs/TEXTOS.md`. En Drive, carpeta "Videos Reto": "Nejo Shorts - datos privados" (identificadores y estadísticas) e "Historial de pedidos (privado).txt" (todo lo que ha pedido la persona, con sus palabras): leerlo antes de proponer algo nuevo o de preguntar.
 **Cada pedido se anota en el momento,** antes de tocar el video, en `docs/CAMBIOS.md` con su causa de fondo; si sirve para más de un video, también aquí; si fue un error técnico, en `docs/ERRORES.md`.
