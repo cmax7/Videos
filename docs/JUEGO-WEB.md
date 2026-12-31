@@ -201,6 +201,9 @@ Hecho (vista previa, falta publicar): los 14 personajes (todos menos mapache y p
 La persona: "ahora están mucho mejor. Siguen habiendo errores, como en el hongo y el pato con el pico". Causa: eran piezas pegadas. El hongo tenía puntos como tuercas, láminas que sobresalían y un anillo como ala de sombrero; el pico era una pieza aparte, quebrada y con la punta cortada. Ahora cada uno es una sola superficie (`une`) y los colores se pintan encima. También: nariz y frente del lobo, crin del caballo y anillo del planeta, que se cortaba.
 Regla: lo que en la realidad nace del cuerpo (pico, manchas, orejas) se funde con él; nunca se apoya encima. Mirar cada uno a 800 px antes de entregarlo.
 
+## Misma revisión al resto de los personajes (jueves 31)
+La persona: "ese tipo de errores y el cambio que les aplicaste, quiero que se los apliques al resto". Se miraron los nueve que faltaban en grande y se corrigió lo que se veía pegado o suelto: oso (boca, mejillas y pupilas), casco de moto (parche del mentón), astronauta (mangueras conectadas y focos con aro), robot (ojos de una sola forma), gladiador (entrecejo y nariz), cohete (aletas que nacen del cuerpo), samurái (máscara con hueco para los ojos y bigote labrado), corona (gemas engastadas) y diamante (sin líneas dobles).
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
