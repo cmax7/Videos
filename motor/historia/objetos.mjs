@@ -1,5 +1,6 @@
 // OBJETOS SUELTOS que se toman, caen o aparecen: control, telefono, bol con cabritas, megafono, lista, telarana y paloma. Cada uno se muestra con S.<nombre>.visible = true en el plano que lo usa
 import { T, caja, cil, esf, col, malla, molde, elip, une, capsula, lienzo, cartel, plano, az } from './toon.mjs';
+export { objetos2 } from './objetos2.mjs';
 export function objetos(add) { const S = {};
 S.control = add(new T.Group()); S.control.add(caja(.055, .24, .032, '#1c1a26', { rd: .014 })); for (let i = 0; i < 4; i++) S.control.add(cil(.011, .011, .012, i ? '#c8c4d8' : '#e02a35', { r: [1.57, 0, 0], p: [0, .08 - i * .035, .018], linea: 0 }));
 S.fono = add(caja(.10, .19, .014, '#2a2438', { rd: .006 })); { const m = new T.Mesh(new T.PlaneGeometry(.085, .165), plano('#bfe8ff')); m.position.z = -.0085; m.rotation.y = Math.PI; S.fono.add(m); }

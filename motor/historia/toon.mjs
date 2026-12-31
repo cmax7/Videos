@@ -2,6 +2,7 @@
 import * as T from 'three'; import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'; import { esculpe, elip, une } from '/motor/comun/formas.mjs';
 export { T, esculpe, elip, une }; export const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, u) => a + (b - a) * u;
 export const az = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, back = (u, c = 1.9) => { u = cl(u); return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2; }, tr = (t, a, b) => sm((t - a) / (b - a)), pulso = (t, a, d) => t < a || t > a + d ? 0 : Math.sin(Math.PI * (t - a) / d);
+export const MODO = { v: 1, mudo: false };   // v 2: historias con `export const FISICA = 1` (piernas rectas, pelo con inercia, caras corregidas). mudo: calcula sin dibujar
 export const elast = (u, f = 11, k = 5) => u <= 0 ? 0 : 1 - Math.exp(-k * u) * Math.cos(f * u);
 export const TINTA = { tan: { value: .4 }, px: { value: 5.2 } };   // la camara escribe aqui su apertura
 const tonos = (() => { const n = 64, d = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { const u = i / (n - 1), v = .78 * sm((u - .47) / .07) + .22 * sm((u - .80) / .10); d.set([v * 255, v * 255, v * 255, 255], i * 4); } const t = new T.DataTexture(d, n, 1); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t; })();

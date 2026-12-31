@@ -1,13 +1,17 @@
 ---
 name: historia-animada
-description: Convierte una idea, un guion o un audio en un video vertical de historia narrada con dibujo animado 3D (el estilo de "El incidente"), completo y sin aprobaciones intermedias. Usar cuando la persona pida una "historia animada", "video estilo El incidente", "como el de la prima", traiga un guion narrado o un audio para animar, o pida cambios a una de estas historias. NO es para los juegos y retos de Nejo Shorts (esos usan nuevo-video).
+description: Convierte una idea, un guion o una voz lista en un video vertical de historia narrada con dibujo animado 3D, terminado y revisado, sin aprobaciones intermedias ni rondas de correcciones. Usar cuando la persona pegue un guion narrado o una idea de historia, diga que hay un audio o una voz lista en Drive, pida una "historia animada", "video estilo El incidente" o "como el de Tenemos que hablar", o pida cambios a una de estas historias. NO es para los juegos y retos de Nejo Shorts (esos usan nuevo-video).
 ---
 
 # De una idea o un guion a una historia animada
 
 Es un estilo aparte, para otras cuentas. Las reglas de los juegos (gancho en pregunta, niveles, "Comenta", "Sígueme") NO aplican. Sí aplican las de trato con la persona, honestidad, permisos y repositorio público de `CLAUDE.md`.
 
-**Antes de empezar:** leer `motor/historia/GUIA.md` completa. Vale oro mirar `juegos/ninja` (corta, es la plantilla) y `juegos/incidente` (larga, aprobada). Decir en una línea qué se entendió y cuánto tarda (medido: una historia de 90 s se graba en 17 minutos; armar los planos toma más).
+**La persona pidió no tener que iterar:** la versión 1 tiene que salir al nivel de "Tenemos que hablar" v4. No preguntar nada que se pueda decidir; anotar la decisión y contarla al entregar.
+
+**Antes de empezar:** leer `docs/HISTORIAS-NIVEL.md` (la vara y lo que corrigió) y `motor/historia/GUIA.md`. Tener abierto `juegos/hablar/planos.mjs`: es el modelo de contactos, ritmo y chistes, y sus ayudas están en `motor/historia/ayudas.mjs`. Decir en una línea qué se entendió y cuánto tarda (medido: 96 s de video se graban y revisan en 45 a 55 minutos; armar los planos va aparte).
+
+**La cadena:** `nueva-historia.mjs` → `historia-completa.sh <nombre> preparar` → escribir planos y sonido → `historia-completa.sh <nombre> revisar` hasta que diga PASA → mirar las hojas y corregir → `historia-completa.sh <nombre> grabar` → mirar el video final → Drive, chat y aviso.
 
 ## 1. Qué trajo la persona
 Si dice que dejó algo en Drive, está en "Estilo historias 3D / 1 Entrada".
@@ -21,23 +25,26 @@ Si dice que dejó algo en Drive, está en "Estilo historias 3D / 1 Entrada".
 `node herramientas/nueva-historia.mjs <nombre> "Título"` y llenar `guion.txt` (un párrafo por línea) y la lista de planos de la ficha: cada frase con su imagen, su chiste y su cámara.
 
 ## 3. Voz y tiempos
-`python3 herramientas/voz-historia.py <nombre>` (solo si no hay audio) y `python3 herramientas/palabras.py <nombre>`. Mirar las diferencias entre voz y guion.
+`bash herramientas/historia-completa.sh <nombre> preparar`. Con audio de la persona, dejarlo antes en `out/voz/<nombre>.mp3`; sin audio, hace la voz desde el guion. Leer los MIRAR: una frase de más puede ser una indicación de escena leída por error; se corta entre dos silencios y se actúa en imagen.
 
 ## 4. Planos
+Empezar `planos.mjs` con `export const FISICA = 1` y usar las ayudas de contacto de la guía ("Física"): nada se pone a ojo cerca de una mano. Si hay una pausa entre dos frases, la pausa es del plano anterior, para que la acción termine.
 Un plano por idea, de 1 a 3 s, que empieza en su palabra con `en('frase')`. Reutilizar escenarios, personajes y objetos de la biblioteca; crear lo que falte en `motor/historia/` si sirve para otras historias. Mirar cuadros sueltos mientras se arma: `JUEGO=<nombre> node motor/render.mjs still 3.2 5.1`.
 
 ## 5. Sonido
-`audio.py`: un clima por escena, silencio antes del remate y efectos en su frase. Voz cerca de 19 dB sobre el resto (la persona pidió bajar el fondo; no subirlo).
+`node herramientas/eventos-historia.mjs <nombre>` y `audio.py`: un clima por escena, silencio antes del remate y efectos en su frase. Voz cerca de 19 dB sobre el resto (la persona pidió bajar el fondo; no subirlo).
 
-## 6. Revisión propia (no saltarse nada: aquí se cayó la primera versión)
-1. `node herramientas/fallas-historia.mjs <nombre>`: 0 "APARECE", "DESAPARECE" o "CRUZA EL MURO". Los "SALTA" se miran uno por uno.
-2. Borrador completo (`JUEGO=<nombre> ESCALA=.4 node motor/render.mjs video 12 4`) y mirarlo en tiras de 4 cuadros por segundo.
-3. En cada contacto (cama, sofá, mesa, puerta, ropa, otra persona), mirar de cerca por dónde pasan brazos y piernas.
-4. Nada tapa caras ni subtítulos. Los objetos siguen donde quedaron entre un plano y otro.
-5. `node herramientas/comprobar.mjs <nombre>` sin errores.
+## 6. Revisión automática y con ojos (dos vueltas como mínimo, antes de grabar)
+1. `bash herramientas/historia-completa.sh <nombre> revisar`. Arreglar todo hasta que diga PASA. En `permitidos.json` va solo lo que es a propósito, con su razón.
+2. Mirar TODAS las hojas `out/control-<nombre>-*.jpg` (inicio, medio y final de cada plano) con la lista "Lo que se mira con ojos" de `HISTORIAS-NIVEL.md`, plano por plano y por escrito. En los contactos, mirar de cerca con `hoja-historia.mjs` a escala .42.
+3. Arreglar y repetir el paso 1. Los "SALTA" de `fallas-historia.mjs` se miran uno por uno.
+4. `node herramientas/comprobar.mjs <nombre>` sin errores (`final.sh` lo repite, junto con el control, y no graba si falla).
 
 ## 7. Grabar y entregar
-`bash herramientas/final.sh <nombre>` en segundo plano (si se corta, repetirlo sigue donde iba). Entregar en un solo mensaje el video, qué se decidió y el texto para publicar. Subirlo a Drive, carpeta "Videos Reto / Estilo historias 3D / 4 Videos" (identificadores en el documento privado). Avisar al teléfono. Terminar con una sola pregunta.
+`bash herramientas/historia-completa.sh <nombre> grabar` en segundo plano (si se corta, repetirlo sigue donde iba). Después, mirar el video completo en tiras de 4 cuadros por segundo: si algo quedó mal, regrabar ese pedazo ANTES de entregar. Entregar en un solo mensaje el video, qué se decidió y el texto para publicar. Subirlo a Drive, carpeta "Videos Reto / Estilo historias 3D / 4 Videos" (identificadores en el documento privado). Avisar al teléfono. Terminar con una sola pregunta.
+Subir a Drive el video a "4 Videos" y `out/<id>-mudo.mp4` a "5 Para editar por partes (no tocar)": sin ese archivo, otra sesión tendría que grabar todo para cambiar un detalle.
 
 ## 8. Cambios
+**Un cambio puntual se graba por partes** (pedido de la persona, jueves 31): id nuevo en `plan.mjs`, `node herramientas/por-partes.mjs <nombre> <id anterior> <planos que cambiaron>` y `final.sh`. Decir cuántos pedazos se regraban y cuánto tarda.
+**Corregir no es rediseñar.** Si a la persona le gustó el ritmo o el estilo, cortes, cámaras, chistes y subtítulos quedan congelados (`CORTES` en `juegos/hablar/planos.mjs`) y solo se toca el error. Antes de grabar, comparar lado a lado la versión anterior y la nueva en los mismos segundos.
 Anotar en `docs/CAMBIOS.md` la causa de fondo, aplicarla a todo el video y regrabar solo lo que cambió: copiar a `out/trozos-<id nuevo>/` los pedazos que siguen iguales (288 cuadros cada uno) con su `huella`. Publicar o programar SOLO con un sí explícito, y preguntar siempre en qué cuenta.

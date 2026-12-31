@@ -1,2 +1,3 @@
+// COL=6 node herramientas/hoja-historia.mjs catalogo out/personajes.jpg .4 0.5 1.5 ... 17.5   y   COL=5 ... out/escenarios.jpg .4 18.5 ... 32.5   (al crear un personaje o lugar, agregarlo y subir las hojas a Drive, "2 Estilo")
 // No es un video: dibuja el catalogo de personajes, caras y escenarios de las historias animadas. JUEGO=catalogo node motor/render.mjs still 0.5 1.5 ...
-export const VIDEO = { id: 'catalogo-01', titulo: '¿Qué hay en la biblioteca?', fps: 60 }; export function plan() { return { duration: 25, answer: 'historia', cues: [], beats: [] }; }
+export const VIDEO = { id: 'catalogo-01', titulo: '¿Qué hay en la biblioteca?', fps: 60 }; export function plan() { return { duration: 40, answer: 'historia', cues: [], beats: [] }; }

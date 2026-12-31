@@ -1,8 +1,8 @@
 // ACTUACION: poses, recorridos, luces y camaras que sirven para cualquier historia
-import { T as THREE, V, cl, sm, mix, az, back, tr, pulso, elast } from './toon.mjs'; import { camina, GENTE } from './persona.mjs'; import { dibuja } from './cara.mjs'; import * as L from './letra.mjs';
+import { MODO, T as THREE, V, cl, sm, mix, az, back, tr, pulso, elast } from './toon.mjs'; import { camina, GENTE } from './persona.mjs'; import { dibuja } from './cara.mjs'; import * as L from './letra.mjs';
 export { V, cl, sm, mix, az, back, tr, pulso, elast, camina, GENTE, L }; export const COL = {};
 const { T2, AM, TI } = L;
-export const c3 = (a, b, u) => a.map((q, i) => mix(q, b[i], u)), fu = u => 1 - (1 - cl(u)) ** 3;
+export const c3 = (a, b, u) => a.map((q, i) => mix(q, b[i] ?? 0, u)), fu = u => 1 - (1 - cl(u)) ** 3;
 export const LUZ = {
   manana: { sol: ['#fff0cf', 2.5, [-4, 5, 3]], ci: ['#dfe9ff', '#b98fa8', 1.75], hora: 'dia' }, dia: { sol: ['#fff2d8', 2.45, [-3.2, 5, 4.2]], ci: ['#e6f0ff', '#c89a86', 1.75], hora: 'dia' },
   tarde: { sol: ['#ffd29a', 2.2, [-2.6, 3.8, 5]], ci: ['#ffe4cc', '#c08a88', 1.95], hora: 'tarde' }, ocaso: { sol: ['#ffb08a', 1.7, [-2.8, 3.4, 5]], ci: ['#c8b0ec', '#96688e', 2.0], hora: 'ocaso' },
@@ -32,4 +32,22 @@ export const OJO = d => ({ p: [.101, 1.056 + d, -1.667], l: [.101, 1.0, -1.667],
 // CAMARAS LISTAS para un personaje parado en [x, z]: cara, medio cuerpo, cuerpo entero y general. e: cuanto se acerca durante el plano (0,1 = 10 %)
 const enc = (alto, h, f) => ([x, z], u = 0, { e = .10, lado = .15, sube = 0, ...o } = {}) => { const d = alto / 2 / Math.tan(f * Math.PI / 360) * (1 - e * sm(u)); return { p: [x + lado * (1 - u), h + sube + .05, z + d], l: [x, h, z], f, ...o }; };
 export const CAMARA = { cara: enc(1.05, 1.52, 30), medio: enc(1.75, 1.32, 32), cuerpo: enc(2.7, 1.12, 32), general: enc(4.4, 1.35, 34) };
-export const parado = (o = {}) => ({ pD: [-.115, .065, 0, 0], pI: [.115, .065, 0, 0], cad: .86, mD: [-.28, .84, .08], mI: [.28, .84, .08], ...o });
+export const parado = (o = {}) => ({ pD: [-.115, .065, 0, 0], pI: [.115, .065, 0, 0], cad: MODO.v > 1 ? .885 : .86, mD: [-.28, .84, .08], mI: [.28, .84, .08], ...o });
+
+// ---------- CONTACTO: que las manos lleguen exactamente donde tocan (historias con FISICA)
+// lugar del mundo -> coordenadas de la pose `o` del personaje P
+export const enP = (P, o, w) => { const e = o.s ?? P.D.s ?? 1, x = (w[0] - (o.x ?? 0)) / e, y = (w[1] - (o.y ?? 0)) / e, z = (w[2] - (o.z ?? 0)) / e, c = Math.cos(o.ry ?? 0), s = Math.sin(o.ry ?? 0); return [x * c - z * s, y, x * s + z * c]; };
+// al reves: lugar de su cuerpo -> mundo, solo con la pose
+export const enPinv = (P, o, p) => { const e = o.s ?? P.D.s ?? 1, c = Math.cos(o.ry ?? 0), s = Math.sin(o.ry ?? 0); return [(p[0] * c + p[2] * s) * e + (o.x ?? 0), p[1] * e + (o.y ?? 0), (-p[0] * s + p[2] * c) * e + (o.z ?? 0)]; };
+// lugar de su cuerpo -> mundo (despues de pose): 'cabeza' usa los ejes de la cabeza
+export const deCara = (P, p) => { P.G.updateMatrixWorld(true); return P.C.localToWorld(V(...p)).toArray(); }, BOCA = [0, -.150, .235], FRENTE = [.02, .165, .250], OJO_D = [-.113, .012, .262];
+// pose con contactos: T = { 0: { w: [x, y, z], largo } } lleva la mano 0 (derecha) o 1 (izquierda) hasta que su punta (a `largo` de la muneca) toca el lugar w. largo: puno .062, palma .0, dedo .155
+export const toca = (P, o, t, T) => { const e = o.s ?? P.D.s ?? 1, q = { ...o }; for (let n = 0; n < 4; n++) { for (const i in T) { const { w, largo = .062 } = T[i], W = V(...enP(P, o, w)), E = n ? P.cod[i] : V((+i ? 1 : -1) * .3, 1.0, .1), d = W.clone().sub(E).normalize(); q[+i ? 'mI' : 'mD'] = W.addScaledVector(d, -largo).toArray(); } if (n < 3) P.pose({ ...q, ensayo: 1 }, t); } return P.pose(q, t); };
+// objeto pegado a una mano: gira y se mueve con ella. d: corrimiento, r: giro (en los ejes de la mano: dedos hacia -y, palma hacia -z)
+export const pega = (P, i, o, d = [0, 0, 0], r = [0, 0, 0]) => { P.G.updateMatrixWorld(true); const m = P.mano[i], q = m.getWorldQuaternion(new THREE.Quaternion()); o.visible = true; o.quaternion.copy(q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...r))); o.position.copy(V(...d).applyQuaternion(q).add(m.getWorldPosition(V()))); return o; };
+// golpes de martillo en los segundos H: 0 arriba, 1 en el momento justo del golpe. Sube con calma, cae rapido y rebota
+export const golpes = (s, H) => { let a = -9, b = 1e9; for (const h of H) { if (h <= s) a = h; else { b = h; break; } } const c = .12, q = s - a; if (s > b - c) return ((s - b + c) / c) ** 2.2; if (q < .10) return 1 - .06 * Math.sin(Math.PI * q / .10); const su = Math.min(.38, Math.max(.12, b - a - c - .12)); return (1 - sm((q - .10) / su)) - .10 * Math.sin(Math.PI * cl((s - (b - c - .22)) / .22)); };
+// mazo a dos manos contra el boton que esta en [bx, by, bz] (by: cara de arriba del boton sin apretar). Las manos van sobre el mango, al costado de la cabeza
+export const mazazo = (S, P, o, t, k, [bx, by, bz], hunde = .05) => { const K = cl(k, -.2, 1), an = mix(-.55, 1.5708, K), top = by - hunde * tr(k, .93, 1), y1 = top + .165, B1 = [bx, y1, bz - .56], B0 = [bx, y1 + .34, bz - .60], B = [bx, mix(B0[1], B1[1], sm(K)), mix(B0[2], B1[2], K)], u = [0, Math.cos(an), Math.sin(an)], en = l => [bx, B[1] + u[1] * l, B[2] + u[2] * l]; S.mazo.visible = S.boton.visible = true; S.mazo.position.set(...B); S.mazo.rotation.set(an, 0, 0); S.boton.position.set(bx, by - .155, bz); S.boton.rotation.set(0, 0, 0); S.boton.b.position.y = .11 - hunde * tr(k, .93, 1); P.pose({ ...o, mD: enP(P, o, en(.02)), mI: enP(P, o, en(.17)), gD: 'puno', gI: 'puno' }, t); };
+// pies plantados: de la pose A a la B (cada una con x, z, ry y, si no, pies en reposo) en dos pasos. El pie que apoya no se mueve del suelo; el otro se levanta y llega. q: 0 a 1. Devuelve pD y pI para la pose o
+export const planta = (P, A, B, o, q) => { const R = { pD: [-.115, .065, 0, 0], pI: [.115, .065, 0, 0] }, r = {}; [['pD', 0, -1], ['pI', .46, 1]].forEach(([k, ini, s]) => { const v = cl((q - ini) / .54), a = A[k] || R[k], b = B[k] || R[k], w0 = enPinv(P, { ...A, y: 0 }, a), w1 = enPinv(P, { ...B, y: 0 }, b), e = sm(v), w = [mix(w0[0], w1[0], e), mix(w0[1], w1[1], e) + .07 * Math.sin(Math.PI * v), mix(w0[2], w1[2], e)], l = enP(P, { ...o, y: 0 }, w); r[k] = [...l, mix(a[3] || 0, 0, e) - .25 * Math.sin(Math.PI * v), s * .12 + mix(A.ry || 0, B.ry || 0, e) - (o.ry || 0)]; }); return r; };
