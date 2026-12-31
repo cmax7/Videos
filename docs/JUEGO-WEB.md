@@ -103,6 +103,8 @@ La persona: "hay un choque visual entre el trofeo y la barrita de progreso de ar
 ## La barra de arriba (miércoles 30)
 La persona: "que el título Nejo tuviera la N del logo con la pelotita y ejo escrito al lado; una pestaña que separe la racha, el mapache y el título con el resto; y un poquito más eficiente en tamaño". El nombre es ahora un solo dibujo (`#nejo` en `index.html`): la N de rayas con su pelotita y "ejo" con el mismo trazo; se usa también dentro de los juegos. La única pelotita naranja es la de la N. Barra oscura igual a la del menú de abajo, pegada al borde, de 46 px (antes la franja ocupaba 60), con racha y personaje separados por una línea. El globo del personaje habla dentro de la barra.
 
+**Mismo día, segunda vuelta:** "dale una estética como a los botones de los juegos, esos que me gustaban como estaban antes". Se entendió: los círculos del selector de Retos. La barra pasó de placa oscura a vidrio claro (16 % de blanco) con puntas redondas; la racha en su cápsula de vidrio y el personaje completo en un círculo blanco, como el juego elegido. El globo, blanco. Regla: ese círculo es la forma aprobada para los botones de arriba.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

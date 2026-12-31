@@ -46,7 +46,7 @@ function pintarHoy() {
 let saludo = 0;
 function saludar(sigue, total, juegos) {
   const { racha } = pro.racha(), hora = new Date().getHours(), jugoAntes = Object.keys(pro.ver().juegos).length, hola = hora < 6 ? '¿Sigues con energía?' : hora < 13 ? 'Buenos días.' : hora < 20 ? 'Buenas tardes.' : 'Buenas noches.';
-  const f = sigue === undefined ? (total >= 240 ? `${total} de 300. ¿Lo repites mañana?` : `${total} de 300. Puedes más que eso.`) : sigue ? `Llevas ${total}. ${sigue === 1 ? 'Quedan 2 pruebas' : 'Queda la última'}: no aflojes.` : !jugoAntes ? 'Tres pruebas te separan del trofeo.' : racha > 1 ? `${hola} ${racha} días seguidos. No la cortes hoy.` : `${hola} Hoy parte con ${juegos[0].entrena.toLowerCase()}. ¿Te atreves?`;
+  const f = sigue === undefined ? (total >= 240 ? `${total} de 300. ¿Lo repites mañana?` : `${total} de 300. Puedes más que eso.`) : sigue ? `Llevas ${total}. ${sigue === 1 ? 'Quedan 2 pruebas' : 'Queda la última'}: no aflojes.` : !jugoAntes ? 'Tres pruebas te separan del trofeo.' : racha > 1 ? `${hola} ${racha} días seguidos: no aflojes.` : `${hola} Hoy parte con ${juegos[0].entrena.toLowerCase()}.`;
   const g = $('globo'); g.textContent = f; clearTimeout(saludo); g.classList.remove('va'); void g.offsetWidth; g.classList.add('va'); const c = $('cara').firstElementChild; c.classList.remove('saluda'); void c.offsetWidth; c.classList.add('saluda');
 }
 
