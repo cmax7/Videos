@@ -1,7 +1,7 @@
 // El personaje de cada persona: quién es, qué gorro lleva y qué fondo tiene. Lo usan la barra, el armario, los desafíos y el ranking.
 import * as pro from './base/progreso.js';
 import * as son from './base/sonido.js';
-import { PERSONAJES, GORROS, FONDOS, MARCOS, PREMIOS } from './juegos/lista.js';
+import { PERSONAJES, GORROS, FONDOS, MARCOS, PREMIOS, RANGOS, rangoDe } from './juegos/lista.js';
 import { quieto } from './efectos.js';
 const $ = id => document.getElementById(id);
 const el = (t, c = '', x = '') => { const e = document.createElement(t); if (c) e.className = c; if (x !== '') e.textContent = x; return e; };
@@ -27,7 +27,8 @@ export const usado = x => { const t = TIPOS[tipoDePremio(x)]; return mia()[t[3]]
 export function usar(x) { const a = pro.ver().ajustes; a[TIPOS[tipoDePremio(x)][1]] = x.id; if (tipoDePremio(x) === 'gorro' && PERSONAJES[mia().p].serio) a.avatar = 'pinguinos'; pro.guardar(); }
 export function pintarArmario(alCambiar) {
   const pts = pro.puntos(), sig = PREMIOS.find(x => !libre(x)), q = $('proximo'), yo = mia(), antes = sig ? Math.max(0, ...PREMIOS.filter(x => x.cuesta <= pts).map(x => x.cuesta)) : 0;
-  $('escenario').replaceChildren(figura(yo, 'grande'));
+  const rg = RANGOS[rangoDe(pts)], ficha = el('div', 'ficha'), quien = PERSONAJES[yo.p].nombre.replace(/^(el|la) /, ''), ins = el('img'), ran = el('p', 'f-rango', rg.nombre); ins.src = `img/3d/r-${rg.id}.webp`; ins.alt = ''; ran.prepend(ins);
+  ficha.append(el('strong', '', quien[0].toUpperCase() + quien.slice(1)), ran, el('p', '', `${pts} puntos`), el('p', '', `${PREMIOS.filter(libre).length} de ${PREMIOS.length} premios`)); $('escenario').replaceChildren(figura(yo, 'grande'), ficha);
   q.firstElementChild.textContent = sig ? `Te faltan ${sig.cuesta - pts} puntos para ganar ${sig.nombre}` : '¡Ya ganaste todo!'; q.lastElementChild.firstElementChild.style.width = sig ? `${100 * (pts - antes) / (sig.cuesta - antes)}%` : '100%';
   $('tipos').replaceChildren(...Object.entries(TIPOS).map(([k, [, , t]]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', k === pestana); b.onclick = () => { pestana = k; son.despertar(); son.toque(); pintarArmario(alCambiar); }; return b; }));
   const [lista, campo, , letra] = TIPOS[pestana], va = yo[letra], orden = lista.map((x, i) => [x, i]).sort((a, b) => a[0].cuesta - b[0].cuesta), serio = pestana === 'gorro' && PERSONAJES[yo.p].serio;

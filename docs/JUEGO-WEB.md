@@ -177,6 +177,15 @@ Hecho (vista previa, falta publicar):
 - **Ocho personajes sobrios** (`s-*`): lobo, piloto, ajedrez, astronauta, planeta, espartano, samurái y diamante. No llevan gorro. Fondos carbono, acero, rubí y neón.
 - Son 36 premios. Las posiciones viajan en base 36 en los enlaces de desafío: agregar siempre al final de cada lista. Si se agranda una lista, subir también el tope en `worker.js`.
 
+## Fotos de perfil esculpidas de nuevo (jueves 31)
+La persona: "está muy poco pulido el diseño de los nuevos aspectos del perfil. Las fotos de perfiles están con errores, tienen formas mal hechas, están muy verdes todavía". Causa de fondo: estaban armadas juntando esferas, placas y tubos sueltos; se veían las uniones y no se parecían al objeto real.
+La persona pidió después no usar otro programa: "simplemente una segunda vuelta, dándoles una subida de calidad, igual que hiciste con los pingüinos y el mapache". Se hizo con la misma escena, luces y materiales de siempre.
+Hecho (vista previa, falta publicar):
+- `herramientas/serios.js`: los ocho personajes sobrios, cada uno modelado como una sola superficie (sin partes pegadas) y con pelo en el lobo, la cresta y el bigote. `bloques.mjs s-lobo` los retrata.
+- Insignias de rango con escudo de doble canto, alas de plumas, gema, laurel y corona; gorro de lana tejido.
+- Marcos con brillo y sombra; lo bloqueado se ve apagado, no como mancha negra; ficha del personaje con nombre, rango, puntos y premios.
+- Para la próxima: mirar cada objeto en grande y también a 76 px antes de mostrarlo; si se notan las piezas, no está listo.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
