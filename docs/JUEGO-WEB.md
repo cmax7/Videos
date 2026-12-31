@@ -193,6 +193,10 @@ Hecho (vista previa, falta publicar):
 - Las referencias (colecciones de iconos con licencia libre) sirvieron para mirar proporciones; los dibujos son propios.
 - Regla: en un personaje primero la silueta y las proporciones, con una referencia al lado; el detalle al final. Realista no es lo mismo que bien hecho.
 
+## Perfiles: 3D con cantos firmes (jueves 31)
+La persona: "mejoraron, sobre todo el casco de gladiador, pero quedó un estilo muy redondeado, muy infantil, como que le bajó la calidad. Mezcla las referencias que viste con el estilo anterior: tiene que ser en 3D, pero antes había fallos de coherencia". Causa de fondo: la silueta correcta venía de las referencias y la calidad del 3D; hacían falta las dos a la vez, y planos con aristas en vez de bordes inflados.
+Hecho (vista previa, falta publicar): los 14 personajes (todos menos mapache y pingüino) en `herramientas/serios.js`, se retratan con `bloques.mjs s-lobo a-oso`. El lobo y el oso son caras de planos con canto recto (`placa` sobre una forma); el pato pasó a ser un ánade real. `perfiles.mjs` (los dibujos 2D) se borró. Regla: silueta de referencia + 3D + aristas firmes + mirada seria; evitar lo inflado.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
