@@ -46,7 +46,7 @@
 #ev-juegos{display:grid;margin-top:12px}#ev-juegos li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;min-height:62px;border-bottom:1px solid #ffffff1f}#ev-juegos img{width:44px;height:44px;object-fit:contain}#ev-juegos span{display:grid;line-height:1.25}#ev-juegos small{font-size:14.500px;color:#d5d9f7}#ev-juegos strong{margin:0}#ev-vacio{margin-top:12px;color:#d5d9f7}
 
 /* Ranking */
-#menu{grid-template-columns:repeat(5,1fr)}#menu a{font-size:13px;padding-inline:0}#rueda{left:calc(var(--i)*20% + 10% - 17px)!important}
+#menu{grid-template-columns:repeat(5,1fr)}#menu a{font-size:13px;padding-inline:0}#rueda{left:0!important;width:20%!important;height:5px;background:none!important;box-shadow:none!important;translate:0 0;transition:translate .3s cubic-bezier(.2,.85,.25,1)!important}#rueda::before{content:"";display:block;width:34px;height:5px;margin:auto;border-radius:3px;background:var(--naranja);box-shadow:0 0 14px #f0521f}
 body[data-p=ranking]{--fondo:#5c1740;--tinta:#fff}
 #p-ranking{overflow-x:clip}#rk-cabeza{display:flex;align-items:center;justify-content:space-between;gap:10px}#rk-queda{padding:6px 12px;border-radius:9px;background:#05061a59;box-shadow:inset 0 0 0 1px #ffcf5a80;color:#ffcf5a;font:400 15px/1.2 Russo,sans-serif;white-space:nowrap}
 #rk-nota{margin-top:6px;color:#f3dcea;text-wrap:pretty}#rk-ejemplo{margin-top:12px;padding:9px 13px;border-radius:12px;background:#05061a59;box-shadow:inset 0 0 0 1px #ffcf5a80;color:#ffe3a0;font-size:14.500px;line-height:1.35}
@@ -109,3 +109,11 @@ body[data-p=ranking]{--fondo:#5c1740;--tinta:#fff}
 html{overscroll-behavior:none}main{position:relative}#web{overflow-x:clip}#web{touch-action:pan-y pinch-zoom}#mundos,#selector,#premios,#filtros{touch-action:pan-x pan-y pinch-zoom}.pag[data-quieta]>*{animation:none}.vecina{position:absolute!important;inset-inline:0;z-index:1;will-change:transform}main>.vecina.pag{width:100%}
 #telon{position:fixed;inset:0;z-index:-1;opacity:0;pointer-events:none;background:radial-gradient(70% 38% at 50% 34%,color-mix(in oklab,var(--fondo) 66%,#fff) 0,transparent 100%),radial-gradient(120% 75% at 50% 38%,#0000 48%,#05061a94 100%),var(--fondo)}#telon[data-p=logros]{--fondo:#321b5a}#telon[data-p=yo]{--fondo:#1e2560}#telon[data-p=ranking]{--fondo:#5c1740}#telon[data-p=hoy]{background:#1b2078 url(../img/fondos/hoy.webp) 50% 50%/cover}@media (orientation:landscape){#telon[data-p=hoy]{background-image:url(../img/fondos/hoy-ancho.webp)}}
 .cara[data-m][data-g]:is([data-a=j-pato],[data-a=j-robot])>img:first-child{clip-path:inset(0 0 9%)}@media (max-width:699px){#avatares[data-t=marco]{grid-template-columns:repeat(3,1fr)}}
+
+/* Fluidez: por cuadro solo se mueven capas. El disco de luz es uno solo y se desliza; los iconos no se prenden ni se apagan. */
+.fondo-j{position:fixed;inset:0;z-index:-1;pointer-events:none;visibility:hidden;background:radial-gradient(70% 38% at 50% 34%,color-mix(in oklab,var(--fondo) 66%,#fff) 0,transparent 100%),radial-gradient(120% 75% at 50% 38%,#0000 48%,#05061a94 100%),var(--fondo)}#fondo-b{opacity:0;will-change:opacity}body[data-p=retos][data-fase=web] .fondo-j{visibility:visible}
+.disco-luz{position:absolute;z-index:0;left:-28.500px;top:1px;width:57px;height:57px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #0d103038;will-change:transform}#selector button,#selector .ver{position:relative;z-index:1}#selector img{transition:transform .25s cubic-bezier(.3,1.3,.5,1)}#selector [aria-pressed=true] img{background:none;box-shadow:none}
+/* El fondo no se hereda: cambiarlo no obliga a recalcular los miles de elementos de adentro. */
+@property --fondo{syntax:"*";inherits:false}body::before{--fondo:#1b2078}body[data-p=logros]::before{--fondo:#321b5a}body[data-p=todos]::before{--fondo:#202766}body[data-p=yo]::before,body[data-p=acerca]::before{--fondo:#1e2560}body[data-p=ranking]::before{--fondo:#5c1740}
+.alista{position:absolute!important;inset:0 0 auto;height:100dvh;overflow:hidden;transform:translateX(-300vw);z-index:-1}
+.mundo:not(.vivo) .pompa{animation-play-state:paused}.vivo .pompa,.vivo .escena img{will-change:transform}

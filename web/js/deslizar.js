@@ -3,24 +3,30 @@ import { quieto } from './efectos.js';
 const $ = id => document.getElementById(id), T = '.3s cubic-bezier(.2,.85,.25,1)';
 const cede = (d, tope = 84) => Math.sign(d) * tope * (1 - 1 / (Math.abs(d) * .55 / tope + 1)); // mientras más se tira, menos avanza
 export function deslizar({ orden, actual, pintar, color, asentar }) {
-  const main = document.querySelector('main'), cab = $('cabeza'), rueda = $('rueda'), otro = document.createElement('div'); otro.id = 'telon'; $('web').prepend(otro);
+  const main = document.querySelector('main'), cab = $('cabeza'), rueda = $('rueda'), otro = document.createElement('div'); otro.id = 'telon'; $('fondo-b').after(otro); // bajo las líneas del logo, igual que el fondo de la página
   let g = null, v = null, ocupado = 0, calla = 0; // g: el gesto en curso; v: la página vecina ya puesta al lado
   const W = () => document.documentElement.clientWidth, lugar = () => orden.indexOf(actual()), sec = p => $(`p-${p}`), tras = (e, t) => { e.style.transition = t; };
   function poner(p, lado) {
-    const s = sec(p), y = scrollY; s.dataset.quieta = 1; s.hidden = false; s.classList.add('vecina'); s.style.top = `${y}px`; pintar(p);
-    otro.dataset.p = p; otro.style.setProperty('--fondo', color(p) || ''); v = { p, lado, s, y, yo: sec(document.body.dataset.p) }; mover(0);
+    const s = sec(p), y = scrollY; s.dataset.quieta = 1; if (s.classList.contains('alista')) espera(s, false); s.hidden = false; s.classList.add('vecina'); s.style.top = `${y}px`; pintar(p);
+    otro.dataset.p = p; otro.style.setProperty('--fondo', color(p) || ''); v = { p, lado, s, y, w: W(), yo: sec(document.body.dataset.p), alto: cab.offsetHeight, i: lugar(), j: orden.indexOf(p) }; v.yo.style.willChange = 'transform'; mover(0);
   }
   function mover(dx) {
-    const w = W(), k = Math.min(1, Math.abs(dx) / w); v.dx = dx; v.yo.style.transform = `translateX(${dx}px)`; v.s.style.transform = `translateX(${v.lado * w + dx}px)`; otro.style.opacity = k; rueda.style.setProperty('--i', lugar() + v.lado * k * Math.abs(orden.indexOf(v.p) - lugar()));
-    if (v.y) cab.style.translate = v.y > cab.offsetHeight ? `${v.lado * w + dx}px ${v.y}px` : `0 ${v.y * k}px`;
+    const { w, lado, y } = v, k = Math.min(1, Math.abs(dx) / w); v.dx = dx; v.yo.style.transform = `translate3d(${dx}px,0,0)`; v.s.style.transform = `translate3d(${lado * w + dx}px,0,0)`; otro.style.opacity = k; rueda.style.translate = `${(v.i + (v.j - v.i) * k) * 100}% 0`;
+    if (y) cab.style.translate = y > v.alto ? `${lado * w + dx}px ${y}px` : `0 ${y * k}px`;
   }
+  let cuadro = 0, va = 0; const moverYa = d => { va = d; cuadro ||= requestAnimationFrame(() => { cuadro = 0; if (v && g) mover(va); }); }; // un movimiento por cuadro, aunque el dedo mande más
   function quitar(si) {
-    if (!v) return; const { p, s, yo } = v; for (const e of [s, yo]) { e.style.transform = ''; tras(e, ''); } s.classList.remove('vecina'); s.style.top = ''; cab.style.translate = ''; tras(cab, ''); tras(otro, ''); tras(rueda, ''); otro.style.opacity = 0; v = null; ocupado = 0; calla = performance.now() + 400;
-    if (si) asentar(p); else { s.hidden = true; delete s.dataset.quieta; rueda.style.setProperty('--i', lugar()); }
+    if (!v) return; const { p, s, yo } = v; for (const e of [s, yo]) { e.style.transform = e.style.willChange = ''; tras(e, ''); } s.classList.remove('vecina'); s.style.top = ''; cab.style.translate = ''; tras(cab, ''); tras(otro, ''); tras(rueda, ''); otro.style.opacity = 0; v = null; ocupado = 0; calla = performance.now() + 400;
+    if (si) asentar(p); else { s.hidden = true; alistar(p); } rueda.style.translate = `${lugar() * 100}% 0`;
   }
   function soltar(si) {
-    const t = `transform ${T}`; ocupado = 1; tras(v.yo, t); tras(v.s, t); tras(otro, `opacity ${T}`); tras(rueda, `left ${T}`); tras(cab, `translate ${T}`); mover(si ? -v.lado * W() : 0); clearTimeout(soltar.t); soltar.t = setTimeout(() => quitar(si), 310);
+    const t = `transform ${T}`; ocupado = 1; tras(v.yo, t); tras(v.s, t); tras(otro, `opacity ${T}`); tras(rueda, `translate ${T}`); tras(cab, `translate ${T}`); mover(si ? -v.lado * W() : 0); clearTimeout(soltar.t); soltar.t = setTimeout(() => quitar(si), 310);
   }
+  // Una página vecina queda armada y con sus imágenes listas, pero invisible.
+  // Queda fuera de la pantalla y con sus animaciones en pausa. Con teclado no se usa, para que Tab no entre a lo que no se ve.
+  let teclado = false; const pausadas = new Map(), espera = (s, si) => { s.classList.toggle('alista', si); si ? s.setAttribute('aria-hidden', 'true') : s.removeAttribute('aria-hidden'); if (si) { const l = (s.getAnimations?.({ subtree: true }) || []).filter(a => a.playState === 'running'); l.forEach(a => a.pause()); pausadas.set(s, [...(pausadas.get(s) || []), ...l]); } else { (pausadas.get(s) || []).forEach(a => { if (a.effect?.target?.isConnected) a.play(); }); pausadas.delete(s); } };
+  function alistar(p) { const s = sec(p); if (teclado || v?.p === p || p === document.body.dataset.p) return; s.dataset.quieta = 1; s.hidden = false; espera(s, true); for (const i of s.querySelectorAll('img')) if (!i.dataset.lista) { i.dataset.lista = 1; i.decode?.().catch(() => {}); } }
+  addEventListener('keydown', e => { if (e.key !== 'Tab' || teclado) return; teclado = true; for (const s of document.querySelectorAll('.alista')) { espera(s, false); s.hidden = true; } });
   function ir(p) { // al tocar el menú
     if (ocupado) { clearTimeout(soltar.t); quitar(v && v.dx !== 0); } if (p === actual() && document.body.dataset.p === p) return scrollTo({ top: 0, behavior: quieto() ? 'instant' : 'smooth' });
     if (quieto() || orden.indexOf(p) === lugar()) return asentar(p); poner(p, orden.indexOf(p) > lugar() ? 1 : -1); void v.s.offsetWidth; soltar(true);
@@ -42,7 +48,7 @@ export function deslizar({ orden, actual, pintar, color, asentar }) {
     }
     if (g.eje === 'x') {
       e.preventDefault(); const d = x - g.x, lado = d < 0 ? 1 : -1, p = d && orden[lugar() + lado]; g.pasos.push([e.timeStamp, x]); if (g.pasos.length > 6) g.pasos.shift();
-      if (v && v.lado !== lado && d) quitar(false); if (p && !v) { estira(0, 0); if (!quieto()) poner(p, lado); } if (v) mover(d); else estira(quieto() ? 0 : cede(d), 0); g.d = d;
+      if (v && v.lado !== lado && d) quitar(false); if (p && !v) { estira(0, 0); if (!quieto()) poner(p, lado); } if (v) moverYa(d); else estira(quieto() ? 0 : cede(d), 0); g.d = d;
     } else if (g.eje === 'y') {
       const arriba = scrollY <= 0, abajo = scrollY + innerHeight >= document.documentElement.scrollHeight - 1; if (!g.est) { if (arriba && y > g.uy) { g.est = 1; g.ry = g.uy; } else if (abajo && y < g.uy) { g.est = -1; g.ry = g.uy; } }
       if (g.est) { const d = y - g.ry; if (e.cancelable) e.preventDefault(); if (d * g.est <= 0) { g.est = 0; estira(0, 0); } else if (!quieto()) estira(0, cede(d)); }
@@ -61,5 +67,5 @@ export function deslizar({ orden, actual, pintar, color, asentar }) {
     const borde = y <= 0 ? 1 : y + innerHeight >= document.documentElement.scrollHeight - 1 ? -1 : 0; if (!borde) return; calla = performance.now() + 500; const d = borde * Math.min(24, Math.abs(vel) * 9);
     for (const m of [main, cab]) m.animate([{ translate: '0 0' }, { translate: `0 ${d}px`, easing: 'cubic-bezier(.3,1.4,.5,1)' }, { translate: '0 0' }], { duration: 420, easing: 'ease-out' });
   }, { passive: true });
-  return { ir, quieta: () => { calla = performance.now() + 500; } };
+  return { ir, alistar, soltarla: s => { if (s.classList.contains('alista')) espera(s, false); }, ocupada: () => !!(g || v || ocupado), quieta: () => { calla = performance.now() + 500; } };
 }

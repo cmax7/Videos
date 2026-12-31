@@ -216,6 +216,15 @@ Hecho (vista previa, falta publicar):
 - `js/deslizar.js`: la página sigue al dedo; en Juegos primero se pasan los juegos y recién en el primero o el último se cambia de pestaña. Las tiras que se deslizan solas (premios, filtros) no cambian de pestaña. Con "menos movimiento" cambia sin animar.
 - Tocar algo bloqueado lo prueba en "Tu personaje", en una fila del ranking y en el círculo. No se guarda.
 
+## Fluidez al deslizar (jueves 31)
+La persona: el robot queda bloqueado. "Optimiza un poco más la interfaz: al deslizar hay momentos en que se ven saltos de frames, y en las pelotitas de los iconos de los juegos se cambia y parpadea la luz del anterior. Y otros posibles fallos de la pulida".
+Medido con el procesador 4 veces más lento (peor cuadro, antes → ahora): Hoy a Juegos 200 → 33 a 100 ms; entre juegos 133-150 → 50 a 100 ms; la luz de los iconos cambiaba hasta 10 veces por gesto y ahora 1. En reposo, 60 recálculos por segundo → 0 en Hoy, Juegos, Ranking y Yo. Hecho (vista previa, falta publicar):
+- Un solo disco de luz que se desliza bajo los iconos. Los fondos de los juegos son dos capas que se funden.
+- `--fondo` no se hereda (`@property`): cambiarlo recalculaba más de 2.000 elementos. No poner `--tinta` si ya es blanco.
+- Las pestañas vecinas se pintan en un rato libre y quedan fuera de la pantalla con sus animaciones en pausa (`alistar`). Se repintan solo si algo cambió (`sello`).
+- Las animaciones que no paran se hacen con `transform` u `opacity`, nunca con `left`.
+- Error cometido: una regla nueva para `.ver` tapó los botones del juego de autos. Las reglas nuevas van con el nombre de su sección delante (`#selector .ver`), y `ver2.mjs` se corre siempre antes de entregar.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

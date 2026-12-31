@@ -45,12 +45,12 @@ function pintarHoy() {
   f.style.setProperty('--fondo-j', s.juego.fondo); f.querySelector('img').src = `img/3d/${s.juego.id}.webp`;
   $('s-titulo').textContent = 'Reto de la semana'; $('s-nota').textContent = r.bien ? '¡Listo! El lunes hay otro' : `${s.juego.nombre} · ${s.quedan === 1 ? 'termina hoy' : `quedan ${s.quedan} días`}`;
   f.classList.toggle('lista', r.bien);
-  saludar(sigue, total, juegos);
+  saludoListo = () => saludar(sigue, total, juegos); if (document.body.dataset.p === 'hoy') saludoListo();
   $('hoy-boton').textContent = sigue === undefined ? 'Ver mi resultado' : sigue ? 'Seguir jugando' : 'Empezar el reto';
 }
 
 // El personaje de la persona la recibe con algo que tenga que ver con ella, no con un saludo cualquiera.
-let saludo = 0;
+let saludo = 0, saludoListo = null;
 function saludar(sigue, total, juegos) {
   const { racha } = pro.racha(), hora = new Date().getHours(), jugoAntes = Object.keys(pro.ver().juegos).length, hola = hora < 6 ? '¿Sigues con energía?' : hora < 13 ? 'Buenos días.' : hora < 20 ? 'Buenas tardes.' : 'Buenas noches.';
   const f = sigue === undefined ? (total >= 240 ? `${total} de 300. ¿Lo repites mañana?` : `${total} de 300. Mañana, más.`) : sigue ? sigue === 1 ? '¡Vas bien! Sigue así.' : '¡Uno más y llegas al trofeo!' : !jugoAntes ? 'Tres juegos y el trofeo es tuyo.' : racha > 1 ? `${hola} ${racha} días seguidos, ¡sigue así!` : `${hola} Hoy empiezas con ${juegos[0].entrena.toLowerCase()}.`;
@@ -62,7 +62,7 @@ let mundo = 0, pedido = null, tibio = 0; // tibio: el juego que se está mirando
 const elegido = {};
 function armarMundos() {
   const ver = el('a', 'ver'); ver.href = '#todos'; ver.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Todos</span>'; ver.onclick = () => { son.despertar(); son.toque(); };
-  $('selector').replaceChildren(ver, ...JUEGOS.map((j, i) => {
+  $('selector').replaceChildren(foco, ver, ...JUEGOS.map((j, i) => {
     const b = el('button'); b.type = 'button'; b.append(objeto(j.id), el('span', '', j.corto));
     b.onclick = () => { son.despertar(); son.toque(); irA(i); };
     return b;
@@ -99,19 +99,28 @@ function pintarMundo(i) {
   como.onclick = () => { pedido = { niv: n }; };
   como.style.visibility = jugadas ? '' : 'hidden'; // la primera vez se explica solo
 }
-const irA = (i, suave = true) => $('mundos').scrollTo({ left: i * $('mundos').clientWidth, behavior: suave && !quieto() ? 'smooth' : 'instant' });
+let destino = -1; // al tocar un icono la luz va directo a él, sin prender los del camino
+const irA = (i, suave = true) => { destino = suave && !quieto() && i !== mundo ? i : -1; $('mundos').scrollTo({ left: i * $('mundos').clientWidth, behavior: suave && !quieto() ? 'smooth' : 'instant' }); };
+// Al deslizar, por cuadro solo se mueven capas ya pintadas: dos fondos que se funden, el disco de luz y los dos mundos a la vista. Lo demás cambia una vez, al pasar de juego.
+const FONDOS_J = [$('fondo-a'), $('fondo-b')], foco = el('i', 'disco-luz'), tocado = new Set(); let par = '', centros = null, luz = -1;
+const medir_ = () => { centros = [...$('selector').children].filter(x => x.tagName === 'BUTTON').map(b => b.offsetLeft + b.offsetWidth / 2); };
 function alDeslizar() {
-  const m = $('mundos'); if (!m.clientWidth) return;
-  const p = Math.max(0, Math.min(JUEGOS.length - 1, m.scrollLeft / m.clientWidth)), a = Math.floor(p), b = Math.min(a + 1, JUEGOS.length - 1);
-  const enJuegos = document.body.dataset.p === 'retos'; // mientras la página entra deslizando, el fondo lo pone deslizar.js
-  if (enJuegos) document.body.style.setProperty('--fondo', `color-mix(in oklab, ${JUEGOS[b].fondo} ${Math.round((p - a) * 100)}%, ${JUEGOS[a].fondo})`);
-  if (!quieto()) [...m.children].forEach((s, i) => s.style.setProperty('--d', Math.max(-1, Math.min(1, i - p))));
-  const cerca = Math.round(p);
-  if (enJuegos) document.body.style.setProperty('--tinta', JUEGOS[cerca].tinta);
-  [...$('selector').children].slice(1).forEach((x, i) => x.setAttribute('aria-pressed', i === cerca));
-  if (cerca !== mundo || !m.dataset.listo) { m.dataset.listo = 1; const s = $('selector'), b = s.children[cerca + 1]; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: quieto() ? 'instant' : 'smooth' }); [...m.children].forEach((x, i) => x.classList.toggle('vivo', i === cerca)); clearTimeout(tibio); tibio = setTimeout(() => { if (document.body.dataset.p === 'retos' && document.body.dataset.fase === 'web') mus.poner(JUEGOS[cerca].id); const f = JUEGOS[cerca].id, ancho = innerWidth >= innerHeight ? '-ancho' : ''; if (!['bolita', 'autos'].includes(f)) new Image().src = `img/fondos/${f}${ancho}.webp`; JUEGOS[cerca].cargar().catch(() => {}); }, 700); }
+  const m = $('mundos'), w = m.clientWidth; if (!w) return;
+  const p = Math.max(0, Math.min(JUEGOS.length - 1, m.scrollLeft / w)), a = Math.floor(p), b = Math.min(a + 1, JUEGOS.length - 1), f = p - a;
+  if (par !== `${a}`) { par = `${a}`; FONDOS_J[0].style.setProperty('--fondo', JUEGOS[a].fondo); FONDOS_J[1].style.setProperty('--fondo', JUEGOS[b].fondo); }
+  FONDOS_J[1].style.opacity = f.toFixed(3);
+  if (!centros) medir_(); foco.style.transform = `translate3d(${(centros[a] + (centros[b] - centros[a]) * f).toFixed(1)}px,0,0)`;
+  if (!quieto()) { for (const i of tocado) if (i !== a && i !== b) { m.children[i].style.setProperty('--d', i < p ? -1 : 1); tocado.delete(i); } for (const i of [a, b]) { m.children[i].style.setProperty('--d', (i - p).toFixed(3)); tocado.add(i); } }
+  const cerca = Math.round(p); if (destino >= 0 && cerca === destino) destino = -1; const prende = destino >= 0 ? destino : cerca;
+  if (prende !== luz) { luz = prende; const s = $('selector'), t = [...s.children].filter(x => x.tagName === 'BUTTON'); t.forEach((x, i) => { const si = `${i === prende}`; if (x.getAttribute('aria-pressed') !== si) x.setAttribute('aria-pressed', si); }); s.scrollTo({ left: centros[prende] - s.clientWidth / 2, behavior: m.dataset.listo && !quieto() ? 'smooth' : 'instant' }); }
+  if (cerca !== mundo || !m.dataset.listo) {
+    m.dataset.listo = 1; [...m.children].forEach((x, i) => x.classList.toggle('vivo', i === cerca)); if (document.body.dataset.p === 'retos') tinta(cerca);
+    clearTimeout(tibio); tibio = setTimeout(() => { if (document.body.dataset.p !== 'retos') return; if (document.body.dataset.fase === 'web') mus.poner(JUEGOS[cerca].id); const f = JUEGOS[cerca].id, ancho = innerWidth >= innerHeight ? '-ancho' : ''; if (!['bolita', 'autos'].includes(f)) new Image().src = `img/fondos/${f}${ancho}.webp`; JUEGOS[cerca].cargar().catch(() => {}); }, 700);
+  }
   mundo = cerca;
 }
+const tinta = i => { const t = JUEGOS[i].tinta, b = document.body.style; if (/^#f+$/.test(t)) { if (b.getPropertyValue('--tinta')) b.removeProperty('--tinta'); } else if (b.getPropertyValue('--tinta') !== t) b.setProperty('--tinta', t); }; // el blanco ya es el color de siempre: ponerlo de nuevo obligaba a recalcular todo
+addEventListener('resize', () => { centros = null; });
 $('mundos').addEventListener('scroll', alDeslizar, { passive: true });
 addEventListener('resize', () => { if (document.body.dataset.p === 'retos') irA(mundo, false); });
 addEventListener('keydown', e => { if (document.body.dataset.fase === 'web' && document.body.dataset.p === 'retos' && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); irA(Math.max(0, Math.min(JUEGOS.length - 1, mundo + (e.key === 'ArrowRight' ? 1 : -1)))); } });
@@ -211,8 +220,16 @@ const PAGINAS = ['hoy', 'retos', 'ranking', 'logros', 'yo', 'todos', 'acerca'], 
 const pestanas = [...document.querySelectorAll('#menu a')];
 let yaPintada = '', veniaDeJuego = false;
 const PINTA = { hoy: () => pintarHoy(), retos: () => { if (veniaDeJuego) for (const k in elegido) delete elegido[k]; JUEGOS.forEach((_, k) => pintarMundo(k)); delete $('mundos').dataset.listo; irA(mundo, false); alDeslizar(); }, todos: () => pintarTodos(), logros: () => pintarLogros(), yo: () => pintarYo(), ranking: () => pintarRanking() };
+// Las pestañas vecinas se pintan en un rato libre, para que al deslizar ya estén listas. Se repintan solo si algo cambió.
+const lista_ = {}, sello = p => { const { juegos, dias, ajustes, semanas, semanal, desafios, medallas, lugares } = pro.ver(); return JSON.stringify([pro.diaDe(), juegos, dias, ajustes, semanas, semanal, desafios, medallas, lugares, p === 'ranking' ? Math.floor(performance.now() / 9e4) : 0]); };
+function asegurar(p) { if (!PINTA[p]) return; if (p === 'retos') { if (lista_.retos !== sello(p) || veniaDeJuego) { PINTA.retos(); lista_.retos = sello(p); } else { irA(mundo, false); alDeslizar(); } return; } if (lista_[p] === sello(p)) return; PINTA[p](); lista_[p] = sello(p); }
+let ocio = 0; const enOcio = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1500 }) : f => setTimeout(f, 60);
+function adelantar() {
+  clearTimeout(ocio); ocio = setTimeout(() => { const o = PAGINAS.slice(0, 5), i = o.indexOf(CABEZA[document.body.dataset.p] || document.body.dataset.p), cola = [i + 1, i - 1, i + 2, i - 2, i + 3, i - 3, i + 4, i - 4].map(k => o[k]).filter(Boolean);
+    const sig = () => { const p = cola.shift(); if (!p || document.body.dataset.fase !== 'web') return; enOcio(() => { if (paso.ocupada()) return adelantar(); if (p !== document.body.dataset.p) { paso.alistar(p); if (lista_[p] !== sello(p)) { asegurar(p); paso.alistar(p); } } sig(); }); }; sig(); }, 500);
+}
 const CABEZA = { acerca: 'yo', todos: 'retos' };
-const paso = deslizar({ orden: PAGINAS.slice(0, 5), actual: () => CABEZA[document.body.dataset.p] || document.body.dataset.p, pintar: p => PINTA[p]?.(), color: p => p === 'retos' ? JUEGOS[mundo].fondo : '', asentar: p => { yaPintada = p; try { history.pushState(null, '', `#${p}`); } catch { location.hash = `#${p}`; return; } ruta(); } });
+const paso = deslizar({ orden: PAGINAS.slice(0, 5), actual: () => CABEZA[document.body.dataset.p] || document.body.dataset.p, pintar: asegurar, color: p => p === 'retos' ? JUEGOS[mundo].fondo : '', asentar: p => { yaPintada = p; try { history.pushState(null, '', `#${p}`); } catch { location.hash = `#${p}`; return; } ruta(); } });
 pestanas.forEach(a => a.addEventListener('click', e => { son.despertar(); son.toque(); e.preventDefault(); paso.ir(a.hash.slice(1)); }));
 function ruta() {
   const h = location.hash.slice(1), juego = porId(h), pide = pedido; pedido = null;
@@ -224,16 +241,18 @@ function ruta() {
   cerrar(); mus.poner('menu');
   const v = ANTES[h] || h, p = PAGINAS.includes(v) ? v : 'hoy', antes = document.body.dataset.p;
   document.title = 'Nejo Shorts';
-  for (const x of PAGINAS) { $(`p-${x}`).hidden = x !== p; if (x !== p || lista !== p) delete $(`p-${x}`).dataset.quieta; }
+  for (const x of PAGINAS) { const e = $(`p-${x}`); if (x === p) { paso.soltarla(e); if (lista !== p) delete e.dataset.quieta; e.hidden = false; } else if (x === antes) { paso.soltarla(e); delete e.dataset.quieta; e.hidden = true; } else if (!e.classList.contains('alista')) e.hidden = true; }
   document.body.dataset.p = p;
-  document.body.style.removeProperty('--fondo'); document.body.style.removeProperty('--tinta');
+  if (p !== 'retos' && document.body.style.getPropertyValue('--tinta')) document.body.style.removeProperty('--tinta');
   const i = PAGINAS.indexOf(CABEZA[p] || p);
-  $('rueda').style.setProperty('--i', i);
+  $('rueda').style.translate = `${i * 100}% 0`;
   pestanas.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const { racha } = pro.racha();
   $('racha').hidden = !racha; $('racha-n').textContent = racha; pintarCara();
   $('racha').setAttribute('aria-label', `Racha de ${racha} ${racha === 1 ? 'día' : 'días'}`);
-  if (lista !== p) PINTA[p]?.(); else if (p === 'retos') alDeslizar();
+  if (p === 'retos') tinta(mundo);
+  if (lista !== p) { delete lista_[p]; if (veniaDeJuego) for (const k in lista_) delete lista_[k]; asegurar(p); if (!PINTA[p]) lista_[p] = 0; } else if (p === 'hoy') saludoListo?.();
+  veniaDeJuego = false; adelantar();
   if (h === 'bienvenida' || primera && p === 'hoy' && hace_falta()) abrirBienvenida(d => { if (d && d !== location.hash) location.hash = d; else if (location.hash === '#bienvenida') location.hash = '#hoy'; else ruta(); });
   primera = false;
   $('borrado').textContent = '';
