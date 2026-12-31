@@ -89,3 +89,5 @@ dialog{border-radius:18px;background:linear-gradient(#222960,#12173f);color:#fff
 .quieto :is(.copo,.chispa-t){display:none}@media (prefers-reduced-motion:reduce){.copo,.chispa-t{display:none}}
 [data-fase^=final] :is(.tienda,.muro){padding-top:calc(190px + var(--arriba))}
 @media (orientation:landscape) and (max-height:520px){[data-fase^=final] :is(.tienda,.muro){padding-top:58px}}
+
+@media (orientation:landscape) and (max-height:520px){#globo{min-height:32px}}
