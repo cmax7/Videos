@@ -67,8 +67,10 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     // suelo de la ciudad: una grilla que avanza con la pista
     g.strokeStyle = '#8a5cff'; g.lineWidth = 1; for (let i = 0; i < 12; i++) { const u = (i / 12 + avance) % 1 * 1.13, [, yy] = punto(0, u); g.globalAlpha = .34 * u; g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); } g.globalAlpha = .16; g.beginPath(); for (let i = -9; i <= 9; i++) { const [a1, b1] = punto(i * 1.02, 0), [a2, b2] = punto(i * 1.02, 1.13); g.moveTo(a1, b1); g.lineTo(a2, b2); } g.stroke(); g.globalAlpha = 1;
     for (const t of torres.map((t, i) => ({ ...t, i, u: (t.z + avance) % 1 * 1.15 })).sort((a, b) => a.u - b.u)) {
-      const [x, y, k] = punto(t.lado * t.lej, t.u), im = IMG[`edificio-${t.i % 3}`], w = k * .86, h = w * 2.15 * (.72 + t.alto * .32); if (!im.naturalWidth) continue;
-      g.globalAlpha = Math.min(1, t.u * 5); g.save(); g.translate(x + t.lado * w * .42, y + h * .05); if (t.lado > 0) g.scale(-1, 1); g.drawImage(im, -w / 2, -h, w, h); g.restore(); g.globalAlpha = 1;
+      const [x, y, k] = punto(t.lado * t.lej, t.u), im = IMG[`edificio-${t.i % 3}`], w = k * .86, h = w * im.naturalHeight / im.naturalWidth * (.86 + t.alto * .2); if (!im.naturalWidth) continue;
+      g.globalAlpha = Math.min(1, t.u * 5); g.save(); g.translate(x + t.lado * w * .42, y); if (t.lado > 0) g.scale(-1, 1);
+      g.save(); g.translate(w * .04, -w * .17); g.scale(w * .72, w * .27); const q = g.createRadialGradient(0, 0, .5, 0, 0, 1); q.addColorStop(0, 'rgba(6,3,28,.85)'); q.addColorStop(1, 'rgba(6,3,28,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore();
+      g.drawImage(im, -w / 2, -h, w, h); g.restore(); g.globalAlpha = 1;
     }
     for (const l of [0, 1]) {
       const a = l ? 0.02 : -1.02, b = l ? 1.02 : -0.02, borde = l ? '#2fe0e3' : '#ff5a86';

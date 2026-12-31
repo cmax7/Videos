@@ -12,13 +12,13 @@ export function nivelPinguinos(n) {
   };
 }
 const dibujo = c => `<img src="img/3d/p-${c || 'nada'}.webp" alt="" width="320" height="320" draggable="false">`;
-const HOYO = '<img class="hoyo" src="img/3d/hoyo.webp" alt="" width="320" height="320"><i class="agua"></i><span class="p"></span><img class="hoyo frente" src="img/3d/hoyo.webp" alt="" width="320" height="320">';
+const HOYO = '<img class="hoyo" src="img/3d/hoyo.webp" alt="" width="320" height="320"><i class="agua"></i><span class="p"></span><img class="hoyo frente" src="img/3d/hoyo-frente.webp" alt="" width="320" height="320">';
 
 export default async function crear({ caja, reloj, kit }) {
   const { son } = kit;
   let cfg, azar, hoyos = [], anotado = null;
   caja.innerHTML = '<div class="nieve"><div class="hielo"></div></div>';
-  await Promise.all(['p-roja', 'p-azul', 'p-amarilla', 'p-nada', 'hoyo'].map(n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = `img/3d/${n}.webp`; })));
+  await Promise.all(['p-roja', 'p-azul', 'p-amarilla', 'p-nada', 'hoyo', 'hoyo-frente'].map(n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = `img/3d/${n}.webp`; })));
   const hielo = caja.querySelector('.hielo');
 
   function bajar(h) { h.b.classList.remove('sale'); h.vivo = null; h.b.setAttribute('aria-label', `Hoyo ${h.i + 1}, vacío`); }

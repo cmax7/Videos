@@ -26,7 +26,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   // La roca sale del cráter, sube un poco y cae hacia la ciudad creciendo. La cuenta se lee siempre del mismo tamaño.
   const poner = (t, x) => {
     const H = cielo.clientHeight, acostado = H < 520, y = H * (acostado ? .30 : .30) + H * (acostado ? .30 : .37) * t ** 1.25 - Math.sin(Math.PI * Math.min(1, t * 2.6)) * H * (acostado ? .04 : .055), u = Math.min(1, t * 2.4);
-    roca.style.transform = `translate(-50%,-50%) translate(${x * Math.min(1, t * 1.7)}px,${y}px)`; roca.style.setProperty('--t', .42 + .58 * (1 - (1 - u) ** 2));
+    roca.style.transform = `translate(-50%,-50%) translate(${x * Math.min(1, t * 1.7)}px,${y}px)`; roca.style.setProperty('--t', .66 + .34 * (1 - (1 - u) ** 2));
   };
   const lanzar = () => { crater.classList.remove('lanza'); void crater.offsetWidth; crater.classList.add('lanza'); };
   const botones = lista => opciones.replaceChildren(...lista.map(o => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; return b; }));

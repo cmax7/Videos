@@ -51,6 +51,14 @@ Pedido: "la pestaña de hoy necesito que la mejores", el volcán "aún está ver
 - **Pero nada caricaturesco** (pedido de la persona, misma noche: "sí, son suaves, redondas y brillantes, pero no tan caricaturescas"): proporciones creíbles, laderas esculpidas, lava que corre por cauces y alumbra la roca, humo y nubes de vapor (no pelotas), tonos profundos y bruma a lo lejos. Nada de tubos pegados, bolitas de adorno ni dientes de dibujo animado.
 - **Antes de mostrar una escena nueva:** ponerla al lado de su ícono del menú y de la pestaña Hoy. Si parecen de juegos distintos, no está lista.
 
+## Revisión de detalles (30 de diciembre)
+La persona: "si hay errores, como la ciudad y el volcán, donde no se percibe bien o hay glitches, analízalos y corrígelos". Se miró cada escena de cerca en teléfono y pantalla ancha. Corregido:
+- **Autos no se podían manejar en la vista previa:** los botones medían 62 px y quedaban arriba. Las pruebas no lo veían porque apretaban por código. Ahora `ver2.mjs` mira qué hay bajo el dedo (autos, pingüinos, baldosas, letras y volcán).
+- Edificios de los autos flotando (la imagen traía aire abajo; `sprite(..., recorta)` lo quita) y uno con el techo cortado.
+- Volcán: humo cuadrado, puntas de la lava y del cráter, tiras de ventanas entre edificios, roca que parecía un cerebro y letrero que la tapaba al nacer.
+- Pingüinos: el hoyo mostraba su fondo por debajo y cortaba al pingüino en línea recta (ahora el borde de adelante es su propia imagen, `hoyo-frente`); puerta del iglú.
+- Guirnalda sobre el título, uniones en la repisa, cubo que se salía, planta y libros cortados, panel café de los vasos, "¡YA!" encima del tablero en pantalla ancha.
+
 ## Música y vida (30 de diciembre)
 - Una canción por mundo y otra para los menús (`web/herramientas/musica.py`, instrumentos grabados y sala de los videos; `js/base/musica.js` la reproduce sin corte). Parte con el primer toque, baja en pausa y se apaga en Yo > Música. No se puede escuchar desde aquí: se midió volumen, empalme y cambios.
 - El personaje saluda en Hoy según la hora, la racha y lo que falta. Nubes que pasan.
