@@ -24,7 +24,7 @@ Respaldado: la incertidumbre estresó más que la descarga segura (de Berker y o
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
 | 1 | jueves 31 | Primera completa: 58 planos, 96 s. Antes de entregar se regrabaron tres planos (león, novia enojada y guante) porque las piernas atravesaban la mesa o el sofá. En Drive: "Tenemos que hablar - v1.mp4" |
-| 2 | jueves 31 | "Me encantó, pero hay errores de físicas, elementos que no interactúan y cortes prematuros": los 61 planos repasados (la mayoría rehechos) sin tocar estilo, ritmo ni voz. Siete cortes caían con la voz aún hablando. Contactos reales (choque de puños, barra, brindis y sorbo, golpe en la frente, martillo, palanca, correa, guante, teclas), pies que no resbalan, pelo con inercia, gente sentada que se ve sentada, cejas al derecho y reloj a las 21:04. Avisos del revisor de choques: de 91 a 28, todos buscados o leves |
+| 2 | jueves 31 | "Me encantó, pero hay errores de físicas, elementos que no interactúan y cortes prematuros": los 61 planos repasados (la mayoría rehechos) sin tocar estilo, ritmo ni voz. Siete cortes caían con la voz aún hablando. Contactos reales (choque de puños, barra, brindis y sorbo, golpe en la frente, martillo, palanca, correa, guante, teclas), pies que no resbalan, pelo con inercia, gente sentada que se ve sentada, cejas al derecho y reloj a las 21:04. Avisos del revisor de choques: de 91 a 28, todos buscados o leves. En Drive: "Tenemos que hablar - v2.mp4" |
 
 ## Aprobaciones
 - [ ] Video
