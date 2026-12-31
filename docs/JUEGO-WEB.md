@@ -48,6 +48,7 @@ Pedido: "la pestaña de hoy necesito que la mejores", el volcán "aún está ver
 - Volúmenes lisos, redondos y brillantes, como de vinilo. Colores plenos y ricos, con un degradado suave.
 - Prohibido: texturas rugosas, ruido, caras facetadas, piedra o madera realista y dibujos planos. La única excepción es el pelaje del mapache.
 - Luz cálida desde arriba a la izquierda, contraluz de color y sombra suave.
+- **Pero nada caricaturesco** (pedido de la persona, misma noche: "sí, son suaves, redondas y brillantes, pero no tan caricaturescas"): proporciones creíbles, laderas esculpidas, lava que corre por cauces y alumbra la roca, humo y nubes de vapor (no pelotas), tonos profundos y bruma a lo lejos. Nada de tubos pegados, bolitas de adorno ni dientes de dibujo animado.
 - **Antes de mostrar una escena nueva:** ponerla al lado de su ícono del menú y de la pestaña Hoy. Si parecen de juegos distintos, no está lista.
 
 ## Música y vida (30 de diciembre)
