@@ -27,7 +27,7 @@ fx(0, 'heart_beat', .20, 0, .9); fx(.45, 'rise_reverse', .07); fx(1.02, 'phone_v
 a = C[3]; fx(a, 'rooster_crow', .08, 0, 1.0); fx(a + .10, 'cloth_rustle', .14); fx(a + .45, 'yawn_person', .10, .2, .8)
 a = C[4]; [fx(a + .10 + .29 * i, 'step_concrete', .10) for i in range(4)]; fx(a, 'chirp_robin', .05, 0, 1.6, -.5); fx(a + .85, 'pop_mouth', .13)
 a = E['choque']; fx(a - .16, 'whoosh_stick', .09); fx(a - .01, 'clap_hands', .20); fx(a, 'punch_body', .08); fx(a + .02, 'sparkle_burst', .07)
-a = C[6]; fx(a + .20, 'hit_metal', .07, 0, .5, .4); fx(a + .45, 'breath_pant', .14, 0, .6, -.5)
+a = C[6]; fx(a + .20, 'hit_metal', .08, 0, .5, -.4); fx(a + .42, 'breath_pant', .13, 0, .6, -.4); fx(a + .56, 'pop_mouth', .07, 0, None, .4)
 a = C[7]; [fx(a + .05 + .16 * i, 'step_wood', .08, 0, None, -.3 if i % 2 else .3) for i in range(4)]; fx(a, 'breath_pant', .13, .5, .7, -.4)
 fx(C[8], 'cafe_busy', .05, 1, 4.0); fx(E['brindis'] - .01, 'glass_clink', .17)
 a = E['charla']; [fx(a + .12 + .63 * i, 'pop_bubble', .10) for i in range(4)]
@@ -35,7 +35,7 @@ fx(C[10] + .1, 'cloth_rustle', .08); fx(C[11] + .10, 'error_fall', .10); fx(C[11
 a = C[12]; [fx(a + .4 * i, 'clock_mechanical', .11) for i in range(5)]; fx(E['ficha3'], 'pop_mouth', .12)
 a = E['culpa']; fx(a - .44, 'fall_air', .10, 0, .44); fx(a, 'impact_slam', .24, 0, 1.2); fx(a + .01, 'hit_metal', .13); fx(a + .04, 'floor_creak', .10)
 fx(C[14] + .1, 'laugh_person', .11, 0, 1.4, .2); a = E['paseo']; [fx(a + .10 + .525 * i, 'step_gravel', .08) for i in range(5)]; [fx(a + .10 + .525 * i, 'tick_metal', .06) for i in range(5)]; [fx(a + .28 + 1.05 * i, 'hit_metal', .025, 0, .3) for i in range(2)]; fx(a, 'wind_trees', .04, 0, 1.8)
-fx(C[17] + .1, 'note_harp', .08, 0, 1.4); fx(E['fuerza'] + .02, 'whoosh_stick', .07); fx(E['fuerza'] + .16, 'leather_grab', .10, 0, .5); fx(E['fuerza'] + .22, 'shine_air', .11)
+fx(C[17] + .1, 'note_harp', .08, 0, 1.4); fx(C[17] + .42, 'whoosh_stick', .07); [(fx(a, 'leather_grab', .11, 0, .4), fx(a + .02, 'pop_mouth', .11), fx(a + .06, 'shine_air', .09)) for a in E['piernas']]; fx(E['brazo'] - .10, 'whoosh_stick', .07); fx(E['brazo'] + .10, 'leather_grab', .09, 0, .4)
 fx(E['ojos1'] - .04, 'toggle_down', .20); fx(E['ojos2'] - .01, 'toggle_up', .20); fx(E['ojos2'] + .02, 'magic_cast', .11, 0, .9); fx(E['ojos2'] + .02, 'heart_beat', .13, 0, .8); fx(E['ojos2'] + .18, 'pop_bubble', .07, 0, None, -.4); fx(E['ojos2'] + .36, 'pop_bubble', .07, 0, None, .4)
 fx(C[19] + .05, 'swipe_hand', .08); a = E['toc']; fx(a - .16, 'whoosh_stick', .06); fx(a - .01, 'knock_wood', .22); fx(a + .04, 'jump_spring', .08); fx(C[21] + .05, 'laugh_person', .13, 0, 1.0, .3)
 a = E['chao']; [fx(a + .08 + .27 * i, 'step_gravel', .09 - .02 * i) for i in range(4)]; a = E['casa']; fx(a - .04, 'door_creak', .09, .5, .5); [fx(a + .30 + .27 * i, 'step_floorboard', .10) for i in range(5)]
