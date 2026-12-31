@@ -204,8 +204,8 @@ Regla: lo que en la realidad nace del cuerpo (pico, manchas, orejas) se funde co
 ## Misma revisión al resto de los personajes (jueves 31)
 La persona: "ese tipo de errores y el cambio que les aplicaste, quiero que se los apliques al resto". Se miraron los nueve que faltaban en grande y se corrigió lo que se veía pegado o suelto: oso (boca, mejillas y pupilas), casco de moto (parche del mentón), astronauta (mangueras conectadas y focos con aro), robot (ojos de una sola forma), gladiador (entrecejo y nariz), cohete (aletas que nacen del cuerpo), samurái (máscara con hueco para los ojos y bigote labrado), corona (gemas engastadas) y diamante (sin líneas dobles).
 
-## Casco de moto deportivo (jueves 31, muestra)
-La persona pidió el casco "más puntiagudo, más dinámico, pero dame solamente una muestra" y mandó dos capturas de cascos deportivos reales como referencia perfecta: cúpula alta, visor grande con perilla, toma de aire arriba, mentón en punta y alerón atrás. Se modeló en `S.piloto2` (`serios.js`) con colores propios y la N de Nejo, sin marcas ajenas. Segunda muestra: "el mentón es muy largo, más corto; el alerón de atrás, más pequeño" (hecho). Si lo aprueba, reemplaza a `S.piloto`.
+## Casco de moto deportivo (jueves 31)
+La persona pidió el casco "más puntiagudo, más dinámico, pero dame solamente una muestra" y mandó dos capturas de cascos deportivos reales como referencia perfecta: cúpula alta, visor grande con perilla, toma de aire arriba, mentón en punta y alerón atrás. Se modeló en `S.piloto` (`serios.js`) con colores propios y la N de Nejo, sin marcas ajenas. Segunda muestra: "el mentón es muy largo, más corto; el alerón de atrás, más pequeño" (hecho). Aprobado: "sí, pon este casco en el perfil". Ya está en la vista previa; falta publicar.
 
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:

@@ -119,22 +119,7 @@ const fu = new T.ConeGeometry(.27, .66, 12, 12), fp = fu.attributes.position, fc
     g.add(esculpe(placa(espejo([[0, 264], [42, 266], [54, 284], [28, 314], [0, 322]]), (x, y) => 1.02 - .9 * max(0, abs(x) - .12) - .7 * max(0, -.20 - y), 0, .035, .35), [-.4, -.45, .5], [.4, .1, 1.2], m(0x17131c, { roughness: .2, clearcoat: 1 }), .008)); return [g, [0, -.02, .1], 2.55, [-.62, .22, 3]];
   };
 
-  S.piloto = () => {
-    const fuera = (x, y, z) => { let d = bola(x, y, z, 0, .2, -.08, .8, .8, .94); d = une(d, bola(x, y, z, 0, -.4, .30, .6, .4, .7), .34); d = une(d, bola(x, y, z, 0, -.38, -.33, .66, .42, .62), .3); return corta(d, -(y + .74), .09); };
-    const corte = (x, y, z) => { const a = abs(atan2(x, z + .15)) * .85, h = .27 - .11 * paso_(.4, 1.2, a), u = a - 1.0, v = abs(y - .13 + .05 * a) - h + .12; return hypot(max(u, 0), max(v, 0)) + min(max(u, v), 0) - .12; };
-    const aire = (x, y, z) => { const X = abs(x); return min(bloque(X - .20, y + .47 - X * .05, z - .95, .11, .032, .2, .03), bloque(X - .17, y + .58 - X * .05, z - .92, .075, .024, .2, .022), tramo(X, y, z, [.12, .92, .62], [.15, 1.03, .34], .04, .02)); };
-    const az = C('#2743d8'), az2 = C('#0c1650'), na = C('#ff4a14'), bl = C('#f6f7fb'), b = d => paso_(.005, -.005, d);
-    const tono = (x, y, z) => { const X = abs(x); let c = mez(az2, az, paso_(-.7, .9, y)); if (y > .3) { c = mez(c, bl, b(X - .25)); c = mez(c, na, b(X - .205)); c = mez(c, bl, b(X - .035)); }
-      const f = y - .62 * z + .16, w = paso_(.95, -.7, z), k = b(y - .44 - .05 * z); let e = mez(c, bl, b(abs(f) - .05 - .17 * w)); e = mez(e, na, b(abs(f + .01) - .015 - .15 * w)); c = mez(c, e, X > .26 ? k : 0); c = mez(c, C('#080a14'), b(y + .62 - .07 * z)); c = mez(c, na, b(abs(y + .60 - .07 * z) - .013)); return mez(c, C('#040509'), b(min(aire(x, y, z) - .004, corte(x, y, z) - .012))); };
-    const A = [-1, -.85, -1.15], B = [1, 1.1, 1.1], g = G(esculpe((x, y, z) => { let d = fuera(x, y, z); d = max(d, -d - .09); return saca(saca(d, corte(x, y, z), .02), aire(x, y, z), .02); }, A, B, mat(0xffffff, { roughness: .24, clearcoat: 1, clearcoatRoughness: .08 }), .0085, tono));
-    g.add(esculpe((x, y, z) => max(abs(fuera(x, y, z) + .010) - .022, abs(corte(x, y, z) - .012) - .016), A, B, negro(.55), .006));
-    g.add(esculpe((x, y, z) => max(abs(fuera(x, y, z) + .03) - .013, corte(x, y, z) - .004), A, B, mat(0xffffff, { metalness: .95, roughness: .07, clearcoat: 1, envMapIntensity: 1.25 }), .010, (x, y) => mez(mez(C('#3a1470'), C('#e03a3a'), paso_(-.14, .10, y)), C('#ffb52e'), paso_(.08, .36, y))));
-    g.add(esculpe((x, y, z) => max(fuera(x, y, z) + .1, -.7 - y), A, B, negro(1), .03), esculpe((x, y, z) => max(abs(fuera(x, y, z) + .012) - .03, abs(y + .72) - .028), A, B, negro(.95), .0085));
-    for (const s of [-1, 1]) { const e = G(malla(new T.CylinderGeometry(.13, .14, .06, 56), negro(.3)), malla(new T.TorusGeometry(.105, .012, 12, 56).rotateX(PI / 2), metal(0xcfd6ea), 0, .032, 0), malla(new T.CylinderGeometry(.05, .055, .08, 40), metal(0xcfd6ea), 0, .01, 0), malla(new T.BoxGeometry(.065, .02, .014), negro(), 0, .046, 0)); e.position.set(.79 * s, .10, .02); e.rotation.set(.06, 0, -s * (PI / 2 - .05)); g.add(e); }
-    return [g, [0, .12, 0], 2.28, [-1.15, .32, 3]];
-  };
-
-  S.piloto2 = () => { // casco deportivo: cúpula alta, visor grande con perilla, toma de aire, mentón en punta y alerón
+  S.piloto = () => { // casco deportivo: cúpula alta, visor grande con perilla, toma de aire, mentón en punta y alerón
     const fuera = (x, y, z) => { const X = abs(x), up = bola(X, y, z, 0, .20, -.08, .74, .80, .96); let d = up; if (y < .20) { const t = paso_(.20, -.80, y), q = z + .08, rz = q > 0 ? .96 + .13 * t - .20 * paso_(-.48, -.85, y) : .96 - .20 * t, rx = .74 - .10 * t - .26 * t * max(0, q); d = (hypot(X / rx, q / rz) - 1) * .66; }
       d = corta(d, X * .80 + z * .60 - .86 - 1.4 * max(0, y + .30), .05); return corta(d, -(y + .555 + .20 * z), .04); };
     const az = (x, z) => abs(atan2(x, z + .15)) * .85, PY = .19, PA = 1.04, corte = (x, y, z) => { const a = az(x, z), l = -.37 + .74 * max(0, a - .42); return une(corta(corta(y - .43 + .07 * a, l - y, .08), a - PA + .02, .10), hypot(a - PA, y - PY) - .17, .06); };
