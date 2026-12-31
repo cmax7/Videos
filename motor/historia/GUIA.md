@@ -11,6 +11,8 @@ Dibujo 3D propio (contorno negro parejo, color en dos tonos, caras dibujadas a m
 | `sitios.mjs` | Escenarios |
 | `objetos.mjs` | Objetos que se toman o caen |
 | `letra.mjs` | Subtítulos, letreros, globos, corazones, brillos |
+| `sitios2.mjs`, `objetos2.mjs` | Más escenarios y objetos. Los objetos se piden con `OBJETOS = add => objetos2(add)` |
+| `chat.mjs` | Pantallas de celular: `chat()` y `bloqueo()` |
 | `toon.mjs` | Materiales, contornos, formas (`caja`, `cil`, `esf`, `molde`, `Tubo`) |
 | `musica.py` | Voz, climas de música y efectos |
 
@@ -20,10 +22,10 @@ Dibujo 3D propio (contorno negro parejo, color en dos tonos, caras dibujadas a m
 Un plano: `[en('frase'), 'escenario', 'luz', ({ S, g, s, u, t, d, luz }) => { ...; return { p, l, f, tiembla }; }]`. `en('frase', { vez: 2, mas: .3, fin: true })`.
 
 ## Biblioteca
-- **Personajes:** `el` (19), `prima` (20), `mama`, `tia`, `mono`, `pre` (la corteza prefrontal), `roca` (estatua). Uno nuevo: `REPARTO = { jefe: { ...GENTE.el, k: 9, ropa: '#2f3a5a', pelo: '#777', corte: 'calvo', capucha: false } }`. Cortes: `despeinado`, `larga`, `mono`, `rizos`, `cerebro`, `simio`, `calvo`. Rasgos: `lentes`, `gafasPelo`, `collar`, `corbata`, `aros`, `vestido`, `barba`, `cola`, `capucha`, `ancho`, `s` (tamaño).
-- **Escenarios:** `sala` (sofá, puerta que abre a un jardín de verdad, reloj que marca), `pieza` (dormitorio), `escalera`, `casa` (exterior de noche), `cerebro` (con caras y bolitas), `cabina` (dentro de la cabeza), `calendario`.
+- **Personajes:** `el` (19), `prima` (20), `mama`, `tia`, `mono`, `pre` (la corteza prefrontal), `roca` (estatua). Uno nuevo: `REPARTO = { jefe: { ...GENTE.el, k: 9, ropa: '#2f3a5a', pelo: '#777', corte: 'calvo', capucha: false } }`. También `amiga` y `novia` (21), `leon`, `amigdala` y `cortisol`. Cortes: `coleta`, `melena`, `leon`, `almendra`, `despeinado`, `larga`, `mono`, `rizos`, `cerebro`, `simio`, `calvo`. Rasgos: `lentes`, `gafasPelo`, `collar`, `corbata`, `aros`, `vestido`, `barba`, `cola`, `capucha`, `ancho`, `s` (tamaño).
+- **Escenarios:** `sala` (sofá, puerta que abre a un jardín de verdad, reloj que marca), `pieza` (dormitorio), `escalera`, `casa` (exterior de noche), `cerebro` (con caras y bolitas), `cabina` (dentro de la cabeza), `calendario`, `gimnasio` (con cintas), `cafe`, `parque` (`hora('dia' / 'tarde' / 'ocaso')`), `laboratorio` (letrero con `pon`), `tablero` (detective), `cuerpo` (corazón y estómago), `vena`, `pantalla` (celular en primer plano: `dib`, `pulgar`, `fondo`).
 - **Luces:** `manana`, `dia`, `tarde`, `ocaso`, `noche`, `tele`, `susto`, `silueta`, `luna`, `mente`, `apagada`. `luz('noche', 'dia', k)` mezcla dos.
-- **Objetos:** `control`, `fono`, `bol`, `mega`, `lista`, `tela`, `paloma`.
+- **Objetos:** `control`, `fono`, `bol`, `mega`, `lista`, `tela`, `paloma`; en `objetos2`: `barra`, `manc`, `tazaA/B/C`, `culpa` con `cadena`, `lupa`, `casco`, `mala`, `duda`, `hueco`, `lapida`, `maleta`, `guante` con resorte, `boton`, `mazo`, `pizarra`, `telGrande`.
 - **Climas de música:** misterio, escondidas, pesadilla, fanfarria, romance, coqueto, tension, frenesi, puntillas, reloj, fracaso, noche, selva, alerta, magia, marcha, saltarin, golpe, caida, piano.
 
 ## Pose
@@ -44,3 +46,7 @@ Cámaras listas: `CAMARA.cara / medio / cuerpo / general([x, z], u)`.
 - Lo que cambia, cambia en el tiempo (`tr`, `mix`), no de un cuadro a otro.
 - Un dibujo 2D pegado a un objeto 3D se ve a través de las paredes: hacerlo en 3D.
 - Todo depende solo de `t`: nunca `Math.random` ni la hora; para azar, `az(i)`.
+- Dos personas en un plano vertical: a 5 m de cámara caben entre x -0,9 y 0,9. Más separadas, se cortan.
+- `en('frase')` busca la PRIMERA vez que se dice: "de qué" también calza con "antes de que". Si se repite, usar `{ vez: 2 }`.
+- Los efectos de earshot tardan cerca de 10 s cada uno la primera vez: hacerlos de a tres en paralelo antes de `audio.py`.
+- Revisar rápido: `node herramientas/hoja-historia.mjs <nombre> out/h.jpg .3 planos:0:11` junta inicio, medio y final de cada plano en una imagen (25 s).
