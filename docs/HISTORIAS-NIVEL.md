@@ -49,3 +49,6 @@ Probado: a la versión 1 le encuentra más de 50 fallas; la 4 pasa.
 
 ## Textos de las publicaciones (jueves 31)
 En "El incidente" la persona pidió varias rondas y al final **se quedó con el primero de Instagram**: abre con una frase del video, la remata con humor, hace una pregunta para comentar y termina con "Mándaselo a...". Partir de ese modelo. Además, ofrecer una versión que empiece con la pregunta del video, cuente los pasos y lleve palabras clave (`herramientas/sugerencias.py`): la pidió, pero no la eligió. Rechazado: frases sueltas ingeniosas sin contexto.
+
+## Voz con ElevenLabs (conectado y probado, jueves 31)
+Con el conector: `creative_generate_speech` (modelo `eleven_v4`, voz de `creative_list_voices`), esperar con `creative_get_flow_run_status` y bajar el `content_url` con curl (el entorno ya permite `elevenlabsusercontent.com`). Medido: cerca de medio crédito por letra; una historia de 90 s, unos 700 por toma. Entrega el segundo de cada palabra. Gasta créditos: requiere un sí. Voces probadas con una frase de "El incidente": David enérgico (mexicano) y David misterioso (latino). Falta que la persona elija.
