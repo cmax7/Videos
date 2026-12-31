@@ -46,9 +46,9 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   const sombra = (x, y, a, b) => { g.fillStyle = '#04031899'; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
   const brillo = (x, y, r, c, f = .5) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c); q.addColorStop(1, '#0000'); g.globalCompositeOperation = 'lighter'; g.globalAlpha = f; g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; };
   function auto(x, y, k, l, incl, a) {
-    const t = k * .66, c = l ? '#2fe0e3' : '#ff5a86';
+    const t = k * .57, c = l ? '#2fe0e3' : '#ff5a86';
     // luz de los focos sobre la pista, hacia adelante
-    const q = g.createLinearGradient(0, y - k * .2, 0, y - k * 1.15); q.addColorStop(0, '#fff3c455'); q.addColorStop(1, '#fff3c400'); g.fillStyle = q; g.beginPath(); g.moveTo(x - t * .3, y - k * .2); g.lineTo(x + t * .3, y - k * .2); g.lineTo(x + (W / 2 - x) * .34 + k * .24, y - k * 1.15); g.lineTo(x + (W / 2 - x) * .34 - k * .24, y - k * 1.15); g.fill();
+    const q = g.createLinearGradient(0, y - k * .2, 0, y - k * 1.1), cx = x + (W / 2 - x) * .34; q.addColorStop(0, '#fff3c426'); q.addColorStop(1, '#fff3c400'); g.fillStyle = q; for (const an of [1, .72, .46]) { g.beginPath(); g.moveTo(x - t * .3 * an, y - k * .2); g.lineTo(x + t * .3 * an, y - k * .2); g.lineTo(cx + k * .23 * an, y - k * 1.1); g.lineTo(cx - k * .23 * an, y - k * 1.1); g.fill(); }
     brillo(x, y - k * .02, k * .42, c, .55); sombra(x, y, t * .43, t * .1);
     g.save(); g.globalAlpha = a; g.translate(x, y + Math.sin(hora / 55 + l * 2) * k * .004); g.rotate(incl); foto(l ? 'auto-cian' : 'auto-rojo', 0, 0, t, .885); g.restore();
     brillo(x - t * .26, y - t * .23, k * .11, '#ff2a48', .8); brillo(x + t * .26, y - t * .23, k * .11, '#ff2a48', .8);
@@ -62,8 +62,10 @@ export default async function crear({ caja, reloj, kit, quieto }) {
     g.fillStyle = c; g.fillRect(0, 0, W, hz + 6);
     g.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { g.globalAlpha = .25 + (i * 37 % 10) / 16; g.fillRect((i * 173 % 997) / 997 * W, (i * 311 % 991) / 991 * hz * .62, 1 + i % 2, 1 + i % 2); } g.globalAlpha = 1;
     const rs = Math.min(W * 0.21, 115); brillo(W / 2, hz - rs * .35, rs * 2.3, '#ff5fa2', .55);
-    const s1 = g.createLinearGradient(0, hz - rs, 0, hz); s1.addColorStop(0, '#ffd45c'); s1.addColorStop(.55, '#ff7a5e'); s1.addColorStop(1, '#ff3d8b'); g.save(); g.beginPath(); g.arc(W / 2, hz, rs, Math.PI, 0); for (let i = 0; i < 5; i++) g.rect(W / 2 - rs, hz - 9 - i * 15, rs * 2, 5.5 - i); g.clip('evenodd'); g.fillStyle = s1; g.fillRect(W / 2 - rs, hz - rs, rs * 2, rs); g.restore();
+    const s1 = g.createLinearGradient(0, hz - rs, 0, hz); s1.addColorStop(0, '#ffd45c'); s1.addColorStop(.55, '#ff7a5e'); s1.addColorStop(1, '#ff3d8b'); g.save(); g.beginPath(); g.arc(W / 2, hz, rs, Math.PI, 0); g.clip(); g.fillStyle = s1; let yb = hz - rs; for (let i = 4; i >= 0; i--) { const yy = hz - 9 - i * 15; g.fillRect(W / 2 - rs, yb, rs * 2, yy - yb); yb = yy + 5.5 - i; } g.fillRect(W / 2 - rs, yb, rs * 2, hz - yb); g.restore();
     const su = g.createLinearGradient(0, hz, 0, H); su.addColorStop(0, '#5a1f6e'); su.addColorStop(.25, '#1d1147'); su.addColorStop(1, '#0a0824'); g.fillStyle = su; g.fillRect(0, hz, W, H);
+    // suelo de la ciudad: una grilla que avanza con la pista
+    g.strokeStyle = '#8a5cff'; g.lineWidth = 1; for (let i = 0; i < 12; i++) { const u = (i / 12 + avance) % 1 * 1.13, [, yy] = punto(0, u); g.globalAlpha = .34 * u; g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); } g.globalAlpha = .16; g.beginPath(); for (let i = -9; i <= 9; i++) { const [a1, b1] = punto(i * 1.02, 0), [a2, b2] = punto(i * 1.02, 1.13); g.moveTo(a1, b1); g.lineTo(a2, b2); } g.stroke(); g.globalAlpha = 1;
     for (const t of torres.map(t => ({ ...t, u: (t.z + avance) % 1 * 1.15 })).sort((a, b) => a.u - b.u)) {
       const [x, y, k] = punto(t.lado * t.lej, t.u), w = k * 0.5, h = k * t.alto * 1.5, x0 = t.lado < 0 ? x - w : x;
       { const q = g.createLinearGradient(0, y - h, 0, y); q.addColorStop(0, '#2b1c66'); q.addColorStop(1, '#0e0a2c'); g.fillStyle = q; g.fillRect(x0, y - h, w, h); g.fillStyle = '#ffffff10'; g.fillRect(t.lado < 0 ? x - w * .3 : x, y - h, w * .3, h); }

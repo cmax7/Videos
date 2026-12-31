@@ -34,6 +34,15 @@ La persona pidió mezclar la primera interfaz (`nejo-shorts.zip` de su Drive, la
 - **Cada juego dice qué es y qué ejercita** ("Juego de memoria", más dos habilidades). Campo `ejercita` en `lista.js`.
 - **El foco son los retos y desafíos mentales para entrenar la mente:** memoria, atención, rapidez, coordinación y cálculo. En la web SÍ se dice (la regla de no decirlo en pantalla es solo de los videos). Sigue sin prometer salud ni inteligencia.
 
+## Pasada de diseño (miércoles 30, noche; en vista previa)
+Pedido: "la pestaña de hoy necesito que la mejores", el volcán "aún está verde", y en las baldosas "no se entiende que es un templo".
+- **Causa de fondo:** los fondos eran telones, no lugares con sentido. Cada escena tiene que decir dónde se está y qué pasa, sin leer.
+- **Hoy:** cielo con nubes, camino que SUBE por tres pruebas hasta un trofeo, barra de 300 puntos, pruebas que faltan con candado (sin descolorar) y reto de la semana debajo.
+- **Volcán:** lava dibujada por cuadro, humo y ciudad; la roca sale del cráter, crece al caer y se parte o estalla.
+- **Templo:** columnas, dintel, escalinata y un guardián de piedra cuyos ojos avisan: celeste mira, naranjo te toca, rojo error, verde bien.
+- También: sol y grilla de los autos, iglú de los pingüinos, brillo de las cartas.
+- Fondo e ídolo: `mundos.mjs hoy|idolo`. Camino: `bloques.mjs pista` (entrega las posiciones de las paradas para `LUGARES`).
+
 ## Decisiones de la persona (miércoles 30 de diciembre)
 1. **Primero, un video largo de YouTube** para probar el formato: juegos y también quiz de cultura general. Plan en `docs/VIDEO-LARGO.md`.
 2. **Después, la página propia con nuestros juegos, ANTES de publicar en un portal conocido:** quiere darle la bienvenida a la gente en su propio espacio. Reemplaza el orden de "La idea".

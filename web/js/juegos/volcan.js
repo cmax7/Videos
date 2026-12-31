@@ -1,5 +1,6 @@
 // Cálculo: resuelve la cuenta antes de que la roca llegue a la ciudad.
 import { barajar, entero, elegir } from '../base/azar.js';
+import { pedazos } from '../efectos.js';
 
 export function cuenta(n, azar) {
   const tipos = n < 2 ? ['+'] : n < 4 ? ['+', '-'] : n < 7 ? ['+', '-', '×'] : ['+', '-', '×', '×+'];
@@ -19,14 +20,20 @@ export const nivelVolcan = n => ({ rocas: Math.min(6 + Math.floor(n / 2), 14), m
 export default async function crear({ caja, reloj, kit, quieto }) {
   const { son } = kit;
   let cfg, azar, nivel;
-  caja.innerHTML = '<div class="volcan"><i class="crater"></i>' + Array.from({ length: 7 }, (_, i) => `<i class="brasa" style="--k:${i}"></i>`).join('') + '<div class="roca" hidden><i></i><b></b></div><div class="opciones"></div></div>';
+  caja.innerHTML = '<div class="volcan"><i class="crater"></i><i class="estallido"></i>' + Array.from({ length: 7 }, (_, i) => `<i class="brasa" style="--k:${i}"></i>`).join('') + '<div class="roca" hidden><i></i><b></b></div><div class="opciones"></div></div>';
   const roca = caja.querySelector('.roca'), opciones = caja.querySelector('.opciones'), cielo = caja.querySelector('.volcan');
-  const poner = (t, x) => { roca.style.transform = `translate(-50%,-50%) translate(${x}px,${t * (cielo.clientHeight * 0.38)}px)`; };
+  const estallido = caja.querySelector('.estallido'), crater = caja.querySelector('.crater');
+  // La roca sale del cráter, sube un poco y cae hacia la ciudad creciendo. La cuenta se lee siempre del mismo tamaño.
+  const poner = (t, x) => {
+    const H = cielo.clientHeight, acostado = H < 520, y = H * (acostado ? .30 : .285) + H * (acostado ? .30 : .37) * t ** 1.25 - Math.sin(Math.PI * Math.min(1, t * 2.6)) * H * (acostado ? .04 : .055), u = Math.min(1, t * 2.4);
+    roca.style.transform = `translate(-50%,-50%) translate(${x * Math.min(1, t * 1.7)}px,${y}px)`; roca.style.setProperty('--t', .42 + .58 * (1 - (1 - u) ** 2));
+  };
+  const lanzar = () => { crater.classList.remove('lanza'); void crater.offsetWidth; crater.classList.add('lanza'); };
   const botones = lista => opciones.replaceChildren(...lista.map(o => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; return b; }));
 
   return {
     preparar(n, a) { nivel = n; cfg = nivelVolcan(n); azar = a; roca.hidden = true; roca.className = 'roca'; opciones.replaceChildren(); },
-    muestra() { roca.hidden = false; roca.lastChild.textContent = '7 + 5'; poner(0.25, 0); botones([11, 12, 15]); [...opciones.children].forEach(b => { b.disabled = true; }); },
+    muestra() { roca.hidden = false; roca.lastChild.textContent = '7 + 5'; poner(0.22, 0); botones([11, 12, 15]); [...opciones.children].forEach(b => { b.disabled = true; }); },
     async jugar() {
       let vidas = 3, aciertos = 0, hechas = 0;
       roca.hidden = true; opciones.replaceChildren(); kit.vidas(3);
@@ -35,18 +42,18 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       kit.decir(''); kit.golpe('¡ERUPCIÓN!'); son.golpe();
       await reloj.espera(900);
       for (let i = 0; i < cfg.rocas && vidas; i++) {
-        const c = cuenta(nivel, azar), x = (azar() - 0.5) * Math.min(cielo.clientWidth * 0.24, 260);
+        const c = cuenta(nivel, azar), x = (azar() - 0.5) * Math.min(cielo.clientWidth * 0.3, 380);
         roca.className = 'roca'; roca.hidden = false; roca.lastChild.textContent = c.texto;
-        botones(c.opciones);
+        botones(c.opciones); lanzar();
         let elegida = null, cerrar;
         const toque = new Promise(ok => { cerrar = ok; });
         [...opciones.children].forEach((b, k) => { b.onclick = () => { if (reloj.pausado || elegida) return; elegida = b; cerrar(c.opciones[k]); }; });
-        const caida = reloj.animar(cfg.ms, t => { if (!elegida) poner(t, x * (1 - t * 0.4)); }).then(() => null);
+        const caida = reloj.animar(cfg.ms, t => { if (!elegida) poner(t, x); }).then(() => null);
         const r = await Promise.race([toque, caida]);
         const bien = r === c.r;
         [...opciones.children].forEach((b, k) => { b.disabled = true; if (c.opciones[k] === c.r) b.classList.add('bien'); else if (b === elegida) b.classList.add('mal'); });
-        if (bien) { aciertos++; roca.classList.add('rota'); son.acierto(); kit.vibrar(25); }
-        else { vidas--; kit.vidas(vidas); roca.classList.add('choca'); son.golpe(); kit.vibrar(150); if (!quieto) { cielo.classList.remove('tiembla'); void cielo.offsetWidth; cielo.classList.add('tiembla'); } }
+        if (bien) { aciertos++; roca.classList.add('rota'); { const q = roca.getBoundingClientRect(); pedazos(q.left + q.width / 2, q.top + q.height / 2); } son.acierto(); kit.vibrar(25); }
+        else { vidas--; kit.vidas(vidas); roca.classList.add('choca'); estallido.style.left = `calc(50% + ${x * .6}px)`; estallido.classList.remove('va'); void estallido.offsetWidth; estallido.classList.add('va'); son.golpe(); kit.vibrar(150); if (!quieto) { cielo.classList.remove('tiembla'); void cielo.offsetWidth; cielo.classList.add('tiembla'); } }
         reloj.cancelar();
         hechas = i + 1; kit.avance(hechas / cfg.rocas);
         await reloj.espera(bien ? 480 : 1100);

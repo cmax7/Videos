@@ -9,29 +9,35 @@ const $ = id => document.getElementById(id);
 const el = (etiqueta, clase = '', texto = '') => { const e = document.createElement(etiqueta); if (clase) e.className = clase; if (texto !== '') e.textContent = texto; return e; };
 const objeto = (id, clase = '') => { const i = el('img', clase); i.src = `img/3d/${id}.webp`; i.alt = ''; i.width = i.height = 600; i.draggable = false; return i; };
 const saltar = e => { e.classList.remove('salta'); void e.offsetWidth; e.classList.add('salta'); };
+const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z" fill="currentColor"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.500"/></svg>';
 pro.cargar();
 
-// --- Hoy: tres paradas sobre la pista ---
-const LUGARES = [[28.2, 20.5], [71.8, 51.0], [28.2, 81.4]];
+// --- Hoy: un camino que sube por el cielo, tres pruebas y la meta ---
+const LUGARES = [[23.1, 83.9], [76.2, 62.1], [23.8, 39.7], [69.2, 17.3]];
 function pintarHoy() {
-  const dia = pro.diaDe(), { juegos } = retoDe(dia), hecho = pro.delDia(dia).reto;
-  const listo = i => Number.isFinite(hecho[i]), sigue = [0, 1, 2].find(i => !listo(i)), total = hecho.reduce((a, b) => a + (b || 0), 0);
-  $('hoy-nota').textContent = sigue === undefined ? `Completado con ${total} puntos. Mañana hay otro.` : sigue ? 'Termina el camino.' : 'Tres desafíos mentales en dos minutos.';
-  $('paradas').replaceChildren(...juegos.map((j, i) => {
+  const dia = pro.diaDe(), { juegos } = retoDe(dia), hecho = pro.delDia(dia).reto, [A, M, D] = dia.split('-').map(Number), ahora = new Date();
+  const listo = i => Number.isFinite(hecho[i]), sigue = [0, 1, 2].find(i => !listo(i)), total = hecho.reduce((a, b) => a + (b || 0), 0), van = hecho.filter(Number.isFinite).length;
+  const h = Math.floor((new Date(A, M - 1, D + 1) - ahora) / 36e5), fecha = new Date(A, M - 1, D).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('hoy-nota').textContent = `${sigue === undefined ? `¡Completado! El próximo llega en ${h > 0 ? `${h} h` : 'menos de 1 h'}.` : `${fecha[0].toUpperCase()}${fecha.slice(1).replace(',', '')} · 3 desafíos`}`;
+  $('h-lleno').style.width = `${total / 3}%`; contar($('h-puntos'), total); $('h-van').textContent = `${van} de 3`;
+  const paradas = juegos.map((j, i) => {
     const li = el('li', listo(i) ? 'hecha' : i === sigue ? 'toca' : 'luego'), b = el('a'), t = el('span', 'cartel');
-    [li.style.left, li.style.top] = LUGARES[i].map(x => `${x}%`);
-    b.href = listo(i) || i === sigue ? '#reto' : '#hoy';
-    b.append(objeto(j.id)); b.firstChild.style.top = `${(j.suelo * 20).toFixed(1)}cqw`;
-    li.style.setProperty('--n', i); t.append(el('b', '', j.entrena), el('small', '', listo(i) ? `${hecho[i]} puntos` : i === sigue ? 'Te toca' : `Prueba ${i + 1}`));
-    b.append(t); li.append(b);
-    if (i !== sigue && !listo(i)) b.onclick = e => { e.preventDefault(); son.despertar(); son.tapa(); saltar(b.firstChild); };
-    return li;
-  }));
+    b.href = listo(i) || i === sigue ? '#reto' : '#hoy'; li.style.setProperty('--fondo-j', j.fondo);
+    const o = objeto(j.id); o.style.top = `${(j.suelo * 18).toFixed(1)}cqw`;
+    t.append(el('b', '', j.entrena), el('small', '', listo(i) ? `${hecho[i]} puntos` : i === sigue ? '¡Te toca!' : j.corto));
+    b.append(el('i', 'disco'), el('i', 'rayo'), o, t); if (!listo(i) && i !== sigue) { const c = el('i', 'cerrojo'); c.innerHTML = candado; b.append(c); }
+    if (i !== sigue && !listo(i)) b.onclick = e => { e.preventDefault(); son.despertar(); son.tapa(); saltar(o); };
+    li.append(b); return li;
+  });
+  const meta = el('li', `meta ${sigue === undefined ? 'hecha' : ''}`), m = el('a'), tm = el('span', 'cartel'), tr = objeto('trofeo'); m.href = sigue === undefined ? '#reto' : '#hoy'; tr.style.top = '1cqw';
+  tm.append(el('b', '', sigue === undefined ? '¡Meta!' : 'Meta'), el('small', '', sigue === undefined ? `${total} de 300` : '300 puntos')); m.append(el('i', 'rayo'), tr, tm); if (sigue !== undefined) m.onclick = e => { e.preventDefault(); son.despertar(); son.acierto(); saltar(tr); }; meta.append(m); paradas.push(meta);
+  paradas.forEach((li, i) => { [li.style.left, li.style.top] = LUGARES[i].map(x => `${x}%`); li.style.setProperty('--n', i); li.style.zIndex = 9 - i; });
+  $('paradas').replaceChildren(...paradas);
   const s = semanaDe(dia), r = pro.deSemana(s.clave), f = $('franja');
   f.style.setProperty('--fondo-j', s.juego.fondo); f.querySelector('img').src = `img/3d/${s.juego.id}.webp`;
   $('s-titulo').textContent = 'Reto de la semana'; $('s-nota').textContent = r.bien ? '¡Superado! El lunes llega otro' : `${s.juego.nombre} · ${s.quedan === 1 ? 'termina hoy' : `quedan ${s.quedan} días`}`;
   f.classList.toggle('lista', r.bien);
-  $('hoy-boton').textContent = sigue === undefined ? 'Ver mi resultado' : sigue ? `Seguir con ${juegos[sigue].entrena}` : 'Empezar';
+  $('hoy-boton').textContent = sigue === undefined ? 'Ver mi resultado' : sigue ? `Seguir con ${juegos[sigue].entrena.toLowerCase()}` : 'Empezar el reto';
 }
 
 // --- Retos: un mundo por capacidad, se pasa deslizando ---
@@ -55,7 +61,6 @@ function armarMundos() {
     return s;
   }));
 }
-const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z" fill="currentColor"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.500"/></svg>';
 function pintarMundo(i) {
   const j = JUEGOS[i], s = $('mundos').children[i], { nivel, jugadas } = pro.delJuego(j.id), tope = nivel + 1;
   const n = elegido[j.id] = Math.min(elegido[j.id] || tope, tope), desde = Math.max(1, tope - 3);

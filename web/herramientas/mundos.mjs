@@ -7,5 +7,5 @@ const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-un
 p.on('console', m => m.type() === 'error' && console.log(m.text())); p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(`http://localhost:${srv.address().port}/web/herramientas/mundos.html`); await p.waitForFunction('window.ready', null, { timeout: 120000 });
 const pide = process.argv.slice(2), todos = await p.evaluate(() => window.lista);
-for (const n of pide.length ? pide : todos) { const px = n === 'mapache' ? 720 : n.startsWith('j-') ? 320 : 600; fs.writeFileSync(path.join(raiz, `web/img/fondos/${n}.webp`), Buffer.from(await p.evaluate(([n, px]) => window.foto(n, px), [n, px]), 'base64')); console.log(n); }
+for (const n of pide.length ? pide : todos) { const px = n === 'mapache' ? 720 : n.startsWith('j-') ? 320 : 600; fs.writeFileSync(path.join(raiz, n === 'idolo' ? 'web/img/3d/idolo.webp' : `web/img/fondos/${n}.webp`), Buffer.from(await p.evaluate(([n, px]) => window.foto(n, px), [n, px]), 'base64')); console.log(n, n === 'idolo' ? JSON.stringify(await p.evaluate(() => window.ojo)) : ''); }
 await b.close(); srv.close();

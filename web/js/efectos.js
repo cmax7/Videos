@@ -24,6 +24,10 @@ export function chispas(x, y) {
   if (quieto()) return;
   lanza(Array.from({ length: 14 }, (_, i) => { const a = i / 14 * 6.28 + r(-.2, .2), v = r(130, 330); return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, peso: 260, roce: 3, t: r(2, 4.5), a: 0, va: 0, c: ['#fff3c4', '#ffcf3f', '#ff8a3c'][i % 3], vida: r(.3, .6), bola: true }; }));
 }
+export function pedazos(x, y) { // la roca se parte: trozos oscuros con brasas
+  if (quieto()) return;
+  lanza(Array.from({ length: 34 }, (_, i) => { const a = r(-3.1, .1), v = r(160, 620); return { x: x + r(-40, 40), y: y + r(-30, 30), vx: Math.cos(a) * v, vy: Math.sin(a) * v, peso: 1300, roce: .8, t: r(4, 13), a: r(0, 6), va: r(-8, 8), c: i % 3 ? ['#4a2a2c', '#33191f', '#6b4038'][i % 3] || '#4a2a2c' : ['#ffb52e', '#ff6a1f'][i % 2], vida: r(.6, 1.2), bola: i % 3 === 0 }; }));
+}
 export const limpiar = () => { piezas = []; };
 export function contar(e, n, antesDe = 0, texto = x => x) {
   if (quieto() || n === antesDe) { e.textContent = texto(n); return; }
