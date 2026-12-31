@@ -46,3 +46,6 @@ Probado: a la versión 1 le encuentra más de 50 fallas; la 4 pasa.
 - Funciona también en otra sesión: al entregar un video se sube `out/<id>-mudo.mp4` a Drive, "Estilo historias 3D / 5 Para editar por partes". De ahí se recuperan los pedazos.
 - Lo que sí obliga a grabar más: cambiar el audio o la duración (se corre todo lo que viene después) o a un personaje que sale en muchos planos.
 - El cambio se anota en `CAMBIOS.md` y, si sirve para otras historias, entra al control o a la lista de aquí. Así no se pide dos veces.
+
+## Textos de las publicaciones (pedido de la persona, jueves 31)
+La descripción parte con la pregunta del video, cuenta lo que se va a ver (la situación y los pasos) e incluye las palabras clave del tema, revisadas con `herramientas/sugerencias.py`. Rechazado: frases sueltas ingeniosas, tono de publicidad y los llamados de los juegos ("Dime la verdad", "Mándaselo a").
