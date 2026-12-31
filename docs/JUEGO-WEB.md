@@ -149,6 +149,8 @@ Hecho:
 - **Nivel especial cada cinco** (`preparar(n, azar, especial)`): doble robo, pingüino dorado, a oscuras, dos intrusas, tres caminos, lluvia de estrellas, baraja loca y roca gigante.
 - Tres medallas nuevas: Brillante, Ocho dorados y Cielo lleno.
 
+**La barra de Hoy (jueves 31):** "está mal planteada: si fallo uno sale una barra media, si juego otro más adelante sale completa". Causa: tres tramos separados, uno por juego, mezclaban avance con puntaje. Ahora es una sola barra continua de 0 a 300 que siempre crece, con una estrella en 100, otra en 200 y el trofeo en 300; lo de cada juego ya lo muestra el camino. Placa de vidrio como la barra de arriba. Regla: una barra muestra una sola cosa y nunca deja huecos a medias.
+
 ## Etapa 2: desafiar a alguien (jueves 31)
 "Sí, sigue con la etapa 2". Enlace `#desafio-<juego>-<nivel>-<semilla>-<resultado>-<personaje>`: sin nombres ni servidor. Toda partida libre nace de una semilla (`act.semilla`), así que se puede repetir igual; comprobado en los ocho. En pingüinos los colores y tiempos son iguales, pero el hoyo puede cambiar según cuáles estén libres.
 - Resultado de 0 a 1000 (`resultado()`): ganar vale 600 y el resto sale de vidas y rapidez (`medio` por juego en `lista.js`). En autos solo cuentan las vidas, así que puede haber empates.

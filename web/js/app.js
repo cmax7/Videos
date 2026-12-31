@@ -20,7 +20,7 @@ function pintarHoy() {
   const listo = i => Number.isFinite(hecho[i]), sigue = [0, 1, 2].find(i => !listo(i)), total = hecho.reduce((a, b) => a + (b || 0), 0);
   const h = Math.floor((new Date(A, M - 1, D + 1) - ahora) / 36e5), fecha = new Date(A, M - 1, D).toLocaleDateString('es', { weekday: 'long', day: 'numeric' });
   $('hoy-nota').textContent = `${sigue === undefined ? `Completado. El próximo, en ${h > 0 ? `${h} h` : 'menos de 1 h'}.` : `${fecha[0].toUpperCase()}${fecha.slice(1).replace(',', '')} · ¿Llegas a 300?`}`;
-  contar($('h-puntos'), total); [...$('h-tramos').children].forEach((t, i) => { t.className = listo(i) ? 'hecho' : i === sigue ? 'sigue' : ''; t.firstChild.style.width = `${hecho[i] || 0}%`; });
+  contar($('h-puntos'), total); $('h-barra').style.setProperty('--t', total / 300); [...$('h-barra').querySelectorAll('b, img')].forEach((x, i) => x.classList.toggle('si', total >= (i + 1) * 100));
   const paradas = juegos.map((j, i) => {
     const li = el('li', listo(i) ? 'hecha' : i === sigue ? 'toca' : 'luego'), b = el('a'), t = el('span', 'cartel');
     b.href = listo(i) || i === sigue ? '#reto' : '#hoy'; li.style.setProperty('--fondo-j', j.fondo);
