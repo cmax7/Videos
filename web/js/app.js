@@ -47,7 +47,7 @@ let saludo = 0;
 function saludar(sigue, total, juegos) {
   const { racha } = pro.racha(), hora = new Date().getHours(), jugoAntes = Object.keys(pro.ver().juegos).length, hola = hora < 6 ? '¿Sigues con energía?' : hora < 13 ? 'Buenos días.' : hora < 20 ? 'Buenas tardes.' : 'Buenas noches.';
   const f = sigue === undefined ? (total >= 240 ? `${total} de 300. ¿Lo repites mañana?` : `${total} de 300. Puedes más que eso.`) : sigue ? `Llevas ${total}. ${sigue === 1 ? 'Quedan 2 pruebas' : 'Queda la última'}: no aflojes.` : !jugoAntes ? 'Tres pruebas te separan del trofeo.' : racha > 1 ? `${hola} ${racha} días seguidos. No la cortes hoy.` : `${hola} Hoy parte con ${juegos[0].entrena.toLowerCase()}. ¿Te atreves?`;
-  const g = $('globo'); g.textContent = f; clearTimeout(saludo); g.classList.remove('va'); void g.offsetWidth; g.classList.add('va'); $('cara').classList.remove('saluda'); void $('cara').offsetWidth; $('cara').classList.add('saluda');
+  const g = $('globo'); g.textContent = f; clearTimeout(saludo); g.classList.remove('va'); void g.offsetWidth; g.classList.add('va'); const c = $('cara').firstElementChild; c.classList.remove('saluda'); void c.offsetWidth; c.classList.add('saluda');
 }
 
 // --- Retos: un mundo por capacidad, se pasa deslizando ---
@@ -153,7 +153,7 @@ function pintarLogros() {
 
 const AVATARES = ['mapache', 'pinguinos', 'j-oso', 'j-robot', 'j-pato', 'j-hongo', 'j-cohete', 'j-corona'], DE = { mapache: 'Mapache', pinguinos: 'Pingüino', 'j-oso': 'Oso', 'j-robot': 'Robot', 'j-pato': 'Pato', 'j-hongo': 'Hongo', 'j-cohete': 'Cohete', 'j-corona': 'Corona' };
 const miCara = () => (AVATARES.includes(pro.ver().ajustes.avatar) ? pro.ver().ajustes.avatar : 'mapache');
-function pintarCara() { $('cara').dataset.a = miCara(); $('cara').replaceChildren(objeto(miCara())); }
+function pintarCara() { const c = $('cara').firstElementChild; c.dataset.a = miCara(); c.replaceChildren(objeto(miCara())); }
 function pintarAvatares() {
   $('avatares').replaceChildren(...AVATARES.map(a => { const b = el('button', 'cara'); b.type = 'button'; b.dataset.a = a; b.append(objeto(a)); b.setAttribute('aria-label', DE[a]); b.setAttribute('aria-pressed', a === miCara()); b.onclick = () => { pro.ver().ajustes.avatar = a; pro.guardar(); son.despertar(); son.acierto(); pintarAvatares(); pintarCara(); }; return b; }));
 }

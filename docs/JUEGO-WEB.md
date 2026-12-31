@@ -100,6 +100,9 @@ La persona: "hay un choque visual entre el trofeo y la barrita de progreso de ar
 
 **La curva de Hoy (miércoles 30):** "perdió calidad la curva, se nota". Causas: imagen chica para pantallas nítidas, trazado con quiebres leves, costado plano y un filtro de CSS (tono y sombra) sobre algo que se mueve, que puede verse borroso en el teléfono. Ahora mide 1500 px, cada tramo entra y sale de su parada en la misma dirección, tiene canto redondeado, y el tono y la sombra van dentro de las imágenes (`bloques.mjs pista`). Error evitado: una sombra que sobresale de la pantalla ensancha la página y esconde el menú; al revisar, comprobar que `innerHeight` sea el alto real.
 
+## La barra de arriba (miércoles 30)
+La persona: "que el título Nejo tuviera la N del logo con la pelotita y ejo escrito al lado; una pestaña que separe la racha, el mapache y el título con el resto; y un poquito más eficiente en tamaño". El nombre es ahora un solo dibujo (`#nejo` en `index.html`): la N de rayas con su pelotita y "ejo" con el mismo trazo; se usa también dentro de los juegos. La única pelotita naranja es la de la N. Barra oscura igual a la del menú de abajo, pegada al borde, de 46 px (antes la franja ocupaba 60), con racha y personaje separados por una línea. El globo del personaje habla dentro de la barra.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
