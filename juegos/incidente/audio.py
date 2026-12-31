@@ -7,7 +7,11 @@ D = 90.6; Z = Mezcla(D); VOZ = os.path.join(RZ, 'out', 'voz', 'prima3.mp3'); SO 
 def lee(f, dur=None):
     x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(R), '-f', 'f32le', '-']), 'f4').astype(float); return x if dur is None else x[:int(dur * R)]
 # ---------- voz
-v = lee(VOZ); v = sg.sosfiltfilt(sg.butter(2, 70, 'high', fs=R, output='sos'), v); v = v / np.sqrt((v[abs(v) > .02] ** 2).mean()) * .19; Z.pon(Z.L, v, 0)
+v = lee(VOZ); v = sg.sosfiltfilt(sg.butter(2, 70, 'high', fs=R, output='sos'), v); v = v / np.sqrt((v[abs(v) > .02] ** 2).mean()) * .19; 
+# dos chasquidos de la grabacion (los encontro oido.py): se reemplaza menos de 1 ms por una linea y se deja el resto intacto
+for t in (2.6572, 12.2201):
+    a = int((t - .006) * R); c = a + int(abs(np.diff(v[a:a + int(.012 * R)], 2)).argmax()) + 1; j = np.arange(c - 16, c + 17); q = np.interp(j, [j[0], j[-1]], [v[j[0]], v[j[-1]]]); p = np.hanning(len(j)) ** .4; v[j] = v[j] * (1 - p) + q * p
+Z.pon(Z.L, v, 0)
 # ---------- la musica y los efectos se compusieron para el primer audio: cada plano se corre a su lugar en la voz nueva
 VI = [0, .98, 2.36, 3.6, 5.22, 6.76, 8.05, 9.28, 10.55, 11.78, 13.14, 15.72, 16.6, 17.82, 19.18, 20.66, 22.26, 23.82, 25.42, 26.72, 28.2, 29.72, 31.32, 33.02, 33.72, 34.68, 36.98, 38.9, 39.94, 40.72, 41.84, 42.7, 45.36, 46.86, 48.76, 50.36, 53.06, 55.36, 57.92, 59.6, 61.44]
 NU = [0, .98, 2.46, 3.66, 5.26, 6.76, 8.38, 9.52, 10.82, 12.04, 14.02, 16.46, 17.24, 18.34, 19.32, 20.94, 22.64, 24.20, 26.08, 27.30, 29.08, 30.22, 31.96, 33.68, 34.40, 35.36, 37.50, 39.72, 40.82, 41.90, 43.42, 44.38, 47.70, 48.76, 50.50, 52.32, 54.60, 57.00, 59.70, 61.10, 62.98]
@@ -21,7 +25,7 @@ def fx(t, n, g, ini=0, dur=None, pan=0., vel=1.):
     if not os.path.exists(f): os.makedirs(SO, exist_ok=True); subprocess.run(['earshot', 'make', n.replace('_', '/', 1), '-o', f], check=True, stdout=subprocess.DEVNULL)
     x = lee(f)[int(ini * R):]; x = x[:int(dur * R)] if dur else x
     if vel != 1: x = sg.resample(x, int(len(x) / vel))
-    k = min(len(x) // 3, int(.03 * R)); x = x.copy(); x[-k:] *= np.linspace(1, 0, k); x[:min(k, 60)] *= np.linspace(0, 1, min(k, 60)); p = np.percentile(abs(x), 99.7) + 1e-6; Z.pon(Z.F, x / p, t, g * 1.3, pan)
+    k = min(len(x) // 3, int(.03 * R)); x = x.copy(); x[-k:] *= np.linspace(1, 0, k); kk = min(k, 480 if n in ('gasp_breath', 'jump_spring', 'rise_breath', 'yawn_person', 'snore_person') else 60); x[:kk] *= np.linspace(0, 1, kk); p = np.percentile(abs(x), 99.7) + 1e-6; Z.pon(Z.F, x / p, t, g * 1.3, pan)
 E = [(.0, 'rise_breath', .10), (.55, 'whoosh_heavy', .16), (.98, 'impact_deep', .22), (1.02, 'sparkle_burst', .08), (2.34, 'swipe_hand', .10), (2.56, 'gasp_breath', .20), (2.56, 'jump_spring', .10), (2.80, 'pop_mouth', .14), (3.0, 'cloth_rustle', .10), (3.58, 'swipe_hand', .08),
      (5.30, 'step_floorboard', .16), (5.72, 'floor_creak', .10), (5.90, 'step_floorboard', .15), (6.45, 'step_floorboard', .16), (6.78, 'heart_beat', .20, 0, 1.3), (8.06, 'riser_tension', .13, 1.5, 2.4), (8.60, 'thunder_crack', .20, 0, 2.0), (9.28, 'door_creak', .16, .3, 1.1), (10.02, 'thunder_crack', .16, .2, .9),
      (10.55, 'win_fanfare', .10, 0, 1.2), (10.55, 'crowd_cheer', .06, .4, 1.3), (10.56, 'whoosh_stick', .10), (11.78, 'sparkle_magic', .10, 0, 1.6), (12.40, 'pop_mouth', .14), (13.14, 'swipe_hand', .08), (13.24, 'page_turn', .16), (13.74, 'page_turn', .16), (14.24, 'page_turn', .16), (14.74, 'page_turn', .16),
