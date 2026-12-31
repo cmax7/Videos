@@ -5,9 +5,9 @@ const PASO = 1.12;
 const AZUL = 0x2029e6, CREMA = 0xf3ece2, NARANJA = 0xff5426, MARINO = 0x0d1030;
 
 const CIUDADES = [
-  { fondo: 0x125c68, cubos: [0x23807f, 0x17636f, 0xb98a2c, 0x25389c, 0x3f9488] },
-  { fondo: 0x3c1c60, cubos: [0x5a2f88, 0xc4602f, 0x36217a, 0xb8852f, 0x6f429c] },
-  { fondo: 0x8f4538, cubos: [0xb86f3a, 0xa63f33, 0xc29a4c, 0x20606b, 0x8c3040] },
+  { fondo: 0x156b78, cubos: [0x2b9492, 0x19737f, 0xc79934, 0x273dae, 0x52aa9c] },
+  { fondo: 0x45206b, cubos: [0x643494, 0xd66d38, 0x3c2484, 0xca9438, 0x7c4bac] },
+  { fondo: 0xa75542, cubos: [0xca7f44, 0xb8493a, 0xd2aa5a, 0x246975, 0x9e3848] },
 ];
 
 const suave = t => t * t * (3 - 2 * t);
@@ -77,7 +77,7 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
   cuadra.moveTo(-lc + rc, -lc); cuadra.lineTo(lc - rc, -lc); cuadra.quadraticCurveTo(lc, -lc, lc, -lc + rc); cuadra.lineTo(lc, lc - rc); cuadra.quadraticCurveTo(lc, lc, lc - rc, lc); cuadra.lineTo(-lc + rc, lc); cuadra.quadraticCurveTo(-lc, lc, -lc, lc - rc); cuadra.lineTo(-lc, -lc + rc); cuadra.quadraticCurveTo(-lc, -lc, -lc + rc, -lc);
   const geoCubo = new T.ExtrudeGeometry(cuadra, { depth: 2.7, bevelSize: 0.13, bevelThickness: 0.13, bevelSegments: 3, curveSegments: 4 }); geoCubo.rotateX(-Math.PI / 2); geoCubo.translate(0, -1.35, 0);
   const FILAS_C = 30, POR_LADO = 4, PASO_C = 1.75, LARGO_C = FILAS_C * PASO_C;
-  const cubos = new T.InstancedMesh(geoCubo, new T.MeshPhongMaterial({ shininess: 60, specular: 0x555566 }), FILAS_C * POR_LADO * 2);
+  const cubos = new T.InstancedMesh(geoCubo, new T.MeshPhongMaterial({ shininess: 14, specular: 0x1c1c26 }), FILAS_C * POR_LADO * 2);
   cubos.frustumCulled = false;
   esc.add(cubos);
   const datos = [];
@@ -189,7 +189,7 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
     cam.userData.base = cam.position.clone();
   }
 
-  const oscuro = new T.Color(0x0a0820), cVaso = new T.Color(AZUL), cVasoN = new T.Color(0x3a34a0), cLosa = new T.Color(CREMA), cLosaN = new T.Color(0x8078c8), cPista = new T.Color(0xaeb2d0), cPistaN = new T.Color(0x4a4a90);
+  const oscuro = new T.Color(0x0a0820), cVaso = new T.Color(AZUL), cVasoN = new T.Color(0x3a34a0), cLosa = new T.Color(CREMA), cLosaN = new T.Color(0x8078c8), cPista = new T.Color(0xbfc2db), cPistaN = new T.Color(0x4a4a90);
   function apagar(t) {
     cielo.intensity = 1.5 - 1.2 * t;
     sol.intensity = 1.75 - 1.6 * t;

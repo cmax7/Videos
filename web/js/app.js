@@ -62,7 +62,7 @@ function armarMundos() {
   }));
   $('mundos').replaceChildren(...JUEGOS.map(j => {
     const s = el('article', 'mundo'), escena = el('button', 'escena'), info = el('div', 'info');
-    s.style.setProperty('--tinta', j.tinta); s.style.setProperty('--s', j.suelo); s.setAttribute('aria-label', j.nombre);
+    s.style.setProperty('--tinta', j.tinta); s.dataset.id = j.id; s.style.setProperty('--s', j.suelo); s.setAttribute('aria-label', j.nombre);
     escena.type = 'button'; escena.setAttribute('aria-label', `Objeto de ${j.nombre}`); escena.append(el('i', 'suelo'), ...[0, 1, 2, 3, 4, 5].map(k => { const p = el('i', 'pompa'); p.style.setProperty('--k', k); return p; }), objeto(j.id));
     escena.onclick = () => { son.despertar(); son.acierto(); saltar(escena.lastChild); };
     const usa = el('ul', 'usa'); usa.setAttribute('aria-label', 'Entrena'); usa.append(...j.ejercita.map(t => el('li', '', t)));

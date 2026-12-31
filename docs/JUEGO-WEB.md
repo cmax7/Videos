@@ -48,6 +48,8 @@ La persona: "la música suena un poco infantil, quiero que sea más seria, más 
 1. **Se siente como una prueba:** un foco sobre el objeto, el resto en sombra, colores hondos (`fondo` en `lista.js`).
 2. **Hay algo en juego:** la marca propia a la vista ("Tu marca: nivel 6" y "Superar el nivel 7").
 3. **Trata de igual a igual:** botones sobrios con esquinas firmes, frases cortas, casi sin signos de exclamación, sin burbujas ni caritas en los objetos.
+- **Ajuste del mismo día:** "ahora está un poquito demasiado apagado, disminúyelo un 30 %". Colores, viñetas y tonos de las escenas volvieron un 30 % hacia la versión anterior. Ese es el punto: hondo, pero con vida.
+- **Luces** (pidió revisarlas): el haz lleva bordes blandos por todos lados (`conic-gradient` con máscara, nunca `clip-path`), aclara el suelo donde cae y la sombra va solo donde el objeto toca. Nada hace sombra en el aire.
 - La interfaz va en `web/css/reto.css`, aparte, para ajustarla o quitarla sin tocar el resto. No es volver a la interfaz oscura de paneles que rechazó: cada mundo conserva su color y su objeto.
 - Música: tono menor, registro grave, motivos cortos que insisten, piano, cuerdas y tambores hondos. Nada de xilófono, marimba, caja de música ni silbidos.
 
