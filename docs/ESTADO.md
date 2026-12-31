@@ -1,11 +1,10 @@
 # Estado del proyecto
 
-Actualizado: miércoles 30 de diciembre de 2026, 10:45 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
+Actualizado: jueves 31 de diciembre de 2026, 10:45 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
 
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
 |---|---|---|---|
-| Mié 30, 21:00 | Dos autos a la vez (autos 09) | `autos` | Programado en las tres |
 | Jue 31, 13:00 | Karting 2, Venecia | `karting2` | Programado en las tres |
 | Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
 | Sáb 2, 13:00 | **Largo 1:** 20 juegos mentales, 6:26, horizontal | `largo1` | Programado, solo YouTube |
@@ -22,7 +21,7 @@ Actualizado: miércoles 30 de diciembre de 2026, 10:45 (Chile). Aquí va solo lo
 
 Vistas exactas de YouTube, gratis: `curl "https://www.youtube.com/feeds/videos.xml?channel_id=<id del canal>"` (el id está en el documento privado); la página pública solo muestra cifras redondeadas.
 
-**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) números del 1 al 25 (`cerebro`, lunes 28, 21:00; confirmado en las tres) y la N entre las M (`letras`, martes 29, 13:00; confirmado en las tres) ¿Qué se robó?, mapache v2 (`mapache`, martes 29, 21:00; confirmado en las tres) y el expreso de medianoche (`expreso`, miércoles 30, 13:00; confirmado en las tres).
+**Ya publicados:** auto rojo y auto amarillo (`autos`), vasos 1 (`vasos`), as de corazones (`cartas`), ritmo con los pies (`pies`), pingüino (`pinguinos`), dos tableros (`dobles`) karting neón (`pedales`, lunes 28, 13:00) números del 1 al 25 (`cerebro`, lunes 28, 21:00; confirmado en las tres) y la N entre las M (`letras`, martes 29, 13:00; confirmado en las tres) ¿Qué se robó?, mapache v2 (`mapache`, martes 29, 21:00; confirmado en las tres) y el expreso de medianoche (`expreso`, miércoles 30, 13:00; confirmado en las tres) y dos autos a la vez (`autos`, miércoles 30, 21:00; Instagram y YouTube confirmados, TikTok figura entregado).
 **Auto verde:** descartado. NUNCA publicar.
 **Archivos finales:** Drive, "Videos Reto HD": "1 Publicados", "2 Programados" y "3 En reserva".
 
