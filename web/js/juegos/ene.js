@@ -49,7 +49,7 @@ export default async function crear({ caja, reloj, kit }) {
       }
       const pide = Math.ceil(cfg.rondas * .6), bien = vidas > 0 && aciertos >= pide; // antes bastaba con una
       if (bien) son.gana();
-      return { bien, puntos: Math.round(100 * aciertos / cfg.rondas), titulo: bien ? (aciertos === cfg.rondas ? 'Vista de águila' : 'Nivel superado') : 'Se te escapó', nota: `Encontraste ${aciertos} de ${cfg.rondas}${bien ? '' : `. Necesitas ${pide}`}` };
+      return { bien, puntos: Math.round(100 * aciertos / cfg.rondas), titulo: bien ? (aciertos === cfg.rondas ? '¡Vista de águila!' : '¡Nivel ganado!') : 'No alcanzaste', nota: `Encontraste ${aciertos} de ${cfg.rondas}${bien ? '' : `. Necesitas ${pide}`}` };
     },
     destruir() {},
     prueba: () => ({ bien: unica && [...muro.children].indexOf(unica) }),

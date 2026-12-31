@@ -86,7 +86,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       escena.levantar(partida.bola, 1, 420, true); kit.decir(bien ? '¡*Aquí* estaba!' : `Estaba en el *${correcto}*`);
       if (bien) { son.gana(); kit.vibrar([30, 40, 30]); escena.confeti(partida.bola); }
       await reloj.espera(700);
-      return { bien, puntos: bien ? 100 : 0, titulo: bien ? 'No la perdiste' : `Era el ${correcto}`, nota: bien ? `Estaba en el ${correcto}` : `Elegiste el ${elegido}` };
+      return { bien, puntos: bien ? 100 : 0, titulo: bien ? '¡La encontraste!' : `Era el ${correcto}`, nota: bien ? `Estaba en el ${correcto}` : `Elegiste el ${elegido}` };
     },
     destruir() { escena.destruir(); },
     prueba: () => ({ bola: partida.bola }),

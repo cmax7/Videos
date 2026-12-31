@@ -77,7 +77,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       }
       sospechas.replaceChildren();
       const bien = aciertos === cfg.rondas; if (bien) son.gana();
-      return { bien, puntos: Math.round(100 * aciertos / cfg.rondas), titulo: bien ? 'Atrapaste al mapache' : 'El mapache se escapó', nota: `Descubriste ${aciertos} de ${cfg.rondas} robos` };
+      return { bien, puntos: Math.round(100 * aciertos / cfg.rondas), titulo: bien ? '¡Atrapaste al mapache!' : 'El mapache se escapó', nota: `Descubriste ${aciertos} de ${cfg.rondas} robos` };
     },
     destruir() {},
     prueba: () => ({ robada, opcion: [...sospechas.querySelectorAll('img')].findIndex(i => i.src.includes(`j-${robada}.`)) }),

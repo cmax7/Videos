@@ -31,22 +31,22 @@ function pintarHoy() {
     li.append(b); return li;
   });
   const meta = el('li', `meta ${sigue === undefined ? 'hecha' : ''}`), m = el('a'), tm = el('span', 'cartel'), tr = objeto('trofeo'); m.href = sigue === undefined ? '#reto' : '#hoy'; tr.style.top = '1cqw';
-  tm.append(el('b', '', sigue === undefined ? 'Superada' : 'Meta'), el('small', '', sigue === undefined ? `${total} de 300` : '300 puntos')); m.append(el('i', 'rayo'), tr, tm); if (sigue !== undefined) m.onclick = e => { e.preventDefault(); son.despertar(); son.acierto(); saltar(tr); }; meta.append(m); paradas.push(meta);
+  tm.append(el('b', '', sigue === undefined ? '¡Listo!' : 'Meta'), el('small', '', sigue === undefined ? `${total} de 300` : '300 puntos')); m.append(el('i', 'rayo'), tr, tm); if (sigue !== undefined) m.onclick = e => { e.preventDefault(); son.despertar(); son.acierto(); saltar(tr); }; meta.append(m); paradas.push(meta);
   paradas.forEach((li, i) => { [li.style.left, li.style.top] = LUGARES[i].map(x => `${x}%`); li.style.setProperty('--n', i); li.style.zIndex = 9 - i; });
   $('paradas').replaceChildren(...paradas);
   const s = semanaDe(dia), r = pro.deSemana(s.clave), f = $('franja');
   f.style.setProperty('--fondo-j', s.juego.fondo); f.querySelector('img').src = `img/3d/${s.juego.id}.webp`;
-  $('s-titulo').textContent = 'Reto de la semana'; $('s-nota').textContent = r.bien ? 'Superado. El lunes llega otro' : `${s.juego.nombre} · ${s.quedan === 1 ? 'termina hoy' : `quedan ${s.quedan} días`}`;
+  $('s-titulo').textContent = 'Reto de la semana'; $('s-nota').textContent = r.bien ? '¡Listo! El lunes hay otro' : `${s.juego.nombre} · ${s.quedan === 1 ? 'termina hoy' : `quedan ${s.quedan} días`}`;
   f.classList.toggle('lista', r.bien);
   saludar(sigue, total, juegos);
-  $('hoy-boton').textContent = sigue === undefined ? 'Ver mi resultado' : sigue ? `Seguir con ${juegos[sigue].entrena.toLowerCase()}` : 'Empezar el reto';
+  $('hoy-boton').textContent = sigue === undefined ? 'Ver mi resultado' : sigue ? 'Seguir jugando' : 'Empezar el reto';
 }
 
 // El personaje de la persona la recibe con algo que tenga que ver con ella, no con un saludo cualquiera.
 let saludo = 0;
 function saludar(sigue, total, juegos) {
   const { racha } = pro.racha(), hora = new Date().getHours(), jugoAntes = Object.keys(pro.ver().juegos).length, hola = hora < 6 ? '¿Sigues con energía?' : hora < 13 ? 'Buenos días.' : hora < 20 ? 'Buenas tardes.' : 'Buenas noches.';
-  const f = sigue === undefined ? (total >= 240 ? `${total} de 300. ¿Lo repites mañana?` : `${total} de 300. Puedes más que eso.`) : sigue ? `Llevas ${total}. ${sigue === 1 ? 'Quedan 2 pruebas' : 'Queda la última'}: no aflojes.` : !jugoAntes ? 'Tres pruebas te separan del trofeo.' : racha > 1 ? `${hola} ${racha} días seguidos: no aflojes.` : `${hola} Hoy parte con ${juegos[0].entrena.toLowerCase()}.`;
+  const f = sigue === undefined ? (total >= 240 ? `${total} de 300. ¿Lo repites mañana?` : `${total} de 300. Mañana, más.`) : sigue ? `Llevas ${total} puntos. ${sigue === 1 ? 'Te quedan 2 juegos.' : '¡Te queda uno!'}` : !jugoAntes ? 'Tres juegos y el trofeo es tuyo.' : racha > 1 ? `${hola} ${racha} días seguidos, ¡sigue así!` : `${hola} Hoy empiezas con ${juegos[0].entrena.toLowerCase()}.`;
   const g = $('globo'); g.textContent = f; clearTimeout(saludo); g.classList.remove('va'); void g.offsetWidth; g.classList.add('va'); const c = $('cara').firstElementChild; c.classList.remove('saluda'); void c.offsetWidth; c.classList.add('saluda');
 }
 
@@ -85,8 +85,8 @@ function pintarMundo(i) {
   }));
   const [jugar, como] = s.querySelectorAll('.info>a');
   jugar.href = como.href = `#${j.id}`;
-  jugar.textContent = n === tope ? `Superar el nivel ${n}` : `Repetir el nivel ${n}`;
-  s.querySelector('.chapa').innerHTML = `${j.entrena} <b>${nivel ? `Tu marca: nivel ${nivel}` : 'Sin marca todavía'}</b>`;
+  jugar.textContent = `Jugar nivel ${n}`;
+  s.querySelector('.chapa').innerHTML = `${j.entrena} <b>${nivel ? `Tu récord: nivel ${nivel}` : 'Nuevo para ti'}</b>`;
   jugar.onclick = () => { son.despertar(); pedido = { niv: n, directo: jugadas > 0 }; };
   como.onclick = () => { pedido = { niv: n }; };
   como.style.visibility = jugadas ? '' : 'hidden'; // la primera vez se explica solo
@@ -131,7 +131,7 @@ function pintarLogros() {
   const r = pro.racha(), hoy = pro.diaDe();
   contar($('l-racha'), r.racha); tablero($('led'), pro.puntos()); $('l-dias').textContent = r.racha === 1 ? 'día seguido' : 'días seguidos';
   $('fuego').classList.toggle('apagado', !r.racha);
-  $('l-mejor').textContent = r.racha ? `Tu mejor racha: ${r.mejor}` : 'Juega hoy y parte tu racha.';
+  $('l-mejor').textContent = r.racha ? `Tu mejor racha: ${r.mejor}` : 'Juega hoy y empieza tu racha.';
   $('l-protector').textContent = r.protector ? 'Tienes un protector: si faltas un día, tu racha sigue.' : 'Con 6 días jugados ganas un protector para tu racha.';
   $('semana').replaceChildren(...[-6, -5, -4, -3, -2, -1, 0].map(n => {
     const d = pro.sumarDias(hoy, n), [a, m, x] = d.split('-').map(Number), si = pro.delDia(d).n > 0, p = r.usados.includes(d);

@@ -106,7 +106,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       const bien = aciertos === pedidas.length;
       if (bien) son.gana();
       await reloj.espera(500);
-      return { bien, puntos: Math.round(100 * aciertos / pedidas.length), titulo: bien ? 'Memoria limpia' : `Recordaste ${aciertos} de ${pedidas.length}`, nota: bien ? `Encontraste las ${pedidas.length} cartas` : 'Un error y se acaba' };
+      return { bien, puntos: Math.round(100 * aciertos / pedidas.length), titulo: bien ? '¡Memoria perfecta!' : `Recordaste ${aciertos} de ${pedidas.length}`, nota: bien ? `Encontraste las ${pedidas.length} cartas` : 'Con un error se termina' };
     },
     destruir() {},
     prueba: () => ({ cartas: cartas.map(c => ({ n: `${articulo(c)} ${nombre(c)}`, casilla: c.casilla })) }),

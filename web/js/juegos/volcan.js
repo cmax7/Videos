@@ -74,7 +74,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       roca.hidden = true; opciones.replaceChildren();
       const bien = vidas > 0;
       if (bien) son.gana();
-      return { bien, puntos: Math.round(100 * aciertos / cfg.rocas), titulo: bien ? 'Ciudad a salvo' : 'La lava ganó esta vez', nota: `${aciertos} de ${bien ? cfg.rocas : hechas} rocas rotas` };
+      return { bien, puntos: Math.round(100 * aciertos / cfg.rocas), titulo: bien ? '¡Salvaste la ciudad!' : 'Ganó el volcán', nota: `${aciertos} de ${bien ? cfg.rocas : hechas} rocas rotas` };
     },
     destruir() {},
   };

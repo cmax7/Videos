@@ -47,7 +47,7 @@ export default async function crear({ caja, reloj, kit }) {
         await reloj.espera(300);
       }
       if (bien) son.gana();
-      return { bien, puntos: Math.round(100 * hechos / total), titulo: bien ? 'El templo se abre' : 'El templo se cerró', nota: `${hechos} de ${total} pasos` };
+      return { bien, puntos: Math.round(100 * hechos / total), titulo: bien ? '¡Abriste el templo!' : 'El templo se cerró', nota: `${hechos} de ${total} pasos` };
     },
     destruir() {},
     prueba: () => ({ camino }),

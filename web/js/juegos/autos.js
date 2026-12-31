@@ -148,7 +148,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       const bien = fallos < 3;
       if (bien) son.gana();
       await reloj.espera(600);
-      return { bien, puntos: bien ? 100 - fallos * 20 : Math.round(50 * hora / fin), titulo: bien ? (fallos ? 'Llegaron los dos' : 'Recorrido limpio') : 'Tres errores', nota: bien ? `Esquivaste ${esquivadas} vallas` : `Aguantaste ${Math.round(hora / 1000)} de ${Math.round(fin / 1000)} segundos` };
+      return { bien, puntos: bien ? 100 - fallos * 20 : Math.round(50 * hora / fin), titulo: bien ? (fallos ? '¡Llegaste!' : '¡Sin errores!') : 'Sin vidas', nota: bien ? `Esquivaste ${esquivadas} vallas` : `Aguantaste ${Math.round(hora / 1000)} de ${Math.round(fin / 1000)} segundos` };
     },
     destruir() { ojo.disconnect(); removeEventListener('keydown', tecla); corre = false; },
     prueba: () => { const sig = [0, 1].map(l => obs.find(o => !o.hecho && o.lado === l && o.t - hora < cfg.cada * 0.7)); return { mover: sig.map((o, l) => corre && !!o && (o.estrella ? o.carril !== autos[l].carril : o.carril === autos[l].carril)) }; },

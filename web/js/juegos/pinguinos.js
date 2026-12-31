@@ -109,7 +109,7 @@ export default async function crear({ caja, reloj, kit }) {
       if (!bien) reloj.cancelar();
       hoyos.forEach(bajar);
       await reloj.espera(400);
-      return { bien, puntos: bien ? 100 - fallos * 15 : Math.round(60 * hecho / cfg.salidas), titulo: bien ? (fallos ? 'Buenos reflejos' : 'Ni un error') : 'Tres errores', nota: `${aciertos} pingüinos atrapados` };
+      return { bien, puntos: bien ? 100 - fallos * 15 : Math.round(60 * hecho / cfg.salidas), titulo: bien ? (fallos ? '¡Buenos reflejos!' : '¡Sin errores!') : 'Sin vidas', nota: `${aciertos} pingüinos atrapados` };
     },
     destruir() { anotado = null; },
     prueba: () => ({ hoyos: hoyos.map(h => !!h.vivo && !h.vivo.tocado && h.vivo.color === h.vivo.regla) }),

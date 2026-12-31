@@ -172,3 +172,4 @@ mark{background:none;color:#ffcf5a}#nota mark{font-weight:800}#como mark,#pausa 
 @media (orientation:landscape) and (max-height:520px){[data-fase=inicio] .volcan{bottom:0;right:50%}[data-fase=inicio] .roca{left:50%;scale:.55}[data-fase=inicio] .j-autos canvas{height:100%;width:50%}[data-fase=inicio] .opciones{bottom:14px}#cambio{padding:7px 0 9px;font-size:34px}#como li{padding-block:1px}}
 .quieto :is(#mano img,#mano i,#cambio,#titulo,#titulo mark,#guia b){animation:none!important}
 .roca{transform-origin:0 0}
+@media (max-width:350px),(max-height:700px) and (orientation:portrait){.hecha:not(.meta) a::after,.cerrojo{top:13cqw;right:-1cqw}}

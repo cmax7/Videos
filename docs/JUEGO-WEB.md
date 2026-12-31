@@ -131,6 +131,9 @@ Regla: un juego nuevo usa estas piezas desde el principio y responde siempre qu�
 - **Sonido con cuerpo:** todo pasa por `mesa()` (sala y compresor) y hay golpes de material: naipe, piedra, roca, madera, nieve.
 - **Error grave que se escapó:** en `#como` cada `li` es una grilla y las palabras con `<mark>` caían una por línea. Va todo dentro de un `<span>`. Regla: después de cualquier cambio de texto, mirar también el INICIO de los ocho juegos, no solo la partida.
 
+## Cómo hablan los textos (miércoles 30)
+La persona: "hay cosas que pueden decirse de otras maneras, como los botones de superar el nivel 1. ¿Por qué? Jugar el nivel 1, que sea más normal"; y le causa duda el nombre "Bufanda roja". Regla: palabras de todos los días. Se dice **jugar**, **ganar**, **vidas**, **récord**, **juego** (cada uno de los ocho) y **reto** solo para el de hoy y el de la semana. No se dice superar, enfrentar, marca, prueba, fallos, impactos ni aflojar. Botones: "Jugar nivel 3", "Siguiente nivel", "Jugar otra vez". Nombres de los juegos: propuestos, esperando que elija.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

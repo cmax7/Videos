@@ -57,13 +57,13 @@ export function anotarSemana(clave, bien) { const s = deSemana(clave); s.intento
 export function medallas(ids) {
   const niveles = ids.map(i => delJuego(i).nivel), r = racha(), retos = Object.values(datos.dias).filter(d => d.reto?.length === 3 && d.reto.every(Number.isFinite));
   return [
-    ['Primer paso', 'Supera un nivel', Math.max(...niveles) >= 1],
-    ['Mente completa', 'Juega todos los retos', ids.every(i => delJuego(i).jugadas > 0)],
+    ['Primer paso', 'Gana un nivel', Math.max(...niveles) >= 1],
+    ['Mente completa', 'Juega los ocho juegos', ids.every(i => delJuego(i).jugadas > 0)],
     ['Tres seguidos', 'Racha de 3 días', r.mejor >= 3],
     ['Semana entera', 'Racha de 7 días', r.mejor >= 7],
     ['Un mes', 'Racha de 30 días', r.mejor >= 30],
-    ['Nivel 5', 'Llega al nivel 5 en un reto', Math.max(...niveles) >= 5],
-    ['Nivel 10', 'Llega al nivel 10 en un reto', Math.max(...niveles) >= 10],
+    ['Nivel 5', 'Llega al nivel 5 en un juego', Math.max(...niveles) >= 5],
+    ['Nivel 10', 'Llega al nivel 10 en un juego', Math.max(...niveles) >= 10],
     ['Equilibrio', 'Nivel 5 en todos', Math.min(...niveles) >= 5],
     ['Reto perfecto', '300 puntos en el reto de hoy', retos.some(d => d.reto.reduce((a, b) => a + b, 0) === 300)],
   ].map(([nombre, como, si]) => ({ nombre, como, si }));

@@ -68,7 +68,7 @@ function kitDe(reloj) {
     golpe(t) { const e = $('golpe'); e.textContent = t; e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); },
     avance: t => $('avance').style.setProperty('--t', t),
     donde(x, y) { dedo = [x, y]; }, // para que el premio salga donde pasó y no bajo el pulgar
-    vidas(v) { const antes = [...$('vidas').children].filter(x => !x.classList.contains('no')).length; if (!$('vidas').hidden && v < antes) { seguidos = 0; $('combo').classList.remove('va'); repite($('juego'), 'dano'); repite($('vidas').children[v], 'cae'); } $('vidas').hidden = false; $('vidas').setAttribute('aria-label', `Te quedan ${v} fallos`); [...$('vidas').children].forEach((x, i) => x.classList.toggle('no', i >= v)); },
+    vidas(v) { const antes = [...$('vidas').children].filter(x => !x.classList.contains('no')).length; if (!$('vidas').hidden && v < antes) { seguidos = 0; $('combo').classList.remove('va'); repite($('juego'), 'dano'); repite($('vidas').children[v], 'cae'); } $('vidas').hidden = false; $('vidas').setAttribute('aria-label', `Te quedan ${v} vidas`); [...$('vidas').children].forEach((x, i) => x.classList.toggle('no', i >= v)); },
     tinte: c => $('titulo').style.setProperty('--tinte', c || '#fff'),
     vibrar: p => { if (pro.ver().ajustes.vibrar) navigator.vibrate?.(p); },
   };
@@ -78,7 +78,7 @@ function kitDe(reloj) {
 const medirPie = new ResizeObserver(() => { for (const [id, v] of [['p-inicio', '--pie'], ['p-final', '--pie-f']]) { const h = $(id).offsetHeight; if (h) $('juego').style.setProperty(v, `${h}px`); } }); medirPie.observe($('p-inicio')); medirPie.observe($('p-final'));
 function marcador() {
   const { n, dia, paso, semana } = act, [nombre, tramo] = nombreNivel(n);
-  $('nivel').textContent = dia ? `Reto ${paso + 1} de 3` : semana ? 'Reto de la semana' : `Nivel ${n} · ${nombre}`;
+  $('nivel').textContent = dia ? `Juego ${paso + 1} de 3` : semana ? 'Reto de la semana' : `Nivel ${n} · ${nombre}`;
   $('placa').dataset.tramo = tramo;
   [...$('barras').children].forEach((b, i) => b.classList.toggle('si', i <= tramo));
   $('vidas').hidden = true;
@@ -105,7 +105,7 @@ export function cerrar() {
 const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
 function pintarNiveles(yo, tope) {
   const libre = !yo.dia && !yo.semana, desde = Math.max(1, tope - 3);
-  $('jugar').textContent = libre ? `Enfrentar el nivel ${yo.n}` : 'Empezar';
+  $('jugar').textContent = libre ? `Jugar nivel ${yo.n}` : 'Empezar';
   $('niveles').hidden = !libre;
   $('niveles').replaceChildren(...(libre ? [0, 1, 2, 3, 4] : []).map(k => {
     const x = desde + k, b = document.createElement('button'); b.type = 'button';
@@ -128,11 +128,11 @@ export async function abrir(def, { dia = null, paso = 0, niv = null, semana = nu
   $('juego').hidden = false; $('juego').style.setProperty('--mundo', def.fondo); $('juego').dataset.id = def.id; document.body.classList.add('cargando'); mus.poner(def.id);
   $('volver').href = dia ? '#hoy' : semana ? '#hoy' : '#retos';
   $('caja').className = `j-${def.id}`;
-  $('entrena').textContent = dia ? `Reto ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : tipoDe(def);
+  $('entrena').textContent = dia ? `Juego ${paso + 1} de 3 · ${def.entrena}` : semana ? `Reto de la semana · ${def.entrena}` : tipoDe(def);
   $('pregunta').textContent = def.pregunta;
   $('como').replaceChildren(...def.como.map(t => { const li = document.createElement('li'), s = document.createElement('span'); conClaves(s, t); li.append(s); return li; })) /* el texto va junto en un span: la lista es una grilla y separaría cada palabra */;
   const rec = pro.delJuego(def.id).nivel;
-  $('inicio-nota').textContent = dia ? 'Un solo intento. Hasta 100 puntos.' : semana ? 'Nivel 5. Puedes intentarlo las veces que quieras.' : rec ? `Tu marca: nivel ${rec}` : 'Gratis, sin registrarte';
+  $('inicio-nota').textContent = dia ? 'Un solo intento, hasta 100 puntos.' : semana ? 'Nivel 5. Juega las veces que quieras.' : rec ? `Tu récord: nivel ${rec}` : 'Gratis, sin registrarte';
   pintarNiveles(yo, rec + 1);
   $('jugar').disabled = true;
   yo.kit.decir('');
@@ -162,7 +162,7 @@ function premiar(yo, r, antes, tenia, record) {
   $('ganados').hidden = !mas; if (mas) contar($('ganados'), mas, 0, x => `+${x} puntos`);
   $('premio').hidden = !nuevas.length; if (nuevas.length) $('premio-n').textContent = nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`;
   $('juego').classList.toggle('perdio', !r.bien); if (r.bien) confeti(record || nuevas.length > 0);
-  const otros = JUEGOS.filter(j => j !== yo.def).sort((a, b) => pro.delJuego(a.id).jugadas - pro.delJuego(b.id).jugadas); $('otro').hidden = !!(yo.dia || yo.semana); $('otro').href = `#${otros[0].id}`; $('otro').textContent = `Probar ${otros[0].nombre}`;
+  const otros = JUEGOS.filter(j => j !== yo.def).sort((a, b) => pro.delJuego(a.id).jugadas - pro.delJuego(b.id).jugadas); $('otro').hidden = !!(yo.dia || yo.semana); $('otro').href = `#${otros[0].id}`; $('otro').textContent = `Otro juego: ${otros[0].nombre}`;
 }
 async function jugar() {
   const yo = act;
@@ -183,10 +183,10 @@ async function jugar() {
   if (yo.dia) return finDelReto(yo, r, antes, tenia);
   yo.kit.decir(r.titulo, r.nota);
   if (yo.semana) pro.anotarSemana(yo.semana, r.bien);
-  $('record').textContent = yo.semana ? (r.bien ? 'Reto de la semana superado. Ganaste 100 puntos.' : 'Todavía puedes superarlo esta semana.') : record ? `Nueva marca: nivel ${yo.n}` : pro.delJuego(yo.def.id).nivel ? `Tu marca: nivel ${pro.delJuego(yo.def.id).nivel}` : 'Sin marca todavía. Inténtalo otra vez.';
+  $('record').textContent = yo.semana ? (r.bien ? '¡Ganaste el reto de la semana! 100 puntos más.' : 'Puedes volver a intentarlo esta semana.') : record ? `Nuevo récord: nivel ${yo.n}` : pro.delJuego(yo.def.id).nivel ? `Tu récord: nivel ${pro.delJuego(yo.def.id).nivel}` : 'Inténtalo otra vez.';
   $('record').classList.toggle('nuevo', record || (!!yo.semana && r.bien)); premiar(yo, r, antes, tenia, record);
-  $('seguir').textContent = yo.semana && r.bien ? 'Volver a Hoy' : r.bien ? `Ir al nivel ${yo.n + 1}` : 'Reintentar';
-  $('retar').textContent = 'Desafiar a un amigo';
+  $('seguir').textContent = yo.semana && r.bien ? 'Volver a Hoy' : r.bien ? 'Siguiente nivel' : 'Jugar otra vez';
+  $('retar').textContent = 'Desafiar a alguien';
   fase('final');
   enfocar('seguir');
 }
@@ -194,7 +194,7 @@ function finDelReto(yo, r, antes, tenia) {
   pro.anotarReto(yo.dia, yo.paso, r.puntos); premiar(yo, r, antes, tenia, false);
   yo.kit.decir(r.titulo, `${r.puntos} de 100 puntos`);
   $('record').textContent = '';
-  $('seguir').textContent = yo.paso < 2 ? 'Siguiente reto' : 'Ver mi resultado';
+  $('seguir').textContent = yo.paso < 2 ? 'Siguiente juego' : 'Ver mi resultado';
   fase('final-reto');
   enfocar('seguir');
 }
@@ -255,7 +255,7 @@ async function resultadoReto(dia) {
   $('resultado').showModal();
   if (total === 300) { son.gana(); }
   const s = await comparar(dia, total);
-  if (s !== null) $('r-gente').textContent = `Superaste al ${s} % de quienes jugaron hoy.`;
+  if (s !== null) $('r-gente').textContent = `Te fue mejor que al ${s} % de quienes jugaron hoy.`;
 }
 $('resultado').addEventListener('close', () => { location.hash = '#hoy'; });
 $('r-cerrar').onclick = () => $('resultado').close();
