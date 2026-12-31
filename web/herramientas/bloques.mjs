@@ -17,5 +17,15 @@ if (process.argv[2] === 'pista') {
   for (const [n, u] of [['pista', d], ['pista-sombra', som], ['pista-oro', oro]]) fs.writeFileSync(path.join(raiz, `web/img/3d/${n}.webp`), Buffer.from(u.split(',')[1], 'base64'));
   console.log(JSON.stringify(q)); await b.close(); srv.close(); process.exit();
 }
-for (const n of process.argv.slice(2)) { const px = +process.env.PX ? +process.env.PX : n.startsWith('bloque') ? 160 : /^(losa|hoyo|antorcha|p-|valla|estrella|mano)/.test(n) ? 320 : /^(auto-|roca|s-|a-|r-)/.test(n) ? 440 : n === 'podio' ? 1000 : 600; const d = await p.evaluate(async ([n, px]) => { const i = new Image(); i.src = retratar(n, 1200); await i.decode(); let a = i; for (const k of px < 300 ? [600, 300, px] : [px]) { const c = document.createElement('canvas'); c.width = c.height = k; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(a, 0, 0, k, k); a = c; } return a.toDataURL('image/webp', .88); }, [n, px]); fs.writeFileSync(path.join(raiz, `web/img/3d/${n}.webp`), Buffer.from(d.split(',')[1], 'base64')); console.log(n); }
+// Los personajes (s-*, a-*) salen con aire alrededor y una sombra chica; los marcos (m-*), con luz en diagonal y sombra hacia la foto.
+const BUSTO = /a-(pato|robot)|s-(astronauta|caballo)/;
+for (const n of process.argv.slice(2)) {
+  const deJuego = { 'a-mapache': 'mapache-m', 'a-pinguinos': 'pinguinos' }[n], px = process.env.PX ? +process.env.PX : n.startsWith('bloque') ? 160 : /^(losa|hoyo|antorcha|p-|valla|estrella|mano)/.test(n) ? 320 : /^(auto-|roca|s-|a-|r-|m-)/.test(n) ? 440 : n === 'podio' ? 1000 : 600, clase = /^[sa]-/.test(n) ? 'persona' : /^m-/.test(n) ? 'marco' : '';
+  const d = await p.evaluate(async ([n, px, foto, clase, busto]) => {
+    const i = new Image(); i.src = foto || retratar(n, 1200); await i.decode(); let a = i; const lienzo = k => { const c = document.createElement('canvas'); c.width = c.height = k; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return [c, x]; };
+    if (clase === 'persona') { const [c, x] = lienzo(1200), k = foto ? .92 : .86; x.shadowColor = '#04051ab8'; x.shadowBlur = 44; x.shadowOffsetY = 26; x.drawImage(a, 600 - 600 * k, busto ? 1200 - 1200 * k : 594 - 600 * k, 1200 * k, 1200 * k); a = c; }
+    if (clase === 'marco') { const [c, x] = lienzo(1200); x.drawImage(a, 0, 0, 1200, 1200); x.globalCompositeOperation = 'source-atop'; const g = x.createLinearGradient(120, 60, 1080, 1140); [[0, '#ffffff59'], [.22, '#ffffff14'], [.42, '#07082233'], [.55, '#ffffff1f'], [.75, '#07082240'], [1, '#07082280']].forEach(q => g.addColorStop(...q)); x.fillStyle = g; x.fillRect(0, 0, 1200, 1200); const [e, y] = lienzo(1200); if (n === 'm-eclipse') { y.filter = 'blur(26px)'; y.globalAlpha = .8; y.drawImage(c, 0, 0); y.filter = 'none'; y.globalAlpha = 1; } y.shadowColor = '#03041499'; y.shadowBlur = 22; y.shadowOffsetY = 12; y.drawImage(c, 0, 0); a = e; }
+    for (const k of px < 300 ? [600, 300, px] : [px]) { const [c, x] = lienzo(k); x.drawImage(a, 0, 0, k, k); a = c; } return a.toDataURL('image/webp', .88);
+  }, [n, px, deJuego && `data:image/webp;base64,${fs.readFileSync(path.join(raiz, `web/img/3d/${deJuego}.webp`)).toString('base64')}`, clase, BUSTO.test(n)]); fs.writeFileSync(path.join(raiz, `web/img/3d/${n}.webp`), Buffer.from(d.split(',')[1], 'base64')); console.log(n);
+}
 await b.close(); srv.close();

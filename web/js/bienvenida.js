@@ -22,7 +22,7 @@ function juego() {
   paso(0, el('h1', '', '¿Qué tan atenta es tu mirada?'), nota, muro);
 }
 function personaje() {
-  let va = 's-lobo'; const fila = el('div', 'bv-quien'), op = ['s-lobo', 'mapache', 's-astronauta', 'pinguinos', 's-caballo', 'j-oso'].map(id => { const p = PERSONAJES.findIndex(x => x.id === id), b = el('button', 'pieza'); b.type = 'button'; b.setAttribute('aria-label', PERSONAJES[p].nombre); b.setAttribute('aria-pressed', id === va); b.append(figura({ p, f: 0 })); b.onclick = () => { son.despertar(); son.acierto(); va = id; op.forEach(x => x.setAttribute('aria-pressed', x === b)); b.firstChild.classList.remove('saluda'); void b.offsetWidth; b.firstChild.classList.add('saluda'); }; return b; });
+  let va = 's-lobo'; const fila = el('div', 'bv-quien'), op = ['s-lobo', 'mapache', 's-caballo', 'pinguinos', 'j-pato', 'j-oso'].map(id => { const p = PERSONAJES.findIndex(x => x.id === id), b = el('button', 'pieza'); b.type = 'button'; b.setAttribute('aria-label', PERSONAJES[p].nombre); b.setAttribute('aria-pressed', id === va); b.append(figura({ p, f: 0 })); b.onclick = () => { son.despertar(); son.acierto(); va = id; op.forEach(x => x.setAttribute('aria-pressed', x === b)); b.firstChild.classList.remove('saluda'); void b.offsetWidth; b.firstChild.classList.add('saluda'); }; return b; });
   fila.append(...op); paso(1, el('h1', '', 'Elige tu personaje'), fila, el('p', 'bv-nota', 'Jugando ganas más personajes, marcos y fondos.'), boton('Elegir', () => { Object.assign(pro.ver().ajustes, { avatar: va, regalo: va }); pro.guardar(); como(); }));
 }
 function como() {

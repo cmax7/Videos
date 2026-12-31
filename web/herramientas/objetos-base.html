@@ -7,6 +7,7 @@ import { mergeVertices as une } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { serios, azar } from './serios.js';
+import { marcos } from './marcos.js';
 await document.fonts.load('40px Russo');
 const r = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
 document.body.append(r.domElement);
@@ -140,6 +141,7 @@ function insignia([, c, o, n]) { // escudo con canto doble; con el rango crecen 
 }
 function podio() { const g = new T.Group(), P = [[0, 1.5, 0xf2b02c, 0xffd873, '1'], [-1.5, 1.05, 0xaeb8d6, 0xe6ebfa, '2'], [1.5, 0.74, 0xb8703a, 0xe8a672, '3']]; for (const [x, h, c, l, n] of P) { g.add(caja(1.46, h, 1.2, c, x, h / 2, 0, 0.07, { metalness: 0.45, roughness: 0.32 }), caja(1.56, 0.14, 1.32, l, x, h, 0, 0.05, { metalness: 0.4, roughness: 0.26 })); const k = document.createElement('canvas'); k.width = k.height = 256; const q = k.getContext('2d'); q.font = '210px Russo'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = '#ffffff'; q.fillText(n, 128, 140); const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(new T.PlaneGeometry(0.62, 0.62), new T.MeshBasicMaterial({ map: t, transparent: true })); m.position.set(x, h * 0.46, 0.612); g.add(m); } return g; }
 const OBJ = {
+  ...Object.fromEntries(Object.entries(marcos({ mat, malla, G })).map(([k, f]) => ['m-' + k, () => [f(), [0, 0, 0], 2.44, [0, 0, 3]]])),
   ...Object.fromEntries(Object.entries(SERIO).map(([k, f]) => [(/oso|pato|hongo|robot|cohete|corona/.test(k) ? 'a-' : 's-') + k, f])),
   ...Object.fromEntries(INSIG.map(x => ['r-' + x[0], () => [insignia(x), [0, x[3] > 3 ? 0.24 : -0.02, 0], x[3] > 3 ? 3.2 : x[3] ? 2.75 : 2.4, [-0.3, 0.16, 3]]])),
   podio: () => [podio(), [0, 0.75, 0], 4.9, [0, 0.42, 3]],
@@ -168,7 +170,7 @@ window.retratar = (id, tam) => {
   const [g, mira, alto, desde] = OBJ[id](), e = new T.Scene(); e.environment = amb; e.environmentIntensity = 0.55; e.add(g);
   const s = new T.DirectionalLight(0xfff2de, 2); s.position.set(-3, 5, 4.5); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.normalBias = 0.02; s.shadow.radius = 5; Object.assign(s.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); e.add(s);
   const c2 = new T.DirectionalLight(0x9db4ff, 1.1); c2.position.set(4, 1, -2); e.add(c2);
-  const c = /^(bloque|losa)/.test(id) ? new T.OrthographicCamera(-alto / 2, alto / 2, alto / 2, -alto / 2, 0.1, 50) : new T.PerspectiveCamera(24, 1, 0.1, 50);
+  const c = /^(bloque|losa|m-)/.test(id) ? new T.OrthographicCamera(-alto / 2, alto / 2, alto / 2, -alto / 2, 0.1, 50) : new T.PerspectiveCamera(24, 1, 0.1, 50);
   const m = new T.Vector3(...mira), d = new T.Vector3(...desde).normalize().multiplyScalar(alto / 2 / Math.tan(12 * Math.PI / 180)); c.position.copy(m).add(d); c.lookAt(m);
   r.setPixelRatio(1); r.setSize(tam, tam); r.render(e, c); return r.domElement.toDataURL('image/png');
 };

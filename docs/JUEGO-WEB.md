@@ -207,6 +207,15 @@ La persona: "ese tipo de errores y el cambio que les aplicaste, quiero que se lo
 ## Casco de moto deportivo (jueves 31)
 La persona pidió el casco "más puntiagudo, más dinámico, pero dame solamente una muestra" y mandó dos capturas de cascos deportivos reales como referencia perfecta: cúpula alta, visor grande con perilla, toma de aire arriba, mentón en punta y alerón atrás. Se modeló en `S.piloto` (`serios.js`) con colores propios y la N de Nejo, sin marcas ajenas. Segunda muestra: "el mentón es muy largo, más corto; el alerón de atrás, más pequeño" (hecho). Aprobado: "sí, pon este casco en el perfil". Ya está en la vista previa; falta publicar.
 
+## Bloqueados, marcos, deslizar y vista previa (jueves 31)
+La persona: (1) bloqueados, de más caro a más barato: casco de moto, gladiador, planeta, diamante, corona, robot, astronauta y samurái (primero dijo "el robot no", pero después lo puso en la lista: "esos serán los bloqueados"); el resto queda libre. (2) Que encajen mejor en la foto: cerca de 15 % más chicos y con una sombra pequeña. (3) Pestañas que se deslizan con el dedo hacia el lado y hacia arriba, como en Clash Royale; donde ya no hay más, un pequeño estirón que vuelve. (4) Segunda pasada a los marcos y más marcos, espectaculares, en tonos serios. (5) Lo bloqueado se puede probar: ver cómo quedaría en el perfil antes de ganarlo.
+Hecho (vista previa, falta publicar):
+- Precios: samurái 300, astronauta 800, robot 1400, corona 2200, diamante 3200, planeta 4200, gladiador 5800 y casco de piloto 7500. Los otros ocho, libres.
+- `herramientas/marcos.js`: los siete marcos de rango rehechos en 3D y ocho nuevos (`m-*`: carbono, titanio, circuito, hierro, obsidiana, real, dragón y eclipse). En el círculo de arriba se usa un anillo de color (`--ma`), porque ahí no cabe el detalle. El servidor acepta marcos hasta la posición 15.
+- `bloques.mjs` deja los retratos (`s-*`, `a-*`) con aire alrededor y sombra dentro de la imagen. Mapache y pingüino tienen su copia `a-*`.
+- `js/deslizar.js`: la página sigue al dedo; en Juegos primero se pasan los juegos y recién en el primero o el último se cambia de pestaña. Las tiras que se deslizan solas (premios, filtros) no cambian de pestaña. Con "menos movimiento" cambia sin animar.
+- Tocar algo bloqueado lo prueba en "Tu personaje", en una fila del ranking y en el círculo. No se guarda.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

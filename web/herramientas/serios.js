@@ -224,3 +224,5 @@ const fu = new T.ConeGeometry(.27, .66, 12, 12), fp = fu.attributes.position, fc
   return S;
 }
 const NAR = 0xff5426;
+
+export { esculpe, plano2, bola, tramo, une, saca, corta, bloque, paso_, ac, onda, C, mez, curva };

@@ -21,7 +21,7 @@ export const enviar = () => { if (participa() && !ejemplo()) pedir('POST', cuerp
 export const salir = () => { const r = pro.ver().ranking; if (!r) return; delete pro.ver().ranking; pro.guardar(); if (!ejemplo()) pedir('DELETE', { clave: r.clave }).catch(() => {}); };
 function deEjemplo() {
   const de = (s, dias, yo) => {
-    const z = azarDe(`ejemplo${s}`), e = n => Math.floor(z() * n), l = Array.from({ length: 24 }, () => ({ apodo: [e(ANIMALES.length), e(ADJETIVOS.length), 10 + e(90)], p: e(16), g: e(3) ? 0 : e(6), f: e(12), m: e(8), r: e(7), puntos: Math.round((60 + z() * 230) * dias) }));
+    const z = azarDe(`ejemplo${s}`), e = n => Math.floor(z() * n), l = Array.from({ length: 24 }, () => ({ apodo: [e(ANIMALES.length), e(ADJETIVOS.length), 10 + e(90)], p: e(16), g: e(3) ? 0 : e(6), f: e(12), m: e(16), r: e(7), puntos: Math.round((60 + z() * 230) * dias) }));
     if (yo) l.push({ ...yo, yo: true }); l.sort((a, b) => b.puntos - a.puntos); const i = l.findIndex(x => x.yo); return { total: l.length, lugar: i + 1, top: l.slice(0, 20), yo: i >= 20 ? l[i] : null, sigue: i > 0 ? l[i - 1] : null };
   };
   return { ...de(semana(), 8 - semanaDe(pro.diaDe()).quedan, participa() && cuerpo()), antes: de(semana() - 7, 7) };

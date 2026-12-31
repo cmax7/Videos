@@ -5,9 +5,10 @@ import { medir } from './base/medir.js';
 import { JUEGOS, esEspecial, RANGOS, rangoDe, PREMIOS, CAPACIDADES, porId, tipoDe, retoDe, semanaDe } from './juegos/lista.js';
 import { leerReta, abrir, cerrar, empezarReto } from './juego.js';
 import { quieto, tablero, contar } from './efectos.js';
-import { figura, mia, pintarArmario, libre, usado, usar, conPremio } from './figura.js';
+import { figura, mia, pintarArmario, libre, usado, usar, conPremio, probar } from './figura.js';
 import { pintarEvolucion } from './evolucion.js';
 import { pintarRanking, salir as salirRanking } from './ranking.js';
+import { deslizar } from './deslizar.js';
 import { abrirBienvenida, hace_falta } from './bienvenida.js';
 
 const $ = id => document.getElementById(id);
@@ -102,10 +103,11 @@ const irA = (i, suave = true) => $('mundos').scrollTo({ left: i * $('mundos').cl
 function alDeslizar() {
   const m = $('mundos'); if (!m.clientWidth) return;
   const p = Math.max(0, Math.min(JUEGOS.length - 1, m.scrollLeft / m.clientWidth)), a = Math.floor(p), b = Math.min(a + 1, JUEGOS.length - 1);
-  document.body.style.setProperty('--fondo', `color-mix(in oklab, ${JUEGOS[b].fondo} ${Math.round((p - a) * 100)}%, ${JUEGOS[a].fondo})`);
+  const enJuegos = document.body.dataset.p === 'retos'; // mientras la página entra deslizando, el fondo lo pone deslizar.js
+  if (enJuegos) document.body.style.setProperty('--fondo', `color-mix(in oklab, ${JUEGOS[b].fondo} ${Math.round((p - a) * 100)}%, ${JUEGOS[a].fondo})`);
   if (!quieto()) [...m.children].forEach((s, i) => s.style.setProperty('--d', Math.max(-1, Math.min(1, i - p))));
   const cerca = Math.round(p);
-  document.body.style.setProperty('--tinta', JUEGOS[cerca].tinta);
+  if (enJuegos) document.body.style.setProperty('--tinta', JUEGOS[cerca].tinta);
   [...$('selector').children].slice(1).forEach((x, i) => x.setAttribute('aria-pressed', i === cerca));
   if (cerca !== mundo || !m.dataset.listo) { m.dataset.listo = 1; const s = $('selector'), b = s.children[cerca + 1]; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: quieto() ? 'instant' : 'smooth' }); [...m.children].forEach((x, i) => x.classList.toggle('vivo', i === cerca)); clearTimeout(tibio); tibio = setTimeout(() => { if (document.body.dataset.p === 'retos' && document.body.dataset.fase === 'web') mus.poner(JUEGOS[cerca].id); const f = JUEGOS[cerca].id, ancho = innerWidth >= innerHeight ? '-ancho' : ''; if (!['bolita', 'autos'].includes(f)) new Image().src = `img/fondos/${f}${ancho}.webp`; JUEGOS[cerca].cargar().catch(() => {}); }, 700); }
   mundo = cerca;
@@ -142,7 +144,7 @@ function pintarPuntos() {
   const hay = PREMIOS.filter(libre).length, prox = PREMIOS.findIndex(x => !libre(x)); $('l-premios').textContent = `${hay} de ${PREMIOS.length}`;
   tira.replaceChildren(...PREMIOS.map((x, k) => {
     const si = libre(x), en = si && usado(x), li = el('li', `${si ? 'si' : ''}${en ? ' en' : ''}${k === prox ? ' prox' : ''}`), b = el('button'); b.type = 'button'; const f = figura(conPremio(x)), nombre = x.nombre.replace(/^(el|la) /, ''); b.append(f, el('b', '', nombre[0].toUpperCase() + nombre.slice(1)), el('small', '', en ? 'En uso' : si ? 'Usar' : k === prox ? `Faltan ${x.cuesta - p}` : `${x.cuesta} puntos`)); if (!si) f.insertAdjacentHTML('beforeend', `<span class="cerrojo-p">${candado}</span>`);
-    b.onclick = () => { son.despertar(); if (!si) { son.tapa(); saltar(f); return; } usar(x); son.acierto(); pintarCara(); pintarPuntos(); $('premios').children[k].firstElementChild.focus({ preventScroll: true }); };
+    b.onclick = () => { son.despertar(); if (!si) { son.toque(); probar(x); location.hash = '#yo'; return; } usar(x); son.acierto(); pintarCara(); pintarPuntos(); $('premios').children[k].firstElementChild.focus({ preventScroll: true }); };
     li.append(b); return li;
   }));
   if (ya) tira.scrollLeft = x0; else { const c = tira.children[Math.max(0, prox)]; tira.scrollLeft = c.offsetLeft - tira.clientWidth / 2 + c.offsetWidth / 2; }
@@ -186,7 +188,7 @@ function pintarYo() {
     return a;
   }));
   $('capacidades').replaceChildren(...CAPACIDADES.map(c => { const n = Math.max(...JUEGOS.filter(j => j.entrena === c).map(j => pro.delJuego(j.id).nivel)), li = el('li'), b = el('span', 'barra-c'); b.append(...Array.from({ length: 10 }, (_, i) => { const k = el('i', i < n ? 'si' : ''); k.style.setProperty('--c', i / 9); k.style.setProperty('--k', i); return k; })); li.append(el('span', '', c), b, el('b', '', n ? `Nivel ${n}` : 'Sin jugar')); return li; }));
-  pintarArmario(pintarCara); pintarEvolucion();
+  const prueba = pintarArmario(pintarCara, true); pintarEvolucion(); if (prueba) requestAnimationFrame(() => setTimeout(() => scrollTo({ top: $('escenario').getBoundingClientRect().top + scrollY - 70, behavior: 'instant' })));
 }
 
 function aplicarAjustes() {
@@ -207,36 +209,35 @@ $('borrar-si').onclick = () => { salirRanking(); pro.borrar(); $('seguro').close
 let primera = true;
 const PAGINAS = ['hoy', 'retos', 'ranking', 'logros', 'yo', 'todos', 'acerca'], ANTES = { inicio: 'hoy', explorar: 'todos', progreso: 'logros', perfil: 'yo', juegos: 'retos' };
 const pestanas = [...document.querySelectorAll('#menu a')];
-pestanas.forEach(a => a.addEventListener('click', () => { son.despertar(); son.toque(); }));
+let yaPintada = '', veniaDeJuego = false;
+const PINTA = { hoy: () => pintarHoy(), retos: () => { if (veniaDeJuego) for (const k in elegido) delete elegido[k]; JUEGOS.forEach((_, k) => pintarMundo(k)); delete $('mundos').dataset.listo; irA(mundo, false); alDeslizar(); }, todos: () => pintarTodos(), logros: () => pintarLogros(), yo: () => pintarYo(), ranking: () => pintarRanking() };
+const CABEZA = { acerca: 'yo', todos: 'retos' };
+const paso = deslizar({ orden: PAGINAS.slice(0, 5), actual: () => CABEZA[document.body.dataset.p] || document.body.dataset.p, pintar: p => PINTA[p]?.(), color: p => p === 'retos' ? JUEGOS[mundo].fondo : '', asentar: p => { yaPintada = p; try { history.pushState(null, '', `#${p}`); } catch { location.hash = `#${p}`; return; } ruta(); } });
+pestanas.forEach(a => a.addEventListener('click', e => { son.despertar(); son.toque(); e.preventDefault(); paso.ir(a.hash.slice(1)); }));
 function ruta() {
   const h = location.hash.slice(1), juego = porId(h), pide = pedido; pedido = null;
   if (juego) { mundo = JUEGOS.indexOf(juego); abrir(juego, pide || {}); document.title = `${juego.nombre} · Nejo Shorts`; return; }
   const reta = leerReta(h); if (reta) { mundo = JUEGOS.indexOf(reta.def); abrir(reta.def, { reta, niv: reta.n }); document.title = `Te desafían en ${reta.def.nombre} · Nejo Shorts`; return; }
   if (h === 'reto') { empezarReto(); document.title = 'El reto de hoy · Nejo Shorts'; return; }
   if (h === 'semana') { const s = semanaDe(pro.diaDe()); abrir(s.juego, { semana: s.clave, niv: s.nivel }); document.title = 'Reto de la semana · Nejo Shorts'; return; }
-  const deJuego = document.body.dataset.fase !== 'web';
+  const lista = yaPintada; yaPintada = ''; veniaDeJuego = document.body.dataset.fase !== 'web';
   cerrar(); mus.poner('menu');
   const v = ANTES[h] || h, p = PAGINAS.includes(v) ? v : 'hoy', antes = document.body.dataset.p;
   document.title = 'Nejo Shorts';
-  for (const x of PAGINAS) $(`p-${x}`).hidden = x !== p;
+  for (const x of PAGINAS) { $(`p-${x}`).hidden = x !== p; if (x !== p || lista !== p) delete $(`p-${x}`).dataset.quieta; }
   document.body.dataset.p = p;
   document.body.style.removeProperty('--fondo'); document.body.style.removeProperty('--tinta');
-  const i = PAGINAS.indexOf({ acerca: 'yo', todos: 'retos' }[p] || p);
+  const i = PAGINAS.indexOf(CABEZA[p] || p);
   $('rueda').style.setProperty('--i', i);
   pestanas.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const { racha } = pro.racha();
   $('racha').hidden = !racha; $('racha-n').textContent = racha; pintarCara();
   $('racha').setAttribute('aria-label', `Racha de ${racha} ${racha === 1 ? 'día' : 'días'}`);
-  if (p === 'hoy') pintarHoy();
-  if (p === 'retos') { if (deJuego) for (const k in elegido) delete elegido[k]; JUEGOS.forEach((_, k) => pintarMundo(k)); delete $('mundos').dataset.listo; irA(mundo, false); alDeslizar(); }
-  if (p === 'todos') pintarTodos();
-  if (p === 'logros') pintarLogros();
-  if (p === 'yo') pintarYo();
-  if (p === 'ranking') pintarRanking();
+  if (lista !== p) PINTA[p]?.(); else if (p === 'retos') alDeslizar();
   if (h === 'bienvenida' || primera && p === 'hoy' && hace_falta()) abrirBienvenida(d => { if (d && d !== location.hash) location.hash = d; else if (location.hash === '#bienvenida') location.hash = '#hoy'; else ruta(); });
   primera = false;
   $('borrado').textContent = '';
-  if (antes !== p) scrollTo(0, 0);
+  if (antes !== p) { paso.quieta(); scrollTo(0, 0); }
 }
 // Las vías del logo, dibujadas al fondo en pantallas anchas.
 $('vias').innerHTML = [0, 1, 2, 3, 4].map(k => { const d = k * 11; return `<path d="M-20 ${660 + d}H${150 + d}a${60 - d * .6} ${60 - d * .6} 0 0 0 ${60 - d * .6} -${60 - d * .6}V${520 + d}a${60 + d * .6} ${60 + d * .6} 0 0 1 ${60 + d * .6} -${60 + d * .6}H560"/><path d="M1620 ${250 - d}H${1450 - d}a${60 - d * .6} ${60 - d * .6} 0 0 0 -${60 - d * .6} ${60 - d * .6}V${390 - d}a${60 + d * .6} ${60 + d * .6} 0 0 1 -${60 + d * .6} ${60 + d * .6}H1040"/>`; }).join('');

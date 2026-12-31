@@ -196,7 +196,7 @@ function mostrarEstrellas(yo, n) {
 function premiar(yo, r, antes, tenia, record) {
   const mas = pro.puntos() - antes, nuevas = ganadas().filter(m => !tenia.has(m));
   $('ganados').hidden = !mas; if (mas) contar($('ganados'), mas, 0, x => `+${x} puntos`);
-  nuevas.sort((a, b) => MARCOS.includes(b) - MARCOS.includes(a)); const per = PREMIOS.find(p => p === nuevas[0]), sube = MARCOS.includes(per) && RANGOS.find(r => r.id === per.id); $('premio').hidden = !nuevas.length; $('premio').classList.toggle('persona', !!per);
+  const deRango = x => MARCOS.includes(x) && RANGOS.some(r => r.id === x.id); nuevas.sort((a, b) => deRango(b) - deRango(a)); const per = PREMIOS.find(p => p === nuevas[0]), sube = MARCOS.includes(per) && RANGOS.find(r => r.id === per.id); $('premio').hidden = !nuevas.length; $('premio').classList.toggle('persona', !!per);
   // Un gorro o un fondo nuevo se muestra puesto en el personaje de la persona.
   if (nuevas.length) { const v = $('premio').firstElementChild; let n; if (per && !sube) n = figura(conPremio(per)); else { n = document.createElement('img'); n.src = sube ? `img/3d/r-${sube.id}.webp` : 'img/3d/medalla.webp'; n.alt = ''; n.width = n.height = 54; } v.replaceWith(n); $('premio-n').textContent = sube ? `¡Subiste a rango ${sube.nombre}!` : per ? `Ganaste ${per.nombre}` : nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`; }
   $('juego').classList.toggle('perdio', !r.bien); if (r.bien) confeti(record || nuevas.length > 0);

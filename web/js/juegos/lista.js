@@ -11,8 +11,9 @@ export const JUEGOS = [
   { id: 'agua', ejercita: ['Razonamiento', 'Observación'], corto: 'Agua', suelo: .06, fondo: '#0a6a92', tinta: '#ffffff', nombre: '¿Qué vaso se llena primero?', entrena: 'Lógica', pregunta: '¿Qué vaso se llena primero?', frase: 'Sigue las cañerías y descubre las tapadas', como: ['*Sigue* las cañerías desde la llave.', 'Ojo: algunas están *tapadas*.', '*Toca* el vaso que se llena primero.'], truco: 'parte desde los tapones y descarta esos vasos.', medio: 4, especial: ['Primero y segundo', 'elige dos vasos, en orden'], cargar: () => import('./agua.js') },
 ];
 // Los personajes se ganan con puntos.
-export const PERSONAJES = [['mapache', 'el mapache', 0], ['pinguinos', 'el pingüino', 100], ['j-oso', 'el oso', 250], ['j-pato', 'el pato', 450], ['j-hongo', 'el hongo', 700], ['j-robot', 'el robot', 1000], ['j-cohete', 'el cohete', 1500], ['j-corona', 'la corona', 2500],
-  ['s-lobo', 'el lobo', 150], ['s-piloto', 'el casco de piloto', 300], ['s-caballo', 'el caballo de ajedrez', 500], ['s-astronauta', 'el casco de astronauta', 800], ['s-planeta', 'el planeta', 1100], ['s-espartano', 'el casco espartano', 1300], ['s-samurai', 'el casco samurái', 2000], ['s-diamante', 'el diamante', 4000]].map(([id, nombre, cuesta]) => ({ id, nombre, cuesta, serio: id.startsWith('s-') }));
+// El que cuesta 0 es libre desde el comienzo. Los demás se ven bloqueados hasta juntar los puntos: el casco de piloto es el premio más alto.
+export const PERSONAJES = [['mapache', 'el mapache', 0], ['pinguinos', 'el pingüino', 0], ['j-oso', 'el oso', 0], ['j-pato', 'el pato', 0], ['j-hongo', 'el hongo', 0], ['j-robot', 'el robot', 1400], ['j-cohete', 'el cohete', 0], ['j-corona', 'la corona', 2200],
+  ['s-lobo', 'el lobo', 0], ['s-piloto', 'el casco de piloto', 7500], ['s-caballo', 'el caballo de ajedrez', 0], ['s-astronauta', 'el casco de astronauta', 800], ['s-planeta', 'el planeta', 4200], ['s-espartano', 'el casco de gladiador', 5800], ['s-samurai', 'el casco samurái', 300], ['s-diamante', 'el diamante', 3200]].map(([id, nombre, cuesta]) => ({ id, nombre, cuesta, serio: id.startsWith('s-') }));
 // Gorros y fondos también se ganan con puntos. No se gastan: lo ganado queda para siempre. El orden no se cambia, porque su posición viaja en los enlaces.
 const lista = l => l.map(([id, nombre, cuesta]) => ({ id, nombre, cuesta }));
 export const GORROS = lista([['', 'sin gorro', 0], ['lana', 'el gorro de lana', 50], ['fiesta', 'el gorro de fiesta', 180], ['copa', 'el sombrero de copa', 350], ['vikingo', 'el casco vikingo', 850], ['mago', 'el gorro de mago', 1800]]);
@@ -21,7 +22,8 @@ export const FONDOS = lista([['noche', 'el fondo noche', 0], ['sol', 'el fondo s
 // El rango sale de los puntos que se juntan. Cada uno trae su marco.
 export const RANGOS = [['bronce', 'Bronce', 0], ['plata', 'Plata', 400], ['oro', 'Oro', 1000], ['platino', 'Platino', 2000], ['diamante', 'Diamante', 3500], ['maestria', 'Maestría', 5500], ['leyenda', 'Leyenda', 8000]].map(([id, nombre, desde]) => ({ id, nombre, desde }));
 export const rangoDe = p => RANGOS.findLastIndex(r => p >= r.desde);
-export const MARCOS = lista([['', 'sin marco', 0], ...RANGOS.map(r => [r.id, `el marco ${r.nombre}`, r.desde])]);
+export const MARCOS = lista([['', 'sin marco', 0], ...RANGOS.map(r => [r.id, `el marco ${r.nombre}`, r.desde]),
+  ['carbono', 'el marco de carbono', 150], ['titanio', 'el marco de titanio', 600], ['circuito', 'el marco circuito', 1200], ['forjado', 'el marco de hierro', 1800], ['obsidiana', 'el marco de obsidiana', 2700], ['real', 'el marco real', 4800], ['dragon', 'el marco dragón', 6600], ['eclipse', 'el marco eclipse', 9500]]);
 export const PREMIOS = [...PERSONAJES, ...GORROS, ...FONDOS, ...MARCOS].filter(x => x.cuesta).sort((a, b) => a.cuesta - b.cuesta);
 export const esEspecial = n => n % 5 === 0;
 export const CAPACIDADES = [...new Set(['Memoria', 'Atención', 'Rapidez', 'Coordinación', 'Cálculo', 'Lógica'])];
