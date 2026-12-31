@@ -15,10 +15,12 @@ Prueba única pedida por la persona el miércoles 30: historia narrada con el es
 
 **Efectos y voz:** se regeneran con earshot (`out/sonidos/inc`). La voz va en `out/voz/prima.mp3`.
 
-## Textos de la publicación (propuestos, sin aprobar)
-**Título:** ¿Qué pasa en tu cerebro después del incidente? 🧠 #humor #cerebro
-**Texto:** Dime la verdad: ¿cuántas veces confundiste "¿quieres ver Netflix?" con una señal? Mándaselo a ese amigo que se pasa películas solo. #humor #animacion #cerebro #psicologia
-Sin la palabra completa en título ni texto: puede limitar el alcance. No es para niños.
+## Textos de la publicación (entregados el jueves 31; los sube la persona a mano)
+**YouTube, título:** ¿Qué pasa en tu cerebro después del incidente? 🧠 #short #humor
+**YouTube, descripción:** Confundiste "¿quieres ver Netflix?" con una señal, y tu cerebro tuvo que hacerse cargo. Dime la verdad: ¿a qué hora de la noche te pones a repasar tu vida? Mándaselo a ese amigo que se pasa películas solo. #shortvideo #animacion
+**Instagram:** ¿Quieres ver Netflix? Cuatro palabras y tu cerebro ya armó la película completa. 🧠🍿 / Dime la verdad: ¿cuántas veces viste una señal donde no había nada? / Mándaselo a ese amigo que se pasa películas solo. / #reels #humor #animacion #cerebro #dopamina
+**TikTok:** Ella: ¿quieres ver Netflix? Mi cerebro: 🚨🧠🚨 Dime la verdad: ¿era una señal o no? #fyp #humor #animacion #cerebro #dopamina
+Sin la palabra completa ni el parentesco en título ni texto: pueden limitar el alcance. No es para niños. Etiqueta de contenido hecho con IA.
 
 ## Lo que dice sobre el cerebro (revisado el miércoles 30)
 Respaldado: la prolactina sube después del orgasmo y se cree que baja las ganas; la zona de la dopamina se activa. Simplificado: "apaga la corteza prefrontal" (los estudios se contradicen) y el orden exacto de oxitocina, endorfinas y dopamina. Sirve como humor; no presentarlo como dato médico.
