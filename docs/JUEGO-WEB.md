@@ -289,3 +289,7 @@ Hecho (vista previa, falta publicar):
 - **Barra fija** con el lugar propio cuando la tarjeta queda arriba. **Lista:** zona de premio (4 a 10), flechas frente a la última visita de un día anterior (`datos.rkFoto`, solo en el teléfono) y ficha para compararse al tocar a alguien.
 - **Sin participar:** dice en qué lugar se entraría con los puntos ya ganados. **El premio semanal** espera en un cofre y se cobra al abrirlo.
 - `.sube` y `.baja` son nombres viejos con fondo verde: las flechas usan `mv-s` y `mv-b`.
+
+### Publicación (la persona, después del ranking)
+"Publica esta versión por el momento. Me gusta, le vamos a seguir cambiando cosas, pero después." Quiere mostrarla a gente que conoce para recibir comentarios.
+Hecho el jueves 31: publicada con su sí en juegos.nejoshorts.workers.dev. Los 355 archivos comprobados uno por uno, ranking probado y sin filas de prueba. **Para la próxima:** `MARCA=algo-nuevo` delante de `subir.mjs`; `corta` da la lista breve y su suma, y del otro lado cada código es sha256(MARCA + ruta). Enlace para conocidos: `/?v=amigos` (se cuenta aparte). Falta: reunir los comentarios y ordenarlos.
