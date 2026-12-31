@@ -47,5 +47,5 @@ Probado: a la versión 1 le encuentra más de 50 fallas; la 4 pasa.
 - Lo que sí obliga a grabar más: cambiar el audio o la duración (se corre todo lo que viene después) o a un personaje que sale en muchos planos.
 - El cambio se anota en `CAMBIOS.md` y, si sirve para otras historias, entra al control o a la lista de aquí. Así no se pide dos veces.
 
-## Textos de las publicaciones (pedido de la persona, jueves 31)
-La descripción parte con la pregunta del video, cuenta lo que se va a ver (la situación y los pasos) e incluye las palabras clave del tema, revisadas con `herramientas/sugerencias.py`. Rechazado: frases sueltas ingeniosas, tono de publicidad y los llamados de los juegos ("Dime la verdad", "Mándaselo a").
+## Textos de las publicaciones (jueves 31)
+En "El incidente" la persona pidió varias rondas y al final **se quedó con el primero de Instagram**: abre con una frase del video, la remata con humor, hace una pregunta para comentar y termina con "Mándaselo a...". Partir de ese modelo. Además, ofrecer una versión que empiece con la pregunta del video, cuente los pasos y lleve palabras clave (`herramientas/sugerencias.py`): la pidió, pero no la eligió. Rechazado: frases sueltas ingeniosas sin contexto.

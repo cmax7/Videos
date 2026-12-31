@@ -15,8 +15,10 @@ Prueba única pedida por la persona el miércoles 30: historia narrada con el es
 
 **Efectos y voz:** se regeneran con earshot (`out/sonidos/inc`). La voz va en `out/voz/prima.mp3`.
 
-## Textos de la publicación (4.ª ronda, jueves 31, sin aprobar; los sube la persona a mano)
-Rechazados antes: los de "Dime la verdad / Mándaselo a", las frases sueltas ("Todo iba bien hasta que volvió la lógica") y el relato sin palabras clave. Lo que pidió: **partir con la pregunta del video, describir lo que se va a ver e incluir palabras clave del tema.**
+## Textos de la publicación (jueves 31; los sube la persona a mano)
+**ELEGIDO por la persona, el primero que se le dio para Instagram:** ¿Quieres ver Netflix? Tres palabras y tu cerebro ya armó la película completa. 🧠🍿 / Dime la verdad: ¿cuántas veces viste una señal donde no había nada? / Mándaselo a ese amigo que se pasa películas solo. / #reels #humor #animacion #cerebro #dopamina
+
+Antes de volver a ese pidió textos que partieran con la pregunta del video, describieran lo que se ve y llevaran palabras clave. Quedan de reserva para YouTube y TikTok, sin aprobar:
 
 **YouTube, título:** ¿Qué pasa en tu cerebro cuando te masturbas? 🧠 #short #shortvideo
 **YouTube e Instagram:** ¿Qué pasa en tu cerebro cuando te masturbas? 🧠 / Ella te pregunta si quieres ver Netflix. Buscas una señal durante treinta minutos y no hay ninguna. Esa noche ocurre el incidente. / En esta animación 3D vas a ver, paso a paso, lo que hace tu cerebro: 1. Se apaga la corteza prefrontal, la que piensa de más. 2. Se libera dopamina y baja el estrés. 3. Llegan la oxitocina y las endorfinas: calma total. 4. Sube la prolactina, cae la dopamina y vuelve la lógica. / Y ahí quedas, mirando el techo y repasando tu vida. La famosa claridad post nuez. / #cerebro #dopamina #neurociencia #animacion (más #reels en Instagram)
@@ -40,4 +42,5 @@ Al llegar el audio: transcribir palabra por palabra (`palabras.json`), recalzar 
 
 ## Aprobaciones
 - [x] Video, versión 3 (jueves 31: "está estupendo")
-- [ ] Textos, fecha, redes y canal
+- [x] Texto de Instagram (jueves 31)
+- [ ] Textos de YouTube y TikTok, fecha y cuenta
