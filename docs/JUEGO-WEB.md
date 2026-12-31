@@ -279,3 +279,13 @@ Versión jugable de "¿Qué vaso se llena primero?" para probarla en su teléfon
 - No prometer ingresos. No sabemos cuánta gente pasa del video al juego: hay que medirlo.
 - Publicar en internet, crear cuentas, aceptar condiciones o gastar dinero requiere un sí explícito en el chat. Las cuentas y los cobros los maneja la persona.
 - Sin promesas de salud ni de coeficiente intelectual. El repositorio es público: ni claves ni estadísticas.
+
+### Ranking, segunda vuelta (pedido de la persona)
+Los saltos en Juegos quedaron confirmados como resueltos en su teléfono ("Ahora muy bien, ya no salta"). "Otro cambio que quiero hacerle es a la pestaña de ranking. Necesita mejorar. Ahora mismo está bien, pero yo la considero que está verde."
+Hecho (vista previa, falta publicar):
+- **Diagnóstico:** lo primero era un formulario, el podio quedaba escondido, los premios casi no se veían y la lista no reaccionaba.
+- **Podio arriba**, con los cofres de cada lugar (+300, +200, +100). Si falta gente, "Lugar libre": así serán los primeros días.
+- **Tu carrera:** lugar, cuánto se subió, quién va justo delante y quién viene detrás en una pista, y hasta qué lugar alcanza lo que queda por ganar hoy (si los demás no suman). El servidor ahora entrega `detras`.
+- **Barra fija** con el lugar propio cuando la tarjeta queda arriba. **Lista:** zona de premio (4 a 10), flechas frente a la última visita de un día anterior (`datos.rkFoto`, solo en el teléfono) y ficha para compararse al tocar a alguien.
+- **Sin participar:** dice en qué lugar se entraría con los puntos ya ganados. **El premio semanal** espera en un cofre y se cobra al abrirlo.
+- `.sube` y `.baja` son nombres viejos con fondo verde: las flechas usan `mv-s` y `mv-b`.

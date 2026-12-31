@@ -115,17 +115,17 @@
 </section>
 <section id="p-ranking" class="pag" hidden>
   <div id="rk-cabeza"><h1>Ranking</h1><span id="rk-queda"></span></div>
-  <p id="rk-nota">Suma tus puntos del reto de cada día. Los mismos juegos para todo el mundo.</p>
-  <p id="rk-ejemplo" hidden>Ejemplo: estas personas no son reales. En la página publicada verás a quienes jueguen de verdad.</p>
-  <div id="rk-gano" role="status" hidden><img alt="" width="440" height="440"><span></span></div>
-  <div id="rk-tuyo" hidden></div>
-  <div id="rk-entrar" hidden><div id="rk-cara"></div><div><small>Tu apodo</small><b id="rk-apodo"></b><button class="enlace" id="rk-otro" type="button">Cambiar apodo</button></div><button class="boton" id="rk-si" type="button">Participar</button><p>Solo se verán tu apodo, tu personaje, tu rango y tus puntos.</p></div>
+  <p id="rk-ejemplo" hidden>Ejemplo: estas personas no son reales.</p>
+  <button id="rk-gano" type="button" hidden></button>
   <div id="rk-cual" role="group" aria-label="Qué semana ver"><button type="button" aria-pressed="true">Esta semana</button><button type="button" aria-pressed="false">Semana pasada</button></div>
-  <div id="rk-podio" hidden><i class="rayos"></i><ol></ol><img src="img/3d/podio.webp" alt="" width="986" height="350"></div>
+  <div id="rk-podio" hidden><i class="rayos"></i><i class="rk-haz"></i><ol></ol><img src="img/3d/podio.webp" alt="" width="986" height="350"><div id="rk-botin" aria-label="Premios del domingo"><span><img src="img/3d/cofre-plata.webp" alt="Segundo lugar"><b>+200</b></span><span><img src="img/3d/cofre-oro.webp" alt="Primer lugar"><b>+300</b></span><span><img src="img/3d/cofre-bronce.webp" alt="Tercer lugar"><b>+100</b></span></div></div>
   <p id="rk-aviso" role="status"></p>
+  <div id="rk-tuyo" hidden></div>
+  <div id="rk-entrar" hidden><strong id="rk-invita"></strong><div id="rk-cara"></div><div><small>Tu apodo</small><b id="rk-apodo"></b><button class="enlace" id="rk-otro" type="button">Cambiar apodo</button></div><button class="boton" id="rk-si" type="button">Participar</button><p>Solo se verán tu apodo, tu personaje, tu rango y tus puntos.</p></div>
   <ol id="rk-lista"></ol>
-  <div id="rk-premios"><h2>Premios del domingo</h2><ul><li><i>1</i><b>+300</b></li><li><i>2</i><b>+200</b></li><li><i>3</i><b>+100</b></li><li><i>4 a 10</i><b>+50</b></li></ul><p>Los puntos se suman a tu rango cuando vuelves la semana siguiente.</p></div>
+  <p id="rk-nota">Cuentan los puntos del reto de cada día, con los mismos juegos para todo el mundo. La semana termina el domingo y el lunes abres tu cofre aquí.</p>
   <button class="enlace" id="rk-salir" type="button" hidden>Salir del ranking</button>
+  <button id="rk-barra" type="button" hidden></button>
 </section>
 <section id="p-acerca" class="pag" hidden>
   <h1>Acerca de Nejo Shorts</h1>
@@ -200,6 +200,7 @@
 <dialog id="pausa" aria-labelledby="t-pausa"><h2 id="t-pausa">En pausa</h2><ol id="pausa-como"></ol><button class="boton" id="continuar" type="button">Continuar</button><button class="boton claro" id="reiniciar" type="button">Reiniciar nivel</button><button class="enlace" id="salir" type="button">Salir</button></dialog>
 <dialog id="resultado" aria-labelledby="t-res"><h2 id="t-res">Tu reto de hoy</h2><p class="total"><span id="r-total"></span><small>de 300</small></p><ul id="r-lista"></ul><p id="r-gente"></p><p id="r-racha"></p><button class="boton" id="r-compartir" type="button">Compartir mi resultado</button><button class="boton claro" id="r-ranking" type="button">Ver el ranking semanal</button><button class="enlace" id="r-cerrar" type="button">Cerrar</button></dialog>
 <dialog id="bienvenida" aria-label="Bienvenida a Nejo Shorts"><header><svg class="bv-logo" viewBox="105 94 1056 512" aria-hidden="true"><use href="#nejo"/></svg><button id="bv-saltar" type="button">Saltar</button></header><div id="bv-caja" tabindex="-1" autofocus></div><div id="bv-puntos" aria-hidden="true"><i></i><i></i><i></i></div></dialog>
+<dialog id="rival" aria-label="Comparar"><div id="rv-caja"></div><button id="rv-va" class="boton" type="button"></button><button id="rv-no" class="enlace" type="button">Cerrar</button></dialog>
 <dialog id="cofre" aria-labelledby="cf-titulo"><i class="cf-rayos"></i><img id="cf-foto" alt="" width="320" height="320"><small id="cf-nota"></small><h2 id="cf-titulo"></h2><b id="cf-puntos" aria-live="polite"></b><button id="cf-va" class="boton" type="button">Abrir</button></dialog>
 <dialog id="seguro" aria-labelledby="t-seg"><h2 id="t-seg">¿Borrar tu progreso?</h2><p>Se pierden tus niveles, estrellas, personajes, racha y medallas. No se puede deshacer.</p><button class="boton" id="borrar-si" type="button">Borrar mi progreso</button><button class="enlace" id="borrar-no" type="button">Cancelar</button></dialog>
 

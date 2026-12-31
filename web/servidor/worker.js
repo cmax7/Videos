@@ -38,7 +38,8 @@ async function semanaDe(db, sem, yo) {
   const sale = r => ({ apodo: [r.a, r.b, r.n], p: r.p, g: r.g, f: r.f, m: r.m, r: r.r, puntos: r.puntos, ...(r.id === yo ? { yo: true } : {}) }), mio = yo && await db.prepare('SELECT * FROM ranking WHERE semana = ? AND id = ? AND puntos > 0').bind(sem, yo).first(); let lugar = 0, sigue = null;
   if (mio) lugar = 1 + (await db.prepare('SELECT COUNT(*) c FROM ranking WHERE semana = ?1 AND (puntos > ?2 OR (puntos = ?2 AND hora < ?3))').bind(sem, mio.puntos, mio.hora).first()).c;
   if (lugar > 1) { const s = await db.prepare('SELECT * FROM ranking WHERE semana = ?1 AND (puntos > ?2 OR (puntos = ?2 AND hora < ?3)) ORDER BY puntos, hora DESC LIMIT 1').bind(sem, mio.puntos, mio.hora).first(); if (s) sigue = sale({ ...s, id: '' }); } // a quién se puede alcanzar
-  return { total, lugar, sigue, top: results.map(sale), yo: mio && !results.some(r => r.id === yo) ? sale(mio) : null };
+  const d = mio && await db.prepare('SELECT * FROM ranking WHERE semana = ?1 AND id != ?4 AND puntos > 0 AND (puntos < ?2 OR (puntos = ?2 AND hora >= ?3)) ORDER BY puntos DESC, hora LIMIT 1').bind(sem, mio.puntos, mio.hora, yo).first(), detras = d ? sale({ ...d, id: '' }) : null; // y quién viene justo detrás
+  return { total, lugar, sigue, detras, top: results.map(sale), yo: mio && !results.some(r => r.id === yo) ? sale(mio) : null };
 }
 async function ranking(req, db, u) {
   const hoy = dia(), semanas = [dia(-1), hoy, dia(1)].map(lunes);

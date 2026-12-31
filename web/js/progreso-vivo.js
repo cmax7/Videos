@@ -43,14 +43,18 @@ function pintarCiudad() {
 const sube = () => scrollTo({ top: Math.max(0, $('torres').getBoundingClientRect().top + scrollY - 90), behavior: quieto() ? 'instant' : 'smooth' });
 // Abrir un cofre: tiembla, se abre, saltan las chispas y los puntos cuentan hacia arriba.
 let alAbrir = () => {}; export const alAbrirCofre = f => { alAbrir = f; };
-function abre(id) {
-  const c = pro.cofres(id) && pro.cofreDe(id); if (!c) return; const d = $('cofre'), real = id === 'todas', n = real ? 'real' : c.m.id, foto = $('cf-foto'), va = $('cf-va'), j = JUEGOS.find(x => x.id === id); let abierto = false;
-  foto.src = `img/3d/cofre-${n}.webp`; new Image().src = `img/3d/cofre-${n}-abierto.webp`; d.dataset.m = n; d.classList.remove('abierto'); $('cf-titulo').textContent = real ? `Todas al piso ${c.piso}` : `Piso ${c.piso} de ${c.m.nombre}`; $('cf-nota').textContent = real ? 'Entrenaste toda tu mente por parejo.' : j.nombre; $('cf-puntos').textContent = ''; va.textContent = 'Abrir';
+export function mostrarCofre({ n, titulo, nota, puntos, abrir, cerrar }) {
+  const d = $('cofre'), foto = $('cf-foto'), va = $('cf-va'); let abierto = false;
+  foto.src = `img/3d/cofre-${n}.webp`; new Image().src = `img/3d/cofre-${n}-abierto.webp`; d.classList.remove('abierto'); $('cf-titulo').textContent = titulo; $('cf-nota').textContent = nota; $('cf-puntos').textContent = ''; va.textContent = 'Abrir';
   const accion = () => {
     if (abierto) return d.close(); abierto = true; va.disabled = true; const t = quieto() ? 0 : 620; if (t) { foto.animate([0, -5, 6, -7, 8, -8, 8, 0].map((r, k) => ({ transform: `rotate(${r}deg) scale(${1 + k * .012})` })), { duration: t }); [0, 1, 2, 3].forEach(k => setTimeout(() => son.madera(), k * 140)); }
-    setTimeout(() => { pro.abrirCofre(id); foto.src = `img/3d/cofre-${n}-abierto.webp`; d.classList.add('abierto'); if (!quieto()) foto.animate([{ transform: 'scale(.82,1.1)' }, { transform: 'scale(1.16,.94)', offset: .45 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.3,1)' }); son.especial(); contar($('cf-puntos'), c.puntos, 0, x => `+${x} puntos`); va.disabled = false; va.textContent = 'Seguir'; va.focus({ preventScroll: true }); alAbrir(); }, t);
+    setTimeout(() => { abrir(); foto.src = `img/3d/cofre-${n}-abierto.webp`; d.classList.add('abierto'); if (!quieto()) foto.animate([{ transform: 'scale(.82,1.1)' }, { transform: 'scale(1.16,.94)', offset: .45 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.3,1)' }); son.especial(); contar($('cf-puntos'), puntos, 0, x => `+${x} puntos`); va.disabled = false; va.textContent = 'Seguir'; va.focus({ preventScroll: true }); }, t);
   };
-  va.onclick = accion; foto.onclick = () => { if (!abierto) accion(); }; d.onclose = () => { pintarTorres(); if (real) return; toca(torre); }; d.showModal(); son.despertar(); son.llega();
+  va.onclick = accion; foto.onclick = () => { if (!abierto) accion(); }; d.onclose = () => cerrar?.(abierto); d.showModal(); son.despertar(); son.llega();
+}
+function abre(id) {
+  const c = pro.cofres(id) && pro.cofreDe(id); if (!c) return; const real = id === 'todas';
+  mostrarCofre({ n: real ? 'real' : c.m.id, titulo: real ? `Todas al piso ${c.piso}` : `Piso ${c.piso} de ${c.m.nombre}`, nota: real ? 'Entrenaste toda tu mente por parejo.' : JUEGOS.find(x => x.id === id).nombre, puntos: c.puntos, abrir: () => { pro.abrirCofre(id); alAbrir(); }, cerrar: () => { pintarTorres(); if (!real) toca(torre); } });
 }
 // Cada bloque suena más alto que el de abajo: una torre grande es una melodía más larga.
 function toca(i) { const p = $('torres').children[i].firstElementChild, bl = p.querySelectorAll('.bloque:not(.vacio)'); bl.forEach((b, k) => { setTimeout(() => son.tono(k), k * 75); salta(b, 9, k * 75); }); salta(p.querySelector('.cima'), 26, bl.length * 75, 620); if (!bl.length) son.tapa(); else setTimeout(() => son.acierto(), bl.length * 75 + 60); }
