@@ -73,13 +73,18 @@
 </section>
 
 <section id="p-yo" class="pag" hidden>
-  <div class="dicho"><h1>Tu progreso</h1><p>Cada bloque es un nivel ganado. Toca una torre para jugar.</p></div>
-  <div id="torres"></div>
+  <div class="dicho"><h1>Tu progreso</h1><p id="yo-nota"></p></div>
+  <div id="torres" role="group" aria-label="Tus torres, una por juego"></div>
+  <div id="t-ficha"></div>
   <h2>Tu nivel en cada habilidad</h2>
+  <p class="bajo">Gira la rueda con el dedo o toca una habilidad.</p>
+  <div id="rueda-h" role="group" aria-label="Rueda de habilidades"><svg id="r-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div id="r-iconos"></div></div>
+  <div id="r-dice" aria-live="polite"></div>
   <ul id="capacidades"></ul>
   <h2>Tu evolución</h2>
   <p id="ev-nota"></p>
   <ul id="ev-resumen"></ul>
+  <div id="ev-graf"><div id="ev-cab"><small id="ev-que"></small><strong id="ev-valor" aria-live="polite"></strong><span id="ev-cuando"></span></div><div id="ev-barras" role="group" aria-label="Tus últimas ocho semanas"></div><div id="ev-pie"><span>Hace 7 semanas</span><b id="ev-pista"></b><span>Ahora</span></div></div>
   <ul id="ev-juegos"></ul>
   <p id="ev-vacio">Juega una partida y aquí verás tu tiempo en cada juego.</p>
   <h2>Tu personaje</h2>

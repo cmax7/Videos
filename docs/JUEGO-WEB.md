@@ -225,6 +225,15 @@ Medido con el procesador 4 veces más lento (peor cuadro, antes → ahora): Hoy 
 - Las animaciones que no paran se hacen con `transform` u `opacity`, nunca con `left`.
 - Error cometido: una regla nueva para `.ver` tapó los botones del juego de autos. Las reglas nuevas van con el nombre de su sección delante (`#selector .ver`), y `ver2.mjs` se corre siempre antes de entregar.
 
+## Tu progreso con vida (jueves 31)
+La persona: "todavía salta un poquito, pero solo un poco. Ahora enfócate en Tu progreso: me gusta el diseño y cómo se presenta, pero es solo información; no tiene atractivo visual ni interactividad".
+Hecho en `js/progreso-vivo.js` (vista previa, falta publicar), con el mismo diseño:
+- **Torres:** se recorren con el dedo; la elegida crece, muestra el bloque que falta y abre su ficha con los niveles, sus estrellas, la próxima meta y el botón de jugar ese nivel. Tocarla de nuevo la hace sonar bloque por bloque. Al llegar a la pestaña, una ola las recorre.
+- **Rueda de habilidades:** hexágono que se gira desde los iconos; la que queda arriba se explica y lleva a las torres que la entrenan. La lista de barras sigue y está unida a la rueda.
+- **Evolución:** gráfico de ocho semanas que se recorre con el dedo; se cambia tocando días, partidas, puntos o un juego. Si no hay datos, no aparece.
+- Lo que se mueve hacia el lado dentro de la página lleva `data-propio`, para que no cambie de pestaña. Los iconos de la rueda no mueven la página (`touch-action:none`); el centro sí.
+- Deslizar: las pestañas vecinas esperan justo al lado y ya dibujadas, no lejos de la pantalla.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

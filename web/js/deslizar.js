@@ -7,7 +7,7 @@ export function deslizar({ orden, actual, pintar, color, asentar }) {
   let g = null, v = null, ocupado = 0, calla = 0; // g: el gesto en curso; v: la página vecina ya puesta al lado
   const W = () => document.documentElement.clientWidth, lugar = () => orden.indexOf(actual()), sec = p => $(`p-${p}`), tras = (e, t) => { e.style.transition = t; };
   function poner(p, lado) {
-    const s = sec(p), y = scrollY; s.dataset.quieta = 1; if (s.classList.contains('alista')) espera(s, false); s.hidden = false; s.classList.add('vecina'); s.style.top = `${y}px`; pintar(p);
+    const s = sec(p), y = scrollY; s.dataset.quieta = 1; s.hidden = false; s.classList.add('vecina'); s.style.top = `${y}px`; pintar(p);
     otro.dataset.p = p; otro.style.setProperty('--fondo', color(p) || ''); v = { p, lado, s, y, w: W(), yo: sec(document.body.dataset.p), alto: cab.offsetHeight, i: lugar(), j: orden.indexOf(p) }; v.yo.style.willChange = 'transform'; mover(0);
   }
   function mover(dx) {
@@ -16,7 +16,7 @@ export function deslizar({ orden, actual, pintar, color, asentar }) {
   }
   let cuadro = 0, va = 0; const moverYa = d => { va = d; cuadro ||= requestAnimationFrame(() => { cuadro = 0; if (v && g) mover(va); }); }; // un movimiento por cuadro, aunque el dedo mande más
   function quitar(si) {
-    if (!v) return; const { p, s, yo } = v; for (const e of [s, yo]) { e.style.transform = e.style.willChange = ''; tras(e, ''); } s.classList.remove('vecina'); s.style.top = ''; cab.style.translate = ''; tras(cab, ''); tras(otro, ''); tras(rueda, ''); otro.style.opacity = 0; v = null; ocupado = 0; calla = performance.now() + 400;
+    if (!v) return; const { p, s, yo } = v; for (const e of [s, yo]) { e.style.transform = e.style.willChange = ''; tras(e, ''); } if (si) espera(s, false); s.classList.remove('vecina'); s.style.top = ''; cab.style.translate = ''; tras(cab, ''); tras(otro, ''); tras(rueda, ''); otro.style.opacity = 0; v = null; ocupado = 0; calla = performance.now() + 400;
     if (si) asentar(p); else { s.hidden = true; alistar(p); } rueda.style.translate = `${lugar() * 100}% 0`;
   }
   function soltar(si) {
@@ -25,7 +25,7 @@ export function deslizar({ orden, actual, pintar, color, asentar }) {
   // Una página vecina queda armada y con sus imágenes listas, pero invisible.
   // Queda fuera de la pantalla y con sus animaciones en pausa. Con teclado no se usa, para que Tab no entre a lo que no se ve.
   let teclado = false; const pausadas = new Map(), espera = (s, si) => { s.classList.toggle('alista', si); si ? s.setAttribute('aria-hidden', 'true') : s.removeAttribute('aria-hidden'); if (si) { const l = (s.getAnimations?.({ subtree: true }) || []).filter(a => a.playState === 'running'); l.forEach(a => a.pause()); pausadas.set(s, [...(pausadas.get(s) || []), ...l]); } else { (pausadas.get(s) || []).forEach(a => { if (a.effect?.target?.isConnected) a.play(); }); pausadas.delete(s); } };
-  function alistar(p) { const s = sec(p); if (teclado || v?.p === p || p === document.body.dataset.p) return; s.dataset.quieta = 1; s.hidden = false; espera(s, true); for (const i of s.querySelectorAll('img')) if (!i.dataset.lista) { i.dataset.lista = 1; i.decode?.().catch(() => {}); } }
+  function alistar(p) { const s = sec(p); if (teclado || v?.p === p || p === document.body.dataset.p) return; s.dataset.quieta = 1; s.hidden = false; s.style.setProperty('--l', orden.indexOf(p) > lugar() ? 1 : -1); espera(s, true); for (const i of s.querySelectorAll('img')) if (!i.dataset.lista) { i.dataset.lista = 1; i.decode?.().catch(() => {}); } }
   addEventListener('keydown', e => { if (e.key !== 'Tab' || teclado) return; teclado = true; for (const s of document.querySelectorAll('.alista')) { espera(s, false); s.hidden = true; } });
   function ir(p) { // al tocar el menú
     if (ocupado) { clearTimeout(soltar.t); quitar(v && v.dx !== 0); } if (p === actual() && document.body.dataset.p === p) return scrollTo({ top: 0, behavior: quieto() ? 'instant' : 'smooth' });
@@ -37,14 +37,14 @@ export function deslizar({ orden, actual, pintar, color, asentar }) {
   const tiraDe = e => { for (; e && e.id !== 'web'; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return e; };
   const web = $('web');
   web.addEventListener('touchstart', e => {
-    if (e.touches.length > 1) { if (g?.eje === 'x' && v) soltar(false); g = null; return; } if (ocupado || document.body.dataset.fase !== 'web' || document.querySelector('dialog[open]') || e.target.closest('input')) { g = null; return; }
-    const { clientX: x, clientY: y } = e.touches[0]; g = { x, y, uy: y, ux: x, eje: '', est: 0, pasos: [[e.timeStamp, x]], tira: e.target.closest('#menu,#cabeza') ? null : tiraDe(e.target) };
+    if (e.touches.length > 1) { if (g?.eje === 'x' && v) soltar(false); g = null; return; } if (ocupado || document.body.dataset.fase !== 'web' || document.querySelector('dialog[open]') || e.target.closest('input,#r-iconos')) { g = null; return; }
+    const { clientX: x, clientY: y } = e.touches[0]; g = { x, y, uy: y, ux: x, eje: '', est: 0, pasos: [[e.timeStamp, x]], tira: e.target.closest('#menu,#cabeza') ? null : tiraDe(e.target), propio: !!e.target.closest('[data-propio]') };
   }, { passive: true });
   web.addEventListener('touchmove', e => {
     if (!g || e.touches.length > 1) return; const { clientX: x, clientY: y } = e.touches[0], dx = x - g.x, dy = y - g.y;
     if (!g.eje) {
       if (Math.hypot(dx, dy) < 8) return; g.eje = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
-      if (g.eje === 'x') { const t = g.tira, tope = t && (dx > 0 ? t.scrollLeft <= 1 : t.scrollLeft + t.clientWidth >= t.scrollWidth - 1); if (!e.cancelable || t && !(tope && t.id === 'mundos')) g.eje = '-'; else g.x = x; } // los juegos se pasan primero entre ellos
+      if (g.eje === 'x') { const t = g.tira, tope = t && (dx > 0 ? t.scrollLeft <= 1 : t.scrollLeft + t.clientWidth >= t.scrollWidth - 1); if (!e.cancelable || g.propio || t && !(tope && t.id === 'mundos')) g.eje = '-'; else g.x = x; } // los juegos se pasan primero entre ellos
     }
     if (g.eje === 'x') {
       e.preventDefault(); const d = x - g.x, lado = d < 0 ? 1 : -1, p = d && orden[lugar() + lado]; g.pasos.push([e.timeStamp, x]); if (g.pasos.length > 6) g.pasos.shift();

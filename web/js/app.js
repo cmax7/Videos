@@ -6,6 +6,7 @@ import { JUEGOS, esEspecial, RANGOS, rangoDe, PREMIOS, CAPACIDADES, porId, tipoD
 import { leerReta, abrir, cerrar, empezarReto } from './juego.js';
 import { quieto, tablero, contar } from './efectos.js';
 import { figura, mia, pintarArmario, libre, usado, usar, conPremio, probar } from './figura.js';
+import { alJugar, pintarTorres, pintarRueda, saludar as saludarYo } from './progreso-vivo.js';
 import { pintarEvolucion } from './evolucion.js';
 import { pintarRanking, salir as salirRanking } from './ranking.js';
 import { deslizar } from './deslizar.js';
@@ -184,19 +185,10 @@ function pintarLogros() {
 
 function pintarCara() { $('cara').replaceChildren(figura(mia())); }
 
-// --- Yo: una torre por capacidad ---
+// --- Yo: torres, rueda de habilidades y evolución están en progreso-vivo.js ---
+alJugar((j, niv) => { pedido = { niv, directo: pro.delJuego(j.id).jugadas > 0 }; location.hash = `#${j.id}`; });
 function pintarYo() {
-  $('torres').replaceChildren(...JUEGOS.map((j, i) => {
-    const { nivel } = pro.delJuego(j.id), a = el('a', 'torre'), pila = el('span', 'pila'), n = Math.min(nivel, 7);
-    a.href = '#retos'; a.onclick = () => { mundo = i; son.despertar(); son.toque(); };
-    for (let k = 0; k < n; k++) { const b = objeto(`bloque-${j.id}`, 'bloque'); b.style.setProperty('--k', k); pila.append(b); }
-    if (!n) pila.append(objeto(`bloque-${j.id}`, 'bloque vacio'));
-    const o = objeto(j.id, 'cima'); o.style.setProperty('--k', n); pila.append(o);
-    pila.style.setProperty('--i', i); a.append(pila, el('b', '', nivel), el('span', '', j.corto));
-    a.setAttribute('aria-label', `${j.nombre}, nivel ${nivel}`);
-    return a;
-  }));
-  $('capacidades').replaceChildren(...CAPACIDADES.map(c => { const n = Math.max(...JUEGOS.filter(j => j.entrena === c).map(j => pro.delJuego(j.id).nivel)), li = el('li'), b = el('span', 'barra-c'); b.append(...Array.from({ length: 10 }, (_, i) => { const k = el('i', i < n ? 'si' : ''); k.style.setProperty('--c', i / 9); k.style.setProperty('--k', i); return k; })); li.append(el('span', '', c), b, el('b', '', n ? `Nivel ${n}` : 'Sin jugar')); return li; }));
+  pintarTorres(); pintarRueda();
   const prueba = pintarArmario(pintarCara, true); pintarEvolucion(); if (prueba) requestAnimationFrame(() => setTimeout(() => scrollTo({ top: $('escenario').getBoundingClientRect().top + scrollY - 70, behavior: 'instant' })));
 }
 
@@ -251,7 +243,7 @@ function ruta() {
   $('racha').hidden = !racha; $('racha-n').textContent = racha; pintarCara();
   $('racha').setAttribute('aria-label', `Racha de ${racha} ${racha === 1 ? 'día' : 'días'}`);
   if (p === 'retos') tinta(mundo);
-  if (lista !== p) { delete lista_[p]; if (veniaDeJuego) for (const k in lista_) delete lista_[k]; asegurar(p); if (!PINTA[p]) lista_[p] = 0; } else if (p === 'hoy') saludoListo?.();
+  if (lista !== p) { delete lista_[p]; if (veniaDeJuego) for (const k in lista_) delete lista_[k]; asegurar(p); if (!PINTA[p]) lista_[p] = 0; } else if (p === 'hoy') saludoListo?.(); if (p === 'yo' && antes !== p) saludarYo();
   veniaDeJuego = false; adelantar();
   if (h === 'bienvenida' || primera && p === 'hoy' && hace_falta()) abrirBienvenida(d => { if (d && d !== location.hash) location.hash = d; else if (location.hash === '#bienvenida') location.hash = '#hoy'; else ruta(); });
   primera = false;
