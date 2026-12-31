@@ -105,6 +105,14 @@ La persona: "que el título Nejo tuviera la N del logo con la pelotita y ejo esc
 
 **Mismo día, segunda vuelta:** "dale una estética como a los botones de los juegos, esos que me gustaban como estaban antes". Se entendió: los círculos del selector de Retos. La barra pasó de placa oscura a vidrio claro (16 % de blanco) con puntas redondas; la racha en su cápsula de vidrio y el personaje completo en un círculo blanco, como el juego elegido. El globo, blanco. Regla: ese círculo es la forma aprobada para los botones de arriba.
 
+## Revisión de cosas cortadas (miércoles 30)
+La persona: "el logo de las cartas en el juego de las cartas está cortado; revisar todo me tomaría mucho tiempo, quiero que revises tú los errores de ese estilo y otros que aparezcan". Se miró todo: 8 juegos por inicio, juego y final, en teléfono normal, chico, acostado y computador, más todas las pestañas y ventanas.
+- **Cortado:** N del reverso de las cartas, boca de la máscara del templo, cola del mapache al correr, mapache y pingüino en Tu personaje, título del final con el teléfono acostado, fuego del volcán.
+- **Tapado:** el panel de inicio y el del final tapaban cartas, baldosas y la bolita. Ahora su alto real se mide (`--pie` y `--pie-f`) y cada escena se acomoda en lo que queda libre.
+- **Mal apoyado:** juguetes bajo el borde de la repisa (tabla `BASE`), hoyos de pingüinos sobre las montañas, valla dibujada detrás del auto que ya la pasó.
+- **Desalineado:** nombres del resultado del día, ícono de sonido, letra del signo menos (Russo no trae "−": se usa "–").
+Regla: ninguna pieza dentro de un círculo o marco puede tocar su borde, y lo que se muestra detrás de un panel tiene que caber sobre él. Tras tocar una escena, mirar inicio, juego y final en esos cuatro tamaños.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

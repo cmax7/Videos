@@ -92,3 +92,27 @@ dialog{border-radius:18px;background:linear-gradient(#222960,#12173f);color:#fff
 
 @media (orientation:landscape) and (max-height:520px){#globo{min-height:32px}}
 @media (max-width:374px){#globo{font-size:12.5px;padding:2px 11px 3px}}@media (max-width:350px){body[data-p=hoy] #globo{display:none}}
+
+/* Revisión de detalles: nada cortado, todo apoyado y alineado */
+.repisa{--alto-i:calc(100dvh - var(--pie,440px) - 60px)}[data-fase=inicio] .repisa{width:min(100%,540px,calc(var(--alto-i)*1.15*var(--c)/var(--f)))}
+.llamas{bottom:calc(13% + 4px);width:130px;height:112px;background:url(../img/3d/llama.webp) 50% 78%/72px 72px no-repeat,radial-gradient(50% 50% at 50% 56%,#ff7a2e8c,#ff5a1f33 55%,#ff5a1f00);-webkit-mask:linear-gradient(#000 74%,#0000 90%);mask:linear-gradient(#000 74%,#0000 90%)}
+.cara[data-a=mapache] img,.cara[data-a=pinguinos] img{padding:5%;transform:none}#cabeza .cara[data-a=mapache] img{padding:0;transform:scale(1.08)}
+#r-lista li{grid-template-rows:auto 1fr auto;line-height:1.25}#r-lista li>:nth-child(2){align-self:center}
+.fila.peligro{border-bottom:0}
+#como li,.dicho p{text-wrap:pretty}
+.hecha:not(.meta) a::after,.cerrojo{right:0;top:22cqw}
+/* Finales: lo que se jugó queda entero sobre el panel */
+#juego{--libre-f:max(calc(100dvh - var(--pie-f,300px) - 178px - var(--arriba)),130px)}
+[data-fase^=final] :is(.tapete,.muro,.templo,.tienda){padding-top:calc(196px + var(--arriba));padding-bottom:0;align-content:start}
+[data-fase^=final] .tapete{place-items:start center}[data-fase^=final] .mesa{height:var(--libre-f)}
+[data-fase^=final] .letras{width:min(100%,560px,calc(var(--libre-f)*.78));max-height:none}[data-fase^=final] .guardian{display:none}[data-fase^=final] .losas{width:min(100%,430px,var(--libre-f));max-height:none}
+[data-fase^=final] .tienda{display:block}[data-fase^=final] .repisa{margin:auto;height:min(var(--libre-f),calc(var(--f)*(100vw - 28px)/var(--c)*1.12 + 40px));width:min(100%,540px,calc(var(--libre-f)*1.2*var(--c)/var(--f)))}
+[data-fase^=final] .hielo{bottom:auto;height:var(--libre-f)}
+[data-fase=inicio] .nieve{background-position:50% -20dvh}
+@media (orientation:landscape) and (max-height:520px){
+ .pie{padding-left:60px;width:54%}[data-fase^=final] #arriba>[role=status]{width:46%}[data-fase^=final] #linea{display:none}
+ .templo{padding-top:98px!important}[data-fase=inicio] .templo,[data-fase^=final] .templo{padding-top:58px!important}
+ [data-fase^=final] :is(.tapete,.muro,.templo,.tienda){padding:98px 54% 12px 20px!important;align-content:normal}[data-fase^=final] .tienda{display:grid}[data-fase^=final] .mesa{height:calc(100dvh - 112px)}[data-fase^=final] :is(.repisa,.letras){width:100%;height:100%;margin:0}[data-fase^=final] .losas{width:auto}[data-fase^=final] .hielo{height:auto;width:auto!important;inset:98px 54% 14px 10px!important}
+ [data-fase=inicio] .nieve{background-position:50% 50%}
+ [data-fase=inicio] .repisa{width:100%}[data-fase=inicio] .letras{width:100%}
+ .muro,.tapete{background-position:50% 100%}.llamas{scale:.7;bottom:14%}}

@@ -1,4 +1,5 @@
 // Coordinación: un auto por mano. Toca cada lado para que el suyo cambie de carril.
+import { pedazos } from '../efectos.js';
 import { entero, elegir } from '../base/azar.js';
 
 export function nivelAutos(n) {
@@ -80,12 +81,14 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       g.fillStyle = '#8f8adf';
       for (let i = 0; i < 9; i++) { const u = (i / 9 + avance) % 1 * 1.13, [p, q, k] = punto((a + b) / 2, u), [p2, q2, k2] = punto((a + b) / 2, Math.min(u + 0.045, 1.13)); g.beginPath(); g.moveTo(p - k * 0.012, q); g.lineTo(p + k * 0.012, q); g.lineTo(p2 + k2 * 0.012, q2); g.lineTo(p2 - k2 * 0.012, q2); g.fill(); }
     }
-    for (const o of obs.slice().reverse()) {
+    // Lo que viene se dibuja detrás de los autos; lo que ya pasó, delante. Una valla chocada se rompe.
+    const obstaculos = paso => { for (const o of obs.slice().reverse()) {
       const u = 1 - (o.t - hora) / cfg.tarda;
-      if (u <= 0 || u > 1.13 || o.hecho === 'tomada') continue;
+      if (u <= 0 || u > 1.13 || u > 1 !== paso || o.hecho === 'tomada' || o.hecho === 'rota') continue;
       const [x, y, k] = punto(xDe(o.lado, o.carril), u);
       (o.estrella ? estrella : valla)(x, y, k);
-    }
+    } };
+    obstaculos(false);
     autos.forEach((a, l) => {
       const antes = a.x, meta = xDe(l, a.carril);
       a.x += (meta - a.x) * (1 - Math.exp(-dt / 48));
@@ -93,6 +96,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       const al = a.golpe > 0 && Math.floor(a.golpe / 80) % 2 ? 0.35 : 1; a.golpe = Math.max(0, a.golpe - dt);
       auto(x + (a.golpe > 0 && !quieto ? Math.sin(a.golpe / 22) * k * .02 : 0), y, k, l, (a.x - antes) * 1.4, al);
     });
+    obstaculos(true);
     destello = Math.max(0, destello - dt / 350);
     if (destello && !quieto) { g.fillStyle = `rgba(255,60,80,${destello * 0.3})`; g.fillRect(0, 0, W, H); }
   }
@@ -107,7 +111,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
         // Se decide al llegar, según dónde se ve el auto y no solo el toque.
         const mismo = Math.abs(autos[o.lado].x - xDe(o.lado, o.carril)) < 0.25;
         if (o.estrella) { o.hecho = mismo ? 'tomada' : 'pasó'; if (mismo) { const [x, y] = punto(autos[o.lado].x, 1); kit.donde(x, y - 40); son.acierto(); } else { choque(null); if (fallos < 3) avisa('Se te fue una estrella'); } }
-        else { o.hecho = 'pasó'; if (mismo) choque(o.lado); }
+        else { o.hecho = mismo ? 'rota' : 'pasó'; if (mismo) { const [x, y] = punto(autos[o.lado].x, 1), q = lienzo.getBoundingClientRect(); pedazos(q.left + x, q.top + y - 20); choque(o.lado); } }
         if (!corre) break;
       }
       if (corre && hora >= fin) acabar();

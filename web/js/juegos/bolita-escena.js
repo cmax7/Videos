@@ -164,6 +164,13 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
 
   // Acerca la cámara todo lo posible sin que el tablero se salga, aunque gire.
   const V = new T.Vector3();
+  let vista = null, paso = null;
+  function mirar(s) {
+    const d = paso ? paso.de : vista, m = (x, y) => x + (y - x) * s;
+    cam.position.lerpVectors(d.p, vista.p, s); cam.lookAt(0, 0, 0);
+    cam.setViewOffset(vista.w, vista.a, m(d.vx, vista.vx), m(d.vy, vista.vy), vista.w, vista.a);
+    cam.updateMatrixWorld(); cam.userData.base = cam.position.clone();
+  }
   function encuadrar() {
     const w = lienzo.clientWidth, a = lienzo.clientHeight;
     if (!w || !a) return;
@@ -173,20 +180,26 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
     const puntos = [];
     for (const [px, pz] of [[x, z], [-x, z], [x, -z], [-x, -z]]) for (const y of [0, 0.95]) puntos.push([px, y, pz]);
     if (cfg && cfg.giros) { const d = Math.hypot(x, z) * 0.94; for (let k = 0; k < 8; k++) puntos.push([Math.cos(k * Math.PI / 4) * d, 0.4, Math.sin(k * Math.PI / 4) * d]); }
-    let cerca = 4, lejos = 40;
+    // En el inicio, el panel tapa una parte: el tablero se encuadra en lo que queda a la vista.
+    const f = document.body.dataset.fase, final = f.startsWith('final'), acostado = w > a && a < 521, panel = f === 'inicio' ? document.getElementById('p-inicio') : final ? document.getElementById('p-final') : null;
+    const techo = final ? 178 : 60, alto = panel && !acostado ? Math.max(a - panel.offsetHeight - techo + 34, 120) : 0, topeX = panel && acostado ? 0.42 : 0.93, topeY = alto ? Math.min(0.5, alto / a) : 0.5;
+    cam.clearViewOffset(); // si no, el encuadre anterior se suma a la cuenta
+    let cerca = 4, lejos = alto ? 70 : 40;
     for (let i = 0; i < 18; i++) {
       const d = (cerca + lejos) / 2;
       cam.position.set(0, d * 0.8, d * 0.6);
       cam.lookAt(0, 0, 0);
       cam.updateProjectionMatrix();
       cam.updateMatrixWorld();
-      const cabe = puntos.every(p => { V.set(...p).project(cam); return Math.abs(V.x) < 0.93 && Math.abs(V.y) < 0.5; });
+      const cabe = puntos.every(p => { V.set(...p).project(cam); return Math.abs(V.x) < topeX && Math.abs(V.y) < topeY; });
       if (cabe) lejos = d; else cerca = d;
     }
     // El tablero va un poco por debajo del centro: arriba está el marcador.
-    cam.setViewOffset(w, a, 0, -a * 0.045, w, a);
-    cam.updateMatrixWorld();
-    cam.userData.base = cam.position.clone();
+    const vx = panel && acostado ? w * 0.25 : 0, vy = alto ? a / 2 - (techo + alto / 2) : -a * 0.045, antes = vista;
+    vista = { w, a, vx, vy, p: cam.position.clone() };
+    // Al terminar, la cámara se aleja con calma en vez de saltar.
+    paso = final && antes && !quieto && antes.w === w && antes.a === a ? { de: antes, t: 0 } : null;
+    mirar(paso ? 0 : 1);
   }
 
   const oscuro = new T.Color(0x0a0820), cVaso = new T.Color(AZUL), cVasoN = new T.Color(0x3a34a0), cLosa = new T.Color(CREMA), cLosaN = new T.Color(0x8078c8), cPista = new T.Color(0xbfc2db), cPistaN = new T.Color(0x4a4a90);
@@ -284,10 +297,11 @@ export function crearEscena(lienzo, reloj, quieto, alCambiar) {
       cubos.setMatrixAt(i, M);
     });
     cubos.instanceMatrix.needsUpdate = true;
+    if (paso) { paso.t = Math.min(1, paso.t + Math.min(real, 50) / 520); mirar(suave(paso.t)); alCambiar?.(); if (paso.t === 1) paso = null; }
     r.render(esc, cam);
   });
   const ojo = new ResizeObserver(() => { encuadrar(); alCambiar?.(); });
-  ojo.observe(lienzo);
+  ojo.observe(lienzo); ojo.observe(document.getElementById('p-final'));
 
   function destruir() {
     ojo.disconnect();

@@ -47,6 +47,8 @@ function kitDe(reloj) {
   };
 }
 
+// El alto de los paneles de inicio y final: cada escena se acomoda en lo que queda libre arriba.
+const medirPie = new ResizeObserver(() => { for (const [id, v] of [['p-inicio', '--pie'], ['p-final', '--pie-f']]) { const h = $(id).offsetHeight; if (h) $('juego').style.setProperty(v, `${h}px`); } }); medirPie.observe($('p-inicio')); medirPie.observe($('p-final'));
 function marcador() {
   const { n, dia, paso, semana } = act, [nombre, tramo] = nombreNivel(n);
   $('nivel').textContent = dia ? `Reto ${paso + 1} de 3` : semana ? 'Reto de la semana' : `Nivel ${n} · ${nombre}`;
@@ -138,8 +140,7 @@ async function jugar() {
   const yo = act;
   if (!yo?.juego) return;
   son.despertar();
-  preparar();
-  fase('juega'); limpiar();
+  fase('juega'); preparar(); limpiar();
   const antes = pro.puntos(), tenia = new Set(ganadas());
   medir(yo.def.id, 'partida', { nivel: yo.n });
   const r = await yo.juego.jugar(yo.n);

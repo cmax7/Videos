@@ -2,6 +2,8 @@
 import { barajar } from '../base/azar.js';
 const COSAS = { robot: 'el robot', oso: 'el oso', cohete: 'el cohete', pato: 'el pato', trompo: 'el trompo', barco: 'el barco', cactus: 'el cactus', corona: 'la corona', reloj: 'el reloj', tren: 'el tren', pelota: 'la pelota', tambor: 'el tambor', aros: 'los aros', guitarra: 'la guitarra', hongo: 'el hongo', cubo: 'el cubo' };
 export const nivelMapache = n => { const cosas = Math.min(4 + Math.floor((n + 1) / 2), 12); return { cosas, ver: Math.max(cosas * (900 - n * 30), 3500), mezcla: n >= 3, opciones: n < 3 ? 3 : 4, rondas: n < 6 ? 2 : 3 }; };
+// Dónde termina la base de cada juguete en su imagen: así todos se apoyan a la misma altura de la repisa.
+const BASE = { aros: 302, barco: 269, cactus: 284, cohete: 290, corona: 289, cubo: 316, guitarra: 270, hongo: 285, oso: 298, pato: 272, pelota: 277, reloj: 273, robot: 282, tambor: 305, tren: 300, trompo: 265 };
 const foto = c => `<img src="img/3d/j-${c}.webp" alt="${COSAS[c]}" width="320" height="320" draggable="false">`;
 
 export default async function crear({ caja, reloj, kit, quieto }) {
@@ -16,7 +18,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
   function poner(lista, entra) {
     const cols = cfg.cosas <= 6 || cfg.cosas === 9 ? 3 : 4, filas = Math.ceil(cfg.cosas / cols); lista = [...lista, ...Array(filas * cols - lista.length).fill(null)];
     repisa.style.cssText = `--c:${cols};--f:${filas}`; repisa.classList.toggle('entra', !!entra);
-    repisa.replaceChildren(...lista.map((c, i) => { const d = document.createElement('div'); d.style.setProperty('--n', i); if (c) d.innerHTML = foto(c); return d; }));
+    repisa.replaceChildren(...lista.map((c, i) => { const d = document.createElement('div'); d.style.setProperty('--n', i); if (c) { d.innerHTML = foto(c); d.style.setProperty('--b', ((280 - BASE[c]) / 3.2).toFixed(1)); } return d; }));
   }
   const luz = (x, y, r) => { noche.style.setProperty('--x', `${x}px`); noche.style.setProperty('--y', `${y}px`); noche.style.setProperty('--r', `${r}px`); };
   // Pasa por TODAS las repisas y junto a TODOS los juguetes, así el recorrido no delata cuál se lleva.

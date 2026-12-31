@@ -20,7 +20,7 @@ export default async function crear({ caja, reloj, kit }) {
     return unica = muro.children[donde];
   }
   return {
-    preparar(n, a) { cfg = nivelEne(n); azar = a; pares = n === 1 ? [PARES[0], ...barajar(azar, PARES.slice(1))] : barajar(azar, PARES); muro.replaceChildren(); muro.className = 'letras'; },
+    preparar(n, a) { cfg = nivelEne(n); azar = a; pares = n === 1 ? [PARES[0], ...barajar(azar, PARES.slice(1))] : barajar(azar, PARES); muro.replaceChildren(); muro.className = 'letras'; muro.style.cssText = `--c:${cfg.cols};--f:${cfg.filas}`; },
     muestra() { llenar(PARES[0]); },
     async jugar() {
       let vidas = 3, aciertos = 0, tic = 0;

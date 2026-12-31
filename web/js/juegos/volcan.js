@@ -7,7 +7,7 @@ export function cuenta(n, azar) {
   const t = elegir(azar, tipos), tope = Math.min(8 + n * 4, 60);
   let texto, r;
   if (t === '+') { const a = entero(azar, 2, tope), b = entero(azar, 2, tope); r = a + b; texto = `${a} + ${b}`; }
-  if (t === '-') { const a = entero(azar, 5, tope + 6), b = entero(azar, 1, a - 1); r = a - b; texto = `${a} − ${b}`; }
+  if (t === '-') { const a = entero(azar, 5, tope + 6), b = entero(azar, 1, a - 1); r = a - b; texto = `${a} – ${b}`; }
   if (t === '×') { const m = Math.min(4 + Math.floor(n / 2), 12), a = entero(azar, 2, m), b = entero(azar, 2, 9); r = a * b; texto = `${a} × ${b}`; }
   if (t === '×+') { const a = entero(azar, 2, 9), b = entero(azar, 2, 9), c = entero(azar, 1, 20); r = a * b + c; texto = `${a} × ${b} + ${c}`; }
   // Respuestas parecidas, para que no baste con mirar de reojo.

@@ -47,7 +47,7 @@ export default async function crear({ caja, reloj, kit, quieto }) {
       mesa.replaceChildren(...cartas.map(c => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'carta'; b.disabled = true;
-        b.innerHTML = `<span><i class="reverso"><svg viewBox="90 90 460 460"><use href="#n"/></svg></i><i class="anverso${PALOS[c.p][2] ? ' roja' : ''}"><em>${c.v}${palo(c.p)}</em><b>${c.v}</b>${palo(c.p)}</i></span>`;
+        b.innerHTML = `<span><i class="reverso"><svg viewBox="-20 -25 680 680"><use href="#n"/></svg></i><i class="anverso${PALOS[c.p][2] ? ' roja' : ''}"><em>${c.v}${palo(c.p)}</em><b>${c.v}</b>${palo(c.p)}</i></span>`;
         c.el = b;
         return b;
       }));
