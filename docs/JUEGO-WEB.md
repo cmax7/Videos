@@ -197,6 +197,10 @@ Hecho (vista previa, falta publicar):
 La persona: "mejoraron, sobre todo el casco de gladiador, pero quedó un estilo muy redondeado, muy infantil, como que le bajó la calidad. Mezcla las referencias que viste con el estilo anterior: tiene que ser en 3D, pero antes había fallos de coherencia". Causa de fondo: la silueta correcta venía de las referencias y la calidad del 3D; hacían falta las dos a la vez, y planos con aristas en vez de bordes inflados.
 Hecho (vista previa, falta publicar): los 14 personajes (todos menos mapache y pingüino) en `herramientas/serios.js`, se retratan con `bloques.mjs s-lobo a-oso`. El lobo y el oso son caras de planos con canto recto (`placa` sobre una forma); el pato pasó a ser un ánade real. `perfiles.mjs` (los dibujos 2D) se borró. Regla: silueta de referencia + 3D + aristas firmes + mirada seria; evitar lo inflado.
 
+## Errores de forma en el hongo y el pato (jueves 31)
+La persona: "ahora están mucho mejor. Siguen habiendo errores, como en el hongo y el pato con el pico". Causa: eran piezas pegadas. El hongo tenía puntos como tuercas, láminas que sobresalían y un anillo como ala de sombrero; el pico era una pieza aparte, quebrada y con la punta cortada. Ahora cada uno es una sola superficie (`une`) y los colores se pintan encima. También: nariz y frente del lobo, crin del caballo y anillo del planeta, que se cortaba.
+Regla: lo que en la realidad nace del cuerpo (pico, manchas, orejas) se funde con él; nunca se apoya encima. Mirar cada uno a 800 px antes de entregarlo.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
