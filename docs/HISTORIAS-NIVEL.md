@@ -57,3 +57,7 @@ Con el conector: `creative_generate_speech` (modelo `eleven_v4`, voz de `creativ
 
 ## Historias de Instagram a partir de un video (jueves 31)
 Modelo: `juegos/senal`. Se importan los planos del video y se agregan los que invitan a votar. El recuadro de la encuesta va fijo desde el primer cuadro, bajo los subtítulos (y 1130 a 1540), y las caras quedan bajo la cabecera de Instagram (desde y 250). Primero se planea con la persona y después se produce.
+
+## La esencia (explicada por la persona, jueves 31): leer antes de proponer ganchos o guiones
+Es un video **cómico**. (1) El gancho junta un **dato científico** con una **situación atractiva o prohibida** que cualquiera quiere saber ("¿qué pasa en tu cerebro cuando te masturbas?"). (2) Después entra una **historia inventada por la persona** que choca con ese gancho (aparece la prima) y que se puede leer de varias maneras: la comedia de fondo, el contraste, y más. La ciencia vuelve en medio de la historia, contada en serio.
+Pidió variantes de "¿Qué pasa en tu cerebro?" para no repetirlo siempre. Rechazado ("completamente mal"): ganchos solo cotidianos o incómodos, sin ciencia ni tema prohibido (el hígado que habla, el manual, el juicio, la vergüenza de hace diez años). Las historias las escribe la persona: proponer ganchos y, como mucho, una chispa del choque.
