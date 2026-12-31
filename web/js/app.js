@@ -129,7 +129,7 @@ function pintarTodos() {
 $('busca').oninput = pintarTodos;
 
 // --- Logros ---
-const SIGNO = { 'Primer paso': '1', 'Mente completa': `${JUEGOS.length}/${JUEGOS.length}`, 'Tres seguidos': '3', 'Semana entera': '7', 'Un mes': '30', 'Nivel 5': 'N5', 'Nivel 10': 'N10', Equilibrio: '=', Brillante: '★', 'Ocho dorados': '★8', 'Cielo lleno': '★100', Desafiante: 'VS', Invencible: 'VS5', 'Nivel 20': 'N20', 'Reto perfecto': '300' };
+const SIGNO = { 'Primer paso': '1', 'Mente completa': `${JUEGOS.length}/${JUEGOS.length}`, 'Tres seguidos': '3', 'Semana entera': '7', 'Un mes': '30', 'Nivel 5': 'N5', 'Nivel 10': 'N10', Equilibrio: '=', Brillante: '★', 'Todo dorado': `★${JUEGOS.length}`, 'Cielo lleno': '★100', Desafiante: 'VS', Invencible: 'VS5', 'Nivel 20': 'N20', 'Reto perfecto': '300' };
 function pintarLogros() {
   const r = pro.racha(), hoy = pro.diaDe();
   contar($('l-racha'), r.racha); tablero($('led'), pro.puntos()); $('l-dias').textContent = r.racha === 1 ? 'día seguido' : 'días seguidos';

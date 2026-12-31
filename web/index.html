@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Nejo Shorts</title>
-<meta name="claude:search" content="Plataforma de retos visuales y desafíos mentales en español para el teléfono. Ocho juegos cortos de atención, memoria, rapidez, coordinación y cálculo, con reto diario, reto de la semana, racha, puntos en un tablero de luces y medallas. Mundos de color pleno con objetos en 3D que se pasan deslizando, un camino de tres paradas y torres de bloques que crecen. Parecida a las apps de entrenamiento mental.">
-<meta name="description" content="Ocho juegos y retos mentales cortos para entrenar tu memoria, atención, rapidez, coordinación y agilidad mental. Gratis y sin registrarte.">
+<meta name="claude:search" content="Plataforma de retos visuales y desafíos mentales en español para el teléfono. Nueve juegos cortos de atención, memoria, rapidez, coordinación, cálculo y lógica, con reto diario, reto de la semana, racha, puntos en un tablero de luces y medallas. Mundos de color pleno con objetos en 3D que se pasan deslizando, un camino de tres paradas y torres de bloques que crecen. Parecida a las apps de entrenamiento mental.">
+<meta name="description" content="Nueve juegos y retos mentales cortos para entrenar tu memoria, atención, rapidez, coordinación y agilidad mental. Gratis y sin registrarte.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101531">
 <meta property="og:title" content="Nejo Shorts: juegos y retos para entrenar tu mente">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://__DIRECCION__/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="Memoria, atención, rapidez y coordinación en ocho juegos cortos. ¿Hasta qué nivel llegas?">
+<meta property="og:description" content="Memoria, atención, rapidez y coordinación en nueve juegos cortos. ¿Hasta qué nivel llegas?">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icono-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/web.css">
 <link rel="stylesheet" href="css/juego.css">
 <link rel="stylesheet" href="css/reto.css">
+<link rel="stylesheet" href="css/extra.css">
 </head>
 <body data-fase="web">
 <svg width="0" height="0" style="position:absolute" fill="none" aria-hidden="true"><defs><g id="n" fill="none"><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#f3ece2" stroke-width="88"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#0d1030" stroke-width="42"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#f3ece2" stroke-width="24"/><circle cx="485" cy="136" r="33" fill="#ff5426"/></g><mask id="m-n" maskUnits="userSpaceOnUse" x="90" y="90" width="460" height="460"><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#fff" stroke-width="88"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#000" stroke-width="46"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#fff" stroke-width="22"/></mask><g id="nejo" fill="none" stroke="currentColor" stroke-width="58"><path d="M90 90h460v460H90z" fill="currentColor" stroke="none" mask="url(#m-n)"/><circle cx="485" cy="136" r="36" fill="#ff5a26" stroke="none"/><path d="M606 408H782A91 91 0 1 0 757 471M872 317V520A54 54 0 0 1 818 574H806"/><circle cx="1036" cy="408" r="91"/><path d="M843 222h58v58h-58z" fill="currentColor" stroke="none"/></g></defs></svg>
@@ -48,7 +49,7 @@
 
 <section id="p-todos" class="pag" hidden>
   <div id="volver-t"><a href="#retos" aria-label="Volver a los juegos en grande"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Todos los juegos</h1></div>
-  <p class="lema">Juegos cortos para entrenar tu memoria, atención, rapidez, coordinación y cálculo.</p>
+  <p class="lema">Juegos cortos para entrenar tu memoria, atención, rapidez, coordinación, cálculo y lógica.</p>
   <label id="buscar"><span class="oculto">Buscar juego</span><input id="busca" type="search" placeholder="Buscar juego..." autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></label>
   <div id="filtros" role="group" aria-label="Filtrar por capacidad"></div>
   <div id="catalogo"></div>
@@ -85,7 +86,7 @@
 </section>
 <section id="p-acerca" class="pag" hidden>
   <h1>Acerca de Nejo Shorts</h1>
-  <p>Juegos y retos mentales cortos para ejercitar la memoria, la atención, la rapidez, la coordinación y el cálculo.</p>
+  <p>Juegos y retos mentales cortos para ejercitar la memoria, la atención, la rapidez, la coordinación, el cálculo y la lógica.</p>
   <h2>Qué puedes esperar</h2>
   <p>Con la práctica mejoras en los juegos que practicas: eso está bien demostrado. Que esa mejora pase a otras cosas de la vida diaria tiene mucho menos respaldo. Por eso no prometemos más inteligencia, ni esto sirve para diagnosticar o tratar nada.</p>
   <p class="fuente">Fuente: <a href="https://news.illinois.edu/review-finds-little-evidence-that-brain-training-games-yield-real-world-benefits/">revisión de Simons y colegas, 2016</a>.</p>

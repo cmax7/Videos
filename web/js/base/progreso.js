@@ -68,7 +68,7 @@ export function medallas(ids) {
   const niveles = ids.map(i => delJuego(i).nivel), r = racha(), retos = Object.values(datos.dias).filter(d => d.reto?.length === 3 && d.reto.every(Number.isFinite));
   return [
     ['Primer paso', 'Gana un nivel', Math.max(...niveles) >= 1],
-    ['Mente completa', 'Juega los ocho juegos', ids.every(i => delJuego(i).jugadas > 0)],
+    ['Mente completa', 'Juega todos los juegos', ids.every(i => delJuego(i).jugadas > 0)],
     ['Tres seguidos', 'Racha de 3 días', r.mejor >= 3],
     ['Semana entera', 'Racha de 7 días', r.mejor >= 7],
     ['Un mes', 'Racha de 30 días', r.mejor >= 30],
@@ -76,7 +76,7 @@ export function medallas(ids) {
     ['Nivel 10', 'Llega al nivel 10 en un juego', Math.max(...niveles) >= 10],
     ['Equilibrio', 'Nivel 5 en todos', Math.min(...niveles) >= 5],
     ['Brillante', 'Gana 3 estrellas en un nivel', ids.some(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
-    ['Ocho dorados', 'Gana 3 estrellas en cada juego', ids.every(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
+    ['Todo dorado', 'Gana 3 estrellas en cada juego', ids.every(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
     ['Cielo lleno', 'Junta 100 estrellas', estrellas() >= 100],
     ['Desafiante', 'Gana un desafío', ganadosA() >= 1],
     ['Invencible', 'Gana 5 desafíos', ganadosA() >= 5],

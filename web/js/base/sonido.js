@@ -65,10 +65,13 @@ export const madera = () => { nota(520, 0, .06, 'triangle', .1); golpecito('band
 export const llega = () => nota(1175, 0, .12, 'sine', .07, 1568);
 export const estrella = i => { const f = [523, 659, 880][i]; nota(f, 0, .16, 'triangle', .2); nota(f * 1.5, .05, .34, 'triangle', .16); nota(f * 3, .08, .3, 'sine', .05); };
 export const especial = () => { [220, 262, 330, 440].forEach((f, i) => nota(f, i * .13, .32, 'triangle', .18)); nota(880, .55, .6, 'triangle', .14); nota(55, .5, .7, 'sine', .3, 40); };
+// El agua: un chorro que corre, y el vaso que se llena subiendo de tono.
+export function chorro(seg) { if (!ctx || mudo) return; const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = ruido; s.loop = true; f.type = 'bandpass'; f.Q.value = .9; f.frequency.setValueAtTime(700, t); f.frequency.linearRampToValueAtTime(1900, t + seg); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.075, t + .15); s.connect(f).connect(g).connect(mesa()); s.start(t); s.stop(t + seg + 1.5); return () => g.gain.setTargetAtTime(0, ctx.currentTime, .08); }
+export const llena = () => { [0, .07, .14, .22].forEach((d, i) => nota(420 + i * 150, d, .1, 'sine', .11, 760 + i * 190)); };
 export const pasa = () => deslizar(0.16);
 
 // --- El lugar: viento, lava, motor, gotas. Muy bajo, por debajo de la música. Se arma con ruido, sin archivos. ---
-const NIVEL = { pinguinos: .05, volcan: .045, baldosas: .05, autos: .035, mapache: .03, cartas: .03, bolita: .03, ene: .022 };
+const NIVEL = { agua: .035, pinguinos: .05, volcan: .045, baldosas: .05, autos: .035, mapache: .03, cartas: .03, bolita: .03, ene: .022 };
 let lugar = null;
 export function armarLugar(c, id, destino) {
   const largo = 4 * c.sampleRate, b = c.createBuffer(1, largo, c.sampleRate), d = b.getChannelData(0); let z = 0;
@@ -81,6 +84,7 @@ export function armarLugar(c, id, destino) {
   else if (id === 'volcan') { soplo('lowpass', 130, .8, 1.3, .17, 40); soplo('bandpass', 900, .7, .5, .31, 300); }
   else if (id === 'autos') { zumbido(55, 'sawtooth', 210, .55); zumbido(82.7, 'sawtooth', 240, .3); soplo('bandpass', 700, .6, .8, .23, 200); }
   else if (id === 'baldosas') { soplo('lowpass', 210, .7, 1, .09, 60); soplo('bandpass', 1500, .8, .35, .4, 500); }
+  else if (id === 'agua') { soplo('bandpass', 850, .8, .7, .27, 260); soplo('lowpass', 260, .6, .6, .1, 60); }
   else if (id === 'mapache') { soplo('lowpass', 300, .6, .8, .06, 60); }
   else soplo('lowpass', 420, .5, .8, .05, 90);
   return () => nodos.forEach(n => { try { n.stop(); } catch {} });
@@ -92,7 +96,7 @@ export function ambiente(id, fuerza = 1) {
   if (!lugar) {
     const g = ctx.createGain(); g.gain.value = 0; g.connect(ctx.destination); lugar = { id, g, fuerza: 1, para: armarLugar(ctx, id, g) };
     // Detalles sueltos del lugar: una gota en el templo, el tictac de la tienda, una brasa que salta.
-    const yo = lugar, suelto = { baldosas: () => { const f = 900 + Math.random() * 700; nota(f, 0, .09, 'sine', .05, f * 1.5); nota(f, .18, .07, 'sine', .02, f * 1.5); }, mapache: () => nota(2100, 0, .02, 'square', .008, 1500), volcan: () => nota(160 + Math.random() * 120, 0, .08, 'triangle', .06, 60) }[id];
+    const yo = lugar, suelto = { agua: () => { const f = 700 + Math.random() * 600; nota(f, 0, .08, 'sine', .05, f * 1.7); }, baldosas: () => { const f = 900 + Math.random() * 700; nota(f, 0, .09, 'sine', .05, f * 1.5); nota(f, .18, .07, 'sine', .02, f * 1.5); }, mapache: () => nota(2100, 0, .02, 'square', .008, 1500), volcan: () => nota(160 + Math.random() * 120, 0, .08, 'triangle', .06, 60) }[id];
     if (suelto) yo.reloj = setInterval(() => { if (yo.fuerza === 1 && !document.hidden && (id === 'mapache' || Math.random() < .4)) suelto(); }, id === 'mapache' ? 1000 : 1700);
   }
   lugar.fuerza = fuerza; lugar.g.gain.cancelScheduledValues(t); lugar.g.gain.setTargetAtTime(NIVEL[id] * fuerza, t, .5);

@@ -1,5 +1,5 @@
 // Servidor mínimo: cuenta visitas y partidas, y compara el reto diario. Las páginas y las imágenes se sirven solas, sin pasar por aquí.
-const JUEGOS = ['inicio', 'hoy', 'mapache', 'pinguinos', 'bolita', 'ene', 'baldosas', 'autos', 'cartas', 'volcan'], TIPOS = ['visita', 'partida', 'respuesta', 'reto'];
+const JUEGOS = ['inicio', 'hoy', 'mapache', 'pinguinos', 'bolita', 'ene', 'baldosas', 'autos', 'cartas', 'volcan', 'agua'], TIPOS = ['visita', 'partida', 'respuesta', 'reto'];
 const dia = (n = 0) => new Date(Date.now() - 3 * 36e5 + n * 864e5).toISOString().slice(0, 10); // el día cambia a medianoche de Chile en verano
 const di = (o, status = 200) => new Response(o === null ? null : JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 

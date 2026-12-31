@@ -159,6 +159,9 @@ Hecho:
 - En la vista previa de claude.ai el enlace no le sirve a otra persona: ahí el botón abre el desafío como lo vería quien lo recibe (en local, `?vista`).
 - Medallas nuevas: Desafiante, Invencible y Nivel 20.
 
+## Etapa 3 y más: seis mejoras (jueves 31)
+La persona, sobre la lista de siete ideas: "añade todos esos cambios, los 7 puntos que me propusiste, excepto el 3". Son: (1) bienvenida para quien llega por primera vez; (2) ranking semanal con apodo; (4) juego nuevo "¿Qué vaso se llena primero?"; (5) tu evolución; (6) gorros, colores y fondos que se ganan con puntos; (7) bufandas que se distinguen sin depender del color. Queda fuera "El juego del video".
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.

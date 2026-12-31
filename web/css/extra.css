@@ -1,0 +1,21 @@
+/* ¿Qué vaso se llena primero? */
+.j-agua{--fo:url(../img/fondos/agua.webp)}@media (min-aspect-ratio:1/1){.j-agua{--fo:url(../img/fondos/agua-ancho.webp)}}
+.aguas{position:absolute;inset:0;background:var(--fo) 50% 50%/cover #0a4a72}
+.red{position:absolute;inset:calc(238px + var(--arriba)) 12px calc(18px + var(--abajo));max-width:640px;margin-inline:auto;transition:opacity .25s}.red.tapada{opacity:0}
+[data-fase=inicio] .red{top:74px;bottom:calc(var(--pie,440px) - 30px)}[data-fase^=final] .red{bottom:calc(var(--pie-f,300px) - 26px)}
+.red canvas,.piezas{position:absolute}
+.llave{position:absolute;width:calc(var(--u)*3.300);height:calc(var(--u)*3.300);translate:-50%;top:calc(var(--u)*-2.450);filter:drop-shadow(0 6px 5px #02182c80);pointer-events:none}.llave.abre{animation:llave .5s}@keyframes llave{25%{transform:rotate(-4deg) scale(1.05)}60%{transform:rotate(3deg)}}
+.tapa{position:absolute;width:calc(var(--u)*1.500);height:calc(var(--u)*1.500);translate:-50% -50%;pointer-events:none}.tapa img{width:100%;height:100%;display:block;rotate:var(--g);filter:drop-shadow(0 3px 3px #02182c90)}.entra .tapa{animation:pone .4s calc(.25s + var(--n)*60ms) both cubic-bezier(.3,1.7,.5,1)}@keyframes pone{from{transform:scale(0)}}.tapa.choca{animation:choca .5s}@keyframes choca{20%{transform:scale(1.35)}45%{transform:scale(.9) rotate(6deg)}70%{transform:scale(1.1) rotate(-4deg)}}
+.copa{position:absolute;translate:-50%;padding:0;touch-action:manipulation}.copa::before{content:"";position:absolute;inset:-34% -40% -26%}
+.copa::after{content:"";position:absolute;left:-7%;right:-7%;top:99%;height:calc(var(--u)*.380);border-radius:calc(var(--u)*.120);background:linear-gradient(#ffe7ae,#eaa23c 34%,#a8641a);box-shadow:0 5px 7px #02182c8c}
+.vidrio{position:absolute;left:50%;top:50%;width:131.500%;height:auto;translate:-50% -50%;filter:drop-shadow(0 4px 5px #02182c66)}
+.liq{position:absolute;inset:3% 4.500% 6%;clip-path:polygon(1.500% 0,98.500% 0,87% 97%,83% 100%,17% 100%,13% 97%)}.liq i{position:absolute;inset:auto 0 0;height:calc(var(--h,0)*88%);background:linear-gradient(90deg,#0a72d8,#36b4ff 26%,#1b98fa 62%,#0860bd)}.liq i::before{content:"";position:absolute;left:0;right:0;top:calc(var(--u)*-.130);height:calc(var(--u)*.260);border-radius:50%;background:linear-gradient(90deg,#6fd0ff,#c4efff 40%,#5cc4ff);opacity:min(1,var(--h,0)*30)}
+.chorro{position:absolute;left:50%;top:calc(var(--u)*-.300);bottom:9%;width:calc(var(--u)*.440);translate:-50%;border-radius:9px;background:linear-gradient(90deg,#1187ee,#a9e6ff 45%,#1b98fa);transform:scaleY(0);transform-origin:top;transition:transform .16s}.cae .chorro{transform:none}
+.entra .copa{animation:sube .42s calc(var(--n)*55ms) both cubic-bezier(.2,1.3,.4,1)}@keyframes sube{from{transform:translateY(40px);opacity:0}}
+.copa:active{scale:.95}.copa>*{pointer-events:none}.copa::before{border-radius:26% 26% 18% 18%;transition:background .2s}
+.copa.elegida::before{background:radial-gradient(closest-side,#ffe9a8b3,#ffd56659 55%,#ffd56600)}.copa.elegida:not(.bien,.mal)::after{background:linear-gradient(#fff,#ffd566 40%,#e09a1e)}
+.copa.bien::before{background:radial-gradient(closest-side,#3ddc97cc,#3ddc9780 60%,#3ddc9700)}.copa.bien::after{background:linear-gradient(#c9ffe6,#3ddc97 40%,#158a59)}.copa.mal::before{background:radial-gradient(closest-side,#ff4438cc,#ff443880 60%,#ff443800)}.copa.mal::after{background:linear-gradient(#ffc2ba,#ff4438 40%,#a81c12)}
+.copa.salta,.copa.bien{animation:brinca .55s}@keyframes brinca{30%{transform:translateY(-9%) scale(1.05,.97)}60%{transform:translateY(2%) scale(.98,1.03)}}
+.copa[data-orden="1"] .liq::after,.copa[data-orden="2"] .liq::after{content:"1";position:absolute;inset:0;display:grid;place-items:center;font:400 calc(var(--u)*.950)/1 Russo,sans-serif;color:#fff;text-shadow:0 2px 0 #0d1030,0 0 6px #0d1030}.copa[data-orden="2"] .liq::after{content:"2"}
+@media (orientation:landscape) and (max-height:520px){.red{top:calc(104px + var(--arriba));bottom:8px}[data-fase=inicio] .red{top:56px;right:50%;bottom:12px}[data-fase^=final] .red{bottom:8px;right:50%}}
+#juego[data-id=agua]{--m:#0c4f78;--a:#7fe0ff;--at:#062a44}

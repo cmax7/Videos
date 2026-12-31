@@ -1,5 +1,5 @@
 // Una canción por mundo, en bucle sin corte. Se hacen con herramientas/musica.py. Empieza con el primer toque, porque los teléfonos no dejan sonar antes.
-const DURA = {"menu": 40.0, "mapache": 38.4, "pinguinos": 32.0, "bolita": 34.285714, "ene": 41.73913, "baldosas": 41.73913, "autos": 31.47541, "cartas": 40.0, "volcan": 31.47541}, ANTES = .25, NIVEL = .15; // cada archivo trae medio segundo de más a cada lado
+const DURA = {"menu": 40.0, "mapache": 38.4, "pinguinos": 32.0, "bolita": 34.285714, "ene": 41.73913, "baldosas": 41.73913, "autos": 31.47541, "cartas": 40.0, "agua": 36.923077, "volcan": 31.47541}, ANTES = .25, NIVEL = .15; // cada archivo trae medio segundo de más a cada lado
 let ctx = null, salida = null, pedida = '', suena = null, activa = true, baja = 1, turno = 0;
 const guardadas = new Map();
 export const temas = Object.keys(DURA);
