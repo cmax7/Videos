@@ -6,7 +6,7 @@ import { quieto } from './efectos.js';
 const $ = id => document.getElementById(id);
 const el = (t, c = '', x = '') => { const e = document.createElement(t); if (c) e.className = c; if (x !== '') e.textContent = x; return e; };
 const CANDADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z" fill="currentColor"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.500"/></svg>';
-export const foto = id => `img/3d/${id === 'mapache' ? 'mapache-m' : id}.webp`;
+export const foto = id => `img/3d/${id === 'mapache' ? 'mapache-m' : id.replace(/^j-/, 'a-')}.webp`; // los j-* son objetos del juego del mapache; como personaje se usa su dibujo (a-*)
 const limita = (n, l) => (Number.isInteger(n) && l[n] ? n : 0);
 export const mia = () => { const a = pro.ver().ajustes, i = (l, id) => Math.max(0, l.findIndex(x => x.id === id)); return { p: i(PERSONAJES, a.avatar), g: i(GORROS, a.gorro || ''), f: i(FONDOS, a.fondo || 'noche'), m: i(MARCOS, a.marco || '') }; };
 // p, g, f y m son posiciones en las listas: así viajan en un enlace o al servidor sin llevar texto.

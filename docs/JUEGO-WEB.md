@@ -186,6 +186,13 @@ Hecho (vista previa, falta publicar):
 - Marcos con brillo y sombra; lo bloqueado se ve apagado, no como mancha negra; ficha del personaje con nombre, rango, puntos y premios.
 - Para la próxima: mirar cada objeto en grande y también a 76 px antes de mostrarlo; si se notan las piezas, no está listo.
 
+## Perfiles: diseño limpio, no realista (jueves 31)
+La persona: "aún no, siguen muy verdes. No quiero que sean más realistas, sí más coherentes: un lobo no tiene esa cara. Un diseño atractivo y coherente, sin fallos. Si quieres, busca referencias 2D de todos". Causa de fondo: se confundió calidad con realismo; faltaba partir de la silueta y las proporciones que hacen reconocible a cada uno.
+Hecho (vista previa, falta publicar):
+- `herramientas/perfiles.mjs`: los ocho sobrios (`s-*`) y los seis de siempre (`a-*`: oso, pato, hongo, robot, cohete y corona) dibujados con un solo estilo, simétricos y con el volumen suave del pingüino. Reemplaza a `serios.js`, que se borró. Los `j-*` siguen siendo los objetos del juego del mapache.
+- Las referencias (colecciones de iconos con licencia libre) sirvieron para mirar proporciones; los dibujos son propios.
+- Regla: en un personaje primero la silueta y las proporciones, con una referencia al lado; el detalle al final. Realista no es lo mismo que bien hecho.
+
 ## La idea
 Hoy el video se mira y se acaba. Que se pueda **jugar en el teléfono**, con niveles que no terminan:
 1. **Portales de juegos** (CrazyGames, Poki y parecidos): ya tienen público, ponen los anuncios y pagan una parte.
