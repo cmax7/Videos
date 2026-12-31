@@ -23,7 +23,7 @@ Respaldado: la incertidumbre estresó más que la descarga segura (de Berker y o
 ## Versiones
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
-| 1 | jueves 31 | Primera completa: 58 planos, 96 s |
+| 1 | jueves 31 | Primera completa: 58 planos, 96 s. Antes de entregar se regrabaron tres planos (león, novia enojada y guante) porque las piernas atravesaban la mesa o el sofá. En Drive: "Tenemos que hablar - v1.mp4" |
 
 ## Aprobaciones
 - [ ] Video

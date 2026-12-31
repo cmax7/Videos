@@ -50,3 +50,4 @@ Cámaras listas: `CAMARA.cara / medio / cuerpo / general([x, z], u)`.
 - `en('frase')` busca la PRIMERA vez que se dice: "de qué" también calza con "antes de que". Si se repite, usar `{ vez: 2 }`.
 - Los efectos de earshot tardan cerca de 10 s cada uno la primera vez: hacerlos de a tres en paralelo antes de `audio.py`.
 - Revisar rápido: `node herramientas/hoja-historia.mjs <nombre> out/h.jpg .3 planos:0:11` junta inicio, medio y final de cada plano en una imagen (25 s).
+- En `sala`, la mesa ocupa x -0,58 a 0,58 y z -0,13 a 0,37, y el sofá llega hasta z -0,65. Quien esté de pie va en z 0,75 o más, o entre los dos (z -0,40). El revisor de fallas no ve piernas contra muebles.
