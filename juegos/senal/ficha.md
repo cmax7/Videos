@@ -11,4 +11,4 @@
 
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
-| 1 | jueves 31 | Primera completa |
+| 1 | jueves 31 | Primera completa. En `unir.sh` se le subió 1,3 dB al sonido |

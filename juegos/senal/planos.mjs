@@ -11,8 +11,8 @@ const sofa = (S, g, t, el, pr) => { S.bol.visible = true; S.bol.position.set(.29
 const come = (t, a, d = 1.15) => { const up = bocado(t - a, d); return { mD: [-.12, mix(.90, 1.31, up), mix(.36, .30, up)], gD: 'puno', mI: [.15, .84, .32] }; };
 
 export const PLANOS = [
-  [0, 'sala', 'tarde', deInc(24.2, 215, 1.12, .5)],
-  [1.44, 'sala', 'tarde', deInc(26.08, 225, 1.22)],
+  [0, 'sala', 'tarde', deInc(24.2, 170, 1.32, .5)],
+  [1.44, 'sala', 'tarde', deInc(26.08, 195, 1.34)],
   [2.66, 'sala', 'tarde', deInc(27.3, 130, 1.10)],
   // "¿Tú qué crees?": los dos en el sillon; el le pregunta a quien mira
   [4.44, 'sala', 'tele', con(245, ({ S, g, s, u, t }) => { const v = tr(s, .05, .30); sofa(S, g, t, { roll: -.03, cab: [mix(.35, 0, v), .02, .10 * v], mD: [mix(-.17, -.27, v), mix(.80, 1.06, v), .38], gD: v > .3 ? 'abierta' : 'rel', rD: 1.3 * v, mI: [.17, .80, .33], f: { abre: 1.15, mira: [mix(.9, 0, v), 0], boca: ['onda'], ceja: [.9, -.5], sudor: .35, fijo: 1 } }, { ...come(t, 4.6), f: { boca: ['mastica'], abre: .85, mira: [0, .1] } }); return { p: [0, 1.30, mix(3.45, 3.15, sm(u))], l: [0, 1.20, -1], f: 32 }; })],
