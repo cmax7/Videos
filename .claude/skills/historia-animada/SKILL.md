@@ -16,7 +16,7 @@ Es un estilo aparte, para otras cuentas. Las reglas de los juegos (gancho en pre
 **La cadena:** `nueva-historia.mjs` → `historia-completa.sh <nombre> preparar` → escribir planos y sonido → `historia-completa.sh <nombre> revisar` hasta que diga PASA → mirar las hojas y corregir → `historia-completa.sh <nombre> grabar` → mirar el video final → Drive, chat y aviso.
 
 ## 1. Qué trajo la persona
-Si dice que dejó algo en Drive, está en "Estilo historias 3D / 1 Entrada".
+Si dice que dejó algo en Drive, está en "Historias 3D / 1 Entrada".
 - **Un guion:** es suyo. No se reescribe. Si algo no se entiende o es falso, se dice y se propone SOLO ese pedazo.
 - **Una idea:** escribir el guion (60 a 90 s, unas 200 palabras, segunda persona, frases cortas). Cada palabra difícil se explica al nombrarla y una cosa causa la siguiente. El humor sale de la propia historia, no de comparaciones ajenas. Terminar en un remate que devuelva al comienzo.
 - **Un audio:** se usa tal cual (Drive → `out/voz/<nombre>.mp3`). Transcribirlo a `guion.txt`.
@@ -44,8 +44,8 @@ Leer "Música y voces de los personajes" en `docs/HISTORIAS-NIVEL.md`. Modelo ap
 4. `node herramientas/comprobar.mjs <nombre>` sin errores (`final.sh` lo repite, junto con el control, y no graba si falla).
 
 ## 7. Grabar y entregar
-`bash herramientas/historia-completa.sh <nombre> grabar` en segundo plano (si se corta, repetirlo sigue donde iba). Después, mirar el video completo en tiras de 4 cuadros por segundo: si algo quedó mal, regrabar ese pedazo ANTES de entregar. Entregar en un solo mensaje el **enlace de Drive** del video (pedido de la persona, viernes 1: nada de la copia liviana en el chat), qué se decidió y el texto para publicar. Subirlo a Drive, carpeta "Videos Reto / Estilo historias 3D / 4 Videos" (identificadores en el documento privado). Avisar al teléfono. Terminar con una sola pregunta.
-Subir a Drive el video a "4 Videos" y `out/<id>-mudo.mp4` a "5 Para editar por partes (no tocar)": sin ese archivo, otra sesión tendría que grabar todo para cambiar un detalle.
+`bash herramientas/historia-completa.sh <nombre> grabar` en segundo plano (si se corta, repetirlo sigue donde iba). Después, mirar el video completo en tiras de 4 cuadros por segundo: si algo quedó mal, regrabar ese pedazo ANTES de entregar. Entregar en un solo mensaje el **enlace de Drive** del video (pedido de la persona, viernes 1: nada de la copia liviana en el chat), qué se decidió y el texto para publicar. Subirlo a Drive, carpeta "Historias 3D / 4 Videos" (identificadores en el documento privado). Avisar al teléfono. Terminar con una sola pregunta.
+Subir a Drive el video a "4 Videos / 2 Aprobados, sin publicar" cuando lo apruebe (antes, suelto en "4 Videos"; al publicarse, "1 Publicados"; las de Instagram, "3 Historias de Instagram con encuesta") y `out/<id>-mudo.mp4` a "5 Para editar por partes (no tocar)": sin ese archivo, otra sesión tendría que grabar todo para cambiar un detalle.
 
 ## 8. Cambios
 **Un cambio puntual se graba por partes** (pedido de la persona, jueves 31): id nuevo en `plan.mjs`, `node herramientas/por-partes.mjs <nombre> <id anterior> <planos que cambiaron>` y `final.sh`. Decir cuántos pedazos se regraban y cuánto tarda.

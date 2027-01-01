@@ -43,7 +43,7 @@ Probado: a la versión 1 le encuentra más de 50 fallas; la 4 pasa.
 ## Cuando pide un cambio
 - Corregir no es rediseñar: cortes, cámaras y chistes quedan congelados.
 - Se regraba solo lo que cambia, como en un editor de video: `herramientas/por-partes.mjs`. Probado cambiando solo el final: 9 minutos en vez de 50, y los primeros 95 s quedaron idénticos cuadro por cuadro.
-- Funciona también en otra sesión: al entregar un video se sube `out/<id>-mudo.mp4` a Drive, "Estilo historias 3D / 5 Para editar por partes". De ahí se recuperan los pedazos.
+- Funciona también en otra sesión: al entregar un video se sube `out/<id>-mudo.mp4` a Drive, "Historias 3D / 5 Para editar por partes". De ahí se recuperan los pedazos.
 - Lo que sí obliga a grabar más: cambiar el audio o la duración (se corre todo lo que viene después) o a un personaje que sale en muchos planos.
 - El cambio se anota en `CAMBIOS.md` y, si sirve para otras historias, entra al control o a la lista de aquí. Así no se pide dos veces.
 
