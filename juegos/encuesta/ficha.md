@@ -20,4 +20,4 @@ Pedida el viernes 1 ("Ahora necesito una historia similar pero para los juegos")
 - Hacerla: `JUEGO=encuesta python3 motor/comun/sonido/neon.py out/encuesta-base.wav no`, `python3 juegos/encuesta/audio.py out/encuesta-01.wav`, `JUEGO=encuesta node motor/render.mjs trozos` y `bash herramientas/unir.sh encuesta-01 out/encuesta-01.wav`.
 
 ## Aprobaciones
-- [ ] Versión 1
+- [ ] Versión 1: "me gusta, pero no me convence, creo que no es el tipo de historia que puedo subir aquí" (viernes 1). No se sube
