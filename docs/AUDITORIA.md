@@ -49,3 +49,8 @@ El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún v
 - **Bolita contra dos tableros:** misma estética. El primero tiene 6 vasos, una bolita y flechas; el segundo, 18 vasos y dos bolitas.
 - **Hay interés por la bolita** (observación de la persona, miércoles 30): "pudo haber sido suerte, pero se nota que hay interés por este tema". A favor: los dos autos, también de seguir UNA cosa, son los que más vieron después de ella. En contra: el as de corazones es del mismo tipo y quedó muy abajo, así que el tema solo no basta. Prueba: "La bolita salta" (viernes 1) y, si va bien, una bolita con la misma mesa y una sola cosa nueva.
 - **En común:** los que funcionaron se entienden de un vistazo y piden una sola cosa.
+
+## Lección del viernes 1 de enero (sin cifras)
+- **Dos autos a la vez** es, por mucho, el mejor video del canal en Instagram; en YouTube rinde parecido a los demás. Dato. Por qué: suposición, porque `dobles` también pedía seguir dos cosas y no funcionó. Autos 10 (sábado 2) repite el juego y servirá para comprobarlo.
+- **Karting 2** parte mejor que el karting neón a la misma edad en las dos redes.
+- Que la gente se quede después de los 3 segundos no basta: el expreso retiene más que los dos autos y se vio mucho menos.
