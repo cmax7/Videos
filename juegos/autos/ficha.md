@@ -13,7 +13,7 @@ Pedido: otro de seguir los autos, mejorando el 09, que funcionó muy bien. 50,4 
 - **Música:** `cancion10.py`, Marcha turca de Mozart (dominio público) en versión propia, al estilo del karting. Antes se rechazaron una épica y una de banda. Mezcla y efectos de Earshot en `audio10.py`.
 - **Grabar:** `VIDEO=autos-10 python3 juegos/autos/audio.py out/autos-10.wav`, `VIDEO=autos-10 JUEGO=autos node motor/render.mjs trozos` y `bash herramientas/unir.sh autos-10 out/autos-10.wav`.
 
-### Textos propuestos (sin la pregunta, viernes 1; por aprobar)
+### Textos (sin la pregunta; programado para el sábado 2 de enero a las 14:00 en las tres)
 **YouTube, título:** ¿Tus ojos pueden con dos autos a la vez? #retovisual #juegosmentales
 
 **YouTube**

@@ -7,11 +7,11 @@ Actualizado: viernes 1 de enero de 2027, 04:10 (Chile). Aquí va solo lo vigente
 |---|---|---|---|
 | Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
 | Sáb 2, 13:00 | **Largo 1:** 20 juegos mentales, 6:26, horizontal | `largo1` | Programado, solo YouTube |
+| Sáb 2, 14:00 | **Autos 10, rojo y azul**, con la Marcha turca y el saludo de año nuevo, 54,3 s | `autos` (`VIDEO=autos-10`) | Programado en las tres |
 | Dom 3, 21:00 | La bolita, cinco niveles (copia), 51 s | `cinco2` | Programado en las tres. Se evalúa el miércoles 6 a las 21:00 |
 | Lun 4, 10:00 | El templo perdido, 46 s | `templo` | Programado en las tres. Comparar su retención |
 | Lun 4, 14:00 | Karting 3, tres niveles, 64,5 s | `karting3` | Programado en las tres |
 | Lun 4, 18:00 | ¿Qué vaso se llena primero?, 53,4 s | `agua` | Programado en las tres |
-| Sin fecha | **Autos 10, rojo y azul:** los colores mienten, 54,3 s | `autos` (`VIDEO=autos-10`) | Versión 4 APROBADA el viernes 1: con la Marcha turca y CON el saludo de año nuevo. Quiere que salga "mañana" (falta confirmar día y hora), ya no el martes 5. Textos sin la pregunta en la ficha, por aprobar |
 | Sin fecha | Los pies que saben frenar, El can-can, 46 s | `frena` | APROBADO martes 29 con sus textos, en reserva |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
