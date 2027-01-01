@@ -25,6 +25,7 @@ Pedida el viernes 1, después de descartar "¿El 10 o el 11?". 10 s. No es un ju
 | 1 | vie 1 | 7,6 s. "Me gusta mucho cómo está planteado" |
 | 2 | vie 1 | 10 s, cámara más lejos, el pie sube y cae sobre la tecla, que se hunde y suena. Letra inclinada con franja de color, porque la de siempre no gustó |
 | 3 | vie 1 | Solo la letra: Montserrat Black plana con sombra, la misma de los avisos |
+| 4 | vie 1 | Letra del canal: inclinada, con sombra azul noche del logo |
 
 ## Aprobaciones
 - [x] Planteamiento (viernes 1)
