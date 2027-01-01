@@ -11,7 +11,7 @@ w = 8192; tr = M[iC - int(.3 * R):iC - 240].mean(1); S = np.mean([abs(np.fft.rff
 for i in range(0, n, ho):
     for c in (0, 1): eco[i:i + w, c] += np.fft.irfft(S * np.exp(2j * np.pi * rnd.random(len(S))), w) * v_
 eco = fil(fil(eco[w // 2:w // 2 + N - iC], 1500), 120, 'high'); t = np.arange(N - iC) / R; eco *= (.2 * dB(-13) / rms(eco[:R]) * (np.exp(-t * .55) * .8 + .2) * np.minimum(1, t / .02))[:, None]; M[iC:] += eco
-V = np.zeros(N); fin = 0; VZ = {'quien': 'duelo2-quien2', 'vota': 'duelo-vota2', 'perfil': 'duelo-perfil2'}; TR = {}
+V = np.zeros(N); fin = 0; VZ = {'quien': 'duelo2-quien3', 'vota': 'duelo-vota2', 'perfil': 'duelo-perfil2'}; TR = {}
 for k, f in VZ.items():
     x = lee(os.path.join(RZ, 'voces', 'Achird', f + '.wav'))[:, 0]; q = np.flatnonzero(abs(x) > .012); x = x[max(0, q[0] - 200):q[-1] + 900]; x *= .2 / rms(x[abs(x) > .04]); i = int(Z['V'][k] * R); assert i >= fin and i + len(x) <= N, k; fin = i + len(x); V[i:fin] += x; TR[k] = (i, fin); print(f'{k:7s}{i / R:6.2f} a {fin / R:5.2f}')
 FX = np.zeros((N, 2)); SO = os.path.join(RZ, 'out', 'sonidos'); os.makedirs(SO, exist_ok=True)

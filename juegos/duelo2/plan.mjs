@@ -4,7 +4,7 @@ export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { 
 export const D = 60 / 160, CONGELA = 16 * D, DURA = 10, SEPARA = 2.6 * D, S = 2.2, TAPA = 1.5;
 export const FALLA = { '-1': 5.1, 1: 9.6 };                                 // pulso en que levantan el vaso equivocado
 export const V = { quien: .05, vota: CONGELA + .42, perfil: CONGELA + 1.5 };
-export const VIDEO = { id: 'duelo2-01', titulo: '¿Quién la pierde primero?', fps: 60 };
+export const VIDEO = { id: 'duelo2-01', titulo: '¿Quién pierde la bolita primero?', fps: 60 };
 export const casa = e => [(e % 2 - .5) * S, (Math.floor(e / 2) - 1) * S];
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const PARES = [[0, 1], [2, 3], [4, 5], [0, 2], [1, 3], [2, 4], [3, 5]], BOLA0 = 2;

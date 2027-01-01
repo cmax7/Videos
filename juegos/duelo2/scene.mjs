@@ -128,7 +128,7 @@ function pantalla(s, mA, mB) {
   equis(mA, -1, s); equis(mB, 1, s); dudas(mA, -1, s); dudas(mB, 1, s);
   recuadro(s); nombre(-1, s); nombre(1, s);
   if (g > .08) [[mA, -1], [mB, 1]].forEach(([m, l], k) => Z.LADO[l].duda.forEach((v, i) => { const q = g - .1 - (k * 2 + i) * .1, c0 = Z.vaso(l, v, 16), [x, y] = aPant(m, c0[0] + .45, .35, c0[1] + .75); if (q > 0 && y < 930 && (l < 0 ? x < XD(y) - 14 : x > XD(y) + 14)) estrella(x, y, 100 * back(q / .25), .8 * cl(q / .1) * (.55 + .45 * Math.sin(s * 3.1 + i * 1.7 + k) ** 2), .07); }));
-  titulo('¿QUIÉN LA PIERDE', 'PRIMERO?', s, 0, 2.75, 290, AM);
+  titulo('¿QUIÉN PIERDE LA', 'BOLITA PRIMERO?', s, 0, 2.75, 290, AM);
   if (g > 0) titulo('', '¡VOTA YA!', s, V.vota - .03, V.perfil - .04, 400, AM, 0, 200);
   titulo('Y DEMUÉSTRALO', 'EN MI PERFIL', s, V.perfil, 99, 310, VE, 84, 160);
   { const f = s - V.perfil - .1; if (f > 0) for (const q of [-1, 1]) for (let i = 0; i < 2; i++) { const u = (f * 1.5 - i * .24) % 1, al = f * 1.5 - i * .24 > 0 ? cl(f / .15) * Math.sin(Math.PI * cl(u)) ** .8 : 0; if (al <= .02) continue; h.save(); h.globalAlpha = al; h.translate(540 + q * 440, 306 - 44 * u); h.lineCap = h.lineJoin = 'round'; for (const [c, an] of [[NG, 24], [VE, 13], ['#eafff4', 4]]) { h.strokeStyle = c; h.lineWidth = an; h.beginPath(); h.moveTo(-36, 11); h.lineTo(0, -13); h.lineTo(36, 11); h.stroke(); } h.restore(); } }   // hacia arriba: donde Instagram muestra la cuenta

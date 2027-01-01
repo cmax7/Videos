@@ -1,4 +1,21 @@
-{"prefijo": "duelo2", "base": "Español latinoamericano neutro. Hombre adulto, animador de un duelo de videojuego: voz viva y muy expresiva, rápida, cercana, energía alta, sonrisa que se escucha. Nunca plano, nunca enojado. Cada frase de corrido, sin pausas dentro. ",
-"frases": [["quien", "¿Quién la pierde primero: tú o tu pareja?", "Como presentador de una pelea, desafiante y divertido, todo seguido; golpea 'tú' y 'tu pareja'."],
-["quien2", "¿Quién la pierde primero: tú o tu pareja?", "Pícaro, metiendo cizaña con cariño, rápido."],
-["vota", "¡Vota ya!", "Urgente, con una sonrisa enorme."]]}
+{
+ "prefijo": "duelo2",
+ "base": "Español latinoamericano neutro. Hombre adulto, animador de un duelo de videojuego: voz viva y muy expresiva, rápida, cercana, energía alta, sonrisa que se escucha. Nunca plano, nunca enojado. Cada frase de corrido, sin pausas dentro. ",
+ "frases": [
+  [
+   "quien3",
+   "¿Quién pierde la bolita primero: tú o tu pareja?",
+   "Pícaro, metiendo cizaña con cariño, rápido y de corrido; golpea 'la bolita'."
+  ],
+  [
+   "quien4",
+   "¿Quién pierde la bolita primero: tú o tu pareja?",
+   "Como presentador de una pelea, desafiante y divertido, todo seguido."
+  ],
+  [
+   "vota",
+   "¡Vota ya!",
+   "Urgente, con una sonrisa enorme."
+  ]
+ ]
+}
