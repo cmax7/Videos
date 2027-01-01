@@ -1,0 +1,16 @@
+{
+"prefijo": "encuesta",
+"base": "Español latinoamericano neutro. Hombre adulto, animador de un reto de videojuego: voz viva y muy expresiva, cercana, energía alta, sonrisa que se escucha. Nunca plano, nunca enojado. Cada frase de corrido, sin pausas dentro. ",
+"frases": [
+["hook", "¿Tu mente puede seguir esta bolita?", "Desafío directo y pícaro, mirando de cerca; golpea 'esta bolita'."],
+["hook2", "¿Tu mente puede seguir esta bolita?", "Provocador, como quien no le cree, con una sonrisa y ganas de jugar, ágil."],
+["va", "Nivel tres, sin luz. ¡Va en este vaso!", "Cómplice y rápido; '¡va en este vaso!' con urgencia, señalando."],
+["va2", "Nivel tres, sin luz. ¡Va en este vaso!", "Misterioso al comienzo y explosivo en '¡va en este vaso!', de corrido."],
+["alto", "¡Alto!", "Grito potente que frena todo."],
+["cual", "¿Está en el diez, o en el once?", "Intriga y duda de verdad, subiendo en 'diez' y más todavía en 'once'."],
+["cual2", "¿Está en el diez, o en el once?", "Ansioso por saber, casi sin aire, pícaro."],
+["vota", "¡Vota aquí abajo!", "Orden alegre y fuerte, señalando hacia abajo."],
+["perfil", "Y mira la respuesta en el video de mi perfil.", "Cómplice, invitando a descubrir un secreto; remata arriba en 'mi perfil'."],
+["perfil2", "Y mira la respuesta en el video de mi perfil.", "Vivo y juguetón, con una sonrisa enorme, golpea 'la respuesta'."]
+]
+}
