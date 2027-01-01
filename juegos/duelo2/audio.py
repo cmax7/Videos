@@ -20,8 +20,8 @@ def fx(t, n, g, dura=None, vel=1., pan=0.):
     f = os.path.join(SO, n.replace('/', '_') + '.wav')
     if not os.path.exists(f): subprocess.run(['earshot', 'make', n, '-o', f], check=True, stdout=subprocess.DEVNULL)
     y = fil(lee(f)[:, 0], 60, 'high'); y = y[:int(dura * R)] if dura else y; y = sg.resample_poly(y, 1000, int(1000 * vel)) if vel != 1 else y.copy(); e = np.sqrt(np.convolve(y ** 2, np.ones(960) / 960, 'same')); t -= min(.12, np.argmax(e > e.max() * .35) / R); k = min(len(y) // 3, int(.05 * R)); y[-k:] *= np.linspace(1, 0, k); pon(y, t, g, pan)
-for b, g in ((.9, -9), (3.2, -5), (4.3, -11), (7.1, -11), (8.6, -11), (10.3, -11), (13.4, -11)): fx(b * D, 'whoosh/soft', g, vel=1.35)            # latigazos de camara
-fx(Z['SEPARA'] + .12, 'hit/metal', -8, .5); fx(1.5 * D, 'cup/set', -5, .3)
+for b, g in ((.6, -9), (2.3, -6), (5.9, -9)): fx(b * D, 'whoosh/soft', g, vel=1.35)            # latigazos de camara
+fx(Z['SEPARA'] + .12, 'hit/metal', -8, .5); fx(1.05 * D, 'cup/set', -5, .3)
 for s, t0, t1 in Z['pasos']:   # cada cambio de vasos roza el tablero y calza
     if t1 < C: fx(t0 + .06, 'whoosh/soft', -17, .25, vel=1.9, pan=.4 * s); fx(t1, 'cup/set', -11, .2, vel=1.25, pan=.4 * s)
 for s, p in (('-1', -.45), ('1', .45)):   # levantan un vaso vacio
