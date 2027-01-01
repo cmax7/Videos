@@ -3,7 +3,7 @@ import http from 'http'; import fs from 'fs'; import path from 'path'; import { 
 const { chromium } = createRequire(import.meta.url)('playwright'), raiz = path.resolve(import.meta.dirname, '../..');
 const srv = http.createServer((q, s) => { const f = path.join(raiz, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(raiz) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' }[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); });
 await new Promise(r => srv.listen(0, r)); const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && console.log('ERR', m.text()));
-await p.goto(`http://localhost:${srv.address().port}/web/herramientas/objetos-base.html`); await p.waitForFunction('window.listo', null, { timeout: 60000 });
+if (process.env.OJO) await p.addInitScript(o => { globalThis.OJO = o; }, process.env.OJO); await p.goto(`http://localhost:${srv.address().port}/web/herramientas/objetos-base.html`); await p.waitForFunction('window.listo', null, { timeout: 60000 });
 // El tono y la sombra van dentro de las imágenes: un filtro de CSS sobre algo que se mueve se ve borroso en el teléfono.
 if (process.argv[2] === 'pista') {
   const [d, som, q, oro] = await p.evaluate(async () => {
