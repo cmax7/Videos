@@ -16,9 +16,14 @@
 ## Lo que dice sobre el cerebro
 Respaldado: la incertidumbre estresó más que la descarga segura (de Berker y otros, 2016, con 50 % de probabilidad); el estrés empeora el trabajo de la corteza prefrontal. Simplificado: "la amígdala reacciona antes de que pienses" y "el rechazo activa zonas del dolor" (hay superposición, pero se discute cuánto). Sirve como humor; no presentarlo como dato médico.
 
-## Texto de la publicación (propuesto, sin aprobar)
-**Título:** Tu cerebro cuando te llega un "tenemos que hablar" 💀 #humor #cerebro
-**Texto:** Dime la verdad: ¿qué fue lo primero que pensaste la última vez que te llegó ese mensaje? Mándaselo a quien escribe "tenemos que hablar" y se desconecta. #humor #animacion #cerebro #pareja
+## Texto para Instagram (propuesto el viernes 1, sin aprobar; lo sube la persona)
+No hay un león, son tres palabras: "Tenemos que hablar". Y tu cerebro ya terminó la relación solo. 💀🧠
+
+Dime la verdad: ¿qué fue lo primero que pensaste la última vez que te llegó ese mensaje?
+
+Mándaselo a esa persona que escribe "tenemos que hablar" y se desconecta.
+
+#reels #humor #animacion #cerebro #pareja
 
 ## Versiones
 | Versión | Fecha | Qué cambió y por qué |

@@ -49,4 +49,4 @@ Música: "Aces High", "Smooth Lovin" y "Fanfare for Space", Kevin MacLeod (incom
 - [x] **Versión 2 elegida** (viernes 1): "Por supuesto me quedo con la 2. Te quedó estupenda". Queda en reserva; no publicar ni programar sin su sí
 - [x] **Versión 3 aprobada, es la definitiva** (viernes 1): "Listo, aprobado". Queda en reserva; no publicar ni programar sin su sí
 - [x] Textos, con el crédito de la música (viernes 1)
-- [ ] Fecha, hora y cuenta (publicar o programar solo con su sí)
+- [ ] Publicación: la sube la persona a mano (viernes 1)
