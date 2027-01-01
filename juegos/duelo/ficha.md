@@ -24,7 +24,9 @@ Pedida el viernes 1, después de descartar "¿El 10 o el 11?". 10 s. No es un ju
 |---|---|---|
 | 1 | vie 1 | 7,6 s. "Me gusta mucho cómo está planteado" |
 | 2 | vie 1 | 10 s, cámara más lejos, el pie sube y cae sobre la tecla, que se hunde y suena. Letra inclinada con franja de color, porque la de siempre no gustó |
+| 3 | vie 1 | Solo la letra: Montserrat Black plana con sombra, la misma de los avisos |
 
 ## Aprobaciones
 - [x] Planteamiento (viernes 1)
-- [ ] Versión 2
+- [x] Versión 2 (viernes 1: "Me gusta"; pidió cambiar la letra)
+- [ ] Versión 3

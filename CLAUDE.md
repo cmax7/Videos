@@ -85,6 +85,8 @@ La calidad tiene que superar a la de los demás canales. Un juego correcto con u
 - **Aire entre los elementos** (pedido repetido): nada apretado; algo más chicos y con espacio para moverse, sin que cueste verlos en el teléfono.
 - **Los cambios de escenario se ven venir:** el túnel o la tormenta aparecen a lo lejos y se llega a ellos; nunca un salto de golpe.
 - **Velocidad real:** en carreras y pisar, avanza la persona por el mundo; los bloques están quietos en la pista.
+- **Letra de avisos e historias** (elegida por la persona, viernes 1): Montserrat Black de color plano, con sombra oscura; sin reflejos, degradados, borde grueso ni brillo fuerte (`motor/comun/rotulo.mjs`). La de los videos (Russo One) no le gustó en los avisos: proponer el cambio en el próximo video.
+- **Historias de Instagram simples y directas** (pedido de la persona, viernes 1): se entienden de un vistazo. Aviso en imagen (`herramientas/aviso.mjs`) o video corto con encuesta (`juegos/duelo`).
 - **Nada titila a velocidad:** lo que pasa rápido no lleva franjas ni manchas finas muy contrastadas. Pocos elementos, grandes y con degradados suaves, y `acabado-velocidad.mjs`. ⚙️
 - **Cámara estabilizada y cambios exactos** (pedido de la persona, jueves 31): en curvas, la cámara va calculada entera y suavizada (`estabiliza()` en `juegos/autos/scene.mjs`), sin temblor ni zoom a golpes de la música. Si algo cambia al cruzar un objeto, cambia justo donde lo toca.
 - **Sacudidas de cámara muy suaves:** se notan, pero apenas. Cada golpe entra y sale con curva (`sacude()` en `escena.mjs`).
