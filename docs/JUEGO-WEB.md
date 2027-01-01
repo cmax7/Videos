@@ -293,3 +293,7 @@ Hecho (vista previa, falta publicar):
 ### Publicación (la persona, después del ranking)
 "Publica esta versión por el momento. Me gusta, le vamos a seguir cambiando cosas, pero después." Quiere mostrarla a gente que conoce para recibir comentarios.
 Hecho el jueves 31: publicada con su sí en juegos.nejoshorts.workers.dev. Los 355 archivos comprobados uno por uno, ranking probado y sin filas de prueba. **Para la próxima:** `MARCA=algo-nuevo` delante de `subir.mjs`; `corta` da la lista breve y su suma, y del otro lado cada código es sha256(MARCA + ruta). Enlace para conocidos: `/?v=amigos` (se cuenta aparte). Falta: reunir los comentarios y ordenarlos.
+
+### Comentarios de conocidos
+- Una amiga: los personajes tienen "mucha apariencia de IA". Lectura nuestra (sin más detalle de ella): mezclan estilos (pelo, caras planas, liso brillante), todo brilla igual, sin rasgos propios, temas muy vistos y demasiados adornos. La persona pidió una **muestra con mapache, lobo y pato en un solo estilo propio** antes de tocar el resto. No cambiar la página todavía.
+Muestra hecha (`herramientas/estilo.js`, retratos `n-*`; `SALIDA=carpeta` en `bloques.mjs` para no dejarlos en la web). Reglas del estilo: planchas mate con canto recto, contorno marino, el mismo ojo con párpado grueso, crema + marino + naranja y un color por personaje, tres líneas del logo con la pelotita en el cuello, y un rasgo propio (mapache: ceja alzada y llave de aro; lobo: oreja mordida, cicatriz y colmillo; pato: párpados caídos y copete). Falta su opinión antes de aplicarlo al resto.
