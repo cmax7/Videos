@@ -1,0 +1,10 @@
+{
+"frena": {"juego": "frena", "t": 0.5, "titulo": ["SI VIENE ROJO,", "¡NI TE MUEVAS!"], "pregunta": "¿Tus pies te hacen caso?", "color": "#ff6257", "tinte": "#0d0a2e", "zoom": 1.12, "y": 40},
+"bolita": {"juego": "bolita", "t": 0.35, "titulo": ["¿EN QUÉ VASO", "TERMINÓ?"], "pregunta": "¿Aguantas los 3 niveles?", "color": "#ffd84a", "tinte": "#15164a"},
+"largo1": {"imagen": "juegos/largo1/miniaturas/elegida.jpg", "titulo": ["¿DÓNDE ESTÁ", "LA C?"], "pregunta": "Son 20 juegos mentales", "sello": "YA EN YOUTUBE", "color": "#ffd84a", "tinte": "#2a0610", "zoom": 0.92, "y": -329, "x": 809},
+"autos-10": {"juego": "autos", "env": {"VIDEO": "autos-10"}, "t": 0.6, "titulo": ["EL ROJO Y EL AZUL", "¡A LA VEZ!"], "pregunta": "¿Puedes seguir a los dos?", "color": "#62dcff", "tinte": "#140a38", "zoom": 1.15, "y": -60},
+"cinco2": {"juego": "cinco2", "t": 0.3, "titulo": ["UNA BOLITA,", "5 NIVELES"], "pregunta": "¿En cuál la pierdes?", "color": "#ff8a5c", "tinte": "#1b0f4a"},
+"templo": {"juego": "templo", "t": 7, "titulo": ["UN PASO EN FALSO", "Y CAES"], "pregunta": "¿Te salva tu memoria?", "color": "#ffc24a", "tinte": "#06201f"},
+"karting3": {"juego": "karting3", "t": 42, "titulo": ["TUS PIES SON", "LOS PEDALES"], "pregunta": "¿Llegas al nivel 3?", "color": "#ffb03a", "tinte": "#1a0b06"},
+"agua": {"juego": "agua", "t": 25.5, "titulo": ["¿QUÉ VASO SE", "LLENA PRIMERO?"], "pregunta": "Tienes 5 segundos", "color": "#7fe3ff", "tinte": "#2a1266"}
+}

@@ -27,3 +27,6 @@ Solo con un sí explícito de la persona sobre el video, el texto, la fecha y la
 - **Miniatura:** `vidiq_upload_image` con el enlace público de GitHub (`raw.githubusercontent.com/.../miniaturas/elegida.jpg`), porque la red no deja enviar archivos a `mcp.vidiq.com`. El `imageId` va en `thumbnailImageId`.
 - **A mano en YouTube Studio:** público (no es para niños) y pantalla final. vidIQ no los permite.
 - Cambiar la miniatura de un video ya subido: `vidiq_update_video_thumbnail` con el enlace público (5 créditos, pedir el sí). Gratis: la persona la cambia en Studio.
+
+## Aviso en historias
+Al programar un video, hacer su aviso: agregarlo a `juegos/avisos.json` (segundo del video, título en dos líneas, pregunta corta, color y fondo) y `node herramientas/aviso.mjs <clave>`. Tarda menos de un minuto. Mirarlo, subirlo a Drive, "Historias / Avisos de video nuevo", y mandarlo. Nada importante arriba de y 220 ni que revele la respuesta.
