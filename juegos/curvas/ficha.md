@@ -28,12 +28,25 @@ Centro de recompensa: estudio de 2010 con 14 hombres (Platek y Singh). Curva de 
 - **Aces High** (tu energía), **Smooth Lovin** (cada vez que la mirada se va) y **Fanfare for Space** (el futuro de la humanidad).
 - **Crédito obligatorio en el texto de la versión 2:** Música: "Aces High", "Smooth Lovin" y "Fanfare for Space", Kevin MacLeod (incompetech.com), licencia CC BY 4.0.
 
-## Textos de la publicación (propuestos, sin aprobar)
+## Textos de la publicación (APROBADOS, viernes 1: "Sí, déjalos así")
 **Título (YouTube):** ¿Por qué a los hombres les atraen los traseros grandes? 🍑 #short #shortvideo
-**Texto:** "No es culpa mía, es la evolución." Intenta decirle eso a tu profe de inglés. 🍑🧠 / Dime la verdad: ¿te creería la explicación o te manda a dirección? / Mándaselo a ese amigo que siempre tiene una excusa científica. / #reels #humor #animacion #ciencia #evolucion
+
+**Texto:**
+¿Por qué a los hombres les atraen los traseros grandes? No es culpa tuya, es la evolución. 🍑🧠
+
+Ahora intenta explicárselo a tu profe de inglés.
+
+Dime la verdad: ¿te creería o te manda a dirección?
+
+Mándaselo a ese amigo que siempre tiene una excusa científica.
+
+Música: "Aces High", "Smooth Lovin" y "Fanfare for Space", Kevin MacLeod (incompetech.com), licencia CC BY 4.0
+
+#reels #humor #animacion #ciencia #evolucion
 
 ## Aprobaciones
 - [x] Versión 1: "Me gusta esta versión" (viernes 1). Queda guardada; la 2 es una variante para comparar
 - [x] **Versión 2 elegida** (viernes 1): "Por supuesto me quedo con la 2. Te quedó estupenda". Queda en reserva; no publicar ni programar sin su sí
 - [x] **Versión 3 aprobada, es la definitiva** (viernes 1): "Listo, aprobado". Queda en reserva; no publicar ni programar sin su sí
-- [ ] Textos (con el crédito de la música), fecha
+- [x] Textos, con el crédito de la música (viernes 1)
+- [ ] Fecha, hora y cuenta (publicar o programar solo con su sí)
