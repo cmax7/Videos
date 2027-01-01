@@ -48,6 +48,8 @@ Probado: a la versión 1 le encuentra más de 50 fallas; la 4 pasa.
 - El cambio se anota en `CAMBIOS.md` y, si sirve para otras historias, entra al control o a la lista de aquí. Así no se pide dos veces.
 
 ## Textos de las publicaciones (jueves 31)
+**Regla nueva (viernes 1, manda sobre lo de abajo):** la descripción NO lleva pregunta ("no pega"); la pregunta va aparte, como **comentario fijado**. Y no muy corta: frase del video con su remate, dos párrafos breves que cuentan la situación con el mismo humor, y "Mándaselo a...".
+
 En "El incidente" la persona pidió varias rondas y al final **se quedó con el primero de Instagram**: abre con una frase del video, la remata con humor, hace una pregunta para comentar y termina con "Mándaselo a...". Partir de ese modelo. Además, ofrecer una versión que empiece con la pregunta del video, cuente los pasos y lleve palabras clave (`herramientas/sugerencias.py`): la pidió, pero no la eligió. Rechazado: frases sueltas ingeniosas sin contexto.
 
 ## Música y voces de los personajes (pedido y aprobado por la persona, viernes 1: "te quedó estupenda, una calidad excepcional"; es la vara de sonido para todas las historias)

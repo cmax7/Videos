@@ -16,12 +16,21 @@
 ## Lo que dice sobre el cerebro
 Respaldado: la incertidumbre estresó más que la descarga segura (de Berker y otros, 2016, con 50 % de probabilidad); el estrés empeora el trabajo de la corteza prefrontal. Simplificado: "la amígdala reacciona antes de que pienses" y "el rechazo activa zonas del dolor" (hay superposición, pero se discute cuánto). Sirve como humor; no presentarlo como dato médico.
 
-## Textos para Instagram (viernes 1, segunda ronda, sin aprobar; lo sube la persona)
-Modelo: el que eligió en "El incidente". Rechazado, "no me convence": "No hay un león, son tres palabras... Y tu cerebro ya terminó la relación solo".
+## Textos para Instagram (viernes 1, tercera ronda, sin aprobar; lo sube la persona)
+Rechazados: los cortos y los que llevan una pregunta ("no pega; eso pega para un comentario fijado").
 
-**A:** "Tenemos que hablar." Ella escribió tres palabras y tu cerebro ya escribió el final. 💀📱 / Dime la verdad: ¿cuántas veces terminaron contigo solo en tu cabeza? / Mándaselo a ese amigo que lee "tenemos que hablar" y ya está haciendo las maletas. / #reels #humor #animacion #cerebro #pareja
+**Texto:**
+"Tenemos que hablar." Ella escribió tres palabras y tu cerebro ya escribió el final. 💀📱
 
-**B:** "¿Descubrió que salí con ella?" Un solo mensaje y tu cerebro ya se declaró culpable. 🧠🚨 / Dime la verdad: ¿qué fue lo primero que pensaste cuando te llegó un "tenemos que hablar"? / Mándaselo a ese amigo que se pone nervioso sin haber hecho nada. / #reels #humor #animacion #cerebro #pareja
+Venías de un sábado perfecto con tu mejor amiga: gimnasio, café y paseo por la tarde. Llegas a tu casa, miras el celular y ahí está el mensaje de tu novia.
+
+Y tu cerebro hace lo suyo: suena la alarma, sube la adrenalina, se te aprieta el estómago y empieza a rellenar los huecos con lo peor. Todo eso antes de que alcances a escribir "¿De qué?". 🧠🚨
+
+Mándaselo a ese amigo que lee "tenemos que hablar" y ya está haciendo las maletas.
+
+#reels #humor #animacion #cerebro #pareja
+
+**Comentario fijado:** Dime la verdad: ¿qué fue lo primero que pensaste la última vez que te llegó un "tenemos que hablar"? 👀
 
 ## Versiones
 | Versión | Fecha | Qué cambió y por qué |
