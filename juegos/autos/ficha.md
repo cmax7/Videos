@@ -1,7 +1,7 @@
 # Autos 07 (rojo), 08 (amarillo), 09 (dos a la vez) y 10 (rojo y azul, los colores mienten)
 
 ## Autos 10, versión 1 (jueves 31, noche)
-Pedido: otro de seguir los autos, mejorando el 09, que superó las 64.000 vistas. 50,4 s. `VIDEO=autos-10`.
+Pedido: otro de seguir los autos, mejorando el 09, que funcionó muy bien. 50,4 s. `VIDEO=autos-10`.
 - **El juego:** rojo y azul a la vez. Nivel 1 (ciudad y túnel): cruzan la pantalla "SIN COLOR" y los ocho quedan blancos. Nivel 2 (costa): otros dos autos se pintan al cruzar "COLORES FALSOS". Nivel 3 (tormenta): un rayo cambia los falsos. Respuesta: rojo 6, azul 8.
 - **Color exacto:** cada carrocería cambia justo donde la corta la pantalla (`corte` en `pro.mjs`). En el 09 la pantalla subía mientras pasaban y por eso se veía desfasado.
 - **Cámara estabilizada:** se calcula entera y se suaviza antes de grabar (`estabiliza()` en `scene.mjs`). Tirón máximo: de 2,076 a 0,001.
