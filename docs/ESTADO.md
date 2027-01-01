@@ -8,7 +8,7 @@ Actualizado: jueves 31 de diciembre de 2026, 22:20 (Chile). Aquí va solo lo vig
 | Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
 | Sáb 2, 13:00 | **Largo 1:** 20 juegos mentales, 6:26, horizontal | `largo1` | Programado, solo YouTube |
 | Dom 3, 21:00 | La bolita, cinco niveles (copia), 51 s | `cinco2` | Programado en las tres. Se evalúa el miércoles 6 a las 21:00 |
-| Sin fecha | **Autos 10, rojo y azul:** los colores mienten, 50 s | `autos` (`VIDEO=autos-10`) | Versión 1 entregada (22:35); pidió agregar un saludo de año nuevo al final: versión 2 en grabación (23:00). Textos propuestos en la ficha. Espera que la persona la vea y diga si se publica esta noche o el viernes a las 13:00 |
+| Sin fecha | **Autos 10, rojo y azul:** los colores mienten, 50 s | `autos` (`VIDEO=autos-10`) | Versión 1 entregada (22:35); pidió agregar un saludo de año nuevo al final: versión 2 entregada (23:10), sin fallas en la revisión. Textos propuestos en la ficha. Espera que la persona la vea y diga si se publica esta noche o el viernes a las 13:00 |
 | Sin fecha | Los pies que saben frenar, El can-can, 46 s | `frena` | APROBADO martes 29 con sus textos, en reserva |
 | Sin fecha | ¿Qué vaso se llena primero?, 53,4 s | `agua` | APROBADO martes 29 (versión 4), en reserva. Textos propuestos en la ficha |
 | Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
