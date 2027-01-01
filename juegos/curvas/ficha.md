@@ -33,4 +33,5 @@ Centro de recompensa: estudio de 2010 con 14 hombres (Platek y Singh). Curva de 
 
 ## Aprobaciones
 - [x] Versión 1: "Me gusta esta versión" (viernes 1). Queda guardada; la 2 es una variante para comparar
-- [ ] Textos, fecha
+- [x] **Versión 2 elegida** (viernes 1): "Por supuesto me quedo con la 2. Te quedó estupenda". Queda en reserva; no publicar ni programar sin su sí
+- [ ] Textos (con el crédito de la música), fecha

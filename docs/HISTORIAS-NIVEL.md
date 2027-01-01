@@ -50,7 +50,7 @@ Probado: a la versión 1 le encuentra más de 50 fallas; la 4 pasa.
 ## Textos de las publicaciones (jueves 31)
 En "El incidente" la persona pidió varias rondas y al final **se quedó con el primero de Instagram**: abre con una frase del video, la remata con humor, hace una pregunta para comentar y termina con "Mándaselo a...". Partir de ese modelo. Además, ofrecer una versión que empiece con la pregunta del video, cuente los pasos y lleve palabras clave (`herramientas/sugerencias.py`): la pidió, pero no la eligió. Rechazado: frases sueltas ingeniosas sin contexto.
 
-## Música y voces de los personajes (pedido de la persona, viernes 1; falta que confirme si le gustó)
+## Música y voces de los personajes (pedido y aprobado por la persona, viernes 1: "te quedó estupenda, una calidad excepcional"; es la vara de sonido para todas las historias)
 - **Una historia lleva canciones de verdad, no un clima por escena.** Dos como máximo (la energía de la historia y su contraste) más un remate. Se cortan en el compás y vuelven, para que haya una melodía que recordar.
 - **Volumen parejo:** música unos 20 dB bajo la voz mientras se habla y cerca de 12 a 16 dB en las pausas. Silencio antes del remate.
 - **De dónde:** Kevin MacLeod (`incompetech.com`, catálogo en `/music/royalty-free/pieces.json`), CC BY 4.0: gratis, pero el crédito va SIEMPRE en el texto de la publicación.

@@ -34,7 +34,8 @@ Empezar `planos.mjs` con `export const FISICA = 1` y usar las ayudas de contacto
 Un plano por idea, de 1 a 3 s, que empieza en su palabra con `en('frase')`. Reutilizar escenarios, personajes y objetos de la biblioteca; crear lo que falte en `motor/historia/` si sirve para otras historias. Mirar cuadros sueltos mientras se arma: `JUEGO=<nombre> node motor/render.mjs still 3.2 5.1`.
 
 ## 5. Sonido
-`node herramientas/eventos-historia.mjs <nombre>` y `audio.py`: un clima por escena, silencio antes del remate y efectos en su frase. Voz cerca de 19 dB sobre el resto (la persona pidió bajar el fondo; no subirlo).
+Leer "Música y voces de los personajes" en `docs/HISTORIAS-NIVEL.md`. Modelo aprobado: `juegos/curvas/audio.py` y `juegos/curvas/voces.py` (copiarlos y cambiar canciones, tramos y efectos).
+`node herramientas/eventos-historia.mjs <nombre>` y `audio.py`: dos canciones de verdad que vuelven y se cortan en el compás (NO un clima por escena), volumen parejo, silencio antes del remate y efectos en su frase. Voz cerca de 19 dB sobre la música (la persona pidió bajar el fondo; no subirlo). Cada personaje que habla, con su propia voz. Buscar golpes de volumen con una segunda escucha y suavizarlos antes de entregar. Si la música es CC BY, el crédito va en el texto de la publicación.
 
 ## 6. Revisión automática y con ojos (dos vueltas como mínimo, antes de grabar)
 1. `bash herramientas/historia-completa.sh <nombre> revisar`. Arreglar todo hasta que diga PASA. En `permitidos.json` va solo lo que es a propósito, con su razón.
