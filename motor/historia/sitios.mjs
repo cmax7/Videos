@@ -11,7 +11,7 @@ const VISTAS = {}; const deVista = q => VISTAS[q] ??= vista(q);
 function ventana(w, h, cortina) { const G = new T.Group(), v = G.vidrio = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: deVista('dia') })); G.add(v); const m = '#fff4e2'; for (const s of [-1, 1]) { G.add(caja(.07, h + .12, .08, m, { p: [s * w / 2, 0, .02] }), caja(w + .16, .07, .10, m, { p: [0, s * h / 2, .02] })); if (cortina) for (let i = 0; i < 3; i++) G.add(cil(.055, .070, h + .5, cortina, { p: [s * (w / 2 + .02 + i * .085), -.06, .09 + .03 * (i % 2)], linea: .8 })); } G.add(caja(.045, h, .05, m, { p: [0, 0, .02], linea: .7 }), caja(w, .045, .05, m, { p: [0, .05, .02], linea: .7 })); if (cortina) G.add(cil(.022, .022, w + .8, '#8a5a34', { p: [0, h / 2 + .19, .10], r: [0, 0, 1.5708] })); G.hora = q => { v.material.map = deVista(q); }; return G; }
 const cuadro = (w, h, f, p, marco = '#8a4f2c') => { const G = new T.Group(); G.add(caja(w + .08, h + .08, .04, marco, { rd: .015 })); G.add(cartel(w, h, lienzo(256, Math.round(256 * h / w), f), { p: [0, 0, .023] })); G.position.set(...p); return G; };
 
-export { brocha, muro, tablas, pared, suelo, ventana, cuadro, deVista }; export * from './sitios2.mjs';
+export { brocha, muro, tablas, pared, suelo, ventana, cuadro, deVista }; export * from './sitios2.mjs'; export { podio, bano, calle, pasillo, aula, cueva, ruta3, espacio } from './sitios3.mjs';
 
 /* ---------------- SALA ---------------- */
 export function sala() { const G = new T.Group(), Z0 = -2.0, mp = conMapa(muro('#7fc3bd', '#a9dcca', 3, (x, w, h) => { x.fillStyle = 'rgba(255,255,255,.10)'; for (let i = 0; i < 16; i += 2) x.fillRect(i * w / 16, 0, w / 16, h); })), me = conMapa(muro('#6fb2b2', '#97cfc2', 5));
