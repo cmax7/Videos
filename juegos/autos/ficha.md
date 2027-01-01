@@ -10,7 +10,7 @@ Pedido: otro de seguir los autos, mejorando el 09, que funcionó muy bien. 50,4 
 - **Cámara estabilizada:** se calcula entera y se suaviza antes de grabar (`estabiliza()` en `scene.mjs`). Tirón máximo: de 2,076 a 0,001.
 - **Ciudad nueva:** `ciudad.mjs`, torres limpias con aristas de luz, cian a un lado y magenta al otro.
 - **Voz:** Antonio (ElevenLabs, `eleven_v4`), dos tomas, 1.834 créditos. Frases en `voces/Achird/autos10-*.wav`.
-- **Música:** `cancion10.py`, acción de película con cuerdas graves, tambores y trompas. Mezcla y efectos de Earshot en `audio10.py`.
+- **Música:** `cancion10.py`, Marcha turca de Mozart (dominio público) en versión propia, al estilo del karting. Antes se rechazaron una épica y una de banda. Mezcla y efectos de Earshot en `audio10.py`.
 - **Grabar:** `VIDEO=autos-10 python3 juegos/autos/audio.py out/autos-10.wav`, `VIDEO=autos-10 JUEGO=autos node motor/render.mjs trozos` y `bash herramientas/unir.sh autos-10 out/autos-10.wav`.
 
 ### Textos propuestos (sin aprobar)
