@@ -2,12 +2,10 @@
 
 64,5 s, tres niveles. Versión 3 APROBADA el lunes 28, SIN programar. El extremo "está bien, apenas lo pude seguir": es el techo de velocidad.
 
-## Textos de la publicación (rehechos el viernes 1 con el modelo aprobado; SIN aprobar)
+## Textos de la publicación (APROBADOS y programados para el lunes 4 de enero)
 **YouTube, título:** ¿Hasta qué nivel llega tu coordinación? #retovisual #juegosmentales
 
 **YouTube**
-Dime la verdad: ¿en qué nivel te ganaron los pies?
-
 Usa tus pies como pedales y pisa cada bloque justo cuando llegue al aro, al ritmo de En la gruta del rey de la montaña. Son tres niveles, y el extremo es pura velocidad.
 
 Un reto visual y un juego mental de coordinación. Hazlo sin pausar, y si te caíste, inténtalo de nuevo.
@@ -17,17 +15,14 @@ Mándaselo a ese amigo que jura que tiene ritmo.
 #retovisual #juegosmentales #agilidadmental #short #shortvideo
 
 **Instagram**
-¿Hasta qué nivel llega tu coordinación? 👟
-
-Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. Dime la verdad: ¿en qué nivel te ganaron?
-Un reto visual y un juego mental de coordinación, en tres niveles.
+Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. Un reto visual y un juego mental de coordinación, en tres niveles.
 
 Mándaselo a ese amigo que jura que tiene ritmo.
 
 #reels #retovisual #juegosmentales #agilidadmental #coordinacion
 
 **TikTok**
-¿Hasta qué nivel llega tu coordinación? 👟 Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. ¿En qué nivel te ganaron? #fyp #mindgame #retovisual #juegosmentales #coordinacion
+Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. #fyp #mindgame #retovisual #juegosmentales #coordinacion
 
 ## Historial
 - Pedido: karting nuevo con un desafío de 3 niveles (normal, difícil, extremo), retar a quien mira, poca interrupción del narrador y una canción conocida con ritmo parecido a la del karting 2. La persona dio aprobación adelantada para elegir y producir; NO para publicar.

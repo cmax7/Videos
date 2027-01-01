@@ -8,12 +8,10 @@
 - **Lo que pidió y ya está:** música de videojuego muy baja con eco de sala (el volumen quedó como norma en `motor/comun/sonido/mezcla.py`), cierre más rápido, "¡Sígueme!" con fuerza y el resto pícaro, 30 % menos de espera entre losas.
 - Lo de abajo es el historial: donde diga "espera aprobación", ya se aprobó.
 
-## Textos de la publicación (rehechos el viernes 1 con el modelo aprobado; SIN aprobar)
+## Textos de la publicación (APROBADOS y programados para el lunes 4 de enero)
 **YouTube, título:** ¿Tu memoria te salvaría la vida? #testdememoria #juegosmentales
 
 **YouTube**
-Dime la verdad: ¿en qué fila te caíste?
-
 Memoriza las piedras que se iluminan y cruza el puente, porque las demás se caen al abismo. Después el templo despierta y los caminos son tres. Y cuando crees que llegaste, falta una última pregunta.
 
 Un test de memoria visual y un juego mental. Hazlo sin pausar, y si te caíste, inténtalo de nuevo.
@@ -23,17 +21,14 @@ Mándaselo a ese amigo que se olvida hasta de tu cumpleaños.
 #testdememoria #juegosmentales #memoriavisual #short #shortvideo
 
 **Instagram**
-¿Tu memoria te salvaría la vida? 🗿
-
-Memoriza las piedras que se iluminan, porque las demás se caen. Dime la verdad: ¿en qué fila te caíste?
-Un test de memoria visual y un juego mental, sin pausar.
+Memoriza las piedras que se iluminan, porque las demás se caen. Un test de memoria visual y un juego mental, sin pausar.
 
 Mándaselo a ese amigo que se olvida hasta de tu cumpleaños.
 
 #reels #testdememoria #memoriavisual #juegosmentales #retovisual
 
 **TikTok**
-¿Tu memoria te salvaría la vida? 🗿 Memoriza las piedras que se iluminan, porque las demás se caen. ¿En qué fila te caíste? #fyp #mindgame #testdememoria #juegosmentales #memoriavisual
+Memoriza las piedras que se iluminan, porque las demás se caen. #fyp #mindgame #testdememoria #juegosmentales #memoriavisual
 
 ## Historial
 - Más simple que el mapache. Espacio libre: jueves 31, 21:00. Concepto APROBADO: el puente del templo perdido (código en `juegos/templo`). Gancho APROBADO: "¿Tu memoria te salvaría la vida? Memoriza las piedras que se iluminan, porque las demás se caen. Listo... ¡ya!" Estética APROBADA el domingo 27. Noche de luna turquesa y fuego; logo tallado en cada piedra (sello); antorchas fijas en columnas.

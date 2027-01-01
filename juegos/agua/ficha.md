@@ -27,12 +27,10 @@ Torre de agua mediterránea: muros de cal carmesí y lila al sol, cañerías de 
 | 43,4 | "¡Era el uno!" | "¡Lo sabía!" o "¿qué?" | Asombro |
 | 44,5 | Comenta, mándaselo, sígueme | Risa, orgullo | Burlón, cariñoso, con fuerza |
 
-## Textos de la publicación (propuestos)
+## Textos de la publicación (APROBADOS y programados para el lunes 4 de enero)
 **YouTube, título:** ¿Tu mente es más rápida que el agua? #retovisual #juegosmentales
 
 **YouTube**
-Dime la verdad: ¿cuántos acertaste antes de que cayera el agua?
-
 Mira las cañerías y elige el vaso que se llena primero. Parece fácil, pero hay tapones, vasos con salida y una trampa en el nivel 3.
 
 Un reto visual y un juego mental de lógica. Hazlo sin pausar, y si caíste en la trampa, inténtalo de nuevo.
@@ -42,17 +40,14 @@ Mándaselo a ese amigo que siempre dice que ya lo sabía.
 #retovisual #juegosmentales #agilidadmental #short #shortvideo
 
 **Instagram**
-¿Tu mente es más rápida que el agua? 💧
-
-Elige el vaso que se llena primero antes de que caiga el agua. Dime la verdad: ¿cuántos acertaste? El nivel 3 tiene trampa.
-Un reto visual y un juego mental de lógica, sin pausar.
+Elige el vaso que se llena primero antes de que caiga el agua. El nivel 3 tiene trampa. Un reto visual y un juego mental de lógica, sin pausar.
 
 Mándaselo a ese amigo que siempre dice que ya lo sabía.
 
 #reels #retovisual #juegosmentales #agilidadmental #logica
 
 **TikTok**
-¿Tu mente es más rápida que el agua? 💧 Elige el vaso que se llena primero antes de que caiga. ¿Cuántos acertaste? El nivel 3 tiene trampa. #fyp #mindgame #retovisual #juegosmentales #testdeatencion
+Elige el vaso que se llena primero antes de que caiga. El nivel 3 tiene trampa. #fyp #mindgame #retovisual #juegosmentales #testdeatencion
 
 ## Versiones
 | Versión | Fecha | Qué cambió y por qué (el detalle, en `docs/CAMBIOS.md`) |
@@ -65,5 +60,5 @@ Mándaselo a ese amigo que siempre dice que ya lo sabía.
 ## Aprobaciones
 - [x] Idea (la eligió la persona)
 - [x] Video, versión 4, 53,4 s (martes 29). En Drive, "3 En reserva": "Que vaso se llena primero.mp4"
-- [ ] Textos
-- [ ] Fecha y redes
+- [x] Textos
+- [x] Fecha y redes: lunes 4 de enero, 18:00, las tres

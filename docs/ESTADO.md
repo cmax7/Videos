@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: jueves 31 de diciembre de 2026, 22:20 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
+Actualizado: viernes 1 de enero de 2027, 04:10 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
 
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
@@ -8,16 +8,18 @@ Actualizado: jueves 31 de diciembre de 2026, 22:20 (Chile). Aquí va solo lo vig
 | Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
 | Sáb 2, 13:00 | **Largo 1:** 20 juegos mentales, 6:26, horizontal | `largo1` | Programado, solo YouTube |
 | Dom 3, 21:00 | La bolita, cinco niveles (copia), 51 s | `cinco2` | Programado en las tres. Se evalúa el miércoles 6 a las 21:00 |
+| Lun 4, 10:00 | Karting 3, tres niveles, 64,5 s | `karting3` | Programado en las tres |
+| Lun 4, 14:00 | El templo perdido, 46 s | `templo` | Programado en las tres. Comparar su retención |
+| Lun 4, 18:00 | ¿Qué vaso se llena primero?, 53,4 s | `agua` | Programado en las tres |
 | Sin fecha | **Autos 10, rojo y azul:** los colores mienten, 50 s | `autos` (`VIDEO=autos-10`) | Versión 1 entregada (22:35); pidió agregar un saludo de año nuevo al final: versión 2 entregada (23:10), sin fallas en la revisión. Textos propuestos en la ficha. Viernes 1, 03:58: versión 3 rechazada por la música; versión 4 entregada con la Marcha turca de Mozart al estilo del karting, misma imagen. Espera que la escuche y diga si se publica |
 | Sin fecha | Los pies que saben frenar, El can-can, 46 s | `frena` | APROBADO martes 29 con sus textos, en reserva |
-| Sin fecha | ¿Qué vaso se llena primero?, 53,4 s | `agua` | APROBADO martes 29 (versión 4), en reserva. Textos propuestos en la ficha |
-| Sin fecha | El puente del templo, 46 s | `templo` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
-| Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
-**Pedido del viernes 1 (lo escribió en otra sesión, verificado): lunes 4 de enero, karting 3 a las 10:00, templo a las 14:00 y el agua a las 18:00; martes 5, pies que saben frenar a las 10:00 y autos 10 a las 14:00 (espera su música).** Cuatro horas entre videos, a prueba unas semanas: reemplaza los horarios de 13:00 y 21:00. NADA de esto está programado todavía: falta que apruebe los textos de karting 3, templo y agua, y que diga si van a TikTok. Anula lo que sigue:
+**Programados el viernes 1 (04:10) con su sí, dicho en otra sesión y verificado:** los tres del lunes 4, en Instagram, TikTok y YouTube. Instagram y TikTok van SIN la pregunta del comienzo ni "Dime la verdad" (así lo pidió). Cuatro horas entre videos, a prueba unas semanas.
 
-**No programar nada más** (lo último es `cinco2`, domingo 3) hasta que la persona lo pida ("hasta ahí lleguemos con los videos programados", martes 29).
+**Falta el martes 5 (lo pidió, sin programar):** pies que saben frenar a las 10:00 y autos 10 a las 14:00. Falta su sí a la música y al cierre de los autos, y a los textos de Instagram y TikTok de ambos sin la pregunta.
+
+No programar nada más hasta que la persona lo pida.
 
 "Programado en las tres": en YouTube el video ya está subido y se hace público solo; para saber si ya es público: `curl "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=ID"` da 200 si es público y 403 si sigue privado (gratis).
 

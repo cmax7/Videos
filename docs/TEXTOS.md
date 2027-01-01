@@ -22,6 +22,8 @@ Lo que dicen las fuentes (oficiales salvo donde se indica; varias páginas tiene
 
 **Corrección de la persona (domingo 27), manda sobre la fórmula:** el título de YouTube es SOLO la pregunta del gancho más hashtags ("¿Qué tan buena es tu coordinación? #retovisual #juegosmentales"), sin "Reto visual:" adelante. En Instagram, la primera línea también es solo la pregunta. "Reto visual" y las demás palabras de búsqueda van en la descripción. TikTok sigue como estaba.
 
+**Corrección del viernes 1 de enero, manda sobre lo anterior:** en Instagram y TikTok el texto NO repite la pregunta del video ni lleva "Dime la verdad"; parte directo con qué hay que hacer ("Usa tus pies como pedales..."). En YouTube la pregunta va solo en el título, y la descripción parte con la explicación.
+
 Fórmula: (1) primera línea = lo que la gente buscaría + la pregunta del juego; (2) qué hay que hacer, con palabras propias de ESE juego; (3) a quién mandárselo; (4) comentar; (5) hashtags: 2 del canal y 2 o 3 del juego.
 
 **Hashtags que pidió la persona (martes 29):** Instagram, `#reels`; YouTube, `#short #shortvideo`; TikTok, `#fyp #mindgame`. En Instagram y TikTok el máximo es 5, así que reemplazan a otros (salen primero los que casi nadie busca, como `#concentracion`). Van en todos los videos NUEVOS desde ahora. La bolita que salta los lleva en Instagram y TikTok, pero no en YouTube, y los demás ya programados se quedan como están (decisión de la persona).
