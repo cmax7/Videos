@@ -14,12 +14,12 @@ function dist(d, linea = 0) {
 export function estilo({ mat }) {
   const g1 = (x, y, cx, cy, r) => exp(-((x - cx) ** 2 + (y - cy) ** 2) / (r * r));
   // El relieve: un domo suave en la cara y el hocico un poco más adelante. El mismo para todas las capas, así nada parece pegado.
-  const H = (x, y) => .17 * g1(x, y, 0, .22, 1.05) + .15 * g1(x, y, 0, -.18, .42), PASO = .021, E = {};
+  const H = (x, y) => .20 * g1(x, y, 0, .15, 1.0) + .20 * g1(x, y, 0, -.28, .44), PASO = .030, E = {};
   for (const [id, hacer] of Object.entries(DIBUJOS)) E[id] = () => {
-    const { capas, k = 1, y: dy = 0 } = hacer(), g = new T.Group(), pon = (d2, c, alto, b, grueso) => { const [x0, x1, y0, y1] = d2.caja; g.add(esculpe((x, y, z) => { const d = d2(x, y), t = H(x, y) + alto; return max(d, (z - t + max(0, b + d)) * .68, t - grueso - z); }, [x0 + .08, max(y0 + .08, -1.5), -.45], [x1 - .08, y1 - .08, .75], mat(new T.Color(c).multiplyScalar(.86).getHex(), { roughness: .8, clearcoat: 0, specularIntensity: .25 }), .0078)); };
-    for (const [t, c, z, o = {}] of capas) { let d = dist(t, o.linea); if (o.dentro) { const q = dist(o.dentro), a = d; d = (x, y) => max(a(x, y), q(x, y)); d.caja = a.caja; }
-      if (o.borde) { const e = .036 * o.borde, a = d, f = (x, y) => a(x, y) - e; f.caja = a.caja; pon(f, MAR, z * PASO - .004, .014, z ? .07 : .30); } pon(d, c, z * PASO + .016, o.linea ? .008 : .02, .09); }
-    g.scale.setScalar(k); g.position.y = -dy / 200; return [g, [0, 0, .1], 2.56, [-.36, .2, 3]];
+    const { capas, k = 1, y: dy = 0 } = hacer(), de = {}, g = new T.Group(), pon = (d2, c, alto, b, grueso) => { const [x0, x1, y0, y1] = d2.caja; g.add(esculpe((x, y, z) => { const d = d2(x, y), t = H(x, y) + alto; return max(d, (z - t + max(0, b + d)) * .68, t - grueso - z); }, [x0 + .08, max(y0 + .08, -1.5), -.45], [x1 - .08, y1 - .08, .75], mat(new T.Color(c).multiplyScalar(.86).getHex(), { roughness: .8, clearcoat: 0, specularIntensity: .25 }), .0078)); };
+    for (const [t, c, z, o = {}] of capas) { let d = dist(t, o.linea); if (o.dentro) { const q = de[o.dentro] ??= dist(o.dentro), a = d, m = (o.margen || 0) / 200; d = (x, y) => max(a(x, y), q(x, y) + m); d.caja = [0, 1, 2, 3].map(i => (i % 2 ? min : max)(a.caja[i], q.caja[i])); }
+      if (o.borde) { const e = .036 * o.borde, a = d, f = (x, y) => a(x, y) - e; f.caja = a.caja; pon(f, MAR, z * PASO - .004, .014, z ? .08 : .30); } pon(d, c, z * PASO + .016, .019, o.base ? .34 : .10); }
+    g.scale.setScalar(k); g.position.y = -dy / 200; return [g, [0, 0, .1], 2.66, [-.56, .2, 3]];
   };
   return E;
 }
