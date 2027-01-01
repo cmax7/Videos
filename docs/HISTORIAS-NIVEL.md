@@ -50,6 +50,12 @@ Probado: a la versión 1 le encuentra más de 50 fallas; la 4 pasa.
 ## Textos de las publicaciones (jueves 31)
 En "El incidente" la persona pidió varias rondas y al final **se quedó con el primero de Instagram**: abre con una frase del video, la remata con humor, hace una pregunta para comentar y termina con "Mándaselo a...". Partir de ese modelo. Además, ofrecer una versión que empiece con la pregunta del video, cuente los pasos y lleve palabras clave (`herramientas/sugerencias.py`): la pidió, pero no la eligió. Rechazado: frases sueltas ingeniosas sin contexto.
 
+## Música y voces de los personajes (pedido de la persona, viernes 1; falta que confirme si le gustó)
+- **Una historia lleva canciones de verdad, no un clima por escena.** Dos como máximo (la energía de la historia y su contraste) más un remate. Se cortan en el compás y vuelven, para que haya una melodía que recordar.
+- **Volumen parejo:** música unos 20 dB bajo la voz mientras se habla y cerca de 12 a 16 dB en las pausas. Silencio antes del remate.
+- **De dónde:** Kevin MacLeod (`incompetech.com`, catálogo en `/music/royalty-free/pieces.json`), CC BY 4.0: gratis, pero el crédito va SIEMPRE en el texto de la publicación.
+- **Cada personaje que habla tiene su voz.** Las voces de fondo son pocas, parte del chiste y nunca sobre el narrador. Modelo: `juegos/curvas/voces.py` y `juegos/curvas/audio.py`. Profe: Mimi (`MuDhontTl93EHNzv4cKD`), David (`qRUgOhnxGASxirG4fKjv`) para un compañero.
+
 ## Voz con ElevenLabs (conectado y probado, jueves 31)
 Con el conector: `creative_generate_speech` (modelo `eleven_v4`, voz de `creative_list_voices`), esperar con `creative_get_flow_run_status` y bajar el `content_url` con curl (el entorno ya permite `elevenlabsusercontent.com`). **Antes de generar, pedir SIEMPRE el costo con `estimate_only: true`**: las frases cortas del jueves 31 costaron medio crédito por letra, pero la voz completa de `curvas` (viernes 1, 1.220 letras) costó 1.214, un crédito por letra. Si pasa de lo autorizado, preguntar antes. Entrega el segundo de cada palabra. **Permiso dado por la persona (jueves 31): gastar unos 700 créditos por cada historia que pase, sin preguntar cada vez.** Cubre solo la voz de esa historia, una toma más una frase de prueba. Más tomas, historias mucho más largas u otros usos de ElevenLabs necesitan otro sí. Decir al final cuánto se gastó. 
 

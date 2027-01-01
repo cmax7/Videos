@@ -20,10 +20,17 @@ Centro de recompensa: estudio de 2010 con 14 hombres (Platek y Singh). Curva de 
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
 | 1 (archivo curvas-02) | viernes 1 | Primera entregada: 59 planos en 75 s, con las vistas desde sus ojos. La 01 no se entregó: un compañero tapaba a una estudiante en el barrido |
+| 2 (archivo curvas-03) | viernes 1 | Variante de sonido: canciones de verdad con volumen parejo, profe con voz femenina (Mimi), el compañero dice "¿Qué miras?" (David), ambientes y efectos nuevos. Dura 77 s porque las frases de la profe son más largas; ahora ella se acerca con picardía en vez de gritar |
+
+## Sonido de la versión 2
+- `voces.py` arma la pista de las tres voces desde `out/voz/{curvas-narrador,profe,companero}.mp3`; `audio.py` hace la mezcla con las canciones de `out/musica/`. Voces nuevas: 161 créditos.
+- **Aces High** (tu energía), **Smooth Lovin** (cada vez que la mirada se va) y **Fanfare for Space** (el futuro de la humanidad).
+- **Crédito obligatorio en el texto de la versión 2:** Música: "Aces High", "Smooth Lovin" y "Fanfare for Space", Kevin MacLeod (incompetech.com), licencia CC BY 4.0.
 
 ## Textos de la publicación (propuestos, sin aprobar)
 **Título (YouTube):** ¿Por qué a los hombres les atraen los traseros grandes? 🍑 #short #shortvideo
 **Texto:** "No es culpa mía, es la evolución." Intenta decirle eso a tu profe de inglés. 🍑🧠 / Dime la verdad: ¿te creería la explicación o te manda a dirección? / Mándaselo a ese amigo que siempre tiene una excusa científica. / #reels #humor #animacion #ciencia #evolucion
 
 ## Aprobaciones
-- [ ] Video, textos, fecha
+- [x] Versión 1: "Me gusta esta versión" (viernes 1). Queda guardada; la 2 es una variante para comparar
+- [ ] Textos, fecha
