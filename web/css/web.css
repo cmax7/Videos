@@ -26,10 +26,10 @@ small{font-size:14px;color:color-mix(in srgb,currentColor 78%,transparent)}
 
 /* La barra de arriba, con el estilo de los círculos de Retos: vidrio claro y redondo; lo principal, en blanco */
 #cabeza{position:relative;z-index:3;display:flex;align-items:center;gap:8px;height:calc(var(--cab) - var(--arriba) - 12px);width:min(1100px,100% - 24px);margin:calc(var(--arriba) + 6px) auto 6px;padding:0 5px 0 16px;border-radius:99px;background:color-mix(in srgb,var(--tinta) 16%,transparent)}
-#cara{padding:4px;margin:-4px}#cabeza .cara{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #0d103038}#cabeza .cara img{padding:3px;transform:none}#cabeza .cara[data-a=mapache] img{padding:0;transform:scale(1.12)}
+#cara{padding:4px;margin:-4px}#cabeza .cara{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #0d103038}
 #racha{position:relative;min-height:34px;padding:0 13px 0 7px;border-radius:99px;background:color-mix(in srgb,var(--tinta) 16%,transparent);box-shadow:none}#racha::after{content:"";position:absolute;inset:-6px}#cabeza .marca{margin-right:auto}.marca svg{width:78px!important;height:38px!important;padding:0!important;border-radius:0!important;background:none!important}
 .pildora{display:flex;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;border-radius:99px;font:400 19px/1 Russo,sans-serif;text-decoration:none;color:#fff;background:linear-gradient(#232a5c,var(--marino));box-shadow:0 3px 0 #060820,inset 0 1px 0 #ffffff40}
-.cara{display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 25%,#ffe9b0,#ffb52e 75%);box-shadow:0 0 0 3px #fff,0 4px 0 3px #0d103040}.cara img{display:block;width:100%;height:100%;object-fit:contain;padding:5%}.cara[data-a=mapache] img{padding:0;transform:scale(1.8) translate(1%,13%)}.cara[data-a=pinguinos] img{padding:0;transform:scale(1.35) translate(0,12%)}
+.cara{display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 25%,#ffe9b0,#ffb52e 75%);box-shadow:0 0 0 3px #fff,0 4px 0 3px #0d103040}.cara img{display:block;width:100%;height:100%;object-fit:contain}
 .pag{max-width:640px;margin:auto;padding:6px 20px calc(var(--nav) + 24px)}.dicho p{margin-top:6px;max-width:30em}
 
 /* Pestañas: la bolita del logo rueda hasta donde estás */

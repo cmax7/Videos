@@ -11,18 +11,24 @@ export const foto = (p, n = 0) => `img/3d/n-${PERSONAJES[p].arte}${n ? `-${COLOR
 export const nombreDe = x => x.nombre;
 const limita = (n, l) => (Number.isInteger(n) && l[n] ? n : 0);
 export const mia = () => { const a = pro.ver().ajustes, i = (l, id) => Math.max(0, l.findIndex(x => x.id === id)); return { p: i(PERSONAJES, a.avatar), g: i(COLORES, a.gorro || ''), f: i(FONDOS, a.fondo || 'noche'), e: i(EFECTOS, a.efecto || ''), m: i(MARCOS, a.marco || '') }; };
-// Cada efecto: partícula, cuántas, cómo se mueve y cuánto demora. La mitad pasa por detrás del personaje y la otra por delante. Solo se mueven en grande; en las listas quedan quietas.
-const EF = { chispas: ['chispa', 10, 'titila', 3.2, 17], burbujas: ['burbuja', 9, 'sube', 7, 15], nieve: ['copo', 11, 'cae', 8, 13], hojas: ['hoja', 8, 'vuela', 7.5, 17], estrellas: ['estrella', 10, 'vuela', 5, 15], brasas: ['brasa', 11, 'sube', 3.8, 16], rayos: ['rayo', 4, 'rayo', 4.4, 30], monedas: ['moneda', 10, 'cae', 4.2, 16] }, LADO = [2, 84, 11, 76, -4, 91, 18, 72, 6, 81, 88], PARTE = [.10, .62, .34, .86, .48, .22, .72, .05, .93, .40, .55];
+// Cada efecto: partícula, cuántas, cómo se mueve, cuánto demora y su tamaño. Van repartidas a los dos lados, mitad por detrás del personaje y mitad por delante, y siempre enteras dentro del recuadro.
+// Solo se mueven en grande; en las listas quedan quietas.
+const EF = { chispas: ['chispa', 10, 'titila', 3.2, 17], burbujas: ['burbuja', 10, 'sube', 7, 14], nieve: ['copo', 12, 'cae', 8, 13], hojas: ['hoja', 10, 'vuela', 7.5, 16], estrellas: ['estrella', 10, 'vuela', 5, 15], brasas: ['brasa', 12, 'sube', 3.8, 15], rayos: ['rayo', 4, 'rayo', 4.4, 28], monedas: ['moneda', 10, 'cae', 4.2, 15] };
+const ORILLA = [2, 10, 5, 13, 1, 8]; // distancia al borde de su lado. En cada lado van a la misma distancia una de otra y al mismo paso, para que nunca se junten
 function efecto(id) {
   const capa = (c, ...h) => { const i = el('i', `ef ${c}`); i.dataset.e = id; i.append(...h); return i; }; if (id.startsWith('neon') || id === 'orbita') { const b = el('u', 'mv-entero'); b.style.backgroundImage = `url(img/ef/${id === 'orbita' ? 'aro' : id}.webp)`; return id === 'orbita' ? [capa('atras', b), ...[efecto('chispas')[1]]] : [capa('', b)]; }
-  const [s, n, mov, t, w] = EF[id], l = Array.from({ length: n }, (_, i) => { const b = el('u', `mv-${mov}`); b.style.cssText = `--x:${mov === 'rayo' ? [-4, 74, 4, 68][i] : LADO[i]}%;--y:${Math.round(PARTE[(i * 3) % 11] * 84)}cqh;--w:${w * (.72 + PARTE[(i * 5) % 11] * .5)}cqw;--t:${(t * (.85 + PARTE[i] * .35)).toFixed(2)}s;--d:${(-t * 1.2 * PARTE[i]).toFixed(2)}s;--v:${i % 2 ? 9 : -9}cqw;background-image:url(img/ef/${s}.webp)`; return b; });
-  return [capa('atras', ...l.filter((_, i) => i % 2)), capa('', ...l.filter((_, i) => !(i % 2)))];
+  const [s, n, mov, t, w] = EF[id], l = Array.from({ length: n }, (_, i) => {
+    const b = el('u', `mv-${mov}`), der = i % 2, j = i >> 1, atras = j % 2, fase = ((j * 2 + 1 + der) / n) % 1 || .5, tam = w * (atras ? 1.1 : .8 + (i % 3) * .1), o = mov === 'rayo' ? [1, 1, 6, 6][i] : ORILLA[(i * 5 + der) % 6] * (atras ? 1.3 : .6);
+    b.style.cssText = `--x:${(der ? 100 - tam - o : o).toFixed(1)}cqw;--w:${tam.toFixed(1)}cqw;--f:${fase.toFixed(2)};--t:${t * (der ? 1.15 : 1)}s;--v:${der ? -5 : 5}cqw;--g:${der ? -1 : 1};background-image:url(img/ef/${s}.webp)`; return [b, atras]; });
+  return [1, 0].map(a => capa(a ? 'atras' : '', ...l.filter(x => x[1] === a).map(x => x[0])));
 }
+// Cuánto se agranda y se corre cada dibujo para quedar al centro y del mismo porte, medido sobre su retrato. Con cualquier marco, fondo o efecto queda entero.
+const CALCE = { astronauta: [0.983, 0.2, -0.3], buho: [0.939, 1.4, 0.3], caballo: [0.93, 0.8, 0.7], espartano: [0.939, 1.3, 0.7], leon: [0.958, 1.5, -0.1], lobo: [0.937, 1.4, -0.2], mapache: [1.006, 1.8, 0.8], oso: [1.06, 1.6, -1.2], pato: [0.932, 0.7, 0.4], piloto: [0.996, -0.2, -0.7], pinguinos: [0.996, 1.1, -2], puma: [1.06, 1.3, 0.6], robot: [0.96, 0.1, 0.2], samurai: [0.948, 1.5, 1.6], tigre: [1.06, 1.6, -0.8], zorro: [0.958, 1.5, 1.9] };
 // p, g, f, m y e son posiciones en las listas: así viajan en un enlace o al servidor sin llevar texto.
 export function figura({ p = 0, g = 0, f = 0, m = 0, e: x = 0 } = {}, clase = '') {
-  const q = limita(p, PERSONAJES), per = PERSONAJES[q], n = limita(g, COLORES), ma = MARCOS[limita(m, MARCOS)], e = el('i', `cara ${clase}`), i = el('img'); e.dataset.a = per.id; e.dataset.f = FONDOS[limita(f, FONDOS)].id;
+  const q = limita(p, PERSONAJES), per = PERSONAJES[q], n = limita(g, COLORES), ma = MARCOS[limita(m, MARCOS)], e = el('i', `cara ${clase}`), v = el('i', 'vano'), i = el('img', 'quien-f'), c = CALCE[per.arte]; i.style.cssText = `--k:${c[0]};--cx:${c[1]}%;--cy:${c[2]}%`; e.dataset.f = FONDOS[limita(f, FONDOS)].id;
   if (ma.id) e.dataset.m = ma.id;
-  if (!limita(f, FONDOS)) e.style.setProperty('--fb', `radial-gradient(circle at 50% 30%,color-mix(in oklab,${per.color} 72%,#fff),${per.color} 78%)`); i.src = foto(q, n); i.alt = ''; i.draggable = false; e.append(i); const ef = EFECTOS[limita(x, EFECTOS)].id; if (ef) e.append(...efecto(ef));
+  if (!limita(f, FONDOS)) e.style.setProperty('--fb', `radial-gradient(circle at 50% 30%,color-mix(in oklab,${per.color} 72%,#fff),${per.color} 78%)`); i.src = foto(q, n); i.alt = ''; i.draggable = false; v.append(i); e.append(v); const ef = EFECTOS[limita(x, EFECTOS)].id; if (ef) v.append(...efecto(ef));
   if (ma.id) { const k = el('img', 'marco'); k.src = `img/3d/m-${ma.id}.webp`; k.alt = ''; k.draggable = false; e.append(k); }
   return e;
 }
@@ -38,6 +44,7 @@ export const conPremio = x => { const t = TIPOS[tipoDePremio(x)], yo = mia(); re
 export const usado = x => { const t = TIPOS[tipoDePremio(x)]; return mia()[t[3]] === t[0].indexOf(x); };
 export function usar(x) { const a = pro.ver().ajustes; a[TIPOS[tipoDePremio(x)][1]] = x.id; pro.guardar(); }
 // Lo bloqueado se puede probar: se ve puesto, pero no se guarda.
+const alElegido = () => { const r = $('pj-rollo'), b = r.querySelector('.pieza[aria-pressed=true]'), ve = r.clientHeight - parseFloat(getComputedStyle(r).paddingBottom); r.scrollTop = b && b.offsetTop + b.offsetHeight > ve ? b.offsetTop - (ve - b.offsetHeight) / 2 : 0; }; // la lista parte mostrando lo que se está usando
 let prueba = {}, ultima = null, viene = false;
 export function probar(x) { const k = tipoDePremio(x); prueba = { [TIPOS[k][3]]: TIPOS[k][0].indexOf(x) }; ultima = x; pestana = k; viene = true; }
 const mayus = t => { const s = t.replace(/^(el|la) /, ''); return s[0].toUpperCase() + s.slice(1); };
@@ -55,7 +62,7 @@ export function pintarArmario(alCambiar, entra) {
   }
   $('vistas').hidden = !mira; $('escenario').classList.toggle('prueba', mira); $('escenario').replaceChildren(figura(ve, 'grande viva'), ficha);
   q.href = '#premios'; q.firstElementChild.textContent = sig ? `Te faltan ${sig.cuesta - pts} puntos para ganar ${nombreDe(sig)}` : '¡Ya ganaste todo!'; q.lastElementChild.firstElementChild.style.width = sig ? `${100 * (pts - antes) / (sig.cuesta - antes)}%` : '100%';
-  $('tipos').replaceChildren(...Object.entries(TIPOS).map(([k, [, , t]]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', k === pestana); b.onclick = () => { pestana = k; son.despertar(); son.toque(); pintarArmario(alCambiar); }; return b; }));
+  $('tipos').replaceChildren(...Object.entries(TIPOS).map(([k, [, , t]]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', k === pestana); b.onclick = () => { pestana = k; son.despertar(); son.toque(); pintarArmario(alCambiar); alElegido(); }; return b; }));
   const [lista, campo, , letra] = TIPOS[pestana], va = yo[letra], orden = lista.map((x, i) => [x, i]).sort((a, b) => a[0].cuesta - b[0].cuesta);
   $('avatares').dataset.t = pestana; $('avatares').replaceChildren(...orden.map(([x, i]) => {
     const b = el('button', 'pieza'), si = libre(x) || i === va; b.type = 'button'; b.setAttribute('aria-pressed', i === ve[letra]); b.setAttribute('aria-label', `${nombreDe(x)}${si ? '' : `, bloqueado: se gana con ${x.cuesta} puntos. Toca para probarlo`}`);
@@ -64,10 +71,9 @@ export function pintarArmario(alCambiar, entra) {
     b.onclick = () => {
       son.despertar(); if (si) { delete prueba[letra]; if (!Object.keys(prueba).length || ultima === x) { prueba = {}; ultima = null; } pro.ver().ajustes[campo] = x.id; pro.guardar(); son.acierto(); alCambiar(); } else { prueba[letra] = i; ultima = x; son.toque(); }
       pintarArmario(alCambiar); if (!quieto()) $('escenario').firstElementChild.classList.add('saluda');
-      const y = $('escenario').getBoundingClientRect(); if (!si && y.top < 0) scrollBy({ top: y.top - 70, behavior: quieto() ? 'instant' : 'smooth' });
       $('avatares').children[orden.findIndex(o => o[1] === i)]?.focus({ preventScroll: true });
     };
     return b;
   }));
-  return llega;
+  if (entra) requestAnimationFrame(alElegido); return llega;
 }

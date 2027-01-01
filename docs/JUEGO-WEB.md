@@ -332,3 +332,12 @@ Hecho (vista previa, falta publicar):
 - **Personalizar** es su propia página (`#personaje`), desde la pelotita, desde Yo y desde los premios. La foto queda fija arriba.
 - **Medallas:** estaban rotas porque `.ficha` se usaba para dos cosas. Ahora muestran cuánto falta. **Regla:** antes de crear una clase o un identificador, buscarlo en todo `web/` (ya pasó con `.sube`, `.ver`, `.ficha` y `#camino`).
 - **Al publicar, primero en la base:** `ALTER TABLE ranking ADD COLUMN e INTEGER DEFAULT 0;`
+
+### Accesorios que encajen y lista que se desliza sola (pedido de la persona, con captura)
+"Mira (...) lo que ocurre al momento de mezclar los accesorios y los efectos en los personajes. ¿Ves cómo no cuadra y no se ve bien tampoco? (...) debes hacer que puedan encajar y quedar dentro del cuadro y bien posicionados. Además, (...) cuando estás seleccionando los personajes, es incómodo que se deslice al mismo tiempo que la página entera. Debería haber como un pequeño marco donde se deslice solamente los personajes. Obviamente no un marco visible, pero sí un marco deslizable exclusivo."
+Causa: el hueco de todos los marcos mide 65 % de su imagen (79 % del recuadro), pero personaje, fondo y efecto ocupaban el 100 %: el marco tapaba un 10 % por lado. Y las partículas de adelante caían todas a la izquierda y se cortaban en el borde.
+Hecho (vista previa, falta publicar):
+- **Todo dentro del cuadro:** `figura()` ahora tiene un **vano** (`.vano`) con fondo, personaje y efecto; con marco, el vano mide justo su hueco. `CALCE` centra y empareja el porte de cada personaje (medido sobre su retrato). Si se rehace un retrato o se agrega un personaje, medirlo y actualizar `CALCE`.
+- **Efectos repartidos** a los dos lados, separados y enteros: aparecen y se van con transparencia antes de tocar el borde.
+- **Lista que se desliza sola** (`#pj-rollo`): la foto y las pestañas quedan quietas, la página no se mueve y la lista parte mostrando lo que está en uso. El precio va debajo de cada pieza, ya no encima.
+- Revisado: los 15 marcos, los 12 efectos y los 16 personajes combinados, en 390x740, 360x600 y computador. No visto en un teléfono real.

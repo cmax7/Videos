@@ -38,12 +38,12 @@ export function deslizar({ orden, actual, pintar, color, asentar }) {
   const web = $('web');
   web.addEventListener('touchstart', e => {
     if (e.touches.length > 1) { if (g?.eje === 'x' && v) soltar(false); g = null; return; } if (ocupado || document.body.dataset.fase !== 'web' || document.querySelector('dialog[open]') || e.target.closest('input,#r-iconos')) { g = null; return; }
-    const { clientX: x, clientY: y } = e.touches[0]; g = { x, y, uy: y, ux: x, eje: '', est: 0, pasos: [[e.timeStamp, x]], tira: e.target.closest('#menu,#cabeza') ? null : tiraDe(e.target), propio: !!e.target.closest('[data-propio]') };
+    const { clientX: x, clientY: y } = e.touches[0]; g = { x, y, uy: y, ux: x, eje: '', est: 0, pasos: [[e.timeStamp, x]], tira: e.target.closest('#menu,#cabeza') ? null : tiraDe(e.target), propio: !!e.target.closest('[data-propio]'), rollo: document.body.dataset.p === 'personaje' };
   }, { passive: true });
   web.addEventListener('touchmove', e => {
     if (!g || e.touches.length > 1) return; const { clientX: x, clientY: y } = e.touches[0], dx = x - g.x, dy = y - g.y;
     if (!g.eje) {
-      if (Math.hypot(dx, dy) < 8) return; g.eje = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+      if (Math.hypot(dx, dy) < 8) return; g.eje = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : g.rollo ? '-' : 'y'; // en personalizar solo se desliza la lista, y lo hace el navegador
       if (g.eje === 'x') { const t = g.tira, tope = t && (dx > 0 ? t.scrollLeft <= 1 : t.scrollLeft + t.clientWidth >= t.scrollWidth - 1); if (!e.cancelable || g.propio || t && !(tope && t.id === 'mundos')) g.eje = '-'; else g.x = x; } // los juegos se pasan primero entre ellos
     }
     if (g.eje === 'x') {
@@ -63,7 +63,7 @@ export function deslizar({ orden, actual, pintar, color, asentar }) {
   web.addEventListener('touchend', fin); web.addEventListener('touchcancel', fin);
   // Si se suelta y llega con impulso al borde, rebota un poco.
   let sy = 0, st = 0; addEventListener('scroll', e => {
-    if (e.target !== document) return; const y = scrollY, t = e.timeStamp, vel = (y - sy) / Math.max(8, t - st); sy = y; st = t; if (g || v || quieto() || document.body.dataset.fase !== 'web' || performance.now() < calla || Math.abs(vel) < .7) return;
+    if (e.target !== document || document.body.dataset.p === 'personaje') return; const y = scrollY, t = e.timeStamp, vel = (y - sy) / Math.max(8, t - st); sy = y; st = t; if (g || v || quieto() || document.body.dataset.fase !== 'web' || performance.now() < calla || Math.abs(vel) < .7) return;
     const borde = y <= 0 ? 1 : y + innerHeight >= document.documentElement.scrollHeight - 1 ? -1 : 0; if (!borde) return; calla = performance.now() + 500; const d = borde * Math.min(24, Math.abs(vel) * 9);
     for (const m of [main, cab]) m.animate([{ translate: '0 0' }, { translate: `0 ${d}px`, easing: 'cubic-bezier(.3,1.4,.5,1)' }, { translate: '0 0' }], { duration: 420, easing: 'ease-out' });
   }, { passive: true });
