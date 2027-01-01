@@ -41,32 +41,31 @@ El contador "SALTO 1" salió: competía con el anuncio de los niveles.
 | mar 29 | "Incitar y desafiar al jugador diciendo aguantarás los 3 niveles" y anunciar cada cambio como nivel 1, 2 y 3 | Muestra 4: es el gancho, cada nivel se anuncia con voz y texto, y el cierre pregunta hasta qué nivel aguantó |
 | mar 29 | "Lo de la próxima salta más, nada que ver. El punto es que sea desafiante y difícil, un reto mental" | Cierre: "¡Sígueme si te atreves con uno más difícil!" |
 
-## Textos de la publicación (aprobados el martes 29)
-Título de YouTube: ¿Aguantarás los 3 niveles? #retovisual #juegosmentales
+## Textos de la publicación (cambiados el viernes 1)
+Título de YouTube: RECHAZADO "¿Aguantarás los 3 niveles?" (viernes 1). Falta elegir el nuevo.
 
-**YouTube**
-¿Dónde está la bolita? Dime la verdad: ¿en qué nivel la perdiste?
+**YouTube** (aprobada, se aplica junto con el título)
+Sigue la bolita sin pausar, pero ojo: se cambia de vaso mientras todo se mueve. En el nivel 2 llegan más vasos y en el 3 se corta la luz.
 
-Síguela, pero ojo: esta vez se cambia de vaso mientras todo se mueve. En el nivel 2 llegan más vasos y en el 3 se corta la luz.
+Este ejercicio sirve para practicar tu atención: seguir una sola cosa aunque todo lo demás te distraiga.
 
-Un reto visual y un juego mental para poner a prueba tu atención. Hazlo sin pausar, y si la pierdes, inténtalo de nuevo: cada vuelta la sigues un poco más lejos.
-
-Comenta tu número antes de ver la respuesta y mándaselo a un amigo, a ver si le va mejor.
-
-#retovisual #juegosmentales #agilidadmental
-
-**Instagram**
-¿Aguantarás los 3 niveles? 🔴
-
-Dime la verdad: ¿en cuál la perdiste?
-La bolita se cambia de vaso mientras todo se mueve. Un reto visual y un juego mental, sin pausar.
+Un reto visual y un juego mental. Si la pierdes, inténtalo de nuevo: cada vuelta la sigues un poco más lejos.
 
 Mándaselo a un amigo, a ver si le va mejor.
 
+#retovisual #juegosmentales #agilidadmental #short #shortvideo
+
+**Instagram** (programado)
+Sigue la bolita sin pausar: se cambia de vaso mientras todo se mueve. 🔴
+
+Este ejercicio sirve para practicar tu atención: seguir una sola cosa aunque todo lo demás te distraiga.
+
+Un reto visual y un juego mental. Mándaselo a un amigo, a ver si le va mejor.
+
 #reels #retovisual #juegosmentales #agilidadmental #bolita
 
-**TikTok**
-¿Aguantarás los 3 niveles? 🔴 Dime la verdad: ¿en cuál la perdiste? Test de atención: la bolita se cambia de vaso mientras todo se mueve. #fyp #mindgame #retovisual #juegosmentales #testdeatencion
+**TikTok** (programado)
+Sigue la bolita sin pausar: se cambia de vaso mientras todo se mueve. 🔴 Sirve para practicar tu atención: seguir una sola cosa aunque todo lo demás te distraiga. #fyp #mindgame #retovisual #juegosmentales #testdeatencion
 
 Análisis con vidIQ (martes 29, 30 créditos, pedido por la persona): el título saca 81 de 100. El puntaje no distingue: el de la primera bolita saca 82 y el de dos tableros, que rindió mucho menos, 81. "Dónde está la bolita" tiene unas 3.800 búsquedas al mes y poca competencia (21); parte puede ser de magia u otros temas. "Juegos de concentración" y parecidas, menos de 750.
 
