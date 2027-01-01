@@ -6,6 +6,9 @@
 
 ## Decisiones
 - **El chiste va siempre en él** (ojos que se escapan, cuello de búho, poste). El trasero es un durazno de museo; nunca un primer plano del cuerpo de una persona. Todos son adultos y se ve en pantalla: tú 21, vecina 30, profe 38.
+- **Vistas desde sus ojos** (pedido antes de verla): la vecina, tres estudiantes con barridos de cámara y la profe a los 5 y 15 minutos, con párpados que enmarcan y un durazno que tapa justo donde baja la mirada. Se alternan con su cara. No se hacen primeros planos ni detalle anatómico; se le explicó.
+- **Remates de la mirada:** un compañero lo pilla ("¿QUÉ MIRAS?") y la profe se da vuelta: él mira al techo ("FIU, FIU").
+- Profe rediseñada: pelo largo, vestido rojo, tacos, lentes finos y ojos verdes.
 - El chichón del poste queda con parche el resto del video.
 - El cavernícola es él mismo, con la misma cara: la marcha de la evolución no puede ir de piel oscura a piel clara.
 - **Empalme:** termina en su cara antes de contestar en inglés, el mismo encuadre con que empieza preguntando.
@@ -16,4 +19,4 @@ Centro de recompensa: estudio de 2010 con 14 hombres (Platek y Singh). Curva de 
 ## Versiones
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
-| 1 | viernes 1 | Primera completa: 56 planos en 75 s |
+| 1 | viernes 1 | Primera completa: 59 planos en 75 s, con las vistas desde sus ojos |
