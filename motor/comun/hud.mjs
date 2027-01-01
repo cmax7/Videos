@@ -4,7 +4,14 @@ export const back = u => { u = cl(u); const c = 1.9; return 1 + (c + 1) * (u - 1
 export const ANCHO = new URLSearchParams(location.search).get('f') === 'h';   // formato horizontal (videos largos)
 export const hud = document.createElement('canvas'); hud.width = ANCHO ? 1920 : 1080; hud.height = ANCHO ? 1080 : 1920; export const h = hud.getContext('2d');
 export const rr = (x, y, w, hh, r) => { h.beginPath(); h.roundRect(x, y, w, hh, r); };
+// LETRA DEL CANAL (viernes 1): `await letraCanal()` al comienzo de la escena de todo video nuevo. Sin llamarla, todo sigue con Russo One, como en los videos ya hechos
+let CANAL = false; export const letraCanal = async () => { await document.fonts.load('90px Mont', 'Ñ¿Á'); CANAL = true; };
+function txtCanal(s, x, y, size, col, o) { // mismo dibujo que `estilo` de rotulo.mjs, para renglones con palabras de distinto color
+  h.save(); h.translate(x, y); h.rotate(o.giro ?? -.02); h.transform(1, 0, -.10, 1, 0, 0); h.scale(o.k ?? 1, o.k ?? 1); h.globalAlpha = o.a ?? 1; const z = size * .94; h.font = `${z}px Mont`; h.letterSpacing = `${-.018 * z}px`; h.textBaseline = 'alphabetic'; h.lineJoin = 'round'; h.textAlign = 'left'; const P = (Array.isArray(s) ? s : [[s, col]]).map(p => [p[0], p[1] || col, h.measureText(p[0]).width]), tot = P.reduce((a, p) => a + p[2], 0), f = Math.min(1, (o.w ?? 900) / tot); h.scale(f, f);
+  const d = Math.max(2, Math.round(z * .09)), g = z * .16, yy = z * .35, cada = f => { let q = -tot / 2; for (const p of P) { f(p, q); q += p[2]; } }, tr = (i, an) => { h.lineWidth = an; h.strokeStyle = '#0c0a24'; cada((p, q) => h.strokeText(p[0], q + i, yy + i)); };
+  h.save(); h.shadowColor = 'rgba(0,0,10,.55)'; h.shadowBlur = z * .2; h.shadowOffsetY = z * .1; tr(d, g); h.restore(); for (let i = d - 1; i > 0; i--) tr(i, g); h.fillStyle = '#c9470a'; for (let i = d; i > 0; i--) cada((p, q) => h.fillText(p[0], q + i, yy + i)); tr(0, g * .55); cada((p, q) => { h.fillStyle = p[1]; h.fillText(p[0], q, yy); }); h.restore(); }
 export function txt(s, x, y, size, col = '#fff', o = {}) {
+  if (CANAL) return txtCanal(s, x, y, size, col, o);
   h.save(); h.translate(x, y); h.scale(o.k ?? 1, o.k ?? 1); h.globalAlpha = o.a ?? 1; h.font = `${size}px Russo`; h.textBaseline = 'middle'; h.lineJoin = 'round'; h.textAlign = 'left';
   const parts = Array.isArray(s) ? s : [[s, col]], tot = parts.reduce((a, p) => a + h.measureText(p[0]).width, 0), fit = Math.min(1, (o.w ?? 940) / tot); h.scale(fit, fit);
   h.strokeStyle = '#0a0618'; h.lineWidth = size * .24; let q = -tot / 2; for (const p of parts) { h.strokeText(p[0], q, size * .05); q += h.measureText(p[0]).width; }

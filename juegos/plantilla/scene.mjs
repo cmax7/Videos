@@ -1,6 +1,6 @@
 // ESCENA. Solo dibujo: los tiempos y las reglas vienen de plan.mjs. Primero el mundo, despues el movimiento de cada segundo.
-import * as THREE from 'three'; import { escena, cielo, publica, respira, sacude, az, cl, sm } from '/motor/comun/escena.mjs'; import { V, K, piedra as roca, bloque, tex, malla, halo } from '/motor/comun/piedra.mjs'; import { h, txt } from '/motor/comun/hud.mjs'; import * as Q from './plan.mjs';
-const E = await escena({ fov: 52 }), { sc, cam } = E;
+import * as THREE from 'three'; import { escena, cielo, publica, respira, sacude, az, cl, sm } from '/motor/comun/escena.mjs'; import { V, K, piedra as roca, bloque, tex, malla, halo } from '/motor/comun/piedra.mjs'; import { h, txt, letraCanal } from '/motor/comun/hud.mjs'; import * as Q from './plan.mjs';
+await letraCanal(); const E = await escena({ fov: 52 }), { sc, cam } = E;
 // ---- luz: una fuente que se ve (la luna) y otra que cuenta el cambio (las antorchas)
 const C = cielo(E, '#0b2a3a', '#3f8f96', '#06161c', [['#d8f4ff', 5, 3, 8, -4, 4], ['#ffb060', 6, -6, 2, 5, 2]]), luna = new THREE.DirectionalLight('#bfe6ff', 3.2), hemi = new THREE.HemisphereLight('#8fcad4', '#14343c', .7); luna.position.set(7, 15, 6); luna.castShadow = true; luna.shadow.mapSize.set(2048, 2048); Object.assign(luna.shadow.camera, { left: -9, right: 9, top: 12, bottom: -9, near: 2, far: 40 }); luna.shadow.bias = -.0006; luna.shadow.normalBias = .05; luna.shadow.radius = 3; sc.add(luna, hemi); halo(sc, '#dff6ff', 1.1, 3.4, 11.5, -26, 11);
 // ---- lejos, medio y cerca: siempre los tres

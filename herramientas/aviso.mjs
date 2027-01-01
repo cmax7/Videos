@@ -13,12 +13,12 @@ const url = f => `http://127.0.0.1:${srv.address().port}/${f}`, limpia = async (
   const d = await p.evaluate(async t => { const H = await import('/motor/comun/hud.mjs'), O = CanvasRenderingContext2D.prototype.drawImage; CanvasRenderingContext2D.prototype.drawImage = function (i, ...r) { if (i === H.hud || i instanceof HTMLCanvasElement && i.width >= 1080 && i.height >= 1080 && i.getContext('2d')) return; O.call(this, i, ...r); }; return window.shot(t, .98); }, a.t); fs.writeFileSync(path.join(root, f), Buffer.from(d, 'base64')); await p.close(); return f; };
 let hoja; for (const k of cuales) { // letra elegida por la persona (viernes 1): Montserrat Black plana, con sombra; boton con brillo suave
   const a = L[k], src = await limpia(k, a); if (!hoja) { hoja = await b.newPage(); hoja.on('pageerror', e => console.log('ERR', e.message)); await hoja.goto(url('herramientas/aviso.html')); }
-  const d = await hoja.evaluate(async ({ a, src, EST }) => {
+  const d = await hoja.evaluate(async ({ a, src }) => {
     const H = await import('/motor/comun/hud.mjs'), R = await import('/motor/comun/rotulo.mjs'), im = new Image(); im.src = '/' + src; await im.decode(); await document.fonts.load('90px Mont', 'Ñ¿Á'); const W = 1080, A = 1920, c = document.createElement('canvas'); c.width = W; c.height = A; const x = c.getContext('2d'), e = Math.max(W / im.width, A / im.height) * (a.zoom || 1), w = im.width * e, h = im.height * e, T = a.tinte || '#0d0b2c', K = a.color || '#ffd84a', rg = R.rg;
     x.fillStyle = T; x.fillRect(0, 0, W, A); x.imageSmoothingQuality = 'high'; x.filter = 'saturate(1.12) contrast(1.05)'; x.drawImage(im, (W - w) / 2 + (a.x || 0), (A - h) / 2 + (a.y || 0), w, h); x.filter = 'none';
     for (const [y0, y1] of [[0, 770], [A, 1190]]) { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, rg(T, .97)); g.addColorStop(.52, rg(T, .82)); g.addColorStop(1, rg(T, 0)); x.fillStyle = g; x.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); }
-    if (EST) R.estilo(EST, x, a.titulo, 540, 372, K, { c2: a.color2 }); else R.titulo(x, a.titulo, 540, 372, K); R.linea(x, a.pregunta, 540, 1512, 74, '#ffffff', { ancho: 900 }); const s = a.sello || 'NUEVO VIDEO', y = 1640, an = R.boton(x, s, 540, y, K);
+    R.estilo(x, [[a.titulo[0], '#ffffff', 112], [a.titulo[1], K, 190]], 540, 372, { sombra: a.sombra }); R.estilo(x, [[a.pregunta, '#ffffff', 74]], 540, 1512, { sombra: a.sombra, giro: 0, ancho: 890 }); const s = a.sello || 'NUEVO VIDEO', y = 1640, an = R.boton(x, s, 540, y, K);
     H.h.clearRect(0, 0, H.hud.width, H.hud.height); H.logo(540 - an / 2 + 58, y, 47, 1); x.drawImage(H.hud, 0, 0); R.destello(x, 540 + an / 2 - 34, y - 42, 50, .75); return c.toDataURL('image/jpeg', .95).split(',')[1];
-  }, { a, src, EST: +(process.env.ESTILO || 0) }); fs.writeFileSync(path.join(out, k + (process.env.ESTILO ? '-' + process.env.ESTILO : '') + '.jpg'), Buffer.from(d, 'base64')); console.log(k, 'lista');
+  }, { a, src }); fs.writeFileSync(path.join(out, k + '.jpg'), Buffer.from(d, 'base64')); console.log(k, 'lista');
 }
 await b.close(); srv.close();
