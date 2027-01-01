@@ -2,37 +2,32 @@
 
 64,5 s, tres niveles. Versión 3 APROBADA el lunes 28, SIN programar. El extremo "está bien, apenas lo pude seguir": es el techo de velocidad.
 
-## Textos de la publicación (propuesta, SIN aprobar: en pausa hasta ver los datos de Metricool)
-Título de YouTube: ¿Hasta qué nivel llega tu coordinación? #retovisual #juegosmentales
+## Textos de la publicación (rehechos el viernes 1 con el modelo aprobado; SIN aprobar)
+**YouTube, título:** ¿Hasta qué nivel llega tu coordinación? #retovisual #juegosmentales
 
 **YouTube**
-Reto visual de coordinación en tres niveles: normal, difícil y extremo. Usa tus pies como pedales y pisa cada bloque justo cuando llegue al aro.
+Dime la verdad: ¿en qué nivel te ganaron los pies?
 
-Son 142 golpes al ritmo de En la gruta del rey de la montaña, de Grieg. Partes en un fiordo nevado, entras a una caverna de cristales y llegas al salón de oro del rey. Cada nivel es más rápido, y el extremo es pura velocidad.
+Usa tus pies como pedales y pisa cada bloque justo cuando llegue al aro, al ritmo de En la gruta del rey de la montaña. Son tres niveles, y el extremo es pura velocidad.
 
-Este juego mental pone a prueba tu concentración, tus reflejos y tu ritmo. Hazlo sin pausar el video.
+Un reto visual y un juego mental de coordinación. Hazlo sin pausar, y si te caíste, inténtalo de nuevo.
 
-Comenta en qué nivel caíste, y mándaselo a ese amigo que jura que tiene ritmo.
+Mándaselo a ese amigo que jura que tiene ritmo.
 
-En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para desafiar tu mente. Sígueme y no te pierdas el próximo.
-
-#retovisual #juegosmentales #agilidadmental
+#retovisual #juegosmentales #agilidadmental #short #shortvideo
 
 **Instagram**
 ¿Hasta qué nivel llega tu coordinación? 👟
 
-Mándaselo a ese amigo que jura que tiene ritmo, a ver si pasa del nivel difícil.
+Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. Dime la verdad: ¿en qué nivel te ganaron?
+Un reto visual y un juego mental de coordinación, en tres niveles.
 
-Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. Son tres niveles, cada uno más rápido que el anterior.
+Mándaselo a ese amigo que jura que tiene ritmo.
 
-Un reto visual y juego mental de coordinación y ritmo.
-
-Comenta en qué nivel caíste y sígueme para el próximo.
-
-#retovisual #juegosmentales #agilidadmental #coordinacion #concentracion
+#reels #retovisual #juegosmentales #agilidadmental #coordinacion
 
 **TikTok**
-Reto visual de tres niveles: ¿hasta cuál llega tu coordinación? Usa tus pies como pedales y sigue el ritmo 👟 #retovisual #juegosmentales #agilidadmental #coordinacion #concentracion
+¿Hasta qué nivel llega tu coordinación? 👟 Usa tus pies como pedales y pisa cada bloque cuando llegue al aro. ¿En qué nivel te ganaron? #fyp #mindgame #retovisual #juegosmentales #coordinacion
 
 ## Historial
 - Pedido: karting nuevo con un desafío de 3 niveles (normal, difícil, extremo), retar a quien mira, poca interrupción del narrador y una canción conocida con ritmo parecido a la del karting 2. La persona dio aprobación adelantada para elegir y producir; NO para publicar.

@@ -15,6 +15,8 @@ Actualizado: jueves 31 de diciembre de 2026, 22:20 (Chile). Aquí va solo lo vig
 | Sin fecha | Karting 3, tres niveles, 64,5 s | `karting3` | Aprobado, en reserva. Textos en pausa. Sin fecha: no proponer |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
+**Pedido del viernes 1 (lo escribió en otra sesión, verificado): lunes 4 de enero, karting 3 a las 10:00, templo a las 14:00 y el agua a las 18:00; martes 5, pies que saben frenar a las 10:00 y autos 10 a las 14:00 (espera su música).** Cuatro horas entre videos, a prueba unas semanas: reemplaza los horarios de 13:00 y 21:00. NADA de esto está programado todavía: falta que apruebe los textos de karting 3, templo y agua, y que diga si van a TikTok. Anula lo que sigue:
+
 **No programar nada más** (lo último es `cinco2`, domingo 3) hasta que la persona lo pida ("hasta ahí lleguemos con los videos programados", martes 29).
 
 "Programado en las tres": en YouTube el video ya está subido y se hace público solo; para saber si ya es público: `curl "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=ID"` da 200 si es público y 403 si sigue privado (gratis).

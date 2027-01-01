@@ -8,38 +8,32 @@
 - **Lo que pidió y ya está:** música de videojuego muy baja con eco de sala (el volumen quedó como norma en `motor/comun/sonido/mezcla.py`), cierre más rápido, "¡Sígueme!" con fuerza y el resto pícaro, 30 % menos de espera entre losas.
 - Lo de abajo es el historial: donde diga "espera aprobación", ya se aprobó.
 
-## Textos de la publicación (propuesta, SIN aprobar: en pausa hasta ver los datos de Metricool)
-Título de YouTube: ¿Tu memoria te salvaría la vida? #testdememoria #juegosmentales
+## Textos de la publicación (rehechos el viernes 1 con el modelo aprobado; SIN aprobar)
+**YouTube, título:** ¿Tu memoria te salvaría la vida? #testdememoria #juegosmentales
 
 **YouTube**
-Test de memoria visual: memoriza las piedras que se iluminan y cruza el puente sin equivocarte, porque las demás se caen al abismo.
+Dime la verdad: ¿en qué fila te caíste?
 
-Primero hay dos caminos. Después el templo despierta, los caminos son tres y tienes menos tiempo. Y cuando crees que ya llegaste, falta una última pregunta.
+Memoriza las piedras que se iluminan y cruza el puente, porque las demás se caen al abismo. Después el templo despierta y los caminos son tres. Y cuando crees que llegaste, falta una última pregunta.
 
-Este juego mental pone a prueba tu memoria y tu concentración. Hazlo sin pausar el video.
+Un test de memoria visual y un juego mental. Hazlo sin pausar, y si te caíste, inténtalo de nuevo.
 
-Comenta en qué fila caíste, y mándaselo a ese amigo que se olvida hasta de tu cumpleaños.
+Mándaselo a ese amigo que se olvida hasta de tu cumpleaños.
 
-En Nejo Shorts hacemos juegos mentales, retos visuales y test de memoria para desafiar tu mente. Sígueme y no te pierdas el próximo.
-
-#testdememoria #juegosmentales #memoriavisual
+#testdememoria #juegosmentales #memoriavisual #short #shortvideo
 
 **Instagram**
 ¿Tu memoria te salvaría la vida? 🗿
 
-Mándaselo a ese amigo que se olvida hasta de tu cumpleaños, a ver si cruza el puente.
+Memoriza las piedras que se iluminan, porque las demás se caen. Dime la verdad: ¿en qué fila te caíste?
+Un test de memoria visual y un juego mental, sin pausar.
 
-Memoriza las piedras que se iluminan, porque las demás se caen. Después el templo despierta y los caminos son tres.
+Mándaselo a ese amigo que se olvida hasta de tu cumpleaños.
 
-Un test de memoria visual y juego mental de concentración: sin pausar el video.
-
-Comenta en qué fila caíste y sígueme para el próximo.
-
-#testdememoria #juegosmentales #memoriavisual #concentracion #retovisual
+#reels #testdememoria #memoriavisual #juegosmentales #retovisual
 
 **TikTok**
-Test de memoria 🗿 Memoriza las piedras que se iluminan y cruza el puente: las demás se caen. ¿En qué fila caíste? Mándaselo a ese amigo que se olvida hasta de tu cumpleaños.
-#testdememoria #juegosmentales #memoriavisual #retovisual #concentracion
+¿Tu memoria te salvaría la vida? 🗿 Memoriza las piedras que se iluminan, porque las demás se caen. ¿En qué fila te caíste? #fyp #mindgame #testdememoria #juegosmentales #memoriavisual
 
 ## Historial
 - Más simple que el mapache. Espacio libre: jueves 31, 21:00. Concepto APROBADO: el puente del templo perdido (código en `juegos/templo`). Gancho APROBADO: "¿Tu memoria te salvaría la vida? Memoriza las piedras que se iluminan, porque las demás se caen. Listo... ¡ya!" Estética APROBADA el domingo 27. Noche de luna turquesa y fuego; logo tallado en cada piedra (sello); antorchas fijas en columnas.
