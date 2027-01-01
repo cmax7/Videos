@@ -20,13 +20,8 @@ const pelos = l => l.map(v => par(pelo(...v))).join(' ');
 
 // Proporciones sacadas de emblemas y animales reales: ojos chicos (10 a 13 % del ancho) y juntos (a 0,3 del centro), nariz 15 a 18 %. El brillo va del mismo lado en los dos ojos.
 const brillo = (x, y, w = 6, h = 6) => [C + x, C - x - w - (w * .6)].map(a => `M${n(a)} ${y} L${n(a + w)} ${y} L${n(a + w)} ${y + h} L${n(a)} ${y + h}Z`).join(' ');
-// El ojo de animal: el párpado de arriba es una recta inclinada que lo corta; abajo es una sola curva. Sin pliegue, sin lagrimal y sin color a los dos lados de la pupila.
-// tipo 'liso': una sola mancha, como en un emblema. tipo 'pupila': pupila redonda y grande, colgada del párpado.
-const ojo = (x0, y0, x1, y1, h, col, z, tipo = globalThis.OJO || 'pupila') => {
-  const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy), P = (t, k) => `${n(x0 + dx * t - dy / l * k)} ${n(y0 + dy * t + dx / l * k)}`, f = par(`M${x0} ${y0} L${x1} ${y1} C${P(1.0, h * .75)} ${P(.72, h * 1.12)} ${P(.50, h)} C${P(.30, h * .92)} ${P(.12, h * .5)} ${x0} ${y0}`), c = [[f, col, z]]; if (tipo === 'liso') return c;
-  const r = h * .56, [cx, cy] = P(.52, h * .40).split(' ').map(Number), circ = (a, b, q) => `M${n(a - q)} ${n(b)} a${n(q)} ${n(q)} 0 1 0 ${n(2 * q)} 0 a${n(q)} ${n(q)} 0 1 0 ${n(-2 * q)} 0Z`, lim = { dentro: f, margen: 0 };
-  c.push([`${circ(C + cx, cy, r)} ${circ(C - cx, cy, r)}`, MAR, z + 1, lim], [`${circ(C + cx - r * .35, cy - r * .1, r * .27)} ${circ(C - cx - r * .35, cy - r * .1, r * .27)}`, CRE, z + 2]); return c;
-};
+// El ojo: liso, sin pupila, pero natural. Cuenca oscura que se afina hacia la nariz, globo en dos tonos (arriba le da sombra el párpado) y un párpado con grosor encima.
+const ojo = (z, [luz, sombra, brilla], { cuenca, globo, som, bajo, parpado, tono = MAR }) => { const g = par(globo), d = { dentro: g, margen: 0 }; return [...(cuenca ? [[par(cuenca), MAR, z - 1]] : []), [g, luz, z], [par(bajo), brilla, z + .35, d], [par(som), sombra, z + .5, d], [par(parpado), tono, z + 1.7]]; };
 const mapache = () => {
   const gris = '#8a8fb0', alto = '#a6abc9', osc = '#3a3f66', sil = e('M0 112 L46 108 L76 90 L110 42 L146 28 L172 50 L172 108 L160 150 L186 186 L228 240 L204 244 L222 294 L190 290 L194 332 L154 322 L112 338 L82 356 L58 382 L34 400 L0 405'), d = { dentro: sil, margen: 11 };
   return { fondo: '#16a59b', k: 1.02, y: 30, capas: [
@@ -35,7 +30,7 @@ const mapache = () => {
     [par('M100 98 L122 60 L144 50 L158 64 L157 104 L144 132 L120 114'), MAR, 2], [par('M114 98 L130 72 L143 67 L146 86 L139 114'), '#6d7296', 3],
     [e('M0 112 L13 138 L27 176 L15 212 L14 262 L23 318 L0 322'), osc, 3],
     [par('M17 264 L24 228 L54 208 L100 199 L140 209 L168 237 L154 242 L180 275 L158 275 L168 309 L140 303 L116 322 L92 318 L82 294 L56 275 L22 274'), MAR, 4],
-    ...ojo(38, 254, 102, 237, 27, '#f0a43c', 5),
+    ...ojo(5, ['#f7c062', '#c9822b', '#ffdd98'], { globo: 'M40 264 C52 258 58 246 70 239 C82 233 96 238 99 249 C101 262 90 270 77 270 C64 270 54 267 40 264', som: 'M40 264 L40 228 L108 228 L106 253 C98 245 88 241 76 245 C64 250 56 261 40 264', bajo: 'M56 276 L57 265 C72 268 90 263 100 249 L108 276', parpado: 'M30 268 C45 258 53 242 67 234 C84 227 102 233 107 250 C99 240 86 236 73 241 C61 248 54 262 30 268', tono: '#2b3060' }),
     [par('M116 322 L144 319 L109 333 L79 350 L55 376 L36 390 L44 368 L72 346'), '#dcd2d4', 3],
     [e('M0 319 L27 316 L39 328 L32 348 L14 362 L0 364'), MAR, 5], [par('M7 324 L24 322 L30 328 L9 331'), '#6d7296', 6.5],
     [e('M0 363 L3 363 L3 373 L19 378 L37 368 L39 374 L21 386 L0 380'), MAR, 4],
@@ -53,7 +48,7 @@ const lobo = () => {
     [par('M28 304 L30 264 L42 248 L64 251 L96 243 L119 217 L147 254 L127 258 L147 306 L117 303 L121 343 L91 336 L70 368 L38 386 L-1 390 L-1 326'), CRE, 4],
     [e('M0 310 L34 314 L58 352 L34 380 L16 396 L0 400'), CRE, 4.05],
     [par('M70 262 L104 252 L120 234 L136 251 L115 256 L132 297 L105 294 L110 330 L86 325 L68 352 L60 338 L77 302'), '#ccd4ee', 5],
-    [par('M31 234 L46 219 L104 198 L106 212 L90 234 L64 243 L44 241'), MAR, 6], ...ojo(43, 230, 97, 207, 22, '#ffc62e', 7),
+    [par('M19 247 C38 235 46 216 64 205 C84 197 105 201 109 214 C110 233 96 247 78 248 C58 249 40 247 19 247'), MAR, 6], ...ojo(7, ['#ffcb3d', '#c98a14', '#ffe590'], { globo: 'M38 238 C50 230 55 218 69 211 C82 206 96 208 99 216 C100 229 89 239 76 240 C62 241 50 240 38 238', som: 'M30 240 L30 196 L110 196 L106 220 C94 213 82 215 72 220 C60 227 50 236 30 240', bajo: 'M52 246 L54 236 C70 238 90 234 99 217 L108 246', parpado: 'M20 245 C38 233 46 214 65 204 C84 197 104 201 109 213 C96 208 82 209 71 214 C58 222 50 236 20 245' }),
     [e('M0 297 L28 294 L39 305 L33 325 L14 339 L0 341'), MAR, 6], [par('M7 302 L25 300 L31 306 L9 309'), az, 7.5],
     [e('M0 340 L3.500 340 L3.500 354 L28 360 L54 343 L57 350 L31 370 L0 363'), MAR, 5], [e('M0 462 L16 440 L26 446 L38 418 L54 422 L66 392 L78 372 L50 384 L26 402 L0 412'), cl, 3],
   ] };
@@ -65,7 +60,7 @@ const pato = () => {
     [par('M50 268 L100 238 L126 210 L140 250 L140 300 L104 300 L92 288'), '#2aa26d', 1.6, d],
     [e('M0 384 L34 360 L70 358 L94 326 L170 316 L170 520 L0 520'), CRE, 2, d], [e('M0 446 L28 400 L54 420 L70 378 L98 388 L170 354 L170 520 L0 520'), '#8a4a28', 3, d],
     [e('M0 24 L20 66 L74 88 L104 124 L115 168 L98 148 L84 164 L64 140 L48 162 L28 142 L0 182'), cl, 2, d], [e('M0 40 L12 72 L44 92 L52 118 L28 134 L0 160'), '#63d3a0', 3],
-    [par('M29 217 L44 202 L98 183 L102 200 L88 220 L64 228 L42 225'), MAR, 3], ...ojo(41, 212, 93, 196, 23, '#e39a45', 4),
+    [par('M34 222 C46 214 48 192 68 187 C88 184 102 196 102 211 C101 227 88 235 72 235 C58 235 48 229 34 222'), MAR, 3], ...ojo(4, ['#f4b65c', '#b8702a', '#ffd998'], { globo: 'M52 213 C55 202 63 195 73 195 C84 195 91 202 91 211 C90 221 82 226 72 226 C62 226 55 222 52 213', som: 'M40 215 L40 184 L106 184 L102 209 C90 203 80 203 72 204 C62 206 56 211 40 215', bajo: 'M54 232 L58 220 C68 224 84 221 92 207 L100 232', parpado: 'M35 220 C46 210 50 192 68 186 C88 183 101 194 103 208 C94 200 84 198 73 199 C60 201 52 213 35 220' }),
     [par('M26 206 L46 190 L92 180 L124 188 L104 190 L82 189 L46 199'), osc, 6],
     [e('M0 322 L50 328 L36 346 L18 355 L0 357'), '#c9501a', 4, { borde: 1 }],
     [e('M0 184 L15 196 L26 236 L42 264 L72 279 L84 299 L76 321 L44 333 L0 337'), '#ffa726', 6, { borde: 1 }], [e('M0 196 L10 205 L21 246 L20 296 L0 300'), '#ffc65c', 7], [e('M0 323 L40 319 L64 309 L84 299 L76 321 L44 333 L0 337'), '#e37d17', 7], [par('M8 240 L14 246 L16 262 L9 256'), MAR, 9.2],
