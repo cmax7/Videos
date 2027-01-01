@@ -44,7 +44,7 @@ Leer "Música y voces de los personajes" en `docs/HISTORIAS-NIVEL.md`. Modelo ap
 4. `node herramientas/comprobar.mjs <nombre>` sin errores (`final.sh` lo repite, junto con el control, y no graba si falla).
 
 ## 7. Grabar y entregar
-`bash herramientas/historia-completa.sh <nombre> grabar` en segundo plano (si se corta, repetirlo sigue donde iba). Después, mirar el video completo en tiras de 4 cuadros por segundo: si algo quedó mal, regrabar ese pedazo ANTES de entregar. Entregar en un solo mensaje el video, qué se decidió y el texto para publicar. Subirlo a Drive, carpeta "Videos Reto / Estilo historias 3D / 4 Videos" (identificadores en el documento privado). Avisar al teléfono. Terminar con una sola pregunta.
+`bash herramientas/historia-completa.sh <nombre> grabar` en segundo plano (si se corta, repetirlo sigue donde iba). Después, mirar el video completo en tiras de 4 cuadros por segundo: si algo quedó mal, regrabar ese pedazo ANTES de entregar. Entregar en un solo mensaje el **enlace de Drive** del video (pedido de la persona, viernes 1: nada de la copia liviana en el chat), qué se decidió y el texto para publicar. Subirlo a Drive, carpeta "Videos Reto / Estilo historias 3D / 4 Videos" (identificadores en el documento privado). Avisar al teléfono. Terminar con una sola pregunta.
 Subir a Drive el video a "4 Videos" y `out/<id>-mudo.mp4` a "5 Para editar por partes (no tocar)": sin ese archivo, otra sesión tendría que grabar todo para cambiar un detalle.
 
 ## 8. Cambios
