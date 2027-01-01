@@ -16,7 +16,7 @@
 ## Lo que dice sobre el cerebro
 Respaldado: la incertidumbre estresó más que la descarga segura (de Berker y otros, 2016, con 50 % de probabilidad); el estrés empeora el trabajo de la corteza prefrontal. Simplificado: "la amígdala reacciona antes de que pienses" y "el rechazo activa zonas del dolor" (hay superposición, pero se discute cuánto). Sirve como humor; no presentarlo como dato médico.
 
-## Textos para Instagram (viernes 1, tercera ronda, sin aprobar; lo sube la persona)
+## Textos para Instagram (APROBADO, viernes 1: "Lo doy aprobado"; lo sube la persona)
 Rechazados: los cortos y los que llevan una pregunta ("no pega; eso pega para un comentario fijado").
 
 **Texto:**
@@ -42,4 +42,5 @@ Mándaselo a ese amigo que lee "tenemos que hablar" y ya está haciendo las male
 
 ## Aprobaciones
 - [x] Video: versión 4, jueves 31 ("Me encantó. Este es el nivel que quiero siempre")
-- [ ] Textos, fecha, redes y cuenta
+- [x] Texto de Instagram y comentario fijado (viernes 1)
+- [ ] Publicación: la sube la persona a mano
