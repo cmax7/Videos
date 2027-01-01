@@ -16,4 +16,4 @@
 | 1 | viernes 1 | Primera completa |
 
 ## Aprobaciones
-- [ ] Versión 1
+- [x] Versión 1 (viernes 1): "Apruebo, para las próximas bórrales lo de la música abajo". La sube la persona

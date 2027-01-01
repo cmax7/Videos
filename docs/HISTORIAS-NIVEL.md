@@ -55,7 +55,7 @@ En "El incidente" la persona pidió varias rondas y al final **se quedó con el 
 ## Música y voces de los personajes (pedido y aprobado por la persona, viernes 1: "te quedó estupenda, una calidad excepcional"; es la vara de sonido para todas las historias)
 - **Una historia lleva canciones de verdad, no un clima por escena.** Dos como máximo (la energía de la historia y su contraste) más un remate. Se cortan en el compás y vuelven, para que haya una melodía que recordar.
 - **Volumen parejo:** música unos 20 dB bajo la voz mientras se habla y cerca de 12 a 16 dB en las pausas. Silencio antes del remate.
-- **De dónde:** Kevin MacLeod (`incompetech.com`, catálogo en `/music/royalty-free/pieces.json`), CC BY 4.0: gratis, pero el crédito va SIEMPRE en el texto de la publicación.
+- **De dónde:** Kevin MacLeod (`incompetech.com`, catálogo en `/music/royalty-free/pieces.json`), CC BY 4.0: gratis, pero el crédito va SIEMPRE en el texto de la publicación. Nunca escrito en la imagen (pedido de la persona, viernes 1): en las historias de Instagram, que no tienen descripción, usar música propia o CC0.
 - **Cada personaje que habla tiene su voz.** Las voces de fondo son pocas, parte del chiste y nunca sobre el narrador. Modelo: `juegos/curvas/voces.py` y `juegos/curvas/audio.py`. Profe: Mimi (`MuDhontTl93EHNzv4cKD`), David (`qRUgOhnxGASxirG4fKjv`) para un compañero.
 
 ## Voz con ElevenLabs (conectado y probado, jueves 31)
