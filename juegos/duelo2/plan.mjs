@@ -1,7 +1,7 @@
 // Historia "¿Quien la pierde primero: tu o tu pareja?", con el montaje de `duelo` y el mundo de `bolita`. Dos tableros de seis vasos; en cada uno, un aro sigue el vaso que esa persona cree correcto.
 // Los dos se confunden en un cruce, levantan un vaso vacio y quedan empatados. Se congela cuando se asoman los dos ultimos vasos, tratados igual: no se sabe quien acierta.
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
-export const D = 60 / 160, CONGELA = 8 * D, DURA = 7, SEPARA = 1.7 * D, S = 2.2, TAPA = 1.05;
+export const D = 60 / 128, CONGELA = 8 * D, DURA = 7.75, SEPARA = 1.7 * D, S = 2.2, TAPA = 1.05;
 export const FALLA = { '-1': 4.1, 1: 4.75 };                                 // pulso en que levantan el vaso equivocado
 export const V = { quien: .05, vota: CONGELA + .42, perfil: CONGELA + 1.5 };
 export const VIDEO = { id: 'duelo2-01', titulo: '¿Quién pierde la bolita primero?', fps: 60 };
