@@ -34,5 +34,5 @@ Al programar un video, hacer su aviso: agregarlo a `juegos/avisos.json` (segundo
 ## Carpeta de Drive "Videos Reto HD" (ordenada el viernes 1, pedido de la persona: "ordenada e intuitiva")
 - **1 Publicados, 2 Programados, 3 En reserva:** un solo archivo por video, la versión que vale. Nombre: número de orden de publicación, qué es y cuándo sale: `18 - Dos autos, rojo y azul (sab 2 ene, 14h).mp4`. Al publicarse se mueve a 1 sin cambiar el nombre. En reserva no llevan número.
 - **4 Historias:** `1 Videos con encuesta`, `2 Avisos de video nuevo (imagenes)` y `3 Ya subidas`. Cuando la persona suba una, moverla a 3.
-- **5 Canal de dinero (Money Town):** de la otra sesión.
+- **En la raíz del Drive, una carpeta por canal:** "Videos Reto HD" (juegos de Nejo Shorts; el puente no deja renombrarla), "Historias 3D" y "Canal de dinero (Money Town)". "Archivos internos (no tocar)" (antes "Videos Reto") guarda los datos privados, el historial y la configuración.
 - **Nunca dejar archivos sueltos ni versiones viejas:** al subir una versión nueva, la anterior va a la papelera en el mismo momento. Mover y renombrar: `herramientas/drive.mjs`.

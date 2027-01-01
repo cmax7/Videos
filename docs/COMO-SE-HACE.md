@@ -69,7 +69,7 @@ Probados el martes 29 con otro nombre (dibujan y pasan el revisor): bolita, mapa
     apt-get install -y fluidsynth musescore-general-soundfont && pip install mido numpy scipy soundfile
 
 - Entorno **videos-reto**: con otro no funcionan la voz ni la subida a Drive.
-- `puente.local.json`: descargarlo de Drive ("Videos Reto", "puente.local.json (NO COMPARTIR)") a la raíz, sin mostrar su contenido.
+- `puente.local.json`: descargarlo de Drive ("Archivos internos (no tocar)", antes "Videos Reto", "puente.local.json (NO COMPARTIR)") a la raíz, sin mostrar su contenido.
 - `out/` empieza vacío: los videos terminados están en Drive y todo lo demás se rehace con el código.
 
 ## Historias
