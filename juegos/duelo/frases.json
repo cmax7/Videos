@@ -1,0 +1,12 @@
+{
+"prefijo": "duelo",
+"base": "Español latinoamericano neutro. Hombre adulto, animador de un duelo de videojuego: voz viva y muy expresiva, rápida, cercana, energía alta, sonrisa que se escucha. Nunca plano, nunca enojado. Cada frase de corrido, sin pausas dentro. ",
+"frases": [
+["quien", "¿Quién se distrae más: tú o tu mejor amigo?", "Pícaro y provocador, rápido, metiendo cizaña con cariño; golpea 'tú' y 'mejor amigo'."],
+["quien2", "¿Quién se distrae más: tú o tu mejor amigo?", "Como presentador de una pelea, desafiante y divertido, todo seguido."],
+["vota", "¡Vota ya!", "Orden alegre y explosiva."],
+["vota2", "¡Vota ya!", "Urgente, con una sonrisa enorme."],
+["perfil", "Y demuéstralo en el video de mi perfil.", "Desafiante y cómplice, remata arriba en 'mi perfil'."],
+["perfil2", "Y demuéstralo en el video de mi perfil.", "Retando con una risa contenida, golpea 'demuéstralo'."]
+]
+}
