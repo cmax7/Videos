@@ -20,7 +20,7 @@ Si dice que dejó algo en Drive, está en "Estilo historias 3D / 1 Entrada".
 - **Un guion:** es suyo. No se reescribe. Si algo no se entiende o es falso, se dice y se propone SOLO ese pedazo.
 - **Una idea:** escribir el guion (60 a 90 s, unas 200 palabras, segunda persona, frases cortas). Cada palabra difícil se explica al nombrarla y una cosa causa la siguiente. El humor sale de la propia historia, no de comparaciones ajenas. Terminar en un remate que devuelva al comienzo.
 - **Un audio:** se usa tal cual (Drive → `out/voz/<nombre>.mp3`). Transcribirlo a `guion.txt`.
-- **Sin audio:** hacer la voz con `voz-historia.py` para no detenerse, y avisar que puede reemplazarla: al cambiar el audio y repetir el paso 3, los planos se calzan solos.
+- **Sin audio:** la voz elegida es **Antonio de ElevenLabs** (`voice_id` y pasos en `docs/HISTORIAS-NIVEL.md`, "Voz con ElevenLabs"); guardarla en `out/voz/<nombre>.mp3`. Ya dio permiso para unos 700 créditos por historia (una toma); más que eso, preguntar. Sin el conector, hacer una provisoria con `voz-historia.py` para no detenerse, y avisar que puede reemplazarla: al cambiar el audio y repetir el paso 3, los planos se calzan solos.
 - **Personajes:** si hay deseo, pareja o alcohol, son adultos y se ve en pantalla (ficha con la edad). Lo íntimo nunca se muestra: se corta a otra imagen que lo diga con humor.
 
 ## 2. Preparar
