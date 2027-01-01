@@ -12,22 +12,24 @@ export const JUEGOS = [
 ];
 // Los personajes se ganan con puntos.
 // El que cuesta 0 es libre desde el comienzo. Los demás se ven bloqueados hasta juntar los puntos: el casco de piloto es el premio más alto.
-export const PERSONAJES = [['mapache', 'el mapache', 0], ['pinguinos', 'el pingüino', 0], ['j-oso', 'el oso', 0], ['j-pato', 'el pato', 0], ['j-hongo', 'el hongo', 0], ['j-robot', 'el robot', 1400], ['j-cohete', 'el cohete', 0], ['j-corona', 'la corona', 2200],
-  ['s-lobo', 'el lobo', 0], ['s-piloto', 'el casco de piloto', 7500], ['s-caballo', 'el caballo de ajedrez', 0], ['s-astronauta', 'el casco de astronauta', 800], ['s-planeta', 'el planeta', 4200], ['s-espartano', 'el casco de gladiador', 5800], ['s-samurai', 'el casco samurái', 300], ['s-diamante', 'el diamante', 3200]].map(([id, nombre, cuesta]) => ({ id, nombre, cuesta, gorro: /mapache|pinguinos|oso|pato|hongo|robot|lobo|caballo/.test(id) }));
-// Gorros y fondos también se ganan con puntos. No se gastan: lo ganado queda para siempre. El orden no se cambia, porque su posición viaja en los enlaces.
+// El primer texto es el que quedó guardado en los teléfonos y no se cambia, aunque el dibujo sea otro: quien tenía el hongo ahora tiene el zorro. El orden tampoco: viaja en los enlaces.
+export const PERSONAJES = [['mapache', 'mapache', 'el mapache', 0, '#16a59b'], ['pinguinos', 'pinguinos', 'el pingüino', 0, '#3f8fe0'], ['j-oso', 'oso', 'el oso', 0, '#3aa35f'], ['j-pato', 'pato', 'el pato', 0, '#7a4be0'],
+  ['j-hongo', 'zorro', 'el zorro', 0, '#1c8f8a'], ['j-robot', 'robot', 'el robot', 1400, '#e85d2c'], ['j-cohete', 'buho', 'el búho', 0, '#3b3f9e'], ['j-corona', 'leon', 'el león', 2200, '#2f6fd6'],
+  ['s-lobo', 'lobo', 'el lobo', 0, '#ffab2e'], ['s-piloto', 'piloto', 'el casco de piloto', 7500, '#23a6c9'], ['s-caballo', 'caballo', 'el caballo', 0, '#e2553d'], ['s-astronauta', 'astronauta', 'el casco de astronauta', 800, '#5a35b8'],
+  ['s-planeta', 'puma', 'el puma', 4200, '#8a2f6b'], ['s-espartano', 'espartano', 'el casco de gladiador', 5800, '#3a55b8'], ['s-samurai', 'samurai', 'el casco samurái', 300, '#f0c15a'], ['s-diamante', 'tigre', 'el tigre', 3200, '#12806f']].map(([id, arte, nombre, cuesta, color]) => ({ id, arte, nombre, cuesta, color }));
+// Colores y fondos también se ganan con puntos. No se gastan: lo ganado queda para siempre. El orden no se cambia, porque su posición viaja en los enlaces.
 const lista = l => l.map(([id, nombre, cuesta]) => ({ id, nombre, cuesta }));
-export const GORROS = lista([['', 'sin gorro', 0], ['lana', 'el gorro de lana', 50], ['fiesta', 'el gorro de fiesta', 180], ['copa', 'el sombrero de copa', 350], ['vikingo', 'el casco vikingo', 850], ['mago', 'el gorro de mago', 1800],
-  ['detective', 'el sombrero de detective', 500], ['vaquero', 'el sombrero vaquero', 1100], ['capitan', 'la gorra de capitán', 1500], ['graduado', 'el birrete', 2400], ['pirata', 'el sombrero pirata', 3000]]);
-// Los que no llevan gorro tienen diseños: el mismo lugar de la lista y el mismo precio que cada gorro, así un premio sirve para todos.
-export const DISENOS = [['', 'el original'], ['cromo', 'el diseño cromo'], ['cobre', 'el diseño cobre'], ['esmeralda', 'el diseño esmeralda'], ['oro', 'el diseño de oro'], ['galaxia', 'el diseño galaxia'], ['carbono', 'el diseño carbono'], ['hielo', 'el diseño de hielo'], ['rubi', 'el diseño rubí'], ['neon', 'el diseño neón'], ['lava', 'el diseño lava']].map(([id, nombre]) => ({ id, nombre }));
-export const FONDOS = lista([['noche', 'el fondo noche', 0], ['sol', 'el fondo sol', 0], ['menta', 'el fondo menta', 80], ['fucsia', 'el fondo fucsia', 140], ['atardecer', 'el fondo atardecer', 550], ['aurora', 'el fondo aurora', 1200], ['galaxia', 'el fondo galaxia', 2000], ['oro', 'el fondo de oro', 3000],
+// Cada color sirve para todos los personajes. El primer texto es el del gorro que había antes en ese lugar: así nadie pierde lo ganado.
+export const COLORES = [['', '', 'los colores originales', 0], ['lana', 'cromo', 'el color cromo', 50], ['fiesta', 'cobre', 'el color cobre', 180], ['copa', 'esmeralda', 'el color esmeralda', 350], ['vikingo', 'oro', 'el color oro', 850], ['mago', 'galaxia', 'el color galaxia', 1800],
+  ['detective', 'carbono', 'el color carbono', 500], ['vaquero', 'hielo', 'el color hielo', 1100], ['capitan', 'rubi', 'el color rubí', 1500], ['graduado', 'neon', 'el color neón', 2400], ['pirata', 'lava', 'el color lava', 3000]].map(([id, arte, nombre, cuesta]) => ({ id, arte, nombre, cuesta }));
+export const FONDOS = lista([['noche', 'el fondo propio', 0], ['sol', 'el fondo sol', 0], ['menta', 'el fondo menta', 80], ['fucsia', 'el fondo fucsia', 140], ['atardecer', 'el fondo atardecer', 550], ['aurora', 'el fondo aurora', 1200], ['galaxia', 'el fondo galaxia', 2000], ['oro', 'el fondo de oro', 3000],
   ['carbono', 'el fondo carbono', 60], ['acero', 'el fondo acero', 250], ['rubi', 'el fondo rubí', 700], ['neon', 'el fondo neón', 1600]]);
 // El rango sale de los puntos que se juntan. Cada uno trae su marco.
 export const RANGOS = [['bronce', 'Bronce', 0], ['plata', 'Plata', 400], ['oro', 'Oro', 1000], ['platino', 'Platino', 2000], ['diamante', 'Diamante', 3500], ['maestria', 'Maestría', 5500], ['leyenda', 'Leyenda', 8000]].map(([id, nombre, desde]) => ({ id, nombre, desde }));
 export const rangoDe = p => RANGOS.findLastIndex(r => p >= r.desde);
 export const MARCOS = lista([['', 'sin marco', 0], ...RANGOS.map(r => [r.id, `el marco ${r.nombre}`, r.desde]),
   ['carbono', 'el marco de carbono', 150], ['titanio', 'el marco de titanio', 600], ['circuito', 'el marco circuito', 1200], ['forjado', 'el marco de hierro', 1800], ['obsidiana', 'el marco de obsidiana', 2700], ['real', 'el marco real', 4800], ['dragon', 'el marco dragón', 6600], ['eclipse', 'el marco eclipse', 9500]]);
-export const PREMIOS = [...PERSONAJES, ...GORROS, ...FONDOS, ...MARCOS].filter(x => x.cuesta).sort((a, b) => a.cuesta - b.cuesta);
+export const PREMIOS = [...PERSONAJES, ...COLORES, ...FONDOS, ...MARCOS].filter(x => x.cuesta).sort((a, b) => a.cuesta - b.cuesta);
 export const esEspecial = n => n % 5 === 0;
 export const CAPACIDADES = [...new Set(['Memoria', 'Atención', 'Rapidez', 'Coordinación', 'Cálculo', 'Lógica'])];
 export const tipoDe = j => `Juego de ${j.entrena.toLowerCase()}`;

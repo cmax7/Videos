@@ -21,7 +21,7 @@ const pelos = l => l.map(v => par(pelo(...v))).join(' ');
 // Proporciones sacadas de emblemas y animales reales: ojos chicos (10 a 13 % del ancho) y juntos (a 0,3 del centro), nariz 15 a 18 %. El brillo va del mismo lado en los dos ojos.
 const brillo = (x, y, w = 6, h = 6) => [C + x, C - x - w - (w * .6)].map(a => `M${n(a)} ${y} L${n(a + w)} ${y} L${n(a + w)} ${y + h} L${n(a)} ${y + h}Z`).join(' ');
 // El ojo: liso, sin pupila, pero natural. Cuenca oscura que se afina hacia la nariz, globo en dos tonos (arriba le da sombra el párpado) y un párpado con grosor encima.
-const ojo = (z, [luz, sombra, brilla], { cuenca, globo, som, bajo, parpado, tono = MAR }) => { const g = par(globo), d = { dentro: g, margen: 0 }; return [...(cuenca ? [[par(cuenca), MAR, z - 1]] : []), [g, luz, z], [par(bajo), brilla, z + .35, d], [par(som), sombra, z + .5, d], [par(parpado), tono, z + 1.7]]; };
+const ojo = (z, [luz, sombra, brilla], { cuenca, globo, som, bajo, parpado, tono = MAR }) => { const g = par(globo), d = { dentro: g, margen: 0 }; return [...(cuenca ? [[par(cuenca), MAR, z - 1]] : []), [g, luz, z, { ojo: 0 }], [par(bajo), brilla, z + .35, { ...d, ojo: 2 }], [par(som), sombra, z + .5, { ...d, ojo: 1 }], [par(parpado), tono, z + 1.7]]; };
 const mapache = () => {
   const gris = '#8a8fb0', alto = '#a6abc9', osc = '#3a3f66', sil = e('M0 112 L46 108 L76 90 L110 42 L146 28 L172 50 L172 108 L160 150 L186 186 L228 240 L204 244 L222 294 L190 290 L194 332 L154 322 L112 338 L82 356 L58 382 L34 400 L0 405'), d = { dentro: sil, margen: 11 };
   return { fondo: '#16a59b', k: 1.02, y: 30, capas: [
@@ -168,8 +168,8 @@ const robot = () => {
     [e('M0 98 L108 98 L136 118 L122 136 L0 134'), cl, 2], [par('M128 138 L140 124 L141 358 L116 390 L110 320 L128 300'), '#14806d', 2],
     [e('M0 142 L104 142 L126 162 L126 286 L104 306 L0 306'), MAR, 3], [e('M0 156 L98 156 L112 170 L112 278 L98 292 L0 292'), '#26306e', 4], [par('M64 156 L98 156 L112 170 L112 210'), '#3b4a9c', 4.6],
     // ojos de pantalla: aro por segmentos, núcleo encendido y marcas de enfoque
-    [varias([octo(54, 218, 31)]), '#17b4d6', 5.4], [varias([octo(54, 218, 23)]), '#1a2250', 6], [varias([octo(54, 218, 14)]), '#8ff6ff', 6.8], [varias([octo(54, 218, 6)]), '#ffffff', 7.6], [varias(['M50 184 L58 184 L58 196 L50 196', 'M50 240 L58 240 L58 252 L50 252', 'M20 214 L32 214 L32 222 L20 222', 'M76 214 L88 214 L88 222 L76 222']), '#1a2250', 5.9],
-    [e('M0 264 L16 264 L16 270 L0 270'), '#17b4d6', 5.4], [varias(['M24 262 L32 262 L32 272 L24 272', 'M40 258 L48 258 L48 276 L40 276', 'M56 262 L64 262 L64 272 L56 272']), '#17b4d6', 5.4],
+    [varias([octo(54, 218, 31)]), '#17b4d6', 5.4, { ojo: 1 }], [varias([octo(54, 218, 23)]), '#1a2250', 6], [varias([octo(54, 218, 14)]), '#8ff6ff', 6.8, { ojo: 0 }], [varias([octo(54, 218, 6)]), '#ffffff', 7.6, { ojo: 2 }], [varias(['M50 184 L58 184 L58 196 L50 196', 'M50 240 L58 240 L58 252 L50 252', 'M20 214 L32 214 L32 222 L20 222', 'M76 214 L88 214 L88 222 L76 222']), '#1a2250', 5.9],
+    [e('M0 264 L16 264 L16 270 L0 270'), '#17b4d6', 5.4, { ojo: 1 }], [varias(['M24 262 L32 262 L32 272 L24 272', 'M40 258 L48 258 L48 276 L40 276', 'M56 262 L64 262 L64 272 L56 272']), '#17b4d6', 5.4, { ojo: 1 }],
     [e('M0 324 L72 324 L88 342 L76 374 L0 376'), '#a9b6cc', 3], [varias(['M8 336 L17 336 L17 364 L8 364', 'M29 336 L38 336 L38 364 L29 364', 'M50 336 L59 336 L59 364 L50 364']), MAR, 4], [e('M0 408 L56 406 L50 438 L0 440'), '#14806d', 2],
   ] };
 };

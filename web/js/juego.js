@@ -199,7 +199,7 @@ function premiar(yo, r, antes, tenia, record) {
   const m1 = mente.anotar(), m0 = yo.mente ?? m1; $('mental').hidden = m1 <= m0; if (m1 > m0) contar($('mental').lastElementChild, m1, m0);
   $('ganados').hidden = !mas; if (mas) contar($('ganados'), mas, 0, x => `+${x} puntos`);
   const deRango = x => MARCOS.includes(x) && RANGOS.some(r => r.id === x.id); nuevas.sort((a, b) => deRango(b) - deRango(a)); const per = PREMIOS.find(p => p === nuevas[0]), sube = MARCOS.includes(per) && RANGOS.find(r => r.id === per.id); $('premio').hidden = !nuevas.length; $('premio').classList.toggle('persona', !!per);
-  // Un gorro o un fondo nuevo se muestra puesto en el personaje de la persona.
+  // Un color o un fondo nuevo se muestra puesto en el personaje de la persona.
   if (nuevas.length) { const v = $('premio').firstElementChild; let n; if (per && !sube) n = figura(conPremio(per)); else { n = document.createElement('img'); n.src = sube ? `img/3d/r-${sube.id}.webp` : 'img/3d/medalla.webp'; n.alt = ''; n.width = n.height = 54; } v.replaceWith(n); $('premio-n').textContent = sube ? `¡Subiste a rango ${sube.nombre}!` : per ? `Ganaste ${nombreDe(per)}` : nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`; }
   $('juego').classList.toggle('perdio', !r.bien); if (r.bien) confeti(record || nuevas.length > 0);
   const otros = JUEGOS.filter(j => j !== yo.def).sort((a, b) => pro.delJuego(a.id).jugadas - pro.delJuego(b.id).jugadas); $('otro').hidden = !!(yo.dia || yo.semana); $('otro').href = `#${otros[0].id}`; $('otro').textContent = `Otro juego: ${otros[0].nombre}`;

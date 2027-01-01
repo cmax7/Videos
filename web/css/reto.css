@@ -96,7 +96,7 @@ dialog{border-radius:18px;background:linear-gradient(#222960,#12173f);color:#fff
 /* Revisión de detalles: nada cortado, todo apoyado y alineado */
 .repisa{--alto-i:calc(100dvh - var(--pie,440px) - 60px)}[data-fase=inicio] .repisa{width:min(100%,540px,calc(var(--alto-i)*1.15*var(--c)/var(--f)))}
 .llamas{bottom:calc(13% + 4px);width:130px;height:112px;background:url(../img/3d/llama.webp) 50% 78%/72px 72px no-repeat,radial-gradient(50% 50% at 50% 56%,#ff7a2e8c,#ff5a1f33 55%,#ff5a1f00);-webkit-mask:linear-gradient(#000 74%,#0000 90%);mask:linear-gradient(#000 74%,#0000 90%)}
-.cara[data-a=mapache] img,.cara[data-a=pinguinos] img{padding:5%;transform:none}#cabeza .cara[data-a=mapache] img{padding:0;transform:scale(1.08)}
+
 #r-lista li{grid-template-rows:auto 1fr auto;line-height:1.25}#r-lista li>:nth-child(2){align-self:center}
 .fila.peligro{border-bottom:0}
 #como li,.dicho p{text-wrap:pretty}
