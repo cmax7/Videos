@@ -21,9 +21,10 @@ Centro de recompensa: estudio de 2010 con 14 hombres (Platek y Singh). Curva de 
 |---|---|---|
 | 1 (archivo curvas-02) | viernes 1 | Primera entregada: 59 planos en 75 s, con las vistas desde sus ojos. La 01 no se entregó: un compañero tapaba a una estudiante en el barrido |
 | 2 (archivo curvas-03) | viernes 1 | Variante de sonido: canciones de verdad con volumen parejo, profe con voz femenina (Mimi), el compañero dice "¿Qué miras?" (David), ambientes y efectos nuevos. Dura 77 s porque las frases de la profe son más largas; ahora ella se acerca con picardía en vez de gritar |
+| 3 (archivo curvas-04) | viernes 1 | Dos arreglos pedidos: sin tiempos muertos en "cinco, diez, quince minutos... y ya" (0,7 s menos) y la pregunta de la profe dicha de corrido (toma nueva, 110 créditos con su sí). Dura 76 s. Se grabaron solo 4 pedazos (24 a 41,6 s); el resto es la misma imagen de la 2, corrida 62 cuadros. OJO: desde 41,6 s los balanceos no calzan con los del motor; un cambio futuro ahí se regraba por planos enteros, entre dos cortes |
 
 ## Sonido de la versión 2
-- `voces.py` arma la pista de las tres voces desde `out/voz/{curvas-narrador,profe,companero}.mp3`; `audio.py` hace la mezcla con las canciones de `out/musica/`. Voces nuevas: 161 créditos.
+- `voces.py` arma la pista de las tres voces desde `out/voz/{curvas-narrador,profe,profe-pregunta,companero}.mp3`; `audio.py` hace la mezcla con las canciones de `out/musica/`. Voces nuevas: 161 créditos.
 - **Aces High** (tu energía), **Smooth Lovin** (cada vez que la mirada se va) y **Fanfare for Space** (el futuro de la humanidad).
 - **Crédito obligatorio en el texto de la versión 2:** Música: "Aces High", "Smooth Lovin" y "Fanfare for Space", Kevin MacLeod (incompetech.com), licencia CC BY 4.0.
 
@@ -34,4 +35,5 @@ Centro de recompensa: estudio de 2010 con 14 hombres (Platek y Singh). Curva de 
 ## Aprobaciones
 - [x] Versión 1: "Me gusta esta versión" (viernes 1). Queda guardada; la 2 es una variante para comparar
 - [x] **Versión 2 elegida** (viernes 1): "Por supuesto me quedo con la 2. Te quedó estupenda". Queda en reserva; no publicar ni programar sin su sí
+- [ ] Versión 3: entregada, falta su visto bueno
 - [ ] Textos (con el crédito de la música), fecha
