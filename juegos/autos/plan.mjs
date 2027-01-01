@@ -108,7 +108,7 @@ const A10 = {
     { fase: 'mix', bars: 2.5, bpm: 132, env: 'tunel', v: 78, f: 1.25, barreras: [1.5] },
     { fase: 'mix', bars: 4.5, bpm: 140, env: 'costa', v: 88, f: 1.4, barreras: [3], nivel: 2 },
     { fase: 'mix', bars: 5, bpm: 156, env: 'marejada', v: 102, f: 1.64, barreras: [3], evento: true, nivel: 3 },
-    { fase: 'stop', bars: 2, bpm: 156 }, { fase: 'guess', bars: 1.5, bpm: 110 }, { fase: 'reveal', bars: 3.5, bpm: 124 },
+    { fase: 'stop', bars: 2, bpm: 156 }, { fase: 'guess', bars: 1.5, bpm: 110 }, { fase: 'reveal', bars: 5.5, bpm: 124 },
     { fase: 'bucle', bars: 2, bpm: 124, env: 'neon', v: 104, nivel: 1 },
   ],
   voz: [
@@ -129,7 +129,9 @@ const A10 = {
     { s: 7, c: 0, di: '', ve: [[['Comenta', Y_], [' tus']], [['DOS NÚMEROS']]], z: 100, dura: 1.46 },
     { s: 8, c: .1, di: '¡El rojo, en el {n}! ¡Y el azul, en el {m}!', w: 'revela', vs: .28, ve: [[['Rojo: ', '#ff5a5a'], ['{#}']], [['Azul: ', '#5aa6ff'], ['{##}']]], z: 110, dura: 1.68 },
     { s: 8, c: 1.82, di: 'Mándaselo a tu prima. A ver si falla.', w: 'prima', vs: 3.58, ve: [[['Mándaselo', Y_], [' a tu '], ['PRIMA', '#ff8fd0']], [['A ver si falla']]], z: 88, dura: 1.44, vis: 'compartir' },
-    { s: 8, c: 3.32, di: '¡Sígueme, si te crees capaz de aguantar el próximo!', w: 'sigue', vs: 6.44, ve: [[['Sígueme', Y_], [' si aguantas']], [['EL PRÓXIMO']]], z: 92, dura: 1.62, vis: 'seguir' },
+    { s: 8, c: 3.2, di: 'Y si llegaste hasta acá... ¡feliz año nuevo! Gracias por jugar.', w: 'saludo', vs: 6.2, ve: [[['Y si llegaste']], [['hasta acá...', Y_]]], z: 92, dura: .78 },
+    { s: 8, c: 4.02, di: '', ve: [[['¡FELIZ AÑO NUEVO!', Y_]], [['Gracias por jugar']]], z: 98, dura: 1.44, fiesta: 1 },
+    { s: 9, c: .02, di: 'Y sígueme, porque mañana habrá más retos.', w: 'sigue3', vs: .0, ve: [[['Sígueme', Y_], [' porque mañana']], [['habrá MÁS RETOS']]], z: 88, dura: 1.66, vis: 'seguir' },
   ],
 };
 export const VIDEOS = Object.fromEntries([A7, A8, A9, A10].map(v => [v.id, v])), VIDEO = VIDEOS[globalThis.process?.env?.VIDEO || 'autos-07']; if (!VIDEO) throw new Error('No existe ese video');
@@ -245,7 +247,7 @@ export function build(video = VIDEO, log = () => {}) {
     const co = segs.find(s => s.env === 'costa'), otros = [...Array(video.cars).keys()].filter(i => !best.par.includes(i)), cerca = (t, no) => { const k = Math.round(t * HZ), usa = []; for (const q of best.par) { const d = i => Math.hypot(best.T[i][k][0] - best.T[q][k][0], (best.T[i][k][1] - best.T[q][k][1]) * .6); usa.push(otros.filter(i => !usa.includes(i) && !no.includes(i)).sort((a, b) => d(a) - d(b))[0]); } return usa; };
     P.falsoT = co.t + video.falso; P.cambioT = ev.t + 6 * ev.beat; const a = cerca(P.falsoT, []); P.falsos = [a, cerca(P.cambioT, a)]; }
   const answer = best.asign[best.target] + 1, dos = best.par.map(k => best.asign[k] + 1);
-  const cues = video.voz.map(v => { const g = segs[v.s], a = g.t + v.c * 4 * g.beat; return { ...(v.w ? { w: v.w, va: g.t + v.vs } : {}), a, b: Math.min(g.fase === 'mix' ? st.t : video.estable && g.fase === 'reveal' ? t : g.t + g.d, a + v.dura * 4 * g.beat), di: v.di.replace('{n}', NUM[answer]).replace('{m}', NUM[dos[1]]), ve: v.ve.map(l => l.map(([x, k]) => [x.replace('{#}', answer).replace('{##}', dos[1]), k])), z: v.z, vis: v.vis }; });
+  const cues = video.voz.map(v => { const g = segs[v.s], a = g.t + v.c * 4 * g.beat; return { ...(v.w ? { w: v.w, va: g.t + v.vs } : {}), a, b: Math.min(g.fase === 'mix' ? st.t : video.estable && g.fase === 'reveal' ? t : g.t + g.d, a + v.dura * 4 * g.beat), di: v.di.replace('{n}', NUM[answer]).replace('{m}', NUM[dos[1]]), ve: v.ve.map(l => l.map(([x, k]) => [x.replace('{#}', answer).replace('{##}', dos[1]), k])), z: v.z, vis: v.vis, ...(v.fiesta ? { fiesta: 1 } : {}) }; });
   const { segAt, speedAt, distAt, ...datos } = P; const speed = P.dist.map((_, k) => +P.speedAt(k / HZ).toFixed(3));
   datos.finD = P.distAt(P.duration); datos.metaD = P.distAt(P.bucleT);
   return { ...datos, speed, dist: P.dist.map(x => +x.toFixed(4)), target: best.target, par: best.par, dos, answer, numberOf: best.asign.map(x => x + 1), T: best.T, ev: best.ev, cues, resumen: { cruces: best.cruces, mios: best.mios, miosEvento: best.miosEv, aire: best.aire, pausa: best.peor, muertos: best.muertos } };

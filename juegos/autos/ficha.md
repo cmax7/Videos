@@ -1,6 +1,9 @@
 # Autos 07 (rojo), 08 (amarillo), 09 (dos a la vez) y 10 (rojo y azul, los colores mienten)
 
-## Autos 10, versión 1 (jueves 31, noche)
+## Autos 10 (jueves 31, noche)
+**Versión 2 (54,3 s):** el cierre saluda, con la frase de la persona: "Y si llegaste hasta acá... ¡feliz año nuevo! Gracias por jugar. Y sígueme, porque mañana habrá más retos." Con "2027" dorado y fuegos. La versión 1 (50,4 s, sin saludo) está en Drive: sirve si más adelante se quiere una sin fecha. Dice "mañana": conviene que al día siguiente salga algo.
+
+### Versión 1
 Pedido: otro de seguir los autos, mejorando el 09, que funcionó muy bien. 50,4 s. `VIDEO=autos-10`.
 - **El juego:** rojo y azul a la vez. Nivel 1 (ciudad y túnel): cruzan la pantalla "SIN COLOR" y los ocho quedan blancos. Nivel 2 (costa): otros dos autos se pintan al cruzar "COLORES FALSOS". Nivel 3 (tormenta): un rayo cambia los falsos. Respuesta: rojo 6, azul 8.
 - **Color exacto:** cada carrocería cambia justo donde la corta la pantalla (`corte` en `pro.mjs`). En el 09 la pantalla subía mientras pasaban y por eso se veía desfasado.

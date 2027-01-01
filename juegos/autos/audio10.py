@@ -33,6 +33,10 @@ for q in range(3, 0, -1): put(tono(520, .18, 22), P['revealT'] - q, .16); put(to
 for k in range(8): put(tono(440 * 2 ** ([0, 2, 4, 5, 7, 9, 11, 12][k] / 12), .12, 26), P['stopT'] + P['stopD'] * .8 + .035 * k, .06)
 put(barrido(1.2, 200, 3000), P['revealT'] - 1.2, .20); put('golpe', P['revealT'] - .1, .5); put('publico', P['revealT'] + .1, .17, 0, 3.6, 1.8)
 for i in range(9): put('fuego', P['revealT'] + .05 + i * .62 + .5 - pico('fuego'), (.30, .22, .22, .14, .12, .10, .09, .08, .07)[i], (-.5, .4, -.1, .6, -.6, .2, -.3, .5, 0)[i], 2.2, .8)
+fi = next((c for c in P['cues'] if c.get('fiesta')), None)
+if fi:   # saludo de ano nuevo: salva de fuegos, golpe y publico
+    put('golpe', fi['a'] - .1, .42); put('publico', fi['a'] + .05, .15, 0, 3.4, 1.6)
+    for i in range(11): put('fuego', fi['a'] - .42 + .05 + i * .26 + .5 - pico('fuego'), (.26, .16, .14, .18, .12, .12, .14, .10, .10, .09, .08)[i], (-.5, .5, 0, .6, -.6, .3, -.3, .5, -.2, .4, 0)[i], 2., .8)
 C = {c['vis']: c['a'] for c in P['cues'] if c.get('vis')}; put('pop', C['compartir'] + .12, .30); put('soplo', C['compartir'] + .68, .16, .3); put('pop', C['seguir'] + .12, .30); put('clic', C['seguir'] + .84, .34); [put(tono(f, .35, 12), C['seguir'] + .92 + .07 * i, .06) for i, f in enumerate((880, 1109, 1319))]
 dicho = []; fin = 0
 for c in [c for c in P['cues'] if c.get('w')]:
