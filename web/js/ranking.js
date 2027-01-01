@@ -16,13 +16,13 @@ const alAzar = () => { const r = n => Math.floor(Math.random() * n); return [r(A
 const ejemplo = () => /claude/.test(location.hostname) || !location.hostname || new URLSearchParams(location.search).has('ejemplo');
 const semana = () => Number(semanaDe(pro.diaDe()).clave.slice(1));
 export const participa = () => !!pro.ver().ranking;
-const cuerpo = () => { const r = pro.ver().ranking, { p, g, f, m } = mia(); return { clave: r.clave, semana: semana(), apodo: r.apodo, p, g, f, m, r: rangoDe(pro.puntos()), puntos: pro.semana(pro.diaDe()).total }; };
+const cuerpo = () => { const r = pro.ver().ranking, { p, g, f, m, e } = mia(); return { clave: r.clave, semana: semana(), apodo: r.apodo, p, g, f, m, e, r: rangoDe(pro.puntos()), puntos: pro.semana(pro.diaDe()).total }; };
 const pedir = async (metodo, datos) => { const r = await fetch(`/api/ranking${datos ? '' : `?semana=${semana()}`}`, { method: metodo, credentials: 'omit', ...(datos ? { headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos), keepalive: true } : {}) }); if (!r.ok) throw new Error(r.status); return r.status === 204 ? null : r.json(); };
 export const enviar = () => { if (participa() && !ejemplo()) pedir('POST', cuerpo()).catch(() => {}); };
 export const salir = () => { const r = pro.ver().ranking; if (!r) return; delete pro.ver().ranking; pro.guardar(); if (!ejemplo()) pedir('DELETE', { clave: r.clave }).catch(() => {}); };
 function deEjemplo() {
   const van = 8 - semanaDe(pro.diaDe()).quedan, de = (s, dias, yo) => {
-    const z = azarDe(`ejemplo${s}`), e = n => Math.floor(z() * n), l = Array.from({ length: 24 }, () => { const x = { apodo: [e(ANIMALES.length), e(ADJETIVOS.length), 10 + e(90)], p: e(16), g: e(3) ? 0 : e(11), f: e(12), m: e(16), r: e(7) }, base = 60 + z() * 190, d = Array.from({ length: 7 }, () => Math.round(Math.max(20, Math.min(300, base + (z() - .5) * 130)))), suma = n => d.slice(0, n).reduce((a, b) => a + b, 0); return { ...x, puntos: suma(dias), ayer: suma(dias - 1) }; });
+    const z = azarDe(`ejemplo${s}`), e = n => Math.floor(z() * n), l = Array.from({ length: 24 }, () => { const x = { apodo: [e(ANIMALES.length), e(ADJETIVOS.length), 10 + e(90)], p: e(16), g: e(3) ? 0 : e(11), f: e(12), m: e(16), r: e(7), e: e(3) ? 0 : e(13) }, base = 60 + z() * 190, d = Array.from({ length: 7 }, () => Math.round(Math.max(20, Math.min(300, base + (z() - .5) * 130)))), suma = n => d.slice(0, n).reduce((a, b) => a + b, 0); return { ...x, puntos: suma(dias), ayer: suma(dias - 1) }; });
     if (yo) l.push({ ...yo, yo: true, ayer: yo.puntos - deHoy() }); const lugares = [...l].sort((a, b) => b.ayer - a.ayer); l.sort((a, b) => b.puntos - a.puntos); if (dias > 1 && s === semana()) l.forEach((x, i) => { x.sube = x.ayer ? lugares.indexOf(x) - i : 0; });
     const i = l.findIndex(x => x.yo); return { total: l.length, lugar: i + 1, top: l.slice(0, 20), yo: i >= 20 ? l[i] : null, sigue: i > 0 ? l[i - 1] : null, detras: i >= 0 ? l[i + 1] || null : null };
   };

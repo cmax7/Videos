@@ -8,6 +8,7 @@ import { medir, comparar } from './base/medir.js';
 import * as mente from './base/mente.js';
 import { JUEGOS, PERSONAJES, MARCOS, RANGOS, PREMIOS, esEspecial, retoDe, imagen, tipoDe } from './juegos/lista.js';
 import { figura, mia, conPremio, nombreDe } from './figura.js';
+import { porReclamar, revelar } from './premios.js';
 import { enviar } from './ranking.js';
 import { quieto, confeti, chispas, volar, limpiar, contar } from './efectos.js';
 
@@ -34,8 +35,8 @@ const enfocar = id => { if (teclado) $(id).focus({ preventScroll: true }); };
 // --- Desafíos: un enlace con el juego, el nivel, la semilla y el resultado. No lleva nombres ni datos de nadie. ---
 const nuevaSemilla = () => Math.random().toString(36).slice(2, 8).padEnd(6, '0');
 export function leerReta(h) {
-  const m = /^desafio-([a-z]+)-(\d{1,2})-([a-z0-9]{6})-(\d{1,4})-([0-9a-z])(?:-([0-9a-z])([0-9a-z])([0-9a-z])?)?$/.exec(h), def = m && JUEGOS.find(j => j.id === m[1]); if (!def) return null;
-  const n = Number(m[2]), suyo = Number(m[4]); return n < 1 || suyo > 1000 ? null : { def, n, semilla: m[3], suyo, quien: Object.fromEntries(['p', 'g', 'f', 'm'].map((k, i) => [k, parseInt(m[5 + i] || '0', 36)])) };
+  const m = /^desafio-([a-z]+)-(\d{1,2})-([a-z0-9]{6})-(\d{1,4})-([0-9a-z])(?:-([0-9a-z])([0-9a-z])([0-9a-z])?([0-9a-z])?)?$/.exec(h), def = m && JUEGOS.find(j => j.id === m[1]); if (!def) return null;
+  const n = Number(m[2]), suyo = Number(m[4]); return n < 1 || suyo > 1000 ? null : { def, n, semilla: m[3], suyo, quien: Object.fromEntries(['p', 'g', 'f', 'm', 'e'].map((k, i) => [k, parseInt(m[5 + i] || '0', 36)])) };
 }
 // El resultado va de 0 a 1000: ganar vale 600; el resto sale de las vidas que quedan y de la rapidez.
 function resultado(r, def, kit) {
@@ -201,6 +202,7 @@ function premiar(yo, r, antes, tenia, record) {
   const deRango = x => MARCOS.includes(x) && RANGOS.some(r => r.id === x.id); nuevas.sort((a, b) => deRango(b) - deRango(a)); const per = PREMIOS.find(p => p === nuevas[0]), sube = MARCOS.includes(per) && RANGOS.find(r => r.id === per.id); $('premio').hidden = !nuevas.length; $('premio').classList.toggle('persona', !!per);
   // Un color o un fondo nuevo se muestra puesto en el personaje de la persona.
   if (nuevas.length) { const v = $('premio').firstElementChild; let n; if (per && !sube) n = figura(conPremio(per)); else { n = document.createElement('img'); n.src = sube ? `img/3d/r-${sube.id}.webp` : 'img/3d/medalla.webp'; n.alt = ''; n.width = n.height = 54; } v.replaceWith(n); $('premio-n').textContent = sube ? `¡Subiste a rango ${sube.nombre}!` : per ? `Ganaste ${nombreDe(per)}` : nuevas.length > 1 ? `${nuevas.length} medallas nuevas` : `Medalla: ${nuevas[0]}`; }
+  const abre = per && porReclamar(); $('premio').disabled = !abre; $('premio').onclick = () => { const l = porReclamar(); $('premio').hidden = true; revelar(l); }; $('premio-va').hidden = !abre;
   $('juego').classList.toggle('perdio', !r.bien); if (r.bien) confeti(record || nuevas.length > 0);
   const otros = JUEGOS.filter(j => j !== yo.def).sort((a, b) => pro.delJuego(a.id).jugadas - pro.delJuego(b.id).jugadas); $('otro').hidden = !!(yo.dia || yo.semana); $('otro').href = `#${otros[0].id}`; $('otro').textContent = `Otro juego: ${otros[0].nombre}`;
 }
@@ -298,7 +300,7 @@ export async function compartir(texto, ruta, boton) {
 }
 // En la vista previa el enlace no le serviría a nadie más: ahí se abre el desafío tal como lo vería quien lo recibe.
 function desafiar(boton) {
-  const { def, n, semilla, mio } = act, ruta = `#desafio-${def.id}-${n}-${semilla}-${mio}-${(({ p, g, f, m }) => { const [a, ...b] = [p, g, f, m].map(x => x.toString(36)); return `${a}-${b.join('')}`; })(mia())}`;
+  const { def, n, semilla, mio } = act, ruta = `#desafio-${def.id}-${n}-${semilla}-${mio}-${(({ p, g, f, m, e }) => { const [a, ...b] = [p, g, f, m, e].map(x => x.toString(36)); return `${a}-${b.join('')}`; })(mia())}`;
   if (/claude/.test(location.hostname) || local.has('vista')) { if (location.hash === ruta) return abrir(def, { reta: leerReta(ruta.slice(1)), niv: n }); location.hash = ruta; return; }
   return compartir(`Hice ${mio} de 1000 en “${def.nombre}”, nivel ${n}. ¿Me ganas?`, ruta, boton);
 }

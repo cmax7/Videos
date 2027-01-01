@@ -102,25 +102,13 @@ export const deSemana = clave => ({ intentos: 0, bien: false, ...datos.semanas[c
 export function anotarSemana(clave, bien) { const s = deSemana(clave); s.intentos++; s.bien ||= bien; datos.semanas[clave] = s; guardar(); }
 
 export function medallas(ids) {
-  const niveles = ids.map(i => delJuego(i).nivel), r = racha(), retos = Object.values(datos.dias).filter(d => d.reto?.length === 3 && d.reto.every(Number.isFinite));
-  return [
-    ['Primer paso', 'Gana un nivel', 20, Math.max(...niveles) >= 1],
-    ['Mente completa', 'Juega todos los juegos', 80, ids.every(i => delJuego(i).jugadas > 0)],
-    ['Tres seguidos', 'Racha de 3 días', 30, r.mejor >= 3],
-    ['Semana entera', 'Racha de 7 días', 100, r.mejor >= 7],
-    ['Un mes', 'Racha de 30 días', 300, r.mejor >= 30],
-    ['Nivel 5', 'Llega al nivel 5 en un juego', 50, Math.max(...niveles) >= 5],
-    ['Nivel 10', 'Llega al nivel 10 en un juego', 100, Math.max(...niveles) >= 10],
-    ['Equilibrio', 'Nivel 5 en todos', 250, Math.min(...niveles) >= 5],
-    ['Brillante', 'Gana 3 estrellas en un nivel', 30, ids.some(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
-    ['Todo dorado', 'Gana 3 estrellas en cada juego', 150, ids.every(i => Object.values(delJuego(i).estrellas || {}).includes(3))],
-    ['Cielo lleno', 'Junta 100 estrellas', 200, estrellas() >= 100],
-    ['Desafiante', 'Gana un desafío', 50, ganadosA() >= 1],
-    ['Invencible', 'Gana 5 desafíos', 150, ganadosA() >= 5],
-    ['Nivel 20', 'Llega al nivel 20 en un juego', 200, Math.max(...niveles) >= 20],
-    ['Reto perfecto', '300 puntos en el reto de hoy', 150, retos.some(d => d.reto.reduce((a, b) => a + b, 0) === 300)],
-    ['En el podio', 'Termina la semana entre los tres primeros', 200, lugares().some(l => l > 0 && l <= 3)],
-    ['Nivel 30', 'Llega al nivel 30 en un juego', 300, Math.max(...niveles) >= 30],
-    ['Cien días', 'Racha de 100 días', 1000, r.mejor >= 100],
-  ].map(([nombre, como, vale, si]) => ({ nombre, como, vale, si }));
+  const niveles = ids.map(i => delJuego(i).nivel), alto = Math.max(...niveles), r = racha().mejor, retos = Object.values(datos.dias).filter(d => d.reto?.length === 3 && d.reto.every(Number.isFinite)), tres = ids.filter(i => Object.values(delJuego(i).estrellas || {}).includes(3)).length, mejorReto = Math.max(0, ...retos.map(d => d.reto.reduce((a, b) => a + b, 0))), podio = lugares().some(l => l > 0 && l <= 3) ? 1 : 0;
+  return [ // nombre, cómo se gana, puntos, cuánto va y cuánto pide
+    ['Primer paso', 'Gana un nivel', 20, alto, 1], ['Mente completa', 'Juega todos los juegos', 80, ids.filter(i => delJuego(i).jugadas > 0).length, ids.length],
+    ['Tres seguidos', 'Racha de 3 días', 30, r, 3], ['Semana entera', 'Racha de 7 días', 100, r, 7], ['Un mes', 'Racha de 30 días', 300, r, 30],
+    ['Nivel 5', 'Llega al nivel 5 en un juego', 50, alto, 5], ['Nivel 10', 'Llega al nivel 10 en un juego', 100, alto, 10], ['Equilibrio', 'Nivel 5 en todos', 250, Math.min(...niveles), 5],
+    ['Brillante', 'Gana 3 estrellas en un nivel', 30, tres, 1], ['Todo dorado', 'Gana 3 estrellas en cada juego', 150, tres, ids.length], ['Cielo lleno', 'Junta 100 estrellas', 200, estrellas(), 100],
+    ['Desafiante', 'Gana un desafío', 50, ganadosA(), 1], ['Invencible', 'Gana 5 desafíos', 150, ganadosA(), 5], ['Nivel 20', 'Llega al nivel 20 en un juego', 200, alto, 20],
+    ['Reto perfecto', '300 puntos en el reto de hoy', 150, mejorReto, 300], ['En el podio', 'Termina la semana entre los tres primeros', 200, podio, 1], ['Nivel 30', 'Llega al nivel 30 en un juego', 300, alto, 30], ['Cien días', 'Racha de 100 días', 1000, r, 100],
+  ].map(([nombre, como, vale, va, de]) => ({ nombre, como, vale, va: Math.min(va, de), de, si: va >= de }));
 }

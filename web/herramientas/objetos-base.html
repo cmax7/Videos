@@ -9,6 +9,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { azar } from './serios.js';
 import { marcos } from './marcos.js';
 import { estilo } from './estilo.js';
+import { fondos } from './fondos.js';
 await document.fonts.load('40px Russo');
 const r = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
 document.body.append(r.domElement);
@@ -190,6 +191,7 @@ function cofre(id, abierto) {
 for (const k of [...Object.keys(MATS), 'real']) { OBJ['cofre-' + k] = () => [cofre(k), [0, 0.55, 0], 2.05, [-0.75, 0.75, 3]]; OBJ['cofre-' + k + '-abierto'] = () => [cofre(k, true), [0, 0.72, -0.1], 2.5, [-0.75, 0.95, 3]]; }
 
 for (const [k, f] of Object.entries(estilo({ mat }))) OBJ['n-' + k] = f;
+for (const [k, f] of Object.entries(fondos({ mat, malla, G }))) OBJ['f-' + k] = () => [f(), [0, 0, 0], 2.5, [0, 0, 3]];
 window.retratar = (id, tam) => {
   let [g, mira, alto, desde, , pelaje] = OBJ[id](); const e = new T.Scene(); e.environment = amb; e.environmentIntensity = 0.55; e.add(g);
   const s = new T.DirectionalLight(0xfff2de, 2); s.position.set(-3, 5, 4.5); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.normalBias = 0.02; s.shadow.radius = 5; Object.assign(s.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); e.add(s);

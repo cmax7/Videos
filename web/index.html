@@ -29,7 +29,7 @@
 <header id="cabeza">
   <a class="marca" href="#hoy" aria-label="Nejo Shorts, hoy"><svg viewBox="105 94 1056 512" aria-hidden="true"><use href="#nejo"/></svg></a>
   <a id="racha" class="pildora" href="#logros" hidden><img src="img/3d/llama.webp" alt="" width="24" height="24"><span id="racha-n"></span></a>
-  <a id="cara" href="#yo" aria-label="Tu perfil"><i class="cara"></i></a>
+  <a id="cara" href="#personaje" aria-label="Personalizar tu personaje"><i class="cara"></i></a>
   <p id="globo" role="status"></p>
 </header>
 
@@ -64,16 +64,19 @@
   <h2>Tus puntos</h2>
   <div id="rango"><img id="rg-insignia" alt="" width="440" height="440"><div><small>Tu rango</small><b id="rg-nombre"></b><div id="led" role="img"></div></div><p id="rg-falta"></p><div id="rg-barra"><i></i></div><ol id="rg-escala"></ol></div>
   <h2>Tus premios <small id="l-premios"></small></h2>
-  <p class="bajo">Se ganan con puntos y no se gastan. Toca uno para usarlo, o para ver cómo te quedaría.</p>
-  <ol id="premios"></ol>
-  <h2>Cómo ganar puntos</h2>
-  <ul id="ganar"><li><b>+20</b>Ganar un nivel</li><li><b>+10</b>Cada estrella extra</li><li><b>+30</b>Ganar un nivel especial</li><li><b>+40</b>Cofre de cada piso: hasta 150</li><li><b>+300</b>Todas las torres al mismo piso</li><li><b>+50</b>Ganar un desafío</li><li><b>+100</b>Reto de la semana</li><li><b>+300</b>Hasta 300 en el reto de hoy</li><li><b>+300</b>Terminar arriba en el ranking</li><li><b>+1000</b>Medallas: de 20 a 1000</li></ul>
+  <button id="pr-aviso" class="pr-aviso" type="button" hidden></button>
+  <div id="pr-proximo"></div>
+  <ol id="pr-luego"></ol>
+  <a id="pr-ver" class="pr-ver" href="#premios">Ver el camino de premios</a>
   <h2>Medallas <small id="l-cuantas"></small></h2>
   <ul id="medallas"></ul>
+  <h2>Cómo ganar puntos</h2>
+  <ul id="ganar"><li><b>+20</b>Ganar un nivel</li><li><b>+10</b>Cada estrella extra</li><li><b>+30</b>Ganar un nivel especial</li><li><b>+40</b>Cofre de cada piso: hasta 150</li><li><b>+300</b>Todas las torres al mismo piso</li><li><b>+50</b>Ganar un desafío</li><li><b>+100</b>Reto de la semana</li><li><b>+300</b>Hasta 300 en el reto de hoy</li><li><b>+300</b>Terminar arriba en el ranking</li><li><b>+1000</b>Medallas: de 20 a 1000</li></ul>
 </section>
 
 <section id="p-yo" class="pag" hidden>
   <div class="dicho"><h1>Tu progreso</h1><button id="yo-mente" type="button" aria-label="Ver tu puntaje mental"><small>Puntaje mental</small><b></b></button><p id="yo-nota"></p></div>
+  <a id="yo-personaje" href="#personaje"><i></i><span><b></b><small>Personaje, color, efecto, marco y fondo</small></span><em>Personalizar</em></a>
   <div id="torres" role="group" aria-label="Tus torres, una por juego"></div>
   <div id="t-ficha"></div>
   <div id="ciudad" role="group" aria-label="Premio por todas las torres"></div>
@@ -94,13 +97,6 @@
   <div id="ev-graf"><div id="ev-cab"><small id="ev-que"></small><strong id="ev-valor" aria-live="polite"></strong><span id="ev-cuando"></span></div><div id="ev-barras" role="group" aria-label="Tus últimas ocho semanas"></div><div id="ev-pie"><span>Hace 7 semanas</span><b id="ev-pista"></b><span>Ahora</span></div></div>
   <ul id="ev-juegos"></ul>
   <p id="ev-vacio">Juega una partida y aquí verás tu tiempo en cada juego.</p>
-  <h2>Tu personaje</h2>
-  <div id="escenario"></div>
-  <div id="vistas" hidden></div>
-  <div id="proximo"><span></span><i><i></i></i></div>
-  <div id="tipos" role="group" aria-label="Qué quieres cambiar"></div>
-  <p id="av-nota" hidden></p>
-  <div id="avatares" role="group" aria-label="Elige tu personaje"></div>
   <h2>Ajustes</h2>
   <label class="fila"><span>Sonido</span><input type="checkbox" role="switch" id="a-sonido"></label>
   <label class="fila"><span>Música<small>Cada juego tiene su canción</small></span><input type="checkbox" role="switch" id="a-musica"></label>
@@ -126,6 +122,20 @@
   <p id="rk-nota">Cuentan los puntos del reto de cada día, con los mismos juegos para todo el mundo. La semana termina el domingo y el lunes abres tu cofre aquí.</p>
   <button class="enlace" id="rk-salir" type="button" hidden>Salir del ranking</button>
   <button id="rk-barra" type="button" hidden></button>
+</section>
+<section id="p-premios" class="pag" hidden>
+  <div class="volver-t"><a href="#logros" data-atras aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Camino de premios</h1></div>
+  <p class="bajo" id="cm-nota"></p>
+  <button id="cm-aviso" class="pr-aviso" type="button" hidden></button>
+  <div id="cm-filtros" role="group" aria-label="Qué premios ver"></div>
+  <ol id="cm-lista"></ol>
+</section>
+<section id="p-personaje" class="pag" hidden>
+  <div class="volver-t"><a href="#yo" data-atras aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Tu personaje</h1></div>
+  <div id="pj-fijo"><div id="escenario"></div><div id="tipos" role="group" aria-label="Qué quieres cambiar"></div></div>
+  <div id="vistas" hidden></div>
+  <div id="avatares" role="group" aria-label="Elige tu personaje"></div>
+  <a id="proximo"><span></span><i><i></i></i></a>
 </section>
 <section id="p-acerca" class="pag" hidden>
   <h1>Acerca de Nejo Shorts</h1>
@@ -190,7 +200,7 @@
     <p id="truco" hidden></p>
     <p id="ganados" hidden></p>
     <p id="mental" hidden>Puntaje mental <b></b></p>
-    <p id="premio" hidden><img src="img/3d/medalla.webp" alt="" width="54" height="54"><span id="premio-n"></span></p>
+    <button id="premio" type="button" hidden><img src="img/3d/medalla.webp" alt="" width="54" height="54"><span id="premio-n"></span><em id="premio-va">Ver</em></button>
     <button class="boton" id="seguir" type="button"></button>
     <button class="boton claro" id="retar" type="button">Desafiar a alguien</button>
     <a class="enlace" id="otro"></a>
@@ -200,6 +210,7 @@
 <dialog id="pausa" aria-labelledby="t-pausa"><h2 id="t-pausa">En pausa</h2><ol id="pausa-como"></ol><button class="boton" id="continuar" type="button">Continuar</button><button class="boton claro" id="reiniciar" type="button">Reiniciar nivel</button><button class="enlace" id="salir" type="button">Salir</button></dialog>
 <dialog id="resultado" aria-labelledby="t-res"><h2 id="t-res">Tu reto de hoy</h2><p class="total"><span id="r-total"></span><small>de 300</small></p><ul id="r-lista"></ul><p id="r-gente"></p><p id="r-racha"></p><button class="boton" id="r-compartir" type="button">Compartir mi resultado</button><button class="boton claro" id="r-ranking" type="button">Ver el ranking semanal</button><button class="enlace" id="r-cerrar" type="button">Cerrar</button></dialog>
 <dialog id="bienvenida" aria-label="Bienvenida a Nejo Shorts"><header><svg class="bv-logo" viewBox="105 94 1056 512" aria-hidden="true"><use href="#nejo"/></svg><button id="bv-saltar" type="button">Saltar</button></header><div id="bv-caja" tabindex="-1" autofocus></div><div id="bv-puntos" aria-hidden="true"><i></i><i></i><i></i></div></dialog>
+<dialog id="regalo" aria-label="Premio nuevo"><i class="cf-rayos"></i><div id="rg-caja"></div><button id="rg-va" class="boton" type="button"></button><button id="rg-no" class="enlace" type="button"></button></dialog>
 <dialog id="rival" aria-label="Comparar"><div id="rv-caja"></div><button id="rv-va" class="boton" type="button"></button><button id="rv-no" class="enlace" type="button">Cerrar</button></dialog>
 <dialog id="cofre" aria-labelledby="cf-titulo"><i class="cf-rayos"></i><img id="cf-foto" alt="" width="320" height="320"><small id="cf-nota"></small><h2 id="cf-titulo"></h2><b id="cf-puntos" aria-live="polite"></b><button id="cf-va" class="boton" type="button">Abrir</button></dialog>
 <dialog id="seguro" aria-labelledby="t-seg"><h2 id="t-seg">¿Borrar tu progreso?</h2><p>Se pierden tus niveles, estrellas, personajes, racha y medallas. No se puede deshacer.</p><button class="boton" id="borrar-si" type="button">Borrar mi progreso</button><button class="enlace" id="borrar-no" type="button">Cancelar</button></dialog>

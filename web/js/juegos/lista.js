@@ -22,14 +22,21 @@ const lista = l => l.map(([id, nombre, cuesta]) => ({ id, nombre, cuesta }));
 // Cada color sirve para todos los personajes. El primer texto es el del gorro que había antes en ese lugar: así nadie pierde lo ganado.
 export const COLORES = [['', '', 'los colores originales', 0], ['lana', 'cromo', 'el color cromo', 50], ['fiesta', 'cobre', 'el color cobre', 180], ['copa', 'esmeralda', 'el color esmeralda', 350], ['vikingo', 'oro', 'el color oro', 850], ['mago', 'galaxia', 'el color galaxia', 1800],
   ['detective', 'carbono', 'el color carbono', 500], ['vaquero', 'hielo', 'el color hielo', 1100], ['capitan', 'rubi', 'el color rubí', 1500], ['graduado', 'neon', 'el color neón', 2400], ['pirata', 'lava', 'el color lava', 3000]].map(([id, arte, nombre, cuesta]) => ({ id, arte, nombre, cuesta }));
-export const FONDOS = lista([['noche', 'el fondo propio', 0], ['sol', 'el fondo sol', 0], ['menta', 'el fondo menta', 80], ['fucsia', 'el fondo fucsia', 140], ['atardecer', 'el fondo atardecer', 550], ['aurora', 'el fondo aurora', 1200], ['galaxia', 'el fondo galaxia', 2000], ['oro', 'el fondo de oro', 3000],
-  ['carbono', 'el fondo carbono', 60], ['acero', 'el fondo acero', 250], ['rubi', 'el fondo rubí', 700], ['neon', 'el fondo neón', 1600]]);
+// Escenas 3D en planchas (f-*). El primero es el color propio de cada personaje.
+export const FONDOS = lista([['noche', 'el fondo propio', 0], ['sol', 'el fondo desierto', 0], ['menta', 'el fondo bosque', 80], ['fucsia', 'el fondo cristales', 140], ['atardecer', 'el fondo montañas', 550], ['aurora', 'el fondo glaciar', 1200], ['galaxia', 'el fondo espacio', 2000], ['oro', 'el fondo tesoro', 3000],
+  ['carbono', 'el fondo colmena', 60], ['acero', 'el fondo engranajes', 250], ['rubi', 'el fondo volcán', 700], ['neon', 'el fondo ciudad neón', 1600]]);
+// Efectos: partículas que se mueven alrededor del personaje y neones a los lados.
+export const EFECTOS = lista([['', 'sin efecto', 0], ['chispas', 'el efecto chispas', 30], ['burbujas', 'el efecto burbujas', 200], ['neon-celeste', 'el neón celeste', 320], ['nieve', 'el efecto nieve', 480], ['hojas', 'el efecto hojas de otoño', 650], ['neon-rosa', 'el neón rosa', 950],
+  ['estrellas', 'el efecto lluvia de estrellas', 1300], ['brasas', 'el efecto fuego', 1700], ['rayos', 'el efecto tormenta', 2300], ['monedas', 'el efecto lluvia de oro', 2900], ['neon-arcoiris', 'el neón arcoíris', 3800], ['orbita', 'el aura de energía', 5200]]);
 // El rango sale de los puntos que se juntan. Cada uno trae su marco.
 export const RANGOS = [['bronce', 'Bronce', 0], ['plata', 'Plata', 400], ['oro', 'Oro', 1000], ['platino', 'Platino', 2000], ['diamante', 'Diamante', 3500], ['maestria', 'Maestría', 5500], ['leyenda', 'Leyenda', 8000]].map(([id, nombre, desde]) => ({ id, nombre, desde }));
 export const rangoDe = p => RANGOS.findLastIndex(r => p >= r.desde);
 export const MARCOS = lista([['', 'sin marco', 0], ...RANGOS.map(r => [r.id, `el marco ${r.nombre}`, r.desde]),
   ['carbono', 'el marco de carbono', 150], ['titanio', 'el marco de titanio', 600], ['circuito', 'el marco circuito', 1200], ['forjado', 'el marco de hierro', 1800], ['obsidiana', 'el marco de obsidiana', 2700], ['real', 'el marco real', 4800], ['dragon', 'el marco dragón', 6600], ['eclipse', 'el marco eclipse', 9500]]);
-export const PREMIOS = [...PERSONAJES, ...COLORES, ...FONDOS, ...MARCOS].filter(x => x.cuesta).sort((a, b) => a.cuesta - b.cuesta);
+export const PREMIOS = [...PERSONAJES, ...COLORES, ...EFECTOS, ...FONDOS, ...MARCOS].filter(x => x.cuesta).sort((a, b) => a.cuesta - b.cuesta);
+// Mientras más puntos pide, más raro es.
+export const RAREZAS = [['comun', 'Común', 0], ['raro', 'Raro', 400], ['epico', 'Épico', 1500], ['legendario', 'Legendario', 3500]].map(([id, nombre, desde]) => ({ id, nombre, desde }));
+export const rarezaDe = x => RAREZAS.findLast(r => x.cuesta >= r.desde);
 export const esEspecial = n => n % 5 === 0;
 export const CAPACIDADES = [...new Set(['Memoria', 'Atención', 'Rapidez', 'Coordinación', 'Cálculo', 'Lógica'])];
 export const tipoDe = j => `Juego de ${j.entrena.toLowerCase()}`;
