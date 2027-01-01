@@ -29,4 +29,10 @@ Solo con un sí explícito de la persona sobre el video, el texto, la fecha y la
 - Cambiar la miniatura de un video ya subido: `vidiq_update_video_thumbnail` con el enlace público (5 créditos, pedir el sí). Gratis: la persona la cambia en Studio.
 
 ## Aviso en historias
-Al programar un video, hacer su aviso: agregarlo a `juegos/avisos.json` (segundo del video, título en dos líneas, pregunta corta, color y fondo) y `node herramientas/aviso.mjs <clave>`. Tarda menos de un minuto. Mirarlo, subirlo a Drive, "Historias / Avisos de video nuevo", y mandarlo. Nada importante arriba de y 220 ni que revele la respuesta.
+Al programar un video, hacer su aviso: agregarlo a `juegos/avisos.json` (segundo del video, título en dos líneas, pregunta corta, color y fondo) y `node herramientas/aviso.mjs <clave>`. Tarda menos de un minuto. Mirarlo, subirlo a Drive, "4 Historias / 2 Avisos de video nuevo (imagenes)", y mandarlo. Nada importante arriba de y 220 ni que revele la respuesta.
+
+## Carpeta de Drive "Videos Reto HD" (ordenada el viernes 1, pedido de la persona: "ordenada e intuitiva")
+- **1 Publicados, 2 Programados, 3 En reserva:** un solo archivo por video, la versión que vale. Nombre: número de orden de publicación, qué es y cuándo sale: `18 - Dos autos, rojo y azul (sab 2 ene, 14h).mp4`. Al publicarse se mueve a 1 sin cambiar el nombre. En reserva no llevan número.
+- **4 Historias:** `1 Videos con encuesta`, `2 Avisos de video nuevo (imagenes)` y `3 Ya subidas`. Cuando la persona suba una, moverla a 3.
+- **5 Canal de dinero (Money Town):** de la otra sesión.
+- **Nunca dejar archivos sueltos ni versiones viejas:** al subir una versión nueva, la anterior va a la papelera en el mismo momento. Mover y renombrar: `herramientas/drive.mjs`.
