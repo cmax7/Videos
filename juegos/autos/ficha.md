@@ -1,4 +1,43 @@
-# Autos 07 (rojo), 08 (amarillo) y 09 (dos a la vez)
+# Autos 07 (rojo), 08 (amarillo), 09 (dos a la vez) y 10 (rojo y azul, los colores mienten)
+
+## Autos 10, versión 1 (jueves 31, noche)
+Pedido: otro de seguir los autos, mejorando el 09, que superó las 64.000 vistas. 50,4 s. `VIDEO=autos-10`.
+- **El juego:** rojo y azul a la vez. Nivel 1 (ciudad y túnel): cruzan la pantalla "SIN COLOR" y los ocho quedan blancos. Nivel 2 (costa): otros dos autos se pintan al cruzar "COLORES FALSOS". Nivel 3 (tormenta): un rayo cambia los falsos. Respuesta: rojo 6, azul 8.
+- **Color exacto:** cada carrocería cambia justo donde la corta la pantalla (`corte` en `pro.mjs`). En el 09 la pantalla subía mientras pasaban y por eso se veía desfasado.
+- **Cámara estabilizada:** se calcula entera y se suaviza antes de grabar (`estabiliza()` en `scene.mjs`). Tirón máximo: de 2,076 a 0,001.
+- **Ciudad nueva:** `ciudad.mjs`, torres limpias con aristas de luz, cian a un lado y magenta al otro.
+- **Voz:** Antonio (ElevenLabs, `eleven_v4`), dos tomas, 1.834 créditos. Frases en `voces/Achird/autos10-*.wav`.
+- **Música:** `cancion10.py`, acción de película con cuerdas graves, tambores y trompas. Mezcla y efectos de Earshot en `audio10.py`.
+- **Grabar:** `VIDEO=autos-10 python3 juegos/autos/audio.py out/autos-10.wav`, `VIDEO=autos-10 JUEGO=autos node motor/render.mjs trozos` y `bash herramientas/unir.sh autos-10 out/autos-10.wav`.
+
+### Textos propuestos (sin aprobar)
+**YouTube, título:** ¿Tus ojos pueden con dos autos a la vez? #retovisual #juegosmentales
+
+Dime la verdad: ¿en qué nivel te engañaron los colores?
+
+Sigue al auto rojo y al azul. Cuando cruzan la pantalla pierden su color, y después aparecen dos autos falsos para confundirte. En el último nivel llega la tormenta.
+
+Un reto visual y juego mental de atención, concentración y memoria visual. Hazlo sin pausar y sin usar el dedo.
+
+Comenta tus dos números y mándaselo a tu prima, a ver si falla.
+
+En Nejo Shorts hacemos juegos mentales y retos visuales para entrenar la mente. Sígueme si aguantas el próximo.
+
+#retovisual #juegosmentales #agilidadmental
+
+**Instagram**
+¿Tus ojos pueden con dos autos a la vez? 🚗
+
+Dime la verdad: ¿en qué nivel te engañaron?
+
+Sigue al rojo y al azul. Pierden su color, aparecen dos falsos y llega la tormenta. Sin pausar y sin usar el dedo.
+
+Comenta tus dos números y mándaselo a tu prima, a ver si falla.
+
+#reels #retovisual #juegosmentales #agilidadmental #autos
+
+**TikTok**
+¿Tus ojos pueden con dos autos a la vez? 🚗 Dime la verdad: ¿en qué nivel te engañaron los colores? #fyp #mindgame #retovisual #juegosmentales #testdeatencion
 
 07 y 08 publicados. 09 (60,4 s): APROBADO y programado para el miércoles 30, 21:00. Elegir con `VIDEO=autos-07|08|09`.
 

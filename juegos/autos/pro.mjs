@@ -47,7 +47,7 @@ function piezas() {
   };
 }
 let M = null;
-export function autoPro(env, add, glowTex, trailTex) {
+export function autoPro(env, add, glowTex, trailTex, estable) {
   if (!G) {
     G = piezas();
     // lineas de carroceria, franjas y rayones finos: el mismo dibujo en los ocho, para que nada delate a los dos elegidos
@@ -61,7 +61,7 @@ export function autoPro(env, add, glowTex, trailTex) {
     M = { piel, vidrio: new THREE.MeshPhysicalMaterial({ color: '#05070f', roughness: .08, metalness: .2, envMap: env, envMapIntensity: 1.3 }), negro: S({ color: '#0a0b12', roughness: .5, metalness: .3, envMapIntensity: .5 }), goma: S({ color: '#08080c', roughness: .85, envMapIntensity: .25 }), aro: S({ color: '#c9cfe0', roughness: .25, metalness: 1, envMapIntensity: 1.2 }) };
   }
   const g = new THREE.Group(), b = new THREE.Group(); g.add(b);
-  const paint = new THREE.MeshPhysicalMaterial({ map: M.piel, metalness: .25, roughness: .42, clearcoat: 1, clearcoatRoughness: .05, envMap: env, envMapIntensity: .95 }), liso = paint.clone(); liso.map = null; liso.color = paint.color; liso.emissive = paint.emissive;
+  const paint = new THREE.MeshPhysicalMaterial({ map: M.piel, metalness: .25, roughness: .42, clearcoat: 1, clearcoatRoughness: .05, envMap: env, envMapIntensity: .95 }), liso = paint.clone(); liso.map = null; liso.color = paint.color; liso.emissive = paint.emissive; const corte = { uP: { value: new THREE.Vector3(0, 0, -999) }, uN: { value: new THREE.Vector3(0, 0, 1) }, uB: { value: new THREE.Color() }, uBE: { value: new THREE.Color() }, uOn: { value: 0 } }; if (estable) for (const m of [paint, liso]) { m.onBeforeCompile = s => { Object.assign(s.uniforms, corte); s.vertexShader = 'varying vec3 vCorte;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vCorte = (modelMatrix * vec4(transformed, 1.)).xyz;'); s.fragmentShader = 'varying vec3 vCorte; uniform vec3 uP,uN,uB,uBE; uniform float uOn;\n' + s.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'float dC = dot(vCorte - uP, uN), kC = uOn > .5 ? step(0., dC) : 1.; vec4 diffuseColor = vec4( mix(uB, diffuse, kC), opacity );').replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = mix(uBE, emissive, kC) + uOn * vec3(.9,.97,1.) * 1.3 * exp(-dC * dC * 26.);'); }; m.customProgramCacheKey = () => 'corte'; }
   const luz = c => new THREE.MeshBasicMaterial({ color: c }), tailM = luz('#ff1830'), jetM = luz('#fff'), faroM = luz('#fff');
   const arma = b => { const m = (geo, mat, x = 0, y = 0, z = 0) => { const q = new THREE.Mesh(geo, mat); q.position.set(x, y, z); b.add(q); return q; }; m(G.casco, paint); m(G.vidrio, M.vidrio); m(G.techo, liso); m(G.alas, liso); m(G.negro, M.negro); m(G.cola, tailM); m(G.tubos, jetM); m(G.faros, faroM); const r = []; for (const [x, z] of [[-.84, 1.22], [.84, 1.22], [-.77, -1.24], [.77, -1.24]]) { m(G.goma, M.goma, x, .42, z); r.push(m(G.aro, M.aro, x, .42, z)); } return r; };
   const R1 = arma(b), mg = new THREE.Group(), mb = new THREE.Group(); mg.scale.y = -1; mg.add(mb); g.add(mg); const ruedas = [...R1, ...arma(mb)];
@@ -69,7 +69,7 @@ export function autoPro(env, add, glowTex, trailTex) {
   const shadow = flat(2.7, 5.0, new THREE.MeshBasicMaterial({ map: glowTex, color: '#000', transparent: true, opacity: .75, depthWrite: false }), 0), glow = flat(5, 7.6, add(glowTex, .5), 0, 0, .06), rojo = flat(2.6, 5.4, add(trailTex, .5), 4.7, 0, .07); rojo.material.color.set('#ff1430');
   const trails = [-.74, .74].map(x => flat(.26, 1, add(trailTex, .9), 0, x, .8)), beam = flat(3.0, 8.5, add(trailTex, .35), -6.2, 0, .08); beam.scale.y = -1; beam.material.side = THREE.DoubleSide;
   const llamas = [-.345, .345].map(x => { const s = new THREE.Sprite(add(glowTex, 0)); s.material.color.set('#7fb8ff'); s.position.set(x, .36, 2.35); s.renderOrder = 5; g.add(s); return s; });
-  return { g, b, mb, ruedas, paint, liso, tail: { material: tailM }, jet: { material: jetM }, glow, trails, beam, shadow, rojo, llamas };
+  return { corte, g, b, mb, ruedas, paint, liso, tail: { material: tailM }, jet: { material: jetM }, glow, trails, beam, shadow, rojo, llamas };
 }
 
 /* ---------- avenida de neon ---------- */
@@ -123,9 +123,9 @@ export function pistaCanal(h, r, t, p, tf) {
 }
 
 /* ---------- portal que les quita el color ---------- */
-export function portal(sc, U) {
+export function portal(sc, U, letrero = 'SIN COLOR', fijo) {
   const fu = { value: 1 }, g = new THREE.Group(), blanco = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff').multiplyScalar(1.02) }), osc = new THREE.MeshStandardMaterial({ color: '#141230', roughness: .4, metalness: .6 }), A = (a, b, c, m, x, y, z) => { const q = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), m); q.position.set(x, y, z); g.add(q); return q; };
   for (const s of [-1, 1]) { A(1.3, 9.6, 1.6, osc, s * 9.2, 4.8, 0); A(.26, 9.2, .3, blanco, s * 8.42, 4.7, .75); A(.12, 9.2, .2, blanco, s * 9.6, 4.7, .82); } const alto = new THREE.Group(); g.add(alto); alto.add(A(19.7, 2.5, 1.6, osc, 0, 10.4, 0), A(17.1, .26, .3, blanco, 0, 9.05, .75));
-  const t = lienzo(1024, 128, (x, w, h) => { x.font = '104px Russo'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.letterSpacing = '14px'; x.fillText('SIN COLOR', w / 2, h / 2 + 6); }), l = new THREE.Mesh(new THREE.PlaneGeometry(15, 1.875), new THREE.MeshBasicMaterial({ map: t, transparent: true })); l.position.set(0, 10.55, .84); alto.add(l);
-  const c = new THREE.Mesh(new THREE.PlaneGeometry(16.6, 9), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { time: U.time, a: fu }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: `uniform float time,a; varying vec2 u; void main(){ vec2 p=u*vec2(16.6,9.); float b=.5+.5*sin(p.y*7.-time*16.+sin(p.x*1.3+time*3.)*1.2); float v=pow(.5+.5*sin(p.x*3.1+sin(p.y*.8-time*5.)*1.6),6.); float o=exp(-min(p.x,16.6-p.x)*1.1)+exp(-(9.-p.y)*1.1)+exp(-p.y*1.6); gl_FragColor=vec4(vec3(.82,.9,1.)*(.02+.045*b+.10*v+.30*o)*a,1.); }` })); c.position.set(0, 4.5, .1); c.renderOrder = 4; g.add(c); g.visible = false; sc.add(g); return { g, alto, c: fu };
+  const t = lienzo(1024, 128, (x, w, h) => { x.font = '104px Russo'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.letterSpacing = '14px'; if (letrero.length > 10) { x.font = '84px Russo'; x.letterSpacing = '4px'; } x.fillText(letrero, w / 2, h / 2 + 6); }), l = new THREE.Mesh(new THREE.PlaneGeometry(15, 1.875), new THREE.MeshBasicMaterial({ map: t, transparent: true })); l.position.set(0, 10.55, .84); alto.add(l);
+  const c = new THREE.Mesh(new THREE.PlaneGeometry(16.6, 9), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { time: U.time, a: fu }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: `uniform float time,a; varying vec2 u; void main(){ vec2 p=u*vec2(16.6,9.); float b=.5+.5*sin(p.y*7.-time*16.+sin(p.x*1.3+time*3.)*1.2); float v=pow(.5+.5*sin(p.x*3.1+sin(p.y*.8-time*5.)*1.6),6.); float o=exp(-min(p.x,16.6-p.x)*1.1)+exp(-(9.-p.y)*1.1)+exp(-p.y*1.6); gl_FragColor=vec4(vec3(.82,.9,1.)*(.02+.045*b+.10*v+.30*o)*a,1.); }` })); c.position.set(0, 4.5, fijo ? 0 : .1); c.renderOrder = 4; g.add(c); if (fijo) { const raya = new THREE.Mesh(new THREE.PlaneGeometry(16.6, .5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true })); raya.position.set(0, .09, 0); raya.renderOrder = 4; g.add(raya); alto.traverse(q => { if (q.material) { q.material = q.material.clone(); q.material.transparent = true; } }); } g.visible = false; sc.add(g); return { g, alto, c: fu };
 }

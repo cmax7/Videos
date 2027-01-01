@@ -44,3 +44,6 @@ Cuando algo salga mal: anotarlo aquí con su causa y, si se puede medir, agregar
 - **Zapatos que faltaban** (hablar, v1): `c3` mezclaba listas de distinto largo y daba un número roto, así que el zapato no se dibujaba. Corregido, y el revisor lo avisa.
 - **Cejas al revés:** en `ceja: [alto, inclina]`, `+` es preocupación y `-` es enojo.
 - **Un cuadro que depende del cuadro anterior** (relojes, puertas, sombras): el plano que use un objeto movible fija su estado completo, porque el video se graba por trozos y en desorden.
+- **Cámara que daba saltos en las curvas** (autos 09): temblor de 6 veces por segundo y zoom brusco en cada tiempo de la música. Ahora la trayectoria se promedia antes de grabar; `window.tirones` mide el antes y el después.
+- **Color desfasado de la pantalla** (autos 09): el marco subía mientras los autos pasaban. El marco queda fijo y el corte se calcula en la carrocería.
+- **Chasquido dentro de una palabra de ElevenLabs** (autos 10): lo encontró `oido.py`. Se usó la otra toma: conviene pedir siempre dos.

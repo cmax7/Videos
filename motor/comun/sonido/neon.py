@@ -144,6 +144,9 @@ for r in T['rounds']:
     if AUTOS and T.get('portal'):
         g0 = T['portal']; put('fx', sweep(1.5, 200, 7000, True), g0 - 1.5, .7); put('fx', impact(), g0 + .05, .9); t = tt(1.1); put('fx', sum(np.sin(2 * np.pi * np.cumsum(fr * (1 - .55 * t / 1.1)) / SR) for fr in (1320, 1760, 2640)) * np.exp(-t * 4) * .2, g0 + .05, .9)
         for k in range(8): put('fx', tone(1500 + 130 * k, .16, 26), g0 + .06 * k, .2, (-1) ** k * .5)
+        if T.get('portal2'):   # segunda pantalla: el mismo barrido, pero los colores suben en vez de bajar
+            g1 = T['portal2']; put('fx', sweep(1.3, 200, 7000, True), g1 - 1.3, .6); put('fx', impact(), g1 + .2, .7)
+            for k, m in enumerate((74, 77, 81, 86, 89)): put('fx', tone(hz(m), .5, 9), g1 + .25 + .06 * k, .3, (-1) ** k * .5)
     if AUTOS and T.get('portal'):   # tunel bajo el mar: burbujas suaves al entrar
         for k in range(26): t = tt(.09); put('fx', np.sin(2 * np.pi * np.cumsum(rnd.uniform(420, 900) * (1 + 2.2 * t / .09)) / SR) * np.exp(-t * 34), T['tunel'][0] + .3 + rnd.uniform(0, 6.2), .1, rnd.uniform(-.7, .7))
     for t, d, n, pan in r['passes']: put('fx', sweep(max(d * 1.05, .3), 380, 2400 + 400 * lv), t, .26 + .05 * n, float(np.clip(pan, -.8, .8)))
@@ -158,7 +161,7 @@ for r in T['rounds']:
      e0 = T['event']; dur = r['stop'] - e0; t = tt(dur + 3); ll = filt(noise(len(t)), [900, 9000], 'band') * .5 + filt(noise(len(t)), [180, 700], 'band') * (.6 + .4 * np.sin(2 * np.pi * .23 * t)); put('fx', ll * np.minimum(t / .2, 1) * np.minimum((t[-1] - t) / 2, 1), e0, .17)
      t = tt(2.4); put('fx', np.tanh(2 * np.sin(2 * np.pi * np.cumsum(620 + 230 * np.sign(np.sin(2 * np.pi * 2.73 * t))) / SR)) * np.exp(-t * .9), e0 + .02, .17)
      bt_ = 60 / 164
-     for b in (0, 4, 9.5, 14, 17, 21.5, 26):
+     for b in T.get('truenos', (0, 4, 9.5, 14, 17, 21.5, 26)):
          t = tt(1.9); tr = filt(noise(len(t)), 240) * 5 * np.exp(-t * 2.2) * (1 + .6 * filt(noise(len(t)), 14) * 12) + filt(noise(len(t)), [900, 7000], 'band') * np.exp(-t * 26) * 1.6; put('fx', np.tanh(tr), e0 + b * bt_, .8 if b == 0 else .42, float(rnd.uniform(-.5, .5)))
     # motor: sube de revoluciones y cambia de marcha cada 2 compases
     if AUTOS:
