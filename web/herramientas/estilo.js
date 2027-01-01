@@ -18,7 +18,7 @@ export function estilo({ mat }) {
     const { capas, k = 1, y: dy = 0 } = hacer(), de = {}, g = new T.Group(), pon = (d2, c, alto, b, grueso) => { const [x0, x1, y0, y1] = d2.caja; g.add(esculpe((x, y, z) => { const d = d2(x, y), t = H(x, y) + alto; return max(d, (z - t + max(0, b + d)) * .68, t - grueso - z); }, [x0 + .08, max(y0 + .08, -1.5), -.45], [x1 - .08, y1 - .08, 1.15], mat(new T.Color(c).multiplyScalar(.86).getHex(), { roughness: .8, clearcoat: 0, specularIntensity: .25 }), .0066)); };
     for (const [t, c, z, o = {}] of capas) { let d = dist(t, o.linea); if (o.dentro) { const q = de[o.dentro] ??= dist(o.dentro), a = d, m = (o.margen || 0) / 200; d = (x, y) => max(a(x, y), q(x, y) + m); d.caja = [0, 1, 2, 3].map(i => (i % 2 ? min : max)(a.caja[i], q.caja[i])); }
       if (o.borde) { const e = .036 * o.borde, a = d, f = (x, y) => a(x, y) - e; f.caja = a.caja; pon(f, MAR, z * PASO - .004, .014, z ? .09 : .30); } pon(d, c, z * PASO + .016, .015, o.base ? .36 : .11); }
-    g.scale.setScalar(k); g.position.y = -dy / 200; return [g, [0, 0, .1], 2.66, [-.62, .16, 3]];
+    g.scale.setScalar(k); g.position.y = -dy / 200; return [g, [0, 0, .1], 2.66, [-.30, .14, 3]];
   };
   return E;
 }
