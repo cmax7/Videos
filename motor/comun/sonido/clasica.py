@@ -89,14 +89,14 @@ def mezcla(salida, volumen):
         x = tt(.36); q = 1 - .92 * np.exp(-(x / .19) ** 4); i = int(max(0, t - .015) * SR); q = q[:N - i]; hueco[i:i + len(q)] = np.minimum(hueco[i:i + len(q)], q)
     SF = '/usr/share/sounds/sf3/MuseScore_General.sf3'   # apt-get install fluidsynth musescore-general-soundfont; pip install mido
     # banco, programa, adelanto (s) para que el ataque caiga justo, volumen, paneo, se aparta en las pisadas
-    INS = {'violin': (20, 48, .07, 2.4, -.35, 0), 'viola': (30, 48, .08, 1.35, .1, 0), 'chelo': (40, 48, .08, 2.0, .35, 0), 'bajos': (50, 48, .03, .55, .2, 0), 'vuelo': (25, 48, .07, 3.4, .5, 1), 'coro': (0, 52, .06, .52, 0, 1), 'trompa': (0, 60, .03, .50, -.4, 1), 'trompeta': (0, 56, .02, .75, .3, 1), 'bronce': (0, 57, .02, .36, .25, 1), 'timbal': (0, 47, .0, 1.5, -.1, 0), 'taiko': (0, 116, .0, 1.2, 0, 0), 'campanas': (0, 14, .0, 1.5, .4, 1), 'pizz': (0, 45, .0, 2.6, -.1, 0), 'fagot': (0, 70, .03, 1.1, .15, 0), 'picolo': (0, 72, .03, 1.5, .35, 0), 'glock': (0, 9, .0, 1.3, -.4, 0)}
+    INS = {'violin': (20, 48, .07, 2.4, -.35, 0), 'viola': (30, 48, .08, 1.35, .1, 0), 'chelo': (40, 48, .08, 2.0, .35, 0), 'bajos': (50, 48, .03, .55, .2, 0), 'vuelo': (25, 48, .07, 3.4, .5, 1), 'coro': (0, 52, .06, .52, 0, 1), 'trompa': (0, 60, .03, .50, -.4, 1), 'trompeta': (0, 56, .02, .75, .3, 1), 'bronce': (0, 57, .02, .36, .25, 1), 'timbal': (0, 47, .0, 1.5, -.1, 0), 'taiko': (0, 116, .0, 1.2, 0, 0), 'campanas': (0, 14, .0, 1.5, .4, 1), 'pizz': (0, 45, .0, 2.6, -.1, 0), 'fagot': (0, 70, .03, 1.1, .15, 0), 'picolo': (0, 72, .03, 1.5, .35, 0), 'glock': (0, 9, .0, 1.3, -.4, 0)}; INS.update(globals().get('EXTRA', {}))   # EXTRA: instrumentos propios de una cancion; banco 128 = bateria
     def orquesta(k):
         ev = []; b, p, ad, *_ = INS[k]; r = np.random.default_rng(len(k) * 31)
         for q, t, d, m, g in ORQ:
             if q == k: v = int(np.clip(127 * np.sqrt(min(1, g / 1.15)) * r.uniform(.94, 1.03), 1, 127)); t = max(0, t - ad + (r.normal(0, .004) if g < .7 else 0)); ev += [(t, 1, m, v), (t + max(.04, d - .012), 0, m, 0)]
         if not ev: return np.zeros((N, 2))
-        f = mido.MidiFile(ticks_per_beat=960); tr = mido.MidiTrack(); f.tracks.append(tr); tr += [mido.MetaMessage('set_tempo', tempo=500000), mido.Message('control_change', control=0, value=b), mido.Message('program_change', program=p)]; y = 0
-        for t, on, m, v in sorted(ev): T = round(t * 1920); tr.append(mido.Message('note_on' if on else 'note_off', note=int(m), velocity=v, time=T - y)); y = T
+        f = mido.MidiFile(ticks_per_beat=960); tr = mido.MidiTrack(); f.tracks.append(tr); kit = b == 128; ch = 9 if kit else 0; tr += [mido.MetaMessage('set_tempo', tempo=500000)] + ([] if kit else [mido.Message('control_change', control=0, value=b)]) + [mido.Message('program_change', program=p, channel=ch)]; y = 0
+        for t, on, m, v in sorted(ev): T = round(t * 1920); tr.append(mido.Message('note_on' if on else 'note_off', note=int(m), velocity=v, time=T - y, channel=ch)); y = T
         h = os.path.join(tempfile.gettempdir(), 'orq-' + hashlib.md5(repr((b, p, sorted(ev), N)).encode()).hexdigest() + '.npy')
         if os.path.exists(h): return np.load(h).astype(float)
         with tempfile.TemporaryDirectory() as dd:
@@ -107,6 +107,7 @@ def mezcla(salida, volumen):
     def paneo(x, p): m = x.mean(1, keepdims=True); a = (p + 1) * np.pi / 4; return .55 * x + .8 * m * np.array([np.cos(a), np.sin(a)])
     H = hueco[:, None]; D = duck[:, None]; orq = np.zeros((N, 2)); GO = float(os.environ.get('ORQ', 1.85))
     for k, (b, p, ad, g, pn, ap) in INS.items(): orq += paneo(OR[k], pn) * g * (H if ap else .5 + .5 * D)
+    if os.environ.get('PISTAS'): print({k: round(20 * np.log10(np.sqrt((OR[k] ** 2).mean()) * INS[k][3] * GO + 1e-6), 1) for k in INS if OR[k].any()}, {k: round(20 * np.log10(np.sqrt((v ** 2).mean()) + 1e-6), 1) for k, v in bus.items()})
     orq = filt(orq, 45, 'high') * GO; orq = orq - .45 * filt(orq, [170, 420], 'band', 1) + .45 * filt(orq, 2600, 'high', 1)   # menos barro, mas brillo
     wet = sg.oaconvolve(bus['cue'] + .5 * bus['epi'] + .35 * bus['fx'], sala(2.0, 3.2, 350), axes=0)[:N]; wb = sg.oaconvolve(bus['bat'], sala(.6, 9, 500), axes=0)[:N]; salon = sg.oaconvolve(orq, sala(3.4, 2.0, 220), axes=0)[:N]
     D2 = D; bj = filt(bus['bajo'], 38, 'high') * D2

@@ -43,9 +43,10 @@ for c in [c for c in P['cues'] if c.get('w')]:
     r, x = wf.read(os.path.join(R, 'voces', 'Achird', f"autos10-{c['w']}.wav")); x = sg.resample_poly(x / 32768., 147, 80); x = fl(x, 80, 'high'); x = x + .20 * fl(x, [2500, 7000], 'band'); e = np.sqrt(sg.sosfiltfilt(so(10, 'low', 1), x ** 2).clip(1e-9)); x = x / np.maximum(e, .03) ** .35
     x = x / np.sqrt((x[abs(x) > .05 * abs(x).max()] ** 2).mean()) * .20 * (.92 if c['w'] == 'blancos' else 1.1 if c['w'] in ('ya', 'alto', 'sigue') else 1); x = np.tanh(x * 1.1) / 1.1; t = c['va']; i = int(t * SR); assert t >= fin - .01, 'dos frases se pisan: ' + c['di']; fin = t + len(x) / SR; x = x[:N - i]; voz[i:i + len(x)] += x; dicho.append((c['w'], i, i + len(x))); print(f"{t:6.2f} - {fin:6.2f}  {c['di']}")
 # musica: menos sub-grave y mas cuerpo en los medios, para que se sienta en el telefono sin subirla
-mus = fl(mus, 48, 'high'); mus = mus - .55 * fl(mus, 110, 'low', 1) + .55 * fl(mus, [260, 1800], 'band', 1); mus = mus - .25 * fl(mus, 4200, 'high', 1); mus /= np.sqrt((mus ** 2).mean()); base = np.tanh(mus * .040 / .20) * .20
+mus = fl(mus, 48, 'high'); mus = mus - .55 * fl(mus, 110, 'low', 1) + .55 * fl(mus, [260, 1800], 'band', 1); mus = mus - .5 * fl(mus, 3600, 'high', 1); mus /= np.sqrt((mus ** 2).mean()); base = np.tanh(mus * .036 / .20) * .20
 q = lambda x: fl(fl(x, 300, 'high'), 4000); V = q(voz); Mm = q((base + fx * .8).mean(1)); g = np.ones(N)
 for n, i, j in dicho:
     d = 20 * np.log10(np.sqrt((V[i:j] ** 2).mean()) / np.sqrt((Mm[i:j] ** 2).mean() + 1e-12)); falta = float(np.clip(14 - d, 0, 9)); m = np.zeros(N); m[max(0, i - 2200):min(N, j + 2200)] = 1; g *= db(-falta * sg.sosfiltfilt(so(4, 'low', 1), m).clip(0, 1)); print(f'{n:9s} voz sobre el resto {d:5.1f} dB, baja {falta:.1f}')
 ir = rnd.standard_normal(int(.4 * SR)) * np.exp(-tt(.4) * 13); ir = fl(fl(ir, 5000), 400, 'high'); ir /= np.sqrt((ir ** 2).sum()); v = voz + .035 * sg.oaconvolve(voz, ir)[:N]
+if os.environ.get('SOLA'): wf.write(os.environ['SOLA'], SR, (np.clip(base * g[:, None], -1, 1) * 32767).astype(np.int16))
 mx = base * g[:, None] + fx * .8 * (g[:, None] ** .8) + v[:, None]; mx = fl(mx, 30, 'high'); mx = np.tanh(mx * 1.7) ; mx *= .80 / np.abs(mx).max(); f = int(.01 * SR); mx[-f:] *= np.linspace(1, 0, f)[:, None]; wf.write(sys.argv[1], SR, (mx * 32767).astype(np.int16)); print('listo', round(D, 2))
