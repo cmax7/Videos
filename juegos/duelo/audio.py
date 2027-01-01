@@ -21,7 +21,9 @@ def fx(t, n, g, dura=None, vel=1., pan=0.):
     f = os.path.join(SO, n.replace('/', '_') + '.wav')
     if not os.path.exists(f): subprocess.run(['earshot', 'make', n, '-o', f], check=True, stdout=subprocess.DEVNULL)
     y = fil(lee(f)[:, 0], 60, 'high'); y = y[:int(dura * R)] if dura else y; y = sg.resample_poly(y, 1000, int(1000 * vel)) if vel != 1 else y.copy(); e = np.sqrt(np.convolve(y ** 2, np.ones(960) / 960, 'same')); t -= min(.12, np.argmax(e > e.max() * .35) / R); k = min(len(y) // 3, int(.05 * R)); y[-k:] *= np.linspace(1, 0, k); pon(y, t, g, pan)
-for b, g in ((.8, -9), (2.4, -5), (4.1, -9), (5.3, -10), (6.9, -9), (8.6, -10), (9.9, -8)): fx(b * D, 'whoosh/soft', g, vel=1.35)            # latigazos de camara
+for b, g in ((.9, -9), (2.9, -5), (4.1, -11), (5.3, -10), (6.8, -11), (8.6, -11), (10.3, -11), (12, -12), (14.9, -9)): fx(b * D, 'whoosh/soft', g, vel=1.35)            # latigazos de camara
+for n in Z['notas']:   # cada tecla suena cuando el pie la toca
+    if not n['r'] and n['t'] < C: fx(n['t'], 'keyboard/space' if n['s'] < 0 else 'click/thock', -7, .25, vel=.8 if n['s'] < 0 else .95, pan=.35 * n['s']); x = tt(.16); pon(np.sin(2 * np.pi * np.cumsum(70 + 110 * np.exp(-x * 45)) / R) * np.exp(-x * 24), n['t'], -9, .35 * n['s'])
 fx(Z['SEPARA'] + .12, 'hit/metal', -8, .5)
 for s, p in (('-1', -.45), ('1', .45)):   # notificacion, zumbido del telefono y error
     a = Z['AVISO'][s][0] * D; fx(a + .03, 'notify/pair' if s == '-1' else 'notify/motif', -4, .9, pan=p); fx(a + .02, 'phone/vibrate', -12, .30, pan=p)
@@ -30,7 +32,7 @@ x = tt(.55); u = x / .55; pon(fil(rnd.standard_normal(len(x)), [900, 8000], 'ban
 x = tt(1.1); pon(np.sin(2 * np.pi * np.cumsum(38 + 95 * np.exp(-x * 11)) / R) * np.exp(-x * 3.4), C, 1); pon(fil(rnd.standard_normal(len(x)), 3000, 'high') * np.exp(-x * 17), C, -9)
 fx(C + .01, 'ice/crack', -6, .8); fx(C + .06, 'gem/sparkle', -7, 1.6)   # hielo y brillo
 for i, f in enumerate((1568, 2349, 3136)): x = tt(1.1); pon(np.sin(2 * np.pi * f * x) * np.exp(-x * 5) * np.minimum(1, x / .004), C + 1.95 + .07 * i, -20, (-1) ** i * .4)
-for i in range(4): a = C + .62 + .80 * i; [pon(np.sin(2 * np.pi * np.cumsum(46 + 40 * np.exp(-tt(.25) * 30)) / R) * np.exp(-tt(.25) * 13), a + d, g) for d, g in ((0, -5), (.19, -8))]
+for i in range(int((Z['DURA'] - C - .5) / .80)): a = C + .62 + .80 * i; [pon(np.sin(2 * np.pi * np.cumsum(46 + 40 * np.exp(-tt(.25) * 30)) / R) * np.exp(-tt(.25) * 13), a + d, g) for d, g in ((0, -5), (.19, -8))]
 fx(Z['V']['vota'] + .08, 'pop/mouth', -8, vel=.9); fx(Z['V']['perfil'] - .05, 'whoosh/soft', -11, vel=1.2)
 ba = lambda x: fil(fil(x, 300, 'high'), 4000); G = np.ones(N)
 for k, (i, j) in TR.items(): d = 20 * np.log10(rms(ba(V)[i:j]) / rms(ba(M.mean(1) + .7 * FX.mean(1))[i:j])); fa = float(np.clip(11 - d, 0, 14)); m = np.zeros(N); m[max(0, i - 1800):j + 1800] = 1; G *= dB(-fa * np.clip(sg.sosfiltfilt(sg.butter(1, 5, fs=R, output='sos'), m), 0, 1)); print(f'{k}: voz sobre musica {d:.1f} dB, baja {fa:.1f}')
