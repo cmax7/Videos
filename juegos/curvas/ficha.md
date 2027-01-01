@@ -50,3 +50,4 @@ Música: "Aces High", "Smooth Lovin" y "Fanfare for Space", Kevin MacLeod (incom
 - [x] **Versión 3 aprobada, es la definitiva** (viernes 1): "Listo, aprobado". Queda en reserva; no publicar ni programar sin su sí
 - [x] Textos, con el crédito de la música (viernes 1)
 - [ ] Publicación: la sube la persona a mano (viernes 1)
+- [ ] Imagen teaser para historia (`juegos/teaser`), entregada el viernes 1; el video se publica el sábado 2
