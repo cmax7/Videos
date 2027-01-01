@@ -1,10 +1,11 @@
 # Estado del proyecto
 
-Actualizado: viernes 1 de enero de 2027, 04:10 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
+Actualizado: viernes 1 de enero de 2027, 11:30 (Chile). Aquí va solo lo vigente; el historial de cada video está en `juegos/<juego>/ficha.md`. Antes de afirmar algo sobre la programación, comprobarla con `vidiq_social_post_list` (gratis).
 
 ## Calendario
 | Cuándo | Video | Carpeta | Estado |
 |---|---|---|---|
+| Vie 1, 12:00 | Los pies que saben frenar, 46 s | `frena` | Programado en las tres |
 | Vie 1, 21:00 | La bolita salta, tres niveles, 39 s | `bolita` | Programado en las tres |
 | Sáb 2, 13:00 | **Largo 1:** 20 juegos mentales, 6:26, horizontal | `largo1` | Programado, solo YouTube |
 | Sáb 2, 14:00 | **Autos 10, rojo y azul**, con la Marcha turca y el saludo de año nuevo, 54,3 s | `autos` (`VIDEO=autos-10`) | Programado en las tres |
@@ -12,12 +13,11 @@ Actualizado: viernes 1 de enero de 2027, 04:10 (Chile). Aquí va solo lo vigente
 | Lun 4, 10:00 | El templo perdido, 46 s | `templo` | Programado en las tres. Comparar su retención |
 | Lun 4, 14:00 | Karting 3, tres niveles, 64,5 s | `karting3` | Programado en las tres |
 | Lun 4, 18:00 | ¿Qué vaso se llena primero?, 53,4 s | `agua` | Programado en las tres |
-| Sin fecha | Los pies que saben frenar, El can-can, 46 s | `frena` | APROBADO martes 29 con sus textos, en reserva |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
 **Programados el viernes 1 (04:10) con su sí, dicho en otra sesión y verificado:** los tres del lunes 4, en Instagram, TikTok y YouTube. Instagram y TikTok van SIN la pregunta del comienzo ni "Dime la verdad" (así lo pidió). Cuatro horas entre videos, a prueba unas semanas. A las 04:42 pidió cambiar el orden (templo primero, después karting). Cambiado en las tres (10 créditos de vidIQ, con su sí).
 
-**Falta el martes 5 (sin programar):** pies que saben frenar a las 10:00; falta su sí a los textos sin la pregunta. Los autos salen antes, así que las 14:00 del martes quedan libres.
+**Martes 5:** libre. Los pies que saben frenar se adelantó al viernes 1 a las 12:00, porque la persona pidió un video para hoy.
 
 No programar nada más hasta que la persona lo pida.
 

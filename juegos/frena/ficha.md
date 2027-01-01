@@ -30,32 +30,31 @@ La misma discoteca. Colores nuevos por nivel, sin rojos en el escenario: violeta
 
 **Canción:** El can-can de Offenbach ("Galop infernal", 1858, dominio público), en re mayor, versión electrónica y orquestal propia (`cancion.py` con el motor `motor/comun/sonido/clasica.py`). 104, 120, 134, 148 y 158 pulsos, y cada nivel sube de tono. Los pasos caen en la melodía; en las rojas la nota desaparece y todo se corta un instante. Al final falta la última nota y llega con el gran acorde del cierre. Aprobada por la persona el martes 29: "se reconoce".
 
-## Textos de la publicación (aprobados el martes 29)
+## Textos de la publicación (definitivos, viernes 1 de enero)
 **YouTube, título:** ¿Tus pies le hacen caso a tu mente? #retovisual #juegosmentales
 
 **YouTube**
-Dime la verdad: ¿en qué nivel te traicionaron los pies?
+Encoge los dedos cuando la nota toque el botón. Pero si viene roja, ¡ni te muevas! En el nivel 2 un pie sí y el otro no, y en el 3 cambian de color en el camino.
 
-Al ritmo de El can-can, encoge los dedos cuando la nota toque el botón. Pero si viene roja, ¡ni te muevas! En el nivel 2 un pie sí y el otro no, y en el 3 cambian de color en el camino.
+¿Para qué sirve? Para practicar el freno de tu mente: reaccionar rápido, detenerte justo a tiempo y coordinar cada pie por separado.
 
-Un reto visual y un juego mental que se juega con los pies, incluso desde la cama. Si fallas, inténtalo de nuevo: en la segunda vuelta se aguanta más.
+Un reto visual y un juego mental que se juega hasta en la cama. Si fallas, inténtalo de nuevo: en la segunda vuelta se aguanta más.
 
 Mándaselo a ese amigo que cree que controla todo.
 
 #retovisual #juegosmentales #agilidadmental #short #shortvideo
 
 **Instagram**
-¿Tus pies le hacen caso a tu mente? 👣
+Encoge los dedos cuando toque el botón. Si viene rojo, ¡ni te muevas! 👣
 
-Al ritmo de El can-can: encoge los dedos cuando toque el botón. Si viene rojo, ¡ni te muevas!
-Dime la verdad: ¿en qué nivel te traicionaron? Un reto visual y un juego mental que se juega hasta en la cama.
+¿Para qué sirve? Para practicar el freno de tu mente: reaccionar rápido, detenerte justo a tiempo y coordinar cada pie por separado.
 
-Mándaselo a ese amigo que cree que controla todo.
+Un reto visual y un juego mental que se juega hasta en la cama. Mándaselo a ese amigo que cree que controla todo.
 
 #reels #retovisual #juegosmentales #agilidadmental #coordinacion
 
 **TikTok**
-¿Tus pies le hacen caso a tu mente? 👣 Encoge los dedos cuando toque el botón, pero si viene rojo, ¡ni te muevas! ¿En qué nivel te traicionaron? #fyp #mindgame #retovisual #juegosmentales #testdeatencion
+Encoge los dedos cuando toque el botón, pero si viene rojo, ¡ni te muevas! 👣 Sirve para practicar el freno de tu mente: reaccionar rápido y detenerte justo a tiempo. #fyp #mindgame #retovisual #juegosmentales #testdeatencion
 
 ## Versiones
 | Versión | Fecha | Qué cambió y por qué (el detalle, en `docs/CAMBIOS.md`) |
@@ -68,4 +67,4 @@ Mándaselo a ese amigo que cree que controla todo.
 - [x] Canción
 - [x] Video, versión 2, 46 s (martes 29). En Drive, "3 En reserva": "Los pies que saben frenar - El can-can.mp4"
 - [x] Textos
-- [ ] Fecha y redes
+- [x] Fecha y redes: viernes 1 de enero, 12:00, en las tres

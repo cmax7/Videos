@@ -24,6 +24,8 @@ Lo que dicen las fuentes (oficiales salvo donde se indica; varias páginas tiene
 
 **Corrección del viernes 1 de enero, manda sobre lo anterior:** en Instagram y TikTok el texto NO repite la pregunta del video ni lleva "Dime la verdad"; parte directo con qué hay que hacer ("Usa tus pies como pedales..."). En YouTube la pregunta va solo en el título, y la descripción parte con la explicación.
 
+**Pedido del viernes 1, al programar los pies que saben frenar:** la explicación va sola, sin nombrar la canción, y después un bloque corto "¿Para qué sirve?" con lo que se practica en ese juego. Decir lo que se practica, nunca prometer salud ni inteligencia.
+
 Fórmula: (1) primera línea = lo que la gente buscaría + la pregunta del juego; (2) qué hay que hacer, con palabras propias de ESE juego; (3) a quién mandárselo; (4) comentar; (5) hashtags: 2 del canal y 2 o 3 del juego.
 
 **Hashtags que pidió la persona (martes 29):** Instagram, `#reels`; YouTube, `#short #shortvideo`; TikTok, `#fyp #mindgame`. En Instagram y TikTok el máximo es 5, así que reemplazan a otros (salen primero los que casi nadie busca, como `#concentracion`). Van en todos los videos NUEVOS desde ahora. La bolita que salta los lleva en Instagram y TikTok, pero no en YouTube, y los demás ya programados se quedan como están (decisión de la persona).
