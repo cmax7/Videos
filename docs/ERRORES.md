@@ -47,3 +47,4 @@ Cuando algo salga mal: anotarlo aquí con su causa y, si se puede medir, agregar
 - **Cámara que daba saltos en las curvas** (autos 09): temblor de 6 veces por segundo y zoom brusco en cada tiempo de la música. Ahora la trayectoria se promedia antes de grabar; `window.tirones` mide el antes y el después.
 - **Color desfasado de la pantalla** (autos 09): el marco subía mientras los autos pasaban. El marco queda fijo y el corte se calcula en la carrocería.
 - **Chasquido dentro de una palabra de ElevenLabs** (autos 10): lo encontró `oido.py`. Se usó la otra toma: conviene pedir siempre dos.
+- **Cámara libre en un mundo pensado para cámara fija** (duelo, viernes 1): al mover la cámara por los lados, un parlante del escenario pasó por delante como una mancha gris de pocos cuadros. Ocultar lo que queda entre la cámara y el juego, y mirar la tira completa a 3 cuadros por segundo antes de entregar.
