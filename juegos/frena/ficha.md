@@ -36,7 +36,7 @@ La misma discoteca. Colores nuevos por nivel, sin rojos en el escenario: violeta
 **YouTube**
 Encoge los dedos cuando la nota toque el botón. Pero si viene roja, ¡ni te muevas! En el nivel 2 un pie sí y el otro no, y en el 3 cambian de color en el camino.
 
-¿Para qué sirve? Para practicar el freno de tu mente: reaccionar rápido, detenerte justo a tiempo y coordinar cada pie por separado.
+Este ejercicio sirve para practicar el freno de tu mente: reaccionar rápido, detenerte justo a tiempo y coordinar cada pie por separado.
 
 Un reto visual y un juego mental que se juega hasta en la cama. Si fallas, inténtalo de nuevo: en la segunda vuelta se aguanta más.
 
@@ -47,7 +47,7 @@ Mándaselo a ese amigo que cree que controla todo.
 **Instagram**
 Encoge los dedos cuando toque el botón. Si viene rojo, ¡ni te muevas! 👣
 
-¿Para qué sirve? Para practicar el freno de tu mente: reaccionar rápido, detenerte justo a tiempo y coordinar cada pie por separado.
+Este ejercicio sirve para practicar el freno de tu mente: reaccionar rápido, detenerte justo a tiempo y coordinar cada pie por separado.
 
 Un reto visual y un juego mental que se juega hasta en la cama. Mándaselo a ese amigo que cree que controla todo.
 
