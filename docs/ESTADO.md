@@ -11,13 +11,13 @@ Actualizado: viernes 1 de enero de 2027, 04:10 (Chile). Aquí va solo lo vigente
 | Lun 4, 10:00 | El templo perdido, 46 s | `templo` | Programado en las tres. Comparar su retención |
 | Lun 4, 14:00 | Karting 3, tres niveles, 64,5 s | `karting3` | Programado en las tres |
 | Lun 4, 18:00 | ¿Qué vaso se llena primero?, 53,4 s | `agua` | Programado en las tres |
-| Sin fecha | **Autos 10, rojo y azul:** los colores mienten, 50 s | `autos` (`VIDEO=autos-10`) | Versión 1 entregada (22:35); pidió agregar un saludo de año nuevo al final: versión 2 entregada (23:10), sin fallas en la revisión. Textos propuestos en la ficha. Viernes 1, 03:58: versión 3 rechazada por la música; versión 4 entregada con la Marcha turca de Mozart al estilo del karting, misma imagen. Espera que la escuche y diga si se publica |
+| Sin fecha | **Autos 10, rojo y azul:** los colores mienten, 54,3 s | `autos` (`VIDEO=autos-10`) | Versión 4 APROBADA el viernes 1: con la Marcha turca y CON el saludo de año nuevo. Quiere que salga "mañana" (falta confirmar día y hora), ya no el martes 5. Textos sin la pregunta en la ficha, por aprobar |
 | Sin fecha | Los pies que saben frenar, El can-can, 46 s | `frena` | APROBADO martes 29 con sus textos, en reserva |
 | Sin fecha | Mapache v1, 43,5 s | commit `ac3269a` | En reserva. No borrar |
 
 **Programados el viernes 1 (04:10) con su sí, dicho en otra sesión y verificado:** los tres del lunes 4, en Instagram, TikTok y YouTube. Instagram y TikTok van SIN la pregunta del comienzo ni "Dime la verdad" (así lo pidió). Cuatro horas entre videos, a prueba unas semanas. A las 04:42 pidió cambiar el orden (templo primero, después karting). Cambiado en las tres (10 créditos de vidIQ, con su sí).
 
-**Falta el martes 5 (lo pidió, sin programar):** pies que saben frenar a las 10:00 y autos 10 a las 14:00. Falta su sí a la música y al cierre de los autos, y a los textos de Instagram y TikTok de ambos sin la pregunta.
+**Falta el martes 5 (sin programar):** pies que saben frenar a las 10:00; falta su sí a los textos sin la pregunta. Los autos salen antes, así que las 14:00 del martes quedan libres.
 
 No programar nada más hasta que la persona lo pida.
 

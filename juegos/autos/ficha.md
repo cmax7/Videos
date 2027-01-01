@@ -13,26 +13,19 @@ Pedido: otro de seguir los autos, mejorando el 09, que funcionó muy bien. 50,4 
 - **Música:** `cancion10.py`, Marcha turca de Mozart (dominio público) en versión propia, al estilo del karting. Antes se rechazaron una épica y una de banda. Mezcla y efectos de Earshot en `audio10.py`.
 - **Grabar:** `VIDEO=autos-10 python3 juegos/autos/audio.py out/autos-10.wav`, `VIDEO=autos-10 JUEGO=autos node motor/render.mjs trozos` y `bash herramientas/unir.sh autos-10 out/autos-10.wav`.
 
-### Textos propuestos (sin aprobar)
+### Textos propuestos (sin la pregunta, viernes 1; por aprobar)
 **YouTube, título:** ¿Tus ojos pueden con dos autos a la vez? #retovisual #juegosmentales
 
-Dime la verdad: ¿en qué nivel te engañaron los colores?
-
+**YouTube**
 Sigue al auto rojo y al azul. Cuando cruzan la pantalla pierden su color, y después aparecen dos autos falsos para confundirte. En el último nivel llega la tormenta.
 
-Un reto visual y juego mental de atención, concentración y memoria visual. Hazlo sin pausar y sin usar el dedo.
+Un reto visual y un juego mental de atención. Hazlo sin pausar y sin usar el dedo.
 
 Comenta tus dos números y mándaselo a tu prima, a ver si falla.
 
-En Nejo Shorts hacemos juegos mentales y retos visuales para entrenar la mente. Sígueme si aguantas el próximo.
-
-#retovisual #juegosmentales #agilidadmental
+#retovisual #juegosmentales #agilidadmental #short #shortvideo
 
 **Instagram**
-¿Tus ojos pueden con dos autos a la vez? 🚗
-
-Dime la verdad: ¿en qué nivel te engañaron?
-
 Sigue al rojo y al azul. Pierden su color, aparecen dos falsos y llega la tormenta. Sin pausar y sin usar el dedo.
 
 Comenta tus dos números y mándaselo a tu prima, a ver si falla.
@@ -40,7 +33,7 @@ Comenta tus dos números y mándaselo a tu prima, a ver si falla.
 #reels #retovisual #juegosmentales #agilidadmental #autos
 
 **TikTok**
-¿Tus ojos pueden con dos autos a la vez? 🚗 Dime la verdad: ¿en qué nivel te engañaron los colores? #fyp #mindgame #retovisual #juegosmentales #testdeatencion
+Sigue al rojo y al azul: pierden su color y aparecen dos falsos. Comenta tus dos números. #fyp #mindgame #retovisual #juegosmentales #testdeatencion
 
 07 y 08 publicados. 09 (60,4 s): APROBADO y programado para el miércoles 30, 21:00. Elegir con `VIDEO=autos-07|08|09`.
 
