@@ -42,9 +42,9 @@ El contador "SALTO 1" salió: competía con el anuncio de los niveles.
 | mar 29 | "Lo de la próxima salta más, nada que ver. El punto es que sea desafiante y difícil, un reto mental" | Cierre: "¡Sígueme si te atreves con uno más difícil!" |
 
 ## Textos de la publicación (cambiados el viernes 1)
-Título de YouTube: RECHAZADO "¿Aguantarás los 3 niveles?" (viernes 1). Falta elegir el nuevo.
+Título de YouTube: ¿En qué vaso terminó la bolita? #retovisual #juegosmentales (elegido el viernes 1; rechazó "¿Aguantarás los 3 niveles?")
 
-**YouTube** (aprobada, se aplica junto con el título)
+**YouTube** (programado)
 Sigue la bolita sin pausar, pero ojo: se cambia de vaso mientras todo se mueve. En el nivel 2 llegan más vasos y en el 3 se corta la luz.
 
 Este ejercicio sirve para practicar tu atención: seguir una sola cosa aunque todo lo demás te distraiga.
