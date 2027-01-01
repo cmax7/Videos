@@ -19,4 +19,11 @@ Centro de recompensa: estudio de 2010 con 14 hombres (Platek y Singh). Curva de 
 ## Versiones
 | Versión | Fecha | Qué cambió y por qué |
 |---|---|---|
-| 1 | viernes 1 | Primera completa: 59 planos en 75 s, con las vistas desde sus ojos |
+| 1 (archivo curvas-02) | viernes 1 | Primera entregada: 59 planos en 75 s, con las vistas desde sus ojos. La 01 no se entregó: un compañero tapaba a una estudiante en el barrido |
+
+## Textos de la publicación (propuestos, sin aprobar)
+**Título (YouTube):** ¿Por qué a los hombres les atraen los traseros grandes? 🍑 #short #shortvideo
+**Texto:** "No es culpa mía, es la evolución." Intenta decirle eso a tu profe de inglés. 🍑🧠 / Dime la verdad: ¿te creería la explicación o te manda a dirección? / Mándaselo a ese amigo que siempre tiene una excusa científica. / #reels #humor #animacion #ciencia #evolucion
+
+## Aprobaciones
+- [ ] Video, textos, fecha

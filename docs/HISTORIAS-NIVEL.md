@@ -61,3 +61,7 @@ Modelo: `juegos/senal`. Se importan los planos del video y se agregan los que in
 ## La esencia (explicada por la persona, jueves 31): leer antes de proponer ganchos o guiones
 Es un video **cómico**. (1) El gancho junta un **dato científico** con una **situación atractiva o prohibida** que cualquiera quiere saber ("¿qué pasa en tu cerebro cuando te masturbas?"). (2) Después entra una **historia inventada por la persona** que choca con ese gancho (aparece la prima) y que se puede leer de varias maneras: la comedia de fondo, el contraste, y más. La ciencia vuelve en medio de la historia, contada en serio.
 Pidió variantes de "¿Qué pasa en tu cerebro?" para no repetirlo siempre. Rechazado ("completamente mal"): ganchos solo cotidianos o incómodos, sin ciencia ni tema prohibido (el hígado que habla, el manual, el juicio, la vergüenza de hace diez años). Las historias las escribe la persona: proponer ganchos y, como mucho, una chispa del choque.
+
+## La mirada va en la cámara (pedido de la persona, viernes 1)
+Cuando la historia trata de alguien que mira algo, se alterna su cara con **lo que ve desde sus ojos**: párpados que enmarcan, la mirada que sube o baja, barridos rápidos si mira a todos lados. Modelo: `parpados`, `tapaDur`, `barrido` y los planos POV de `juegos/curvas`. Si lo que mira es el cuerpo de alguien, sin primeros planos ni detalle anatómico: un objeto gracioso tapa justo ahí, y alguien lo pilla mirando.
+Cuidado con el color de piel cuando la historia ordena personas (evolución, antes y después): que no parezca un mensaje.
