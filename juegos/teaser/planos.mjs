@@ -14,5 +14,5 @@ export const PLANOS = [[0, 'aula', 'foto', ({ S, g, t, d, pr }) => { const A = S
     const [hx, hy] = pr(deCara(g.el, [-.05, .36, 0])); bolita(x, 452, 742, 12); bolita(x, 478, 704, 19); nube(x, 572, 604, .56); durazno(x, 572, 608, .78, -.08);
     T2(x, 'TU PROFE TE VIO', 540, 262, 112, '#fff', { r: -.025 }); T2(x, 'MIRANDO', 540, 394, 172, AM, { r: -.025 });
     for (const [n, e, X, Y, c] of [['TÚ', '21 AÑOS', 270, 1292, '#e08a12'], ['LA PROFE', '38 AÑOS', 800, 1292, '#a81a33']]) { x.save(); x.translate(X, Y); x.scale(.56, .56); L.ficha(x, n, e, 0, 0, 9, c); x.restore(); }
-    T2(x, '¿QUÉ LE DICES?', 540, 1424, 90, '#fff'); x.save(); x.translate(540, 1560); x.rotate(-.02); x.fillStyle = TI; x.beginPath(); x.roundRect(-335, -78, 670, 156, 44); x.fill(); x.fillStyle = '#e0283c'; x.beginPath(); x.roundRect(-322, -65, 644, 130, 34); x.fill(); x.restore(); T2(x, 'MAÑANA', 540, 1564, 104, '#fff', { r: -.02 }); });
+    T2(x, '¿QUÉ LE DICES?', 540, 1424, 90, '#fff'); x.save(); x.translate(540, 1560); x.rotate(-.02); x.fillStyle = TI; x.beginPath(); x.roundRect(-478, -78, 956, 156, 44); x.fill(); x.fillStyle = '#e0283c'; x.beginPath(); x.roundRect(-465, -65, 930, 130, 34); x.fill(); x.restore(); T2(x, 'NUEVO VIDEO MAÑANA', 540, 1564, 92, '#fff', { r: -.02, w: 870 }); });
   return { p: [0, 1.84, 5.0], l: [0, 1.64, 0], f: 32, foco: 4.9 }; }]];
