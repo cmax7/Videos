@@ -60,3 +60,11 @@ El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún v
 - Los cuatro juegos de pies están entre los seis que menos gente pierden al comienzo en Instagram. Pero los otros tres no despegaron en TikTok: pies más explicación no bastan.
 - El segundo de TikTok, muy lejos, es el tren: también da una regla completa (suma los que suben, resta los que bajan).
 - Hipótesis por probar: regla completa (qué y cuándo) + trampa + error visible en el primer segundo. TikTok no entrega retención, así que ahí no se puede comprobar la causa.
+
+### Análisis a fondo (viernes 1, pedido de la persona: 15 videos, sin contar la bolita recién publicada)
+- **Lo que más acompaña a las vistas de Instagram es no perder gente en los primeros 3 segundos** (relación clara). Me gusta y compartidos por vista casi no se relacionan; comentarios, al revés.
+- **Jugar antes del segundo 3.** Los cuatro más vistos (frena, dos autos, pies, karting 2) explican qué hacer y ya se está jugando mientras se explica. Los que pasan de "¿Puedes seguir...?" a "¡YA!" pierden cerca de la mitad; excepción, el auto amarillo. Los de pensar (letras, números, mapache) explican, pero no despegaron.
+- **Movimiento en pantalla no es lo mismo que gancho:** los pies casi no se mueven al abrir y retienen más que nadie. Importa que la persona pueda hacer algo.
+- **Música famosa, dos parejas del mismo juego:** pies contra frena (can-can) y karting 1 contra karting 2 (Vivaldi). En las dos, la famosa tuvo unas cuatro veces más vistas y unos 5 a 6 segundos más de mirada. También cambiaron otras cosas. Dos autos despegó sin canción famosa: ayuda, no es requisito.
+- **Dos tipos de éxito:** pies llega a mucha gente que casi no reacciona y su primer video se apagó en un día; dos autos crece más lento, sigue subiendo y junta muchos más me gusta, guardados y comentarios.
+- **YouTube va por otro lado:** ahí manda la primera bolita, simple y sin explicación. Lo que funciona en una red no predice la otra.
