@@ -54,3 +54,9 @@ El mapache versión 1 es otra copia del mismo reto y no se cuenta. Sin ningún v
 - **Dos autos a la vez** es, por mucho, el mejor video del canal en Instagram; en YouTube rinde parecido a los demás. Dato. Por qué: suposición, porque `dobles` también pedía seguir dos cosas y no funcionó. Autos 10 (sábado 2) repite el juego y servirá para comprobarlo.
 - **Karting 2** parte mejor que el karting neón a la misma edad en las dos redes.
 - Que la gente se quede después de los 3 segundos no basta: el expreso retiene más que los dos autos y se vio mucho menos.
+
+## TikTok contra Instagram (viernes 1 de enero, 16 videos; sin cifras aquí)
+- `frena` es el único que despegó en TikTok, y en Instagram es el que menos gente pierde en los primeros 3 segundos y el que se mira en mayor proporción.
+- Los cuatro juegos de pies están entre los seis que menos gente pierden al comienzo en Instagram. Pero los otros tres no despegaron en TikTok: pies más explicación no bastan.
+- El segundo de TikTok, muy lejos, es el tren: también da una regla completa (suma los que suben, resta los que bajan).
+- Hipótesis por probar: regla completa (qué y cuándo) + trampa + error visible en el primer segundo. TikTok no entrega retención, así que ahí no se puede comprobar la causa.
