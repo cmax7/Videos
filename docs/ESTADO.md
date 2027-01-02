@@ -77,3 +77,10 @@ La bolita que salta (`juegos/bolita`) quedó aprobada y programada el martes 29.
 - Juegos: barco vikingo, duelo samurái, volante, salar, rally, caja fuerte, baile de máscaras.
 - Página web donde la gente juegue estos mismos juegos, cuando los videos demuestren que funcionan.
 - Referencias: no son para copiar, sino para ver qué técnicas sirven en NUESTRO estilo. Del video de motion graphics: estela al entrar y salir, objetos con peso, letras 3D de materiales distintos y un cambio visual cada 1 o 2 segundos en los momentos sin juego.
+
+## Próximo video: los autos y la bocina (idea explicada el viernes 1, por confirmar)
+- El límite semanal de la persona se renueva el martes 5: no producir antes. El informe diario sigue.
+- **Regla:** "Sigue al auto rojo, pero si otro toca la bocina, ¡cámbiate a ese!" El que toca la bocina enciende las luces, para que se entienda sin sonido. ("Al de al lado" se descartó: no se sabe a cuál.)
+- **Niveles:** 1, una bocina y colores a la vista; 2, todos iguales y dos bocinas; 3, trampa: con sirena NO se cambia.
+- **Comienzo:** en el primer segundo alguien sigue al equivocado. **Música:** Guillermo Tell de Rossini, versión propia. **Final:** en qué número quedó.
+- Antes, mirar el resultado de `autos-10` (sábado 2, 14:00).
