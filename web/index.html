@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nejo Shorts</title>
+<meta name="claude:search" content="Plataforma de retos visuales y desafíos mentales en español para el teléfono. Nueve juegos cortos de atención, memoria, rapidez, coordinación, cálculo y lógica, con reto diario, reto de la semana, racha, puntos en un tablero de luces y medallas. Mundos de color pleno con objetos en 3D que se pasan deslizando, un camino de tres paradas y torres de bloques que crecen. Parecida a las apps de entrenamiento mental.">
+<meta name="description" content="Nueve juegos y retos mentales cortos para entrenar tu memoria, atención, rapidez, coordinación y agilidad mental. Gratis y sin registrarte.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101531">
+<meta property="og:title" content="Nejo Shorts: juegos y retos para entrenar tu mente">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://__DIRECCION__/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Memoria, atención, rapidez y coordinación en nueve juegos cortos. ¿Hasta qué nivel llegas?">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/web.css">
+<link rel="stylesheet" href="css/juego.css">
+<link rel="stylesheet" href="css/reto.css">
+<link rel="stylesheet" href="css/extra.css">
+</head>
+<body data-fase="web">
+<svg width="0" height="0" style="position:absolute" fill="none" aria-hidden="true"><defs><g id="n" fill="none"><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#f3ece2" stroke-width="88"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#0d1030" stroke-width="42"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#f3ece2" stroke-width="24"/><circle cx="485" cy="136" r="33" fill="#ff5426"/></g><mask id="m-n" maskUnits="userSpaceOnUse" x="90" y="90" width="460" height="460"><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#fff" stroke-width="88"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#000" stroke-width="46"/><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185" stroke="#fff" stroke-width="22"/></mask><g id="nejo" fill="none" stroke="currentColor" stroke-width="58"><path d="M90 90h460v460H90z" fill="currentColor" stroke="none" mask="url(#m-n)"/><circle cx="485" cy="136" r="36" fill="#ff5a26" stroke="none"/><path d="M606 408H782A91 91 0 1 0 757 471M872 317V520A54 54 0 0 1 818 574H806"/><circle cx="1036" cy="408" r="91"/><path d="M843 222h58v58h-58z" fill="currentColor" stroke="none"/></g></defs></svg>
+<i class="fondo-j" id="fondo-a"></i><i class="fondo-j" id="fondo-b"></i>
+<svg id="pistas" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><g id="vias"></g></svg>
+
+<div id="web">
+<header id="cabeza">
+  <a class="marca" href="#hoy" aria-label="Nejo Shorts, hoy"><svg viewBox="105 94 1056 512" aria-hidden="true"><use href="#nejo"/></svg></a>
+  <a id="racha" class="pildora" href="#logros" hidden><img src="img/3d/llama.webp" alt="" width="24" height="24"><span id="racha-n"></span></a>
+  <a id="cara" href="#personaje" aria-label="Personalizar tu personaje"><i class="cara"></i></a>
+  <p id="globo" role="status"></p>
+</header>
+
+<main>
+<section id="p-hoy" class="pag" hidden>
+  <div class="dicho"><h1>Reto de hoy</h1><p id="hoy-nota"></p></div>
+  <i class="nube-v"></i><i class="nube-v"></i><i class="nube-v"></i>
+  <div id="camino"><div id="pista"><img src="img/3d/pista.webp" alt="" width="1500" height="1733"><img id="pista-oro" src="img/3d/pista-oro.webp" alt="" width="1500" height="1733"><ol id="paradas"></ol></div></div>
+  <a class="boton" id="hoy-boton" href="#reto"></a>
+  <a id="franja" href="#semana"><img alt="" width="600" height="600"><span><b id="s-titulo"></b><small id="s-nota"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</section>
+
+<section id="p-retos" hidden>
+  <h1 class="oculto">Juegos</h1>
+  <div id="selector" role="group" aria-label="Elige un juego"></div>
+  <div id="mundos" tabindex="-1"></div>
+</section>
+
+<section id="p-todos" class="pag" hidden>
+  <div class="volver-t"><a href="#retos" aria-label="Volver a los juegos en grande"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Todos los juegos</h1></div>
+  <p class="lema">Juegos cortos para entrenar tu memoria, atención, rapidez, coordinación, cálculo y lógica.</p>
+  <label id="buscar"><span class="oculto">Buscar juego</span><input id="busca" type="search" placeholder="Buscar juego..." autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></label>
+  <div id="filtros" role="group" aria-label="Filtrar por capacidad"></div>
+  <div id="catalogo"></div>
+  <p id="nada" hidden>No hay juegos con ese nombre.</p>
+</section>
+
+<section id="p-logros" class="pag" hidden>
+  <div id="fuego"><img src="img/3d/llama.webp" alt="" width="600" height="600"><div><h1><span id="l-racha"></span> <small id="l-dias"></small></h1><p id="l-mejor"></p></div></div>
+  <ol id="semana"></ol>
+  <p id="l-protector"></p>
+  <h2>Tus puntos</h2>
+  <div id="rango"><img id="rg-insignia" alt="" width="440" height="440"><div><small>Tu rango</small><b id="rg-nombre"></b><div id="led" role="img"></div></div><p id="rg-falta"></p><div id="rg-barra"><i></i></div><ol id="rg-escala"></ol></div>
+  <h2>Tus premios <small id="l-premios"></small></h2>
+  <button id="pr-aviso" class="pr-aviso" type="button" hidden></button>
+  <div id="pr-proximo"></div>
+  <ol id="pr-luego"></ol>
+  <a id="pr-ver" class="pr-ver" href="#premios">Ver el camino de premios</a>
+  <h2>Medallas <small id="l-cuantas"></small></h2>
+  <ul id="medallas"></ul>
+  <h2>Cómo ganar puntos</h2>
+  <ul id="ganar"><li><b>+20</b>Ganar un nivel</li><li><b>+10</b>Cada estrella extra</li><li><b>+30</b>Ganar un nivel especial</li><li><b>+40</b>Cofre de cada piso: hasta 150</li><li><b>+300</b>Todas las torres al mismo piso</li><li><b>+50</b>Ganar un desafío</li><li><b>+100</b>Reto de la semana</li><li><b>+300</b>Hasta 300 en el reto de hoy</li><li><b>+300</b>Terminar arriba en el ranking</li><li><b>+1000</b>Medallas: de 20 a 1000</li></ul>
+</section>
+
+<section id="p-yo" class="pag" hidden>
+  <div class="dicho"><h1>Tu progreso</h1><button id="yo-mente" type="button" aria-label="Ver tu puntaje mental"><small>Puntaje mental</small><b></b></button><p id="yo-nota"></p></div>
+  <a id="yo-personaje" href="#personaje"><i></i><span><b></b><small>Personaje, color, efecto, marco y fondo</small></span><em>Personalizar</em></a>
+  <div id="torres" role="group" aria-label="Tus torres, una por juego"></div>
+  <div id="t-ficha"></div>
+  <div id="ciudad" role="group" aria-label="Premio por todas las torres"></div>
+  <h2>Tu nivel en cada habilidad</h2>
+  <p class="bajo">Gira la rueda con el dedo o toca una habilidad.</p>
+  <div id="rueda-h" role="group" aria-label="Rueda de habilidades"><svg id="r-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div id="r-iconos"></div></div>
+  <div id="r-dice" aria-live="polite"></div>
+  <ul id="capacidades"></ul>
+  <h2>Tu evolución</h2>
+  <div id="mente" role="img"><svg viewBox="-125 -125 250 210" aria-hidden="true"><defs><linearGradient id="mt-g" gradientUnits="userSpaceOnUse" x1="-100" y1="0" x2="100" y2="0" gradientTransform="rotate(216)"><stop offset="0" stop-color="#f4562a"/><stop offset=".55" stop-color="#ffb52e"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient></defs><circle id="mt-fondo" r="100"/><circle id="mt-arco" r="100"/><g id="mt-marcas"></g><circle id="mt-punta" r="9"/></svg><div><small>Puntaje mental</small><strong id="mt-n">0</strong><span>de 1000</span></div></div>
+  <div id="mt-dice"><b id="mt-etapa"></b><p id="mt-falta"></p><div id="mt-cambio"></div></div>
+  <button id="mt-sube" type="button"></button>
+  <ul id="mt-partes"></ul>
+  <p id="mt-pista">Toca una parte para ver cómo se sube.</p>
+  <p class="bajo">Mide cuánto avanzas en estos juegos, comparado solo contigo. No es un test de inteligencia.</p>
+  <p id="ev-nota"></p>
+  <ul id="ev-resumen"></ul>
+  <div id="ev-graf"><div id="ev-cab"><small id="ev-que"></small><strong id="ev-valor" aria-live="polite"></strong><span id="ev-cuando"></span></div><div id="ev-barras" role="group" aria-label="Tus últimas ocho semanas"></div><div id="ev-pie"><span>Hace 7 semanas</span><b id="ev-pista"></b><span>Ahora</span></div></div>
+  <ul id="ev-juegos"></ul>
+  <p id="ev-vacio">Juega una partida y aquí verás tu tiempo en cada juego.</p>
+  <h2>Ajustes</h2>
+  <label class="fila"><span>Sonido</span><input type="checkbox" role="switch" id="a-sonido"></label>
+  <label class="fila"><span>Música<small>Cada juego tiene su canción</small></span><input type="checkbox" role="switch" id="a-musica"></label>
+  <label class="fila"><span>Vibración<small>Solo en teléfonos que la permiten</small></span><input type="checkbox" role="switch" id="a-vibrar"></label>
+  <label class="fila"><span>Menos movimiento<small>Quita animaciones y temblores</small></span><input type="checkbox" role="switch" id="a-quieto"></label>
+  <button class="fila" id="instalar" type="button" hidden>Instalar en mi teléfono</button>
+  <a class="fila" href="https://www.youtube.com/@nejo-shorts">Ver el canal de YouTube</a>
+  <a class="fila" href="#bienvenida">Ver la bienvenida otra vez</a>
+  <a class="fila" href="#acerca">Acerca de Nejo Shorts y tus datos</a>
+  <button class="fila peligro" id="borrar" type="button">Borrar mi progreso</button>
+  <p id="borrado" role="status"></p>
+</section>
+<section id="p-ranking" class="pag" hidden>
+  <div id="rk-cabeza"><h1>Ranking</h1><span id="rk-queda"></span></div>
+  <p id="rk-ejemplo" hidden>Ejemplo: estas personas no son reales.</p>
+  <button id="rk-gano" type="button" hidden></button>
+  <div id="rk-cual" role="group" aria-label="Qué semana ver"><button type="button" aria-pressed="true">Esta semana</button><button type="button" aria-pressed="false">Semana pasada</button></div>
+  <div id="rk-podio" hidden><i class="rayos"></i><i class="rk-haz"></i><ol></ol><img src="img/3d/podio.webp" alt="" width="986" height="350"><div id="rk-botin" aria-label="Premios del domingo"><span><img src="img/3d/cofre-plata.webp" alt="Segundo lugar"><b>+200</b></span><span><img src="img/3d/cofre-oro.webp" alt="Primer lugar"><b>+300</b></span><span><img src="img/3d/cofre-bronce.webp" alt="Tercer lugar"><b>+100</b></span></div></div>
+  <p id="rk-aviso" role="status"></p>
+  <div id="rk-tuyo" hidden></div>
+  <div id="rk-entrar" hidden><strong id="rk-invita"></strong><div id="rk-cara"></div><div><small>Tu apodo</small><b id="rk-apodo"></b><button class="enlace" id="rk-otro" type="button">Cambiar apodo</button></div><button class="boton" id="rk-si" type="button">Participar</button><p>Solo se verán tu apodo, tu personaje, tu rango y tus puntos.</p></div>
+  <ol id="rk-lista"></ol>
+  <p id="rk-nota">Cuentan los puntos del reto de cada día, con los mismos juegos para todo el mundo. La semana termina el domingo y el lunes abres tu cofre aquí.</p>
+  <button class="enlace" id="rk-salir" type="button" hidden>Salir del ranking</button>
+  <button id="rk-barra" type="button" hidden></button>
+</section>
+<section id="p-premios" class="pag" hidden>
+  <div class="volver-t"><a href="#logros" data-atras aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Camino de premios</h1></div>
+  <p class="bajo" id="cm-nota"></p>
+  <button id="cm-aviso" class="pr-aviso" type="button" hidden></button>
+  <div id="cm-filtros" role="group" aria-label="Qué premios ver"></div>
+  <ol id="cm-lista"></ol>
+</section>
+<section id="p-personaje" class="pag" hidden>
+  <div class="volver-t"><a href="#yo" data-atras aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Tu personaje</h1></div>
+  <div id="pj-fijo"><div id="escenario"></div><div id="tipos" role="group" aria-label="Qué quieres cambiar"></div></div>
+  <div id="pj-rollo" data-rollo tabindex="-1">
+    <div id="avatares" role="group" aria-label="Elige tu personaje"></div>
+    <div id="vistas" hidden></div>
+    <a id="proximo"><span></span><i><i></i></i></a>
+  </div>
+</section>
+<section id="p-acerca" class="pag" hidden>
+  <h1>Acerca de Nejo Shorts</h1>
+  <p>Juegos y retos mentales cortos para ejercitar la memoria, la atención, la rapidez, la coordinación, el cálculo y la lógica.</p>
+  <h2>Qué puedes esperar</h2>
+  <p>Con la práctica mejoras en los juegos que practicas: eso está bien demostrado. Que esa mejora pase a otras cosas de la vida diaria tiene mucho menos respaldo. Por eso no prometemos más inteligencia, ni esto sirve para diagnosticar o tratar nada.</p>
+  <p class="fuente">Fuente: <a href="https://news.illinois.edu/review-finds-little-evidence-that-brain-training-games-yield-real-world-benefits/">revisión de Simons y colegas, 2016</a>.</p>
+  <h2>Tus datos</h2>
+  <p>No hay registro ni cookies. Tu progreso se guarda solo en este teléfono: si borras los datos del navegador, se pierde. Cuando desafías a alguien, el enlace lleva el nivel, tu resultado y tu personaje, nunca tu nombre.</p>
+  <p>El ranking semanal es voluntario. Si participas, enviamos un apodo que eliges de una lista, tu personaje, tu rango y tus puntos de la semana. Puedes salir cuando quieras y se borra al instante. Las semanas antiguas también se borran.</p>
+  <p>Contamos visitas y partidas para saber qué juegos gustan. Para no contar dos veces a la misma persona usamos un código que se calcula con tu conexión y cambia cada día. No guardamos tu dirección IP.</p>
+</section>
+</main>
+
+<nav id="menu" aria-label="Principal"><i id="rueda" aria-hidden="true"></i>
+  <a href="#hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 2v4M16 2v4"/><path class="hueco" d="M8 13.500l3 3 5.500-6"/></svg>Hoy</a>
+  <a href="#retos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c-.3 3-1.200 5.500-3.200 5.500-1.800 0-2.300-2.500-4.300-2.500h-5C7.500 15.500 7 18 5.200 18 3.200 18 2.300 15.500 2 12.500A5 5 0 0 1 7 7z"/><path class="hueco" d="M6 11.500h4M8 9.500v4M16 11.500h.01"/></svg>Juegos</a>
+  <a href="#ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.500 4L12 5l4.500 7L21 8l-1.800 9H4.800zM5 20.500h14"/></svg>Ranking</a>
+  <a href="#logros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM12 15v4M8 20.500h8"/><path class="linea" d="M7 5H3c0 4 1.500 6 4.500 6M17 5h4c0 4-1.500 6-4.500 6"/></svg>Logros</a>
+  <a href="#yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5v7H3zM9.500 8h5v12h-5zM16 4h5v16h-5z"/></svg>Yo</a>
+</nav>
+</div>
+
+<div id="juego" role="region" aria-label="Juego" hidden>
+  <div id="caja"></div>
+  <header id="arriba" role="group">
+    <div id="barra">
+      <a id="volver" href="#retos" aria-label="Salir del juego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <a class="marca" href="#hoy" aria-label="Inicio"><svg viewBox="105 94 1056 512" aria-hidden="true"><use href="#nejo"/></svg></a>
+      <span><button id="sonido" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="si" d="M16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="no" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button><button id="b-pausa" type="button" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button></span>
+    </div>
+    <div id="marcador">
+      <div id="placa"><span id="nivel"></span><span id="turno"></span><span id="barras" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div id="linea"><div id="avance" aria-hidden="true"><b></b></div><div id="vidas" role="img" hidden><i></i><i></i><i></i></div></div>
+    </div>
+    <div role="status"><h2 id="titulo"></h2><p id="nota"></p></div>
+    <div id="pasos" role="img" hidden></div>
+    <p id="falla">Este juego no se pudo abrir. Prueba en Chrome o Safari, fuera de la aplicación donde tocaste el enlace.</p>
+  </header>
+  <div id="golpe" aria-hidden="true"></div>
+  <b id="combo" aria-hidden="true"></b>
+  <div id="guia" aria-hidden="true" hidden><b></b><i></i></div>
+  <div id="mano" aria-hidden="true" hidden><i></i><img src="img/3d/mano.webp" alt="" width="320" height="320"></div>
+  <div id="cambio" aria-hidden="true"></div>
+  <div id="presenta" role="status"></div>
+  <div id="carga" role="status"><svg viewBox="90 90 460 460" aria-hidden="true"><path d="M155 526V212A57 57 0 0 1 264.4 189.5L374.6 447.5A57 57 0 0 0 484 425V185"/><circle cx="485" cy="136" r="33"/></svg><span class="oculto">Abriendo el juego</span></div>
+  <div class="pie" id="p-inicio">
+    <p id="entrena"></p>
+    <h1 id="pregunta"></h1>
+    <ol id="como"></ol>
+    <div class="duelo" id="duelo-i" hidden></div>
+    <p id="meta"></p>
+    <div id="niveles" role="group" aria-label="Elige el nivel"></div>
+    <button class="boton" id="jugar" type="button">Jugar</button>
+        <p id="inicio-nota"></p>
+  </div>
+  <div class="pie" id="p-final">
+    <div class="duelo" id="duelo-f" hidden></div>
+    <div id="estrellas" role="img" hidden><img src="img/3d/estrella.webp" alt="" width="320" height="320"><img src="img/3d/estrella.webp" alt="" width="320" height="320"><img src="img/3d/estrella.webp" alt="" width="320" height="320"></div>
+    <p id="falta" hidden></p>
+    <p id="record"></p>
+    <p id="truco" hidden></p>
+    <p id="ganados" hidden></p>
+    <p id="mental" hidden>Puntaje mental <b></b></p>
+    <button id="premio" type="button" hidden><img src="img/3d/medalla.webp" alt="" width="54" height="54"><span id="premio-n"></span><em id="premio-va">Ver</em></button>
+    <button class="boton" id="seguir" type="button"></button>
+    <button class="boton claro" id="retar" type="button">Desafiar a alguien</button>
+    <a class="enlace" id="otro"></a>
+  </div>
+</div>
+
+<dialog id="pausa" aria-labelledby="t-pausa"><h2 id="t-pausa">En pausa</h2><ol id="pausa-como"></ol><button class="boton" id="continuar" type="button">Continuar</button><button class="boton claro" id="reiniciar" type="button">Reiniciar nivel</button><button class="enlace" id="salir" type="button">Salir</button></dialog>
+<dialog id="resultado" aria-labelledby="t-res"><h2 id="t-res">Tu reto de hoy</h2><p class="total"><span id="r-total"></span><small>de 300</small></p><ul id="r-lista"></ul><p id="r-gente"></p><p id="r-racha"></p><button class="boton" id="r-compartir" type="button">Compartir mi resultado</button><button class="boton claro" id="r-ranking" type="button">Ver el ranking semanal</button><button class="enlace" id="r-cerrar" type="button">Cerrar</button></dialog>
+<dialog id="bienvenida" aria-label="Bienvenida a Nejo Shorts"><header><svg class="bv-logo" viewBox="105 94 1056 512" aria-hidden="true"><use href="#nejo"/></svg><button id="bv-saltar" type="button">Saltar</button></header><div id="bv-caja" tabindex="-1" autofocus></div><div id="bv-puntos" aria-hidden="true"><i></i><i></i><i></i></div></dialog>
+<dialog id="regalo" aria-label="Premio nuevo"><i class="cf-rayos"></i><div id="rg-caja"></div><button id="rg-va" class="boton" type="button"></button><button id="rg-no" class="enlace" type="button"></button></dialog>
+<dialog id="rival" aria-label="Comparar"><div id="rv-caja"></div><button id="rv-va" class="boton" type="button"></button><button id="rv-no" class="enlace" type="button">Cerrar</button></dialog>
+<dialog id="cofre" aria-labelledby="cf-titulo"><i class="cf-rayos"></i><img id="cf-foto" alt="" width="320" height="320"><small id="cf-nota"></small><h2 id="cf-titulo"></h2><b id="cf-puntos" aria-live="polite"></b><button id="cf-va" class="boton" type="button">Abrir</button></dialog>
+<dialog id="seguro" aria-labelledby="t-seg"><h2 id="t-seg">¿Borrar tu progreso?</h2><p>Se pierden tus niveles, estrellas, personajes, racha y medallas. No se puede deshacer.</p><button class="boton" id="borrar-si" type="button">Borrar mi progreso</button><button class="enlace" id="borrar-no" type="button">Cancelar</button></dialog>
+
+<noscript>Activa JavaScript para jugar.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
